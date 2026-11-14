@@ -206,9 +206,16 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "UI")
 	TSubclassOf<UWeaponWheelWidget> WeaponWheelClass;
 
-	/** Slow motion while the wheel is open (a free Focus, no meter cost). */
+	/** Slow motion while the wheel is open (WeaponWheelTimeDilation), with Focus's look and
+	    sound, at no meter cost. */
 	UPROPERTY(EditDefaultsOnly, Category = "UI")
 	bool bWeaponWheelSlowMotion = true;
+
+	/** World speed while the wheel is open: close to a standstill, so picking a weapon is never
+	    a moment of stress. Held over everything else while it's open, the player's own Focus
+	    included (its meter waits). */
+	UPROPERTY(EditDefaultsOnly, Category = "UI", meta = (ClampMin = "0.01", ClampMax = "1.0", EditCondition = "bWeaponWheelSlowMotion"))
+	float WeaponWheelTimeDilation = 0.03f;
 
 	/** True: tap to toggle crouch. False: hold to stay crouched.
 	    Eventually belongs in player settings — BlueprintReadWrite so an options
@@ -303,6 +310,11 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Camera")
 	float CameraTransitionSpeed = 12.0f;
 
+	/** The camera this close (cm) to the body's collision, or inside it, hides the player and
+	    whatever's in his hands from the camera; his shadow stays. 0: never. */
+	UPROPERTY(EditAnywhere, Category = "Camera", meta = (ClampMin = "0.0"))
+	float CameraHideDistance = 20.0f;
+
 	/** Camera height change while crouched in the combat stance (bCrouchCombatStance),
 	    eased in and out. Negative lowers it with the crouch; 0 keeps it at standing height. */
 	UPROPERTY(EditAnywhere, Category = "Camera")
@@ -323,6 +335,10 @@ protected:
 
 	/** Pulls boom length, offset and FOV toward whatever the current state implies. */
 	void UpdateCameraTransition(float DeltaSeconds);
+
+	/** Puts the camera's sideways offset at the boom's pivot, over the shoulder, so a wall
+	    behind pulls the camera in past the head instead of into it. */
+	void ApplyCameraPivot();
 
 	/** Applies the rotation/speed rules for a stance. Single place the flag pair is set. */
 	void ApplyMovementStance(EMovementStance NewStance);
@@ -818,6 +834,13 @@ protected:
 	/** The camera sits over the left shoulder: every framing's sideways offset is mirrored. */
 	bool bLeftShoulder = false;
 
+	/** The camera's eased sideways and up offset (hip, aim, dive; mirrored on the left shoulder),
+	    in the camera's own frame. ApplyCameraPivot turns it into the boom's pivot offset. */
+	FVector CurrentCameraOffset = FVector::ZeroVector;
+
+	/** The body is hidden from the player's camera (UpdateBodyHiding). */
+	bool bBodyHiddenFromCamera = false;
+
 public:
 
 	/** Returns the camera boom **/
@@ -837,6 +860,11 @@ public:
 	/** The camera is over the left shoulder (Shoulder Swap). */
 	UFUNCTION(BlueprintPure, Category = "Camera")
 	bool IsOnLeftShoulder() const { return bLeftShoulder; }
+
+	/** Hides the body and everything it holds from the player's own view while the camera is
+	    within CameraHideDistance of it, and shows them again after. The camera manager calls it
+	    with the camera's final place each frame. */
+	void UpdateBodyHiding(const FVector& CameraLocation);
 
 	/** No shot fired, hit taken or near miss for OutOfCombatDelay. */
 	bool IsOutOfCombat() const;

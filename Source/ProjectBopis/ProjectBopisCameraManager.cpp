@@ -16,9 +16,15 @@ void AProjectBopisCameraManager::UpdateViewTarget(FTViewTarget& OutVT, float Del
 {
 	Super::UpdateViewTarget(OutVT, DeltaTime);
 
-	const AProjectBopisCharacter* Player = Cast<AProjectBopisCharacter>(OutVT.Target);
+	AProjectBopisCharacter* Player = Cast<AProjectBopisCharacter>(OutVT.Target);
 	if (const UKillCamComponent* KillCam = Player ? Player->GetKillCam() : nullptr)
 	{
 		KillCam->BlendView(OutVT.POV);
+	}
+
+	// Last, from where the camera really is this frame: too close to the body, and it hides.
+	if (Player)
+	{
+		Player->UpdateBodyHiding(OutVT.POV.Location);
 	}
 }

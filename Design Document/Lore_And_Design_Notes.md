@@ -560,8 +560,15 @@ door start". See PART 4, *Wave encounters*. Then, also the same day:
   happen in a cutscene, not as live people.
 - **More back alleys, as the arena's:** "add more backalleys, somilar to what
   we have in the arena", "except linear", "linear or looping".
+- **2026-11-14, day, and a bigger restaurant:** "make it day, actually make a
+  revision on the layout, make the restaurant bit more prominent. Expand the
+  restaurant's area, 2 floors even, make waves for each of them if
+  appropriate. I would shrink the burnyard part in place of restaurant".
+  **Mission 2 is set by day.** The restaurant is two storeys, with a wave
+  fight on each.
 
-- [UNDECIDED] Time of day, what kind of restaurant, who recognises him.
+- [UNDECIDED] What kind of restaurant, who recognises him. (Time of day: day,
+  2026-11-14.)
 - [UNDECIDED] Whether Jun-Jun appears again.
 - [UNDECIDED] How the level ends: walking out of the block, or on the
   interrogation.

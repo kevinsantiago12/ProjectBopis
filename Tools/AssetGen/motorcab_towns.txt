@@ -1,0 +1,5 @@
+# Town lines for the motorcab's nose text, one per line. A placed cab's Town value picks one: 1 is the first line,
+# 2 the second, and so on (0 picks one from the cab's position). Keep the order: a new name goes at the end, or the
+# cabs already placed change town. Up to 26 names. Lines starting with # are ignored.
+# Placeholder until the user gives the list: only the name the Fab texture carried.
+Maasin City

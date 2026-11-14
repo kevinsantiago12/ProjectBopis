@@ -31,17 +31,26 @@
     The folder under ProjectBopis_Builds it goes to. Default DeckTest for Development, Showcase
     for Shipping, so one never overwrites the other.
 
+.PARAMETER Maps
+    Maps to cook instead of the project's MapsToCook list (DefaultGame.ini), which is left
+    alone. Bare names are under /Game/ThirdPerson. The game starts on GameDefaultMap
+    (Lvl_MainMenu), so list it, and the menu scene with it. Empty: the project's list.
+
 .EXAMPLE
     .\Tools\BuildDeck.ps1
 
 .EXAMPLE
     .\Tools\BuildDeck.ps1 -Configuration Shipping
+
+.EXAMPLE
+    .\Tools\BuildDeck.ps1 -Configuration Shipping -ArchiveName Showcase_PC -Maps Lvl_MainMenu,Lvl_MenuScene_BackAlley,Lvl_BackAlleys_Arena
 #>
 param(
     [switch]$NoLaunch,
     [int]$TimeoutSeconds = 300,
     [ValidateSet('Development', 'Shipping')][string]$Configuration = 'Development',
-    [string]$ArchiveName
+    [string]$ArchiveName,
+    [string[]]$Maps
 )
 if (-not $ArchiveName) { $ArchiveName = if ($Configuration -eq 'Shipping') { 'Showcase' } else { 'DeckTest' } }
 
@@ -98,10 +107,20 @@ else {
 # ---- 2. Build ------------------------------------------------------------------------
 
 Write-Step "Building Win64 $Configuration into $ArchiveDir (log: $LogFile)..."
+
+# Maps named on the command line replace the project's MapsToCook for this cook only (the
+# cooker reads the packaging settings' list only when none are given).
+$mapArgs = @()
+if ($Maps) {
+    $mapPaths = $Maps | ForEach-Object { if ($_.StartsWith('/')) { $_ } else { "/Game/ThirdPerson/$_" } }
+    $mapArgs = @("-map=$($mapPaths -join '+')")
+    Write-Host "Maps: $($mapPaths -join ', ')"
+}
+
 $started = Get-Date
 & $RunUAT BuildCookRun "-project=$UProject" -platform=Win64 "-clientconfig=$Configuration" `
     -build -cook -stage -pak -iostore -compressed -archive "-archivedirectory=$ArchiveDir" `
-    -unattended -utf8output 2>&1 | Tee-Object -FilePath $LogFile
+    @mapArgs -unattended -utf8output 2>&1 | Tee-Object -FilePath $LogFile
 $exitCode = $LASTEXITCODE
 $elapsed = [int]((Get-Date) - $started).TotalMinutes
 

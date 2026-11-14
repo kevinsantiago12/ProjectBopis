@@ -133,6 +133,7 @@ void AProjectBopisCharacter::BeginPlay()
 	}
 
 	BoomBaseHeight = CameraBoom->GetRelativeLocation().Z;
+	CurrentCameraOffset = HipSocketOffset;
 	DefaultCapsuleHalfHeight = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 
 	// Explicit rather than relying on constructor defaults, so the runtime path
@@ -592,8 +593,7 @@ void AProjectBopisCharacter::UpdateCameraTransition(float DeltaSeconds)
 	CameraBoom->TargetArmLength = FMath::FInterpTo(
 		CameraBoom->TargetArmLength, TargetArmLength, DeltaSeconds, CameraTransitionSpeed);
 
-	CameraBoom->SocketOffset = FMath::VInterpTo(
-		CameraBoom->SocketOffset, TargetSocketOffset, DeltaSeconds, CameraTransitionSpeed);
+	CurrentCameraOffset = FMath::VInterpTo(CurrentCameraOffset, TargetSocketOffset, DeltaSeconds, CameraTransitionSpeed);
 
 	FollowCamera->SetFieldOfView(FMath::FInterpTo(
 		FollowCamera->FieldOfView, TargetFOV, DeltaSeconds, CameraTransitionSpeed));
@@ -607,6 +607,7 @@ void AProjectBopisCharacter::UpdateCameraTransition(float DeltaSeconds)
 		bDodgeCamera ? ShootdodgeCameraHeight : 0.0f, DeltaSeconds, CameraTransitionSpeed);
 
 	ApplyCameraHeight();
+	ApplyCameraPivot();
 }
 
 void AProjectBopisCharacter::ApplyCameraHeight()
@@ -621,6 +622,69 @@ void AProjectBopisCharacter::ApplyCameraHeight()
 	FVector BoomLocation = CameraBoom->GetRelativeLocation();
 	BoomLocation.Z = BoomBaseHeight + CapsuleDrop + CurrentCrouchCameraOffset + CurrentShootdodgeCameraHeight;
 	CameraBoom->SetRelativeLocation(BoomLocation);
+}
+
+void AProjectBopisCharacter::ApplyCameraPivot()
+{
+	// The boom tests for walls along the line from its pivot to the camera, and a wall behind
+	// pulls the camera in along it. With the sideways offset at the camera's end (SocketOffset)
+	// that line starts in the middle of the head, so that's where the camera ended up. Here the
+	// offset moves the pivot itself out over the shoulder: in the open the camera sits where it
+	// always did, and against a wall it closes in to a tight shot past the head.
+	const FVector Pivot = CameraBoom->GetComponentLocation();
+	const FVector Offset = FRotationMatrix(GetControlRotation()).TransformVector(CurrentCameraOffset);
+
+	// The shoulder point mustn't be inside a wall itself (a shoulder to a wall, a narrow alley):
+	// stop short of whatever's in the way, as the boom does.
+	FHitResult Hit;
+	const FCollisionQueryParams Params(SCENE_QUERY_STAT(CameraPivot), false, this);
+	const float Reach = GetWorld()->SweepSingleByChannel(Hit, Pivot, Pivot + Offset, FQuat::Identity,
+		CameraBoom->ProbeChannel, FCollisionShape::MakeSphere(CameraBoom->ProbeSize), Params)
+		? Hit.Time : 1.0f;
+
+	CameraBoom->SocketOffset = FVector::ZeroVector;
+	CameraBoom->TargetOffset = Offset * Reach;
+}
+
+void AProjectBopisCharacter::UpdateBodyHiding(const FVector& CameraLocation)
+{
+	// The body's collision (the bodies bullets hit) stands in for the body; hair and glasses
+	// stick out a little past it, which CameraHideDistance covers. Inside it reads 0.
+	FVector Closest;
+	const float Gap = GetMesh()->GetClosestPointOnCollision(CameraLocation, Closest);
+	const bool bHide = !IsHidden() && Gap >= 0.0f && Gap < CameraHideDistance;
+	if (!bHide && !bBodyHiddenFromCamera)
+	{
+		return;
+	}
+	bBodyHiddenFromCamera = bHide;
+
+	// Our own meshes (the body and the pieces the Character Customizer adds), and whatever hangs
+	// off the body from other actors: the gun in hand, a grenade. Every frame while hidden, so a
+	// gun drawn meanwhile hides too. Owner No See hides them from the player's own view only,
+	// and nothing else sets it, so no other hiding gets undone.
+	TArray<UMeshComponent*> Parts;
+	GetComponents(Parts);
+	TArray<USceneComponent*> Attached;
+	GetMesh()->GetChildrenComponents(true, Attached);
+	for (USceneComponent* Part : Attached)
+	{
+		if (UMeshComponent* Held = Cast<UMeshComponent>(Part); Held && Held->GetOwner() != this)
+		{
+			Parts.Add(Held);
+		}
+	}
+
+	for (UMeshComponent* Part : Parts)
+	{
+		Part->SetOwnerNoSee(bHide);
+		// His shadow stays. Not the gun's: a holstered gun is hidden as an actor, and with this
+		// set its shadow would show.
+		if (Part->GetOwner() == this)
+		{
+			Part->SetCastHiddenShadow(bHide);
+		}
+	}
 }
 
 void AProjectBopisCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
@@ -934,9 +998,13 @@ void AProjectBopisCharacter::Die(AController* Killer, const FVector& ShotDirecti
 	if (IsWeaponWheelOpen())
 	{
 		// Shut without handing its slow motion back: StopFocus below clears it, and a later
-		// click must not end the death's own.
+		// click must not end the death's own. Its hold on the world's speed goes now.
 		WeaponWheel->Close();
 		bWheelOwnsFocus = false;
+		if (Focus)
+		{
+			Focus->ClearTimeDilationOverride();
+		}
 	}
 	if (Focus)
 	{
@@ -1019,6 +1087,7 @@ void AProjectBopisCharacter::FollowBodyWithCamera(float DeltaSeconds)
 	}
 	const FVector Target = GetMesh()->GetSocketLocation(TEXT("pelvis"));
 	CameraBoom->SetWorldLocation(FMath::VInterpTo(CameraBoom->GetComponentLocation(), Target, DeltaSeconds, DeathCameraFollowSpeed));
+	ApplyCameraPivot();
 }
 
 void AProjectBopisCharacter::RestartLevel()
@@ -1123,10 +1192,13 @@ void AProjectBopisCharacter::OpenWeaponWheel(bool bKeyMode)
 	{
 		WeaponWheel->Open(bKeyMode);
 
-		// Time slows while it's open, unless the player's own Focus already has it slow.
+		// Time all but stops while it's open, whatever Focus was doing: a held speed, so the
+		// player's own Focus (if on) carries on underneath and its meter waits. The free Focus
+		// brings its look and sound with it.
 		if (bWeaponWheelSlowMotion && Focus)
 		{
 			bWheelOwnsFocus = Focus->BeginFreeFocus();
+			Focus->SetTimeDilationOverride(WeaponWheelTimeDilation);
 		}
 	}
 }
@@ -1153,6 +1225,11 @@ void AProjectBopisCharacter::CloseWeaponWheel(bool bEquip)
 		Focus->EndFreeFocus();
 	}
 	bWheelOwnsFocus = false;
+	// Let go of the world's speed: back to the player's own Focus if it's on, else full speed.
+	if (bWeaponWheelSlowMotion && Focus)
+	{
+		Focus->ClearTimeDilationOverride();
+	}
 	if (Pick)
 	{
 		DoSelectWeapon(Pick);

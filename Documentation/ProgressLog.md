@@ -14,6 +14,77 @@
 
 ---
 
+## 2026-11-14 — Cutscene utility: level start, walk-in, locked doors, the cast
+- **User:** "Play cutscene on Level start", "Play cutscene on entering trigger", "Open locked doors after cutscene", "Enable Encounter Trigger only after cutscene plays", "a way to have cutscene end with enemies already in the scene and straight into gameplay. IE the cutscene shows enemies spot you and cut you off". Calls: "real enemy, option per door, keep the pause". Then "apply and build, do it all the way, coordinate with other threads to prevent conflicts".
+- **Built (applied by Claude), plan 53 steps 1-6:**
+  - A shared `UCutscenePlayerComponent`, pulled out of `AInspectPoint` with no change in behaviour.
+  - `ACutsceneTrigger`: a walk-in box, or Play At Start, under the curtain's fade-in.
+  - Every enemy holds during any cutscene: its StateTree is paused and sightings are ignored, then rechecked.
+  - Locked `ASwingDoor`s: `Unlock()`, optionally swinging open; the nav link is out while locked.
+  - `AEncounterTrigger` `bStartEnabled` / `Enable()`.
+  - The `After` lists on the trigger and the inspect: doors, triggers to switch on, triggers to set off, events.
+  - The cast: the set-off triggers' tagged enemies (reserves too) play themselves in the sequence, stay where it leaves them, and fight with their reaction pause.
+- **Build:** each step compile-checked on the game target (no editor closing). Then one editor rebuild, clean at 16:49, with the DLL newer than the source. The editor reopened and the bridge answers.
+  - **Peers:** "Philippines level assets" ran two headless jobs, cleared both ways. Both peers were idle at the rebuild.
+- **Not yet tested in play.** Nothing placed in any level, and no test sequence made. Spec: *Cutscene utility*, with the authoring steps.
+- **Pushed untested (user, 2026-11-14):** the user is committing and pushing all of the above as it stands. The cutscene code is on the remote **without a play test**, so if anything in a later checkout or merge misbehaves around inspects, encounters, doors or the enemy hold, suspect this first.
+
+---
+
+## 2026-11-14 — `Lvl_01_Slum`: H4's doors without windows
+- **User:** "Replace the H4 doors with one without windows on the door".
+- H4 had two swing doors, both the base `BP_SwingDoor` (Favela `SM_Door_01`, with a window): the back door onto the covered alley and the upstairs door between H4's front and back rooms. On the same two actors (so their baked nav links stay; no Build Paths needed), the leaf is now AsiaSlum's plain `SM_HouseDoor_A_003` with `LeafQuarterTurns` 2: the back door in green painted metal (`MI_MetalDoor_A_002_GREEN`, metal shut sound), the upstairs one in wood (`MI_WoodDoor_A_001`, wood shut sound), the AsiaSlum demo map's pairings (A_003 has no material of its own). Through the bridge, refit read back, map saved. Not looked at in the viewport; A_003's knob is squashed to about 69% across (151 cm mesh in a 104 cm doorway). Spec: *Swinging doors* → *H4's doors*.
+
+---
+
+## 2026-11-14 — Mission 2 layout revised: day, a two-storey restaurant
+- **User:** "make it day, actually make a revision on the layout, make the restaurant bit more prominent. Expand the restaurant's area, 2 floors even, make waves for each of them if appropriate. I would shrink the burnyard part in place of restaurant".
+- **Layout** (`Tools/LevelGen/layout_linear_restaurant.mjs`): the restaurant is 24 × 16.5 m, two storeys, both entered: dining room + videoke bar, kitchen + dry store; up, the family's rooms, a function hall with a stage and a balcony over the street, staff rooms. F1 (ground) and F2 (function hall) are wave encounters, kill 11 and kill 10, each one's last wave coming through the door it opens (the bar stair's grille, the staff-room door); F3 the kitchen from the back stair. The burn yard is 15 × 4.5 m and a 3 + 1 fight. Day: lights as unlit fittings. A few gunmen trimmed elsewhere to stay inside 30-45.
+- **Numbers:** 9 sections, 19 fights (renumbered: the old F2-F18 are F3-F19), 100 gunmen, 17 checkpoints, 552 m, about 26-45 min. Longest fight sightline 24.5 m; the restaurant's 24.0 m after the bar doorway moved north (29 m from the street at the south end).
+- **Docs:** lore (Mission 2 by day), the spec block rewritten, plan 52, GDD + html. Nothing committed.
+
+## 2026-11-14 — Motorcab spoke wheels cut out
+- **User:** "the wheels look off, white areas supposed to be transparent".
+- The spoke wheels are flat discs that the base colour's alpha cuts out; I'd dropped the alpha with the translucency. The discs now have their own masked slots (`BikeSpokes`, `CabSpokes`). The alpha goes in the masks' B channel, and the rest of the cab stays opaque.
+- Reimported in place (mesh and masks, with the editor closed), so the cab placed in `Lvl_01_Slum` keeps pointing at it. Materials rebuilt; the level doesn't override any cab material.
+- Then "still a chunk left": 4 disc faces (3 bike, 1 sidecar) had slipped past a few-points-per-face test. The test now checks every texel a face covers (120 disc faces), and the mesh was reimported in place again.
+- **VehicleVarietyPack checked** (user: "Check if this pack vehicles support color variations or if we need to create new ones"). They don't. Each body material samples its 4K diffuse straight into Base Color; the only parameter is the lights' emissive intensity, and the glass tint is the only colour parameter. Paint is baked in: Pickup orange, SUV green, SportsCar red (each one hue, so a hue mask works as on the motorcab, with the lights cut out), Hatchback weathered grey and BoxTruck white (unsaturated, so they need masks drawn by region). Read-only export in `Saved/AssetGen/export/vehiclepack/`.
+- **Vehicle paint variants** (user: "all5, but make it so its an MI for color variants"). New `/Game/ThirdPerson/Vehicles/VehiclePaint/`: `M_VehiclePaint` (the pack's body material plus a masked recolour that keeps the dirt), 6 paint masks, and 45 instances `MI_<Body>_Paint_<Colour>` (Stock, White, Silver, Black, Red, Maroon, Navy, Beige; the box truck's cab and box separately). The pack is untouched: put an instance on a placed vehicle's body slot. Scripts `Tools/AssetGen/vehiclepaint_*`; how-to in `Tools/AssetGen/README.md` → *Vehicle paint*.
+  - Fixed after the first renders (editor closed, the coding thread holding its rebuild): the masks grow 4 px so dark repaints don't keep a line of the old colour along panel edges, and Navy was darkened (it read as royal blue). Checked in headless renders, not yet in the editor.
+- **Not committed:** as 2026-11-13, plus the edits to `motorcab_clean_bl.py`, `motorcab_textures_bl.py`, `motorcab_import_ue.py` and `motorcab_preview_ue.py`.
+
+---
+
+## 2026-11-13 — Motorcab (tricycle) cleaned up, with colour variants
+- **User:** "I added aphilippine motor cab in the fab folder, its normals are messed up i think and the ground is part of the asset, can we clean it up, remove the ground asset, fix the normals and remove the tarp cover. Use blender if needed", then "make it so we can make multiple color variants. make a texture set without the number".
+- **New `/Game/ThirdPerson/Vehicles/Motorcab/SM_Motorcab`**, built headless and in Blender from the glb Fab downloaded. The Fab import is untouched.
+  - Ground and tarp removed, and the bike and cab joined.
+  - Scaled 0.5 (it was twice real size) and levelled, with all three tyres on z = 0. Front +X, sidecar on the right.
+- **The "normals":** the glb's materials were `BLEND`, so they imported translucent and drew back faces over front ones. The new `M_Motorcab` is opaque and two-sided; the mesh keeps its own normals.
+- **Colour variants:** the master recolours masked paint and keeps the grime.
+  - Cab: Numbered (the original), Blue (the same with no number, the default), Green, Maroon, Yellow (black frame), White.
+  - Bike: Red (the default), Black, Blue.
+- **No-number texture set:** "0953" (roof, twice) and "0953 Maasin City" (nose) are painted out of the colour, normal and roughness maps. Then the big flower on the sidecar's roof too (user: "clear out that design as well", "on the roof"); the other flowers stay.
+- **Nose text** (user: "can we put parametarized text on the front cab as replacement for the ones before?", chose *Painted, per placed cab*; paused for a build, then "build done, continue"). Done:
+  - `M_Motorcab` paints a body number and a town line where "0953 Maasin City" was, on every cab colour except Numbered. Each placed cab sets **BodyNumber** and **Town** under *Custom Primitive Data Defaults*; 0 picks them from the cab's position, -1 hides a line.
+  - Stencil digits (Arial Black, cut down the middle) and the town in Arial Bold, from a Blender-rendered atlas. Off-white, black on the White and Yellow cabs; the grime and rust show through.
+  - **Town list is a placeholder** ("Maasin City", from the Fab texture) until the user gives the names: `Tools/AssetGen/motorcab_towns.txt`.
+- **Checked in headless renders** (`Saved/AssetGen/preview/motorcab/ue_*.png`, the nose text in `ue_text_*.png`); not yet looked at in the editor or a level.
+- How it's done, the scripts and the gotchas: `Tools/AssetGen/README.md` → *Motorcab*.
+- **Open:** no LODs (12.5k triangles, LOD0 only), since `set_lods` refuses headless. Set them in the editor or through the bridge.
+- **Not committed:** the new assets, the seven `Tools/AssetGen/motorcab_*` scripts and `motorcab_towns.txt`.
+
+---
+
+## 2026-11-13 — `Lvl_01_Slum`: lights in the covered alley
+- **User:** "do a light pass on the alley", then "Yes, place them" (held while the Epic launcher updated UE to 5.8.2, then while Play ran).
+- The alley (S5) had only its three plywood rooms' bulbs. Added four, all fittings the level already uses, each copying a template's settings in the map: a door bulb on a rust arm beside H4's back door; a bulb hanging from the lean-to between the second and third rooms; a fluorescent tube on the open alley's east wall; a door bulb over the bodega's door. Static point lights; the fittings are shadowless and volumetric; tagged S5. Placed through the bridge, saved, read back headless (118 lights). `analysis/alley_lights.py` holds them (the slum generator can't run yet). **The bake is stale in S5.** Not looked at in the viewport.
+- **Light fixture Blueprints** (user: "you have mesh and lights together, can you mae those into BPs so I can place them easily?"): `BP_Light_WallBulb`, `BP_Light_HangingBulb`, `BP_Light_WallTube`, `BP_Light_StreetLamp` (with its fill) in `/Game/ThirdPerson/Blueprints/Lights/`, built headless (`Tools/LevelGen/create_light_fixtures_ue.py`), compiled, saved, checked headless; the open editor sees them. Pivots: wall pieces on the wall face with +X out, the hanging bulb at the ceiling, the lamp at its mount with +X along the arm. All Static, same settings as the placed fixtures.
+- **Swapped throughout the level** (user: "swap it throughout the level, put those new BPs in a lighting folder"): all 102 fixtures in `Lvl_01_Slum` are now the Blueprints (68 hanging bulbs, 3 wall bulbs, 17 tubes, 14 lamps), in the outliner folder `Slums/Lighting`, labelled and section-tagged as before; 237 loose pieces removed. Backup `Saved/Backups/Lvl_01_Slum_before_fixture_bps_20261113_1222.umap`. Verified on a fresh load of the saved map: 117 lights before and after, each within 2.2 cm of its old place with the same brightness, reach, colour, mobility, cones, shadows and cull distance; two room bulbs that hung unusually low now hang at the standard 93 cm. A Blueprint instance's part transforms can't be set through the bridge (they snap back), so each fixture is sized with its actor's scale (LESSONS). Left as found: one orphan tube light whose fitting the cull removed (a loose actor). **The bake is stale.**
+- **Stacked lamps** (user: "Yes, remove one"): `Lamp_M28h5_E1_0_0` (Static) removed, `Lamp_M28h5_E1_0_1` (Stationary) kept, headless (`Tools/LevelGen/lamp_unstack_ue.py`; the editor had `Lvl_BackAlleys_Arena` open). Fresh load: 103 fixture Blueprints, all in `Slums/Lighting`. That includes the user's own changes since the swap, kept: three wall tubes added in the open alley (`Tube_CA2_E2`-`E4`), and the bodega door's bulb replaced by one of them.
+
+---
+
 ## 2026-11-13 — Mission 2 paper layout: the restaurant block
 - **User:** the Mission 2 scenario (restaurant / smuggler compound), "Linear Level Design: Mission 2", "ignore the Navarro name, To be decided"; mid-work, "for this level, we can start using wave stlye encounters, in the restaurant is a good spot to put it, where you have to kill x amount of enemies for the next event that would open the door start".
 - **Lore:** imported as *LEVEL SCENARIO — MISSION 2* (end of PART 2); the patrolman scenario is now marked Mission 1; the lead's name marked not final; *Wave encounters* added to PART 4. Claude-Rules §8 has the wave rule.
@@ -31,6 +102,89 @@
 - **Studs given timber** (user, of a screenshot: "what are these?", then "Give them timber"): the dark strips were the plywood walls' studs, in the plank texture squeezed onto 10 cm. New `MI_BackAlleys_Timber_World` (AsiaSlum's `T_WoodFrame_A_001`, world-mapped 60 x 250 cm, Wood surface), on all 87 studs (S5 20, S6 53, S7 14). Map saved 01:04 (with whatever else was unsaved); `story_interiors` `TIMBER`. Not looked at in the viewport (a capture needs a camera pose).
 
 ---
+
+## 2026-11-13 (7) — Frame rate cap and V-sync in Options; PC Showcase again
+- **User:** "Add framerate cap, default at 60 and V-sync on. Add it to the options menu". Applied by Claude, "apply and build" for each step.
+- **Step 1, defaults (compiled clean 16:45):**
+  - `UBopisGameUserSettings::SetToDefaults` gives 60 and V-sync on.
+  - `BopisSettingsVersion` 1 puts them once on files saved before.
+  - `ApplyDeckOverrides` no longer forces them.
+- **Step 2, the choice row (compiled clean 16:50):**
+  - `USettingChoiceWidget` offers 30, 60, 120, 144 or Unlimited, and Off or On.
+  - Left and right step through, Accept steps on, a click on `<` steps back.
+  - Each change applies `ApplyFrameRateSettings` and saves.
+- **Step 3, assets (user):**
+  - `WBP_SettingChoice` made and its tree pasted (16:55). The user asked "you didnt put a label?": the Label is there, filled from each copy's Text.
+  - Two rows on `WBP_OptionsPage` (16:58).
+  - Trees in `Tools/MakeMenuTrees.ps1` (`SettingChoice`, `OptionsPage`).
+  - On "can you set the default as 60 and on?": they already are. The editor's settings file shows 60 and On with version 1. The packaged game's old file (no cap, V-sync off) is switched to 60 and On once by the next build.
+- **PC Showcase rebuilt** (user: "make a new showcase build"; "I wanted a PC showcase"):
+  - `Showcase_PC`, same maps. BUILD SUCCESSFUL in 4 min, 4,751 packages, 0 errors and the same 18 warnings. No Sandbox or Linear.
+  - Game exe 17:01, content 17:05.
+  - It has the frame rate and V-sync options and the High shadow change. The Deck `Showcase` was left as it was.
+  - The `Showcase_PC.zip` from 15:44 is now out of date.
+- **Accepted (user): "that ok now".**
+
+## 2026-11-13 (6) — Deck Showcase build, less shadow pop-in
+- **User:** "make a deck build too, reduced shadow pop in with it".
+- **Shadows (`DefaultScalability.ini`, High):**
+  - `r.Shadow.RadiusThreshold` 0.02, down from the engine's 0.04 (Epic is 0.01).
+  - `r.Shadow.CSM.TransitionScale` 1.0, up from 0.8.
+  - **Why:** small props, wires, signs and far enemies were left out of the shadow maps at a distance. The Deck is forced to High, while a PC's benchmark usually picks Epic.
+  - Also applies to PCs on High. Not yet traced on the Deck. 0.03 is the middle way if it costs too much.
+  - Spec: *Applied 2026-10-27* → *Shadow pop-in*.
+- **Build:**
+  - `-Configuration Shipping -ArchiveName Showcase -Maps Lvl_MainMenu,Lvl_MenuScene_BackAlley,Lvl_BackAlleys_Arena`. It replaces the 2026-11-12 Deck Showcase, which had all the maps.
+  - BUILD SUCCESSFUL in 4 min, 4,750 packages, 0 errors and the same 18 warnings. No Sandbox or Linear.
+  - 3.25 GB, content 15:59. The exe is the 15:27 Shipping binary, since no code changed.
+  - The editor wasn't running at the start (closed by the user), so it wasn't reopened.
+  - The PC Showcase (`Showcase_PC`, zipped by the user at 15:44) doesn't have the shadow change.
+
+## 2026-11-13 (5) — PC Showcase build, back alley only
+- **User:** "Make a showcase build for pc. Include the main menu but backalley only, no need to add the linears yet".
+- **Script:** `Tools/BuildDeck.ps1` got `-Maps`, which passes `-map=` to BuildCookRun so the project's `MapsToCook` is skipped for that cook only.
+  - Run: `-Configuration Shipping -ArchiveName Showcase_PC -Maps Lvl_MainMenu,Lvl_MenuScene_BackAlley,Lvl_BackAlleys_Arena`. A new folder, so the Deck Showcase (2026-11-12) is kept.
+- **Checks before the build:**
+  - The menu opens only the back alley.
+  - Both bakes are current. The back alley's only later save was its navmesh, at 15:20 today. The menu scene's later saves all came minutes after its own bake.
+  - All peers were idle.
+- **Result:**
+  - BUILD SUCCESSFUL in 5 min, 4,750 packages, 0 errors and 18 warnings, all old ones (the knife cue's NodeGuids, the ammo meshes' resave notices, the smartphone anim, two Blueprint `ResolveMember` notices).
+  - No mention of `Lvl_Sandbox` or `Lvl_Linear` in the log.
+  - `ProjectBopis_Builds/Showcase_PC/Windows`, 3.25 GB, game exe 15:27. It starts on the main menu.
+  - It includes today's changes: the post-death soak, enemy point blank, the camera against walls and the wheel near standstill.
+  - The editor reopened. I didn't run the build.
+- **Rebuilt** (user: "rebuild it, i forgot to set the starting first aid kit"):
+  - The user set `StartingFirstAidKits` on `BP_Player_CC` and saved it at 15:34. I checked the property is stored in the asset.
+  - Same command and folder. BUILD SUCCESSFUL in 3 min, 4,750 packages, all cooked fresh (0 skipped), 0 errors and the same 18 warnings. Still no Sandbox or Linear.
+  - Content repacked at 15:40. The game exe is unchanged from 15:27, since no code changed. The editor reopened.
+
+## 2026-11-13 (4) — Weapon wheel near standstill
+- **User:** "when the weapon wheel is up, increase time dilation even more, close to a standstill, I dont want the weapon selection to be a point of stress during gameplay".
+- **Built** ("apply and build"):
+  - The wheel now holds the world at `WeaponWheelTimeDilation` (0.03, UI) through `Focus->SetTimeDilationOverride`. The free Focus stays for the look and sound.
+  - It's cleared on close and in `Die`. Before, it was Focus's 0.3, and nothing extra if the player's own Focus was on.
+  - The Focus meter now waits while the wheel is up.
+  - The "Philippines level assets" session was busy and said "safe".
+  - Compiled clean in 32 s. The DLL (14:59) is newer than the source. Not yet tested in play.
+  - Spec: *Weapon wheel* → *Near standstill*.
+
+## 2026-11-13 (3) — Camera against walls
+- **User** (screenshots: the camera inside the head, then right behind it): "need to avoid these when back agains the wall and in tight spaces". Then "do 1 and 2, hard hide first".
+- **1. Shoulder pivot. Built** ("apply and build"): `ApplyCameraPivot` moves the sideways offset from `SocketOffset` (the camera end) to `TargetOffset` (the boom's pivot), with a sweep so the pivot stays out of side walls.
+  - Compiled clean in 30 s. The DLL (14:10) is newer than the source, and the bridge answered. Not yet tested in play.
+  - Spec: *Camera* → *Shoulder pivot*.
+- **2. Hard hide. Built** ("apply and build"): `UpdateBodyHiding`, called by the camera manager with the final POV. When the camera is within `CameraHideDistance` (20 cm) of the body's collision, the body's meshes and the held gun go Owner No See, and the body keeps its shadow.
+  - The first build failed on C4458 (a local named `Mesh` shadowing `ACharacter::Mesh`). It was renamed to `Held` and rebuilt clean at 14:17. Not yet tested in play.
+- **Tested (user): "works"**, both together.
+- **Next, only if wanted:** a dither fade (if the cut bothers the user) and an auto shoulder swap.
+
+## 2026-11-13 (2) — Enemy point-blank hit bonus
+- **User:** "The player is not getting punished for letting the enemy charge at him … at point blank from x meters, whatever the change to hit of the enemy gets an instant 50% hit chance"; dodge and shootdive excepted; "if the enemy just gained sight of you, it takes him x amount of seconds for the 50% to apply. Parameterize".
+  - **Built** ("apply and build"): `AEnemyBase` gets `PointBlankRange` 300, `PointBlankHitBonus` 0.5 and `PointBlankSightDelay` 0.5 (Enemy|Shooting|Hit Chance), plus a private `TimeInSight`. The bonus is added last in `UpdateShooting`, capped at 1.
+  - Compiled clean in 83 s. The DLL (12:55) is newer than the source. Not yet tested in play.
+- **Linger (decided):** the user said "lying down tracks, if you dive into someone, you better kill him". Then "have linger protect the player". The build stays as it is: `IsEvading()` exempts the flight, the roll and the 2 s linger after either. Lying there past the linger gets the bonus. The proposed `IsEvadingNow()` swap was dropped.
+  - The bridge answered after the rebuild.
 
 ## 2026-11-13 — Post-death soak threshold
 - **User:** "Do an accumulated damage threshold, where if the riddled body does a certain % of the enemy Max Health … then do straight to ragdoll"; "thats on top of what we have, you can still do overkill"; "actually initially 100%".
@@ -3234,7 +3388,18 @@
   - **Tested (user):** "looks good so far"; the double has his hair ("he HAS hair"). The glance isn't confirmed yet. **Parked** by the user: "park the cutscene bit for now. I actually want to test the level for playability first and foremost".
 
 ### ▶ RESUME HERE
-- **Mission 2 layout (2026-11-13): drafted, waiting on the user.** `Design Document/Linear_Restaurant_Layout.html`. Their calls are its *Open* list (name, time of day, the restaurant, arms, the informant, who recognises him, the street before the fight, burning on a clock, the passport maker, the end). Lengthened to about 25-45 min with the back alleys and a safe house; no live civilians. Wave encounters need building (plan 52; share with the arena director, 51).
+- **Cutscene utility (2026-11-14): built 16:49, PUSHED UNTESTED.** The user pushed it before any play test, so treat it as suspect until tested on the other side. Plan 53, spec *Cutscene utility* (its *Authoring* list is the how-to).
+  - **First, check nothing broke:** `InspectPoint_1` in `Lvl_01_Slum` still plays as before (now through `UCutscenePlayerComponent`).
+  - **Then try:** a Cutscene Trigger (walk-in, and Play At Start); a locked door in its After → Doors To Unlock; an encounter with Start Enabled off in Triggers To Enable; and the cut-off: a spawn Tag matching a sequence binding's tag, with its trigger in Triggers To Set Off.
+  - **Open:** the HUD stays up during cutscenes. A played cutscene isn't remembered across a death (checkpoints).
+- **Deck shadow pop-in (2026-11-13): in the Deck Showcase build, not yet seen on the Deck.** High: `r.Shadow.RadiusThreshold` 0.02, `r.Shadow.CSM.TransitionScale` 1.0. If pop-in remains: what pops (far enemies, props, a cascade line) decides the next step (0.01, or the sun's dynamic shadow distance). If the frame rate drops: 0.03. Spec: *Shadow pop-in*.
+- **Motorcab (2026-11-13): nose text done, waiting on the town list.** `/Game/ThirdPerson/Vehicles/Motorcab/SM_Motorcab` has colour variants, the clean set, and per-cab nose text (BodyNumber and Town in *Custom Primitive Data Defaults*). **The town names are the user's to give** (don't invent them): `Tools/AssetGen/motorcab_towns.txt` holds only the placeholder "Maasin City". When they arrive: fill the file, run `motorcab_text_bl.py`, then `motorcab_import_ue.py` with `MOTORCAB_REPLACE_TEXTURES=T_Motorcab_Text` (editor closed). Also open: LODs (`set_lods` refuses headless; set them in the editor or through the bridge, with permission), and a look in the editor or a level. `Tools/AssetGen/README.md` → *Motorcab*.
+- **Weapon wheel near standstill (2026-11-13): built 14:59, not yet tested in play.** The world runs at 0.03 while it's open, the player's own Focus included, and the meter waits. Tune *Weapon Wheel Time Dilation* (UI) on the player. Spec: *Weapon wheel* → *Near standstill*.
+- **Camera against walls (2026-11-13): works** (user: "works"). Shoulder pivot plus the hard hide. If the cut ever bothers the user: a dither fade. An auto shoulder swap is optional. Tune *Camera Hide Distance* (20 cm) on the player. Spec: *Camera* → *Shoulder pivot*, *Body hiding*.
+- **Enemy point blank (2026-11-13): built 12:55, not yet tested in play.** +50% within 3 m after 0.5 s in sight. There's none against a dive or roll or the 2 s linger after, and lying there past the linger gets it. Tune on the enemy Blueprints (*Point Blank Range / Hit Bonus / Sight Delay*). Spec: *Each shot rolls to hit* → *Point blank*.
+- **Post-death soak (2026-11-13): built 01:23, not yet tested in play.** Damage after the killing bullet reaching 100% of max health ragdolls the body from the death animation or riddled. `PostDeathRagdollFraction` (Health|Death). Spec: *Death sequence* → *Post-death soak*.
+- **Bodega crates (2026-11-13): waiting on the user's assets.** No warehouse-sized crates in the packs (the biggest boxes are 70-93 cm; a 120 x 100 cm pallet). Offered pallet-stack Blueprints (pallet + Megapack cartons) or a modelled crate; the user: "ill add industrial assets later actually". Dress the bodega once they're in.
+- **Mission 2 layout (2026-11-13, revised 2026-11-14): waiting on the user.** By day; a two-storey restaurant with a wave encounter on each floor. `Design Document/Linear_Restaurant_Layout.html`. Their calls are its *Open* list (name, the restaurant, arms, the informant, who recognises him, the street before the fight, burning on a clock, the passport maker, the end). About 26-45 min with the back alleys and a safe house; no live civilians. Wave encounters need building (plan 52; share with the arena director, 51).
 - **Impacts lit, per vertex (2026-11-12): accepted** (smoke "ok", blood tuned to 0.35, then "make all tests ok. I'll bring it up again if its broken"). Not traced on the Deck. Too dark: per-pixel lighting (`TLM_VolumetricNonDirectional`) or a little emissive back through `Unlit Brightness`. Deck cost estimated about 0.2 ms, not traced. Spec: *Unlit impact effects* → *Lit again, per vertex*.
 - **Muzzle flash (2026-11-11): tested** (user: "tested, all good"). Our own mesh flash (`UMuzzleFlashComponent`, `M_MuzzleFlash`) on the pistols, revolver and shotguns (round base, `SM_MuzzleFlash`) and the M4 and AK (spiky star, `SM_MuzzleFlash_Star`); the pack keeps the smoke, streaks, sparks and embers. Tune on `MI_MuzzleFlash` / `MI_MuzzleFlash_Star`, sizes in each gun's `FlashSettings`, `SlowMotionMaxStretch` if it hangs in Focus. The sniper stays on its pack flash (user: "leave the sniper"); the grenade launcher is unchanged. Spec: *Muzzle flash mesh*.
 - **Doorway aim (2026-11-11): tested** (user: "tested, all good").

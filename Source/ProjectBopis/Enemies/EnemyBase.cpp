@@ -100,7 +100,7 @@ void AEnemyBase::Tick(float DeltaSeconds)
 		return;
 	}
 
-	// Held at the level start, behind the black screen: nothing aims, moves or shoots yet.
+	// Held at the level start (behind the black screen) or for a cutscene: nothing aims, moves or shoots.
 	const ULevelStartSubsystem* LevelStart = GetWorld()->GetSubsystem<ULevelStartSubsystem>();
 	if (LevelStart && LevelStart->IsHolding())
 	{
@@ -176,6 +176,7 @@ void AEnemyBase::UpdateShooting(float DeltaSeconds)
 	{
 		LastKnownPlayerLocation = Player->GetActorLocation();
 		TimeSinceSeenPlayer = 0.0f;
+		TimeInSight += DeltaSeconds;
 		// First sight of them: call it out.
 		if (!bSightingCalled)
 		{
@@ -189,6 +190,7 @@ void AEnemyBase::UpdateShooting(float DeltaSeconds)
 	else
 	{
 		TimeSinceSeenPlayer += DeltaSeconds;
+		TimeInSight = 0.0f;
 
 		// Lost them long enough: finding them again is a fresh engagement.
 		if (TimeSinceSeenPlayer >= WarningBurstResetTime)
@@ -236,7 +238,14 @@ void AEnemyBase::UpdateShooting(float DeltaSeconds)
 	// hit. The player's state comes last, so moving or diving out of it still counts.
 	const float NormalChance = FMath::Min(MaxHitChance, BaseHitChance * DistanceFactor);
 	const float Heat = PlayerHero ? PlayerHero->GetCampingHeat() : 0.0f;
-	const float HitChance = FMath::Lerp(NormalChance, FMath::Max(NormalChance, CampedHitChance), Heat) * StateFactor;
+	float HitChance = FMath::Lerp(NormalChance, FMath::Max(NormalChance, CampedHitChance), Heat) * StateFactor;
+
+	// Point blank: a flat bonus on top of all that, gone the moment the player is back out of
+	// range. Not against a dive or a roll, and not until it has had them in sight a moment.
+	if (Distance <= PointBlankRange && !bPlayerEvading && TimeInSight >= PointBlankSightDelay)
+	{
+		HitChance = FMath::Min(1.0f, HitChance + PointBlankHitBonus);
+	}
 
 	// The trigger: the player in sight — or only just lost, while it keeps firing at where
 	// they went (SuppressFireDuration) — and the gun up and ready. A sound alone is searched,
@@ -992,7 +1001,60 @@ void AEnemyBase::Sleep()
 
 void AEnemyBase::SetActorHiddenInGame(bool bNewHidden)
 {
-	Super::SetActorHiddenInGame(bNewHidden || bAsleep);
+	Super::SetActorHiddenInGame(bNewHidden || (bAsleep && !bCutscenePuppet));
+}
+
+void AEnemyBase::BeginCutscenePuppet()
+{
+	if (bCutscenePuppet || IsDead())
+	{
+		return;
+	}
+	bCutscenePuppet = true;
+
+	// Nothing of its own moves or turns it: the sequence does.
+	GetCharacterMovement()->DisableMovement();
+	SetActorEnableCollision(false);
+	if (AAIController* AI = Cast<AAIController>(GetController()))
+	{
+		AI->ClearFocus(EAIFocusPriority::Gameplay);
+	}
+
+	// A sleeper is shown, its meshes animating (the body, and the head and clothes posed off it);
+	// the rest of it stays asleep until it's woken.
+	if (bAsleep)
+	{
+		SetActorHiddenInGame(false);
+		TArray<USkeletalMeshComponent*> Meshes;
+		GetComponents(Meshes);
+		for (USkeletalMeshComponent* Part : Meshes)
+		{
+			Part->SetComponentTickEnabled(true);
+		}
+		if (UWeaponHolderComponent* Holder = GetWeaponHolder(); Holder && Holder->GetEquippedWeapon())
+		{
+			Holder->GetEquippedWeapon()->SetActorHiddenInGame(false);
+		}
+	}
+}
+
+void AEnemyBase::EndCutscenePuppet(const FTransform& Where)
+{
+	if (!bCutscenePuppet)
+	{
+		return;
+	}
+	bCutscenePuppet = false;
+	SetActorTransform(Where, false, nullptr, ETeleportType::TeleportPhysics);
+	GetCharacterMovement()->SetDefaultMovementMode();
+
+	// One in play is back in play from here, holding about this spot now. A sleeper waits, shown,
+	// for its trigger to wake it here (Wake turns the rest back on).
+	if (!bAsleep)
+	{
+		HomeLocation = Where.GetLocation();
+		SetActorEnableCollision(true);
+	}
 }
 
 void AEnemyBase::Wake(const FTransform& Where)

@@ -547,6 +547,17 @@ the hardware benchmark, later a graphics menu.
 - **`Config/DefaultScalability.ini`:** High = engine level 2, Low = level 0.
   Only differences from `BaseScalability.ini` are listed; Medium and Epic
   are the engine's own and aren't targets.
+  - **Shadow pop-in (2026-11-13; user: "make a deck build too, reduced shadow pop in with it"):** High now has
+    `r.Shadow.RadiusThreshold` **0.02** (engine High 0.04, Epic 0.01) and `r.Shadow.CSM.TransitionScale` **1.0**
+    (engine High 0.8).
+    - **Cause:** casters under the threshold's share of the screen are left out of the shadow maps. Small props,
+      wires, signs and far enemies lost their shadows at a distance and got them back up close. With the Stationary
+      sun, small static pieces inside the dynamic shadow distance had no shadow at all until they passed the
+      threshold, then the baked one took over beyond it.
+    - It's likely the Deck shows it and a strong PC doesn't because the Deck is forced to High and a PC's benchmark
+      usually picks Epic.
+    - Also applies to PCs on High. Not yet traced on the Deck: more shadow-depth drawing. 0.03 is the middle way if
+      it costs too much.
   - **High:** `r.ShadowQuality` 3, 2 cascades (2048 is the engine's),
     `r.Shadow.DistanceScale` 1.0, no volumetric fog; one
     AO level (the bake carries the large-scale shading); texture pool
@@ -645,7 +656,16 @@ tuned against it.
 - **Showcase builds (2026-11-10, user: "I want to show the game to someone, I want a build with no
   debug messages. Starting from the main menu"):** `Tools/BuildDeck.ps1 -Configuration Shipping`
   builds to `ProjectBopis_Builds/Showcase` (log `Saved/Logs/BuildShowcase.log`); plain runs are still
-  Development to `DeckTest` (log now `BuildDeckTest.log`). Shipping compiles out every on-screen debug
+  Development to `DeckTest` (log now `BuildDeckTest.log`).
+  - **`-Maps` (2026-11-13; user: "Include the main menu but backalley only, no need to add the linears yet"):** maps
+    named on the command line are passed to BuildCookRun as `-map=A+B+C`. The cooker then skips the packaging
+    settings' `MapsToCook`, which it reads only when no maps are given, so `DefaultGame.ini` stays as it is. Bare
+    names are under `/Game/ThirdPerson`.
+  - The PC Showcase: `-Configuration Shipping -ArchiveName Showcase_PC -Maps Lvl_MainMenu,Lvl_MenuScene_BackAlley,
+    Lvl_BackAlleys_Arena`. The menu only opens `Lvl_BackAlleys_Arena` (`WBP_MainMenu`), so nothing points at an
+    uncooked map.
+
+  Shipping compiles out every on-screen debug
   message (`UEngine::DrawOnscreenDebugMessages`' body), the map warnings ("LIGHTING NEEDS TO BE
   REBUILT", `DrawMapWarnings` under `!UE_BUILD_SHIPPING`), Print String (`UKismetSystemLibrary`),
   `DrawDebug*` (`ENABLE_DRAW_DEBUG` 0), logging and the console. Ours: the Deck settings message is
@@ -2967,7 +2987,19 @@ segment per carried weapon; replaced the same day.)*
   made on first use at Z 50. **Open:** slow motion via
   `Focus->BeginFreeFocus()` (`bWeaponWheelSlowMotion`; no meter cost;
   nothing if the player's own Focus is already on), ended on close when the
-  wheel started it. **Blocked while open:** jump, fire-held, aim start,
+  wheel started it.
+  - **Near standstill (2026-11-13; user: "increase time dilation even more, close to a standstill, I dont want the
+    weapon selection to be a point of stress during gameplay"):** on open, after `BeginFreeFocus`, the wheel holds the
+    world at `WeaponWheelTimeDilation` (UI, **0.03**) with `Focus->SetTimeDilationOverride`, the kill cam's hold.
+    - The hold wins over Focus, so it applies with the player's own Focus on too, and the meter waits while it's held.
+    - The free Focus still brings the look and the enter and exit sounds.
+    - `CloseWeaponWheel` calls `ClearTimeDilationOverride` after `EndFreeFocus`, which returns to 0.3 if the player's
+      own Focus is on, else 1. `Die` clears it in its wheel block too.
+    - It doesn't clash with the kill cam: the cam won't start with the wheel open, and the wheel won't open in the cam.
+    - Movement is still allowed but runs at 3% with everything else. The wheel widget ticks in real time.
+  - Compiled clean 2026-11-13 14:59. Not yet tested in play.
+
+  **Blocked while open:** jump, fire-held, aim start,
   reload, crouch start, Focus, dive, roll, grenade — each handler returns
   on `IsWeaponWheelOpen()`; **movement stays free** (user, 2026-10-23) and
   aim/crouch *releases* still go through. **Look** is swallowed in key mode
@@ -5929,6 +5961,100 @@ needed: the patrol car (I3), the documents (I8, which arms the way back) and the
   user's say, as the map is handcrafted.
 
 
+## Cutscene utility (2026-11-14)
+
+User (2026-11-14): "Play cutscene on Level start", "Play cutscene on entering trigger", "Open
+locked doors after cutscene", "Enable Encounter Trigger only after cutscene plays", "a way to have
+cutscene end with enemies already in the scene and straight into gameplay. IE the cutscene shows
+enemies spot you and cut you off". Their calls: "real enemy, option per door, keep the pause".
+Applied by Claude ("apply and build, do it all the way"): each of the six steps compile-checked on
+the game target (`ProjectBopis Win64 Development`, which leaves the editor's DLLs alone), then one
+editor rebuild, clean 16:49 (DLL newer than every edited source). **Not yet tested in play.** Plan 53.
+
+- **`UCutscenePlayerComponent`** (`Gameplay/CutscenePlayerComponent.h`): the inspect's cutscene
+  code moved out of `AInspectPoint`, unchanged in behaviour: the player out of play and hidden
+  with his gun, the double built ahead and watched (`PrepareDouble`, `WatchDouble`), Interact
+  skips, back where the double finished. `Play(Sequence, Player, PlayerTag, NoDoubleReturn, Fights)`
+  returns false with nothing changed if there's nothing to play; `OnFinished` (a native multicast
+  delegate) fires at the end. Owners keep the settings (`Cutscene`, `PlayerTag`, `DoubleClass`), so
+  `InspectPoint_1` kept its data. Three small fixes on the way: the double's pointer is cleared once
+  it goes, a sequence player that fails to start is dropped, and Skip is bound once.
+- **Everyone holds during a cutscene.** `ULevelStartSubsystem` grew a counted cutscene hold
+  (`SetCutsceneHolding`, `IsCutsceneHolding`, `OnCutsceneHoldChanged`); `IsHolding` is true for
+  either hold, and `OnReleased` fires when both are off. The component sets it in `Play` and lifts
+  it at the end, so inspects hold the level too. `AEnemyBase::Tick` already returns early while
+  holding. `ABopisAIController::OnCutsceneHold`: on, `StopMovement` and `StateTree->PauseLogic`;
+  off, `ResumeLogic`, then anyone whose sight has the player now (`GetCurrentlyPerceivedActors`)
+  is alerted, since `OnTargetPerceived` ignores sightings while the hold is on (the player is
+  hidden then and his double plays him).
+- **`ACutsceneTrigger`** (`Gameplay/CutsceneTrigger.h`, purple box, the Level Sequence icon):
+  plays its `Cutscene` once, when the player walks into the box, or with **Play At Start** as the
+  level starts. `Fire()` (BlueprintCallable) plays it from a script; `OnCutsceneFinished` is a
+  Blueprint event. Its `Mark` is where the double waits. With no double binding, the player stays
+  where he was.
+  - **Play At Start:** the trigger waits on `ULevelStartSubsystem::OnFadeIn`. The player
+    controller calls `NotifyFadeIn` as the curtain starts to fade, right after giving the player's
+    input back, so the cutscene's first shot is what fades up and it takes the input again.
+    `SetHolding(false)` notifies too, for a level with no curtain. Already faded: it plays next
+    frame. The curtain doesn't wait for the double: the Customizer usually has it dressed inside
+    the black (4 s at most).
+- **`FCutsceneAftermath`** (`After`, on the cutscene trigger and the inspect, shown flat under
+  *Cutscene|After* / *Inspect|After*): `DoorsToUnlock`, `TriggersToEnable`, `TriggersToSetOff`,
+  `EventsToStart`, applied in that order once the player is back and the hold is lifted, then the
+  Blueprint event. An inspect without a cutscene applies it at the press.
+- **Locked doors** (`ASwingDoor`, *Door|Lock*): `bLocked`, `bSwingOpenOnUnlock` (off by default:
+  unlocking only frees it), `bUnlockOpensTowardPlusY`; `Unlock()`, `IsLocked()` (Blueprint).
+  Locked: the leaf blocks `ECC_Pawn`, the push zone doesn't wake it, and the nav link's `Links` are
+  put aside (`LockedAwayLinks`) with `FNavigationSystem::UpdateComponentData`, so the navmesh
+  (runtime generation Dynamic) is rebuilt with no way through. Unlocking puts them back. Swung open
+  by an unlock, it holds open (`bHeldOpen`) until a pawn comes into the push zone, then works as
+  before; it stops ticking once settled.
+- **Encounter triggers that start off** (`AEncounterTrigger`): `bStartEnabled` (default on).
+  Off, walking in does nothing until `Enable()` (Blueprint too), which sets it off at once if the
+  player is already in the box (`IsOverlappingActor`). `Fire()` works either way. The editor label
+  says "(starts off)".
+- **Enemies straight into the fight (the cast).** The triggers in `TriggersToSetOff` lend the
+  cutscene their tagged enemies:
+  - `AEncounterTrigger::GetTaggedEnemies`: its first `Spawns` with a `Tag`, still asleep in reserve,
+    then its `Enemies` by their actor tags. A tag with a binding of the same tag in the sequence
+    (`FindBindingsByTag`) casts that enemy, one enemy to a tag, never `PlayerTag`.
+  - `AEnemyBase::BeginCutscenePuppet`: `DisableMovement`, collision off, AI focus cleared. A sleeping
+    reserve is also shown, with its skeletal meshes ticking and its gun shown (`SetActorHiddenInGame`
+    lets a puppet sleeper show). Then `SetBindingByTag` puts the enemy itself in the binding, as the
+    double is.
+  - Its transform is recorded every tick and at the skip. At the end, `EndCutscenePuppet(Where)`
+    (yaw only; teleport; default movement mode; one in play gets its `HomeLocation` and collision
+    back) and `HandOver(Enemy, Where)`: a reserve's spawn comes in there at once, with no `Delay`.
+  - Then the hold lifts and `After` sets the trigger off: reserves wake where they stand,
+    `TriggerAmbush`, `Alert`, with their usual reaction pause (user: "keep the pause").
+- **Authoring:**
+  - **The player's double:** as for inspects (*Inspects* → *Authoring a cutscene*): a spawnable
+    `BP_Player_Cutscene` binding tagged and named `Player`, its transform section on Keep State, its
+    animation on the actor binding with Force Custom Mode, a hard first cut, Can Blend and an
+    ease-out to blend back.
+  - **At the level start:** a Cutscene Trigger anywhere, Play At Start ticked.
+  - **On walking in:** the box where the player should set it off.
+  - **Doors:** tick Locked on the door (and Swing Open On Unlock with its way, if wanted), and add
+    it to the cutscene's Doors To Unlock.
+  - **A fight that waits for it:** untick Start Enabled on the encounter trigger, and add it to
+    Triggers To Enable.
+  - **The cut-off:**
+    - In the encounter trigger, give each spawn that takes part a Tag (say `Cutoff_A`); a placed
+      enemy gets an actor tag instead. A spawn still needs its Spawn Point, as a reserve is only built
+      for one; the cutscene decides where it comes in.
+    - In the sequence, bind each one with a spawnable of the same enemy Blueprint, for its capsule and
+      mesh offsets, and tag the binding the same.
+    - Animate it, leaving its animation section's When Finished on Restore State so its AnimBP comes
+      back. Its transform can be either way: it's put where it was last seen.
+    - Add the trigger to Triggers To Set Off. Hold Position and an Ambush Point still apply, from
+      where it stands.
+- **Not covered yet:**
+  - The HUD stays up during cutscenes, as in inspects.
+  - A scripted event's Move To that a cutscene stops isn't picked up again.
+  - A played cutscene isn't marked against a death, which waits on checkpoints.
+  - The section tags (`S1`-`S7`) are actor tags too, so don't tag a binding with one.
+
+
 ## Kill cam (2026-10-30)
 User: "something similar to the kill cam in Max Payne 2. Where it goes into
 slomo into the enemy, if they are riddled state, you can keep shooting";
@@ -7628,6 +7754,24 @@ camping out with it."
   or diving out of the heat still counts; heat drains at 0.5/s after moving.
   `CampingHitBonus` was removed (its `BP_EnemyBase` value dropped). The cap
   now only limits the un-camped chance.
+- **Point blank** *(2026-11-13)*: the user said "The player is not getting punished for letting the
+  enemy charge at him". The spec they gave: "whatever the change to hit of the enemy gets an
+  instant 50% hit chance … if he leaves the threshold, then instantle remove the 50%. Exceptions
+  are dodge and shootdive … if the enemy just gained sight of you, it takes him x amount of
+  seconds for the 50% to apply."
+  - Within `PointBlankRange` **300** cm of the chest, `HitChance = min(1, HitChance +
+    PointBlankHitBonus 0.5)`. This is added last, flat, and may go over `MaxHitChance`. It's
+    checked per shot, so it comes and goes the moment the player crosses the line.
+  - The enemy needs `TimeInSight` ≥ `PointBlankSightDelay` **0.5** s. `TimeInSight` counts up
+    while it sees the player and resets to 0 on any break in sight.
+  - There's no bonus against an evading player: the ×0.1 stays. Lying down after a dive gets the
+    bonus ("lying down tracks, if you dive into someone, you better kill him").
+  - The exemption uses `IsEvading()`, so the 2 s `EvadeLingerTime` after a landed dive or a
+    roll protects too. The user chose this ("have linger protect the player") over a proposed
+    `IsEvadingNow()` swap. The linger runs from the landing (`LastEvadingTime` stops being
+    stamped when the flight ends). Still prone after it, the player takes ×`DownHitMultiplier`
+    1.0 plus the bonus.
+  - Example: 3 m, standing still, fresh heat: 28% → 78%.
 - **A hit also needs:**
   - the enemy can see the player;
   - it isn't in a **warning burst**;
@@ -9237,7 +9381,8 @@ free).
 #### Built — step 1, the dive (2026-10-10, user-confirmed in PIE)
 
 **Design (user):**
-- **Left Shift**, action `IA_Shootdodge` (Shootdodge).
+- **Space bar**, action `IA_Shootdodge` (Shootdodge). *(Built on Left Shift; the
+  user moved it to Space in `IMC_Default`. Since 2026-11-13 Left Shift is Focus.)*
 - Dive **in the movement input's direction relative to the camera**, in any
   stance. The body snaps to the camera first. No input = forward.
 - **Focus:** needs ≥ `MinFocusToDive` (25) to start. *(Revised 2026-10-17; before,
@@ -10198,7 +10343,8 @@ on the character as `Focus`:
   - `bPassiveRegen` (**on** until enemies exist) at `PassiveRegenPerSecond` 5.
   - `bInfinite`.
   - `AddMeter(Amount)` / `KillRefill` 20 — Phase 5 calls it on kills.
-- **Input:** `IA_Focus` (a copy of `IA_Reload`) on **Q** in `IMC_Default`,
+- **Input:** `IA_Focus` (a copy of `IA_Reload`) on **Left Shift** in `IMC_Default`
+  (on Q until the user moved it, 2026-11-13; Q is now unbound),
   bound by the character's `FocusAction` → `DoToggleFocus`.
 - **HUD:** `UFocusWidget` (`GetMeterFraction`, `IsFocusActive`); the user's
   `WBP_Focus` progress bar sits in `WBP_PlayerHUD`.
@@ -10545,6 +10691,16 @@ prefix). See `Tools/LevelGen/README.md` and LESSONS, *Levels as data*.
       Y; the MiddleEast doors that would use it were dropped (user: "forget the middle eastern
       variants actually"). Compiled 2026-11-09 (Claude wrote it, on the user's one-time
       "Apply and build").
+    - **H4's doors (2026-11-14, user: "Replace the H4 doors with one without windows on the
+      door"):** the back door (`ROW_F0_Y84p00_66p00_SwingDoor0`) and the upstairs front-to-back door
+      (`ROW_F1_X64p50_78p00_SwingDoor0`) keep their actors (and their baked nav links); on each,
+      the leaf's mesh is AsiaSlum's plain `SM_HouseDoor_A_003` and `LeafQuarterTurns` is 2. The
+      back door is green painted metal (`MI_MetalDoor_A_002_GREEN`, metal shut sound), the inner
+      door wood (`MI_WoodDoor_A_001`, wood shut sound). A_003 ships with no material (the engine's
+      grid); the AsiaSlum demo map pairs the A-series doors with those two. Of the 14 variants,
+      only A_003 and the louvred `B_003` have no glass or bars; the Yakohama doors look plain in
+      renders but have glass slots. A_003's mesh is 151 cm wide, so its knob is squashed to 69%
+      in a 104 cm doorway.
     - **Closing:** after the last pawn has been out of the push box for `CloseDelay`, the spring
       swings it shut. Underdamped (`Damping` 6 against 2 x sqrt(`Stiffness` 60) = 15.5), it
       swings about 25 degrees past shut, then about 7, and settles; `CloseSound` plays as it
@@ -10571,66 +10727,88 @@ until then a cleared arena's director restarts it (user, 2026-11-07; see *Level 
   closed. Then `DefaultEngine.ini`, `DefaultGame.ini` (`MapsToCook`) and the
   `Tools/LevelGen` scripts were pointed at the new path.
 
-**Second one: Mission 2, the restaurant block (paper layout, 2026-11-13).** Built from the
-user's scenario (lore *LEVEL SCENARIO — MISSION 2*). Not in UE5; name open
-(`Lvl_02_Restaurant` suggested).
+**Second one: Mission 2, the restaurant block (paper layout, 2026-11-13, revised 2026-11-14).** Built
+from the user's scenario (lore *LEVEL SCENARIO — MISSION 2*). Not in UE5; name open
+(`Lvl_02_Restaurant` suggested). **Day** (user, 2026-11-14: "make it day"): lamps, bulbs and tubes as
+unlit fittings, no light actors (`STREET_LIGHTS_ON` off), as the arena.
 - **Files:** `Design Document/Linear_Restaurant_Layout.html` and `.json`, both written by
   `Tools/LevelGen/layout_linear_restaurant.mjs` (Mission 1's script with new data; same
   raster, sightline, mass and time code). Edit the script, never the outputs.
-- **Shape (lengthened the same day):** 9 sections, 18 fights, 100 gunmen, 10 inspects (4
-  needed), 15 checkpoints, 499 m walked, about 25-45 min on Mission 1's time model (the first
-  draft was 7 sections and 17-31 min). Storeys 3.5 m (`Lvl_01_Slum`'s), two
-  floors (0 and +3.5).
-  - 1 the street (the informant), 2 the restaurant, 3 the back lanes (service lane,
-    courtyard, chained lane), 4 storage, 5 rooms over storage + the workshop's flat roof + a
-    plank over the lane + the flats next door, 6 workshop + burn yard, 7 the back alleys, 8 the safe house
-    (two storeys, its back room knocked through into the print shop), 9 print shop (press
-    floor; upstairs the document lab, photo room and the passport maker's office), out by a
-    steel side stair and a gate to the next street.
+- **Shape:** 9 sections, 19 fights, 100 gunmen, 10 inspects (4 needed), 17 checkpoints, 552 m
+  walked, about 26-45 min on Mission 1's time model. Storeys 3.5 m (`Lvl_01_Slum`'s), two floors
+  (0 and +3.5).
+  - 1 the street (the informant), 2 the restaurant (two storeys), 3 the back lanes (service lane,
+    courtyard, chained lane), 4 storage, 5 rooms over storage + the workshop's flat roof + a plank
+    over the lane + the flats next door, 6 workshop + burn yard, 7 the back alleys, 8 the safe house
+    (two storeys, its back room knocked through into the print shop), 9 print shop (press floor;
+    upstairs the document lab, photo room and the passport maker's office), out by a steel side
+    stair and a gate to the next street.
+  - History: the first draft (2026-11-13) was 7 sections and 17-31 min; the back alleys and the
+    safe house took it to 25-45; the 2026-11-14 revision moved time from the burn yard into the
+    restaurant.
+- **The restaurant (revised 2026-11-14; user: "make the restaurant bit more prominent. Expand the
+  restaurant's area, 2 floors even, make waves for each of them if appropriate. I would shrink the
+  burnyard part in place of restaurant").** 24 × 16.5 m, the biggest building on the street, both
+  storeys entered.
+  - Ground: the dining room (15 × 9, open front on the street) and a videoke bar beside it (9 × 9,
+    shutters down), joined by a doorway at the north end (at the south end it let a 29 m line in from
+    the street); the kitchen and dry store behind, the kitchen door from the dining room barricaded.
+  - Up: the family's rooms over the bar (the stair from the bar arrives here, behind a grille at its
+    foot), a function hall over the dining room with a videoke stage and a balcony over the street,
+    and staff rooms over the kitchen with a back stair down into the dry store.
+  - **F1 (wave encounter, ground):** 4 at the tables and bar, 4 in at the front off the street, 3 down
+    the bar's stair; kill 11, at most 5 up. The last wave unlocks the stair's grille: the way on.
+  - **F2 (wave encounter, upstairs):** 4 waiting in the function hall, 3 onto the balcony from the
+    street, 3 out of the staff rooms; kill 10, at most 5 up. The staff-room door the last wave comes
+    through is the way on.
+  - **F3 (room fight):** the kitchen, from the foot of the back stair. Then the back door into the
+    service lane (moved 1.5 m north with the bigger kitchen).
+  - The pattern for both waves: the last wave comes through the door the count opens, so the event
+    reads as them opening it.
+- **The burn yard (shrunk 2026-11-14):** 15 × 4.5 m (was 24 × 6), the multicab gone, F11 3 + 1.
+  The side gate to the alleys moved to y 22.5-24, and the owner-type jeep in the first alley moved to
+  its south side so no line runs through the gate down the alley.
 - **The back alleys (user, 2026-11-13: "add more backalleys, somilar to what we have in the
-  arena", "except linear", "linear or looping"):** the arena's 4.5 m alleys, laid as a ring
-  round a block of houses: west, south, west under a lean-to, north into a 12 × 10.5 m
-  half-court (F13), east to the safe house's side door. That's the first alley's corner
-  again from the north, behind a chained gate that F14's wave opens: loop 2. Every leg 15 m or
-  less; an owner-type jeep just inside the burn yard's side gate stops a line down the first
-  alley.
-- **Loop 1 (Claude-Rules §8, *Loops*):** the courtyard is crossed twice. First west to
-  east out of the kitchen (F3); then from the north, out of the flats' front door after
-  section 5 (F8). The lane north is chained the first time; F8's wave opens the gate, which
-  is the way on.
-- **Sightlines:** longest in a fight space 24.5 m (the half-court into the alley east), the
-  street 25.0 m. Lines broken on the way: the safe house's back room → knock-through → the print
-  shop's 18 m front (32.5 m; the hole moved north, shelving inside it), and street → front → kitchen door → back door into the lane
-  (the kitchen door moved west), and the bunks door → safe-room door → across the roof
+  arena", "except linear", "linear or looping"):** the arena's 4.5 m alleys, laid as a ring round a
+  block of houses: west, south, west under a lean-to, north into a 12 × 10.5 m half-court (F14), east
+  to the safe house's side door. That's the first alley's corner again from the north, behind a
+  chained gate that F15's wave opens: loop 2. Every leg 15 m or less.
+- **Loop 1 (Claude-Rules §8, *Loops*):** the courtyard is crossed twice. First west to east out of
+  the kitchen (F4); then from the north, out of the flats' front door after section 5 (F9). The lane
+  north is chained the first time; F9's wave opens the gate, which is the way on.
+- **Sightlines:** longest in a fight space 24.5 m (the half-court into the alley east), the street
+  25.0 m, the restaurant 24.0 m. Lines broken on the way: street → front → bar doorway (29 m; the
+  doorway moved north); the safe house's back room → knock-through → the print shop's 18 m front
+  (32.5 m; the hole moved north, shelving inside it); street → front → kitchen door → back door into
+  the lane (the kitchen door moved west); the bunks door → safe-room door → across the roof
   (staggered).
-- **Wave encounters (user, 2026-11-13: "for this level, we can start using wave stlye
-  encounters, in the restaurant is a good spot to put it, where you have to kill x amount of
-  enemies for the next event that would open the door start").** New encounter type beside
-  room encounters. Data: `kind: "waves"`, `waves` (count and where from), `max` alive at
-  once, `killTo`, `opens` (the event). F1: 4 at the tables, 4 in at the front
-  off the street, 3 down a stair from the rooms above; kill 11, at most 5 up; the barred
-  kitchen door opens. The 6-per-fight cap is for room encounters, not waves.
-  - **To build:** an encounter that spawns waves at set points, keeps a live cap, counts
-    kills and fires an event at the target. Mission 1's fights have a single top-up wave;
-    this is the general case, and the arena director (Arena mode) already wants count +
-    alive cap + waves, so build it once for both.
-- **Streaming as a graph:** the courtyard borders four sections, so "loaded" is the section
-  you're in plus every section it borders (not "either side"). The workshop's roof is walked
-  in 5 but is section 6's building, so 6 loads with 5. Section memory is required: the
-  courtyard and the alleys' first corner are each fought twice.
-- **New gameplay it needs** (beyond Mission 1's): a talk inspect (the informant, money
-  changes hands); a recognition cutscene that gets the customers and staff out (no live
-  civilians: "remove the civilians in real time,we will evacuate them via cutscene"), F1 starting
-  on its end;
-  gunmen busy with a task until they see him (boxes, burning, a press); gates opened by an
-  enemy wave (F8, F14) and a door unbarred by an event (the office, after I7); a non-hostile
-  NPC for the passport maker, whose interrogation is a mini cutscene (I9).
-- **Generator needs:** the arena's alleys and their dressing laid as a chain or ring; a restaurant (dining room with an open front, counter, kitchen), a
-  walkable flat roof with a parapet, a plank bridge into a knocked-out window, an outside
-  steel stair, print-shop props (presses, guillotine, paper, light table, laminator: likely
-  not in any pack), shut shop fronts.
-- **Arms:** not set; Mission 1's assumed (.45s, revolvers, shotguns, nothing placed, first aid
-  the only pickup).
+- **Wave encounters (user, 2026-11-13: "for this level, we can start using wave stlye encounters, in
+  the restaurant is a good spot to put it, where you have to kill x amount of enemies for the next
+  event that would open the door start").** New encounter type beside room encounters. Data:
+  `kind: "waves"`, `waves` (count and where from), `max` alive at once, `killTo`, `opens` (the
+  event). F1 and F2 above. The 6-per-fight cap is for room encounters, not waves.
+  - **To build:** an encounter that spawns waves at set points, keeps a live cap, counts kills and
+    fires an event at the target. Mission 1's fights have a single top-up wave; this is the general
+    case, and the arena director (Arena mode) already wants count + alive cap + waves, so build it
+    once for both.
+- **Streaming as a graph:** the courtyard borders four sections, so "loaded" is the section you're
+  in plus every section it borders (not "either side"). The workshop's roof is walked in 5 but is
+  section 6's building, so 6 loads with 5. Section memory is required: the courtyard and the alleys'
+  first corner are each fought twice.
+- **New gameplay it needs** (beyond Mission 1's): a talk inspect (the informant, money changes
+  hands); a recognition cutscene that gets the customers and staff out (no live civilians: "remove
+  the civilians in real time,we will evacuate them via cutscene"), F1 starting on its end; wave
+  encounters; gunmen busy with a task until they see him (boxes, burning, a press); gates and doors
+  opened by an enemy wave (F1's grille, F2's staff door, F9's and F15's gates) and a door unbarred by
+  an event (the office, after I7); a non-hostile NPC for the passport maker, whose interrogation is a
+  mini cutscene (I9).
+- **Generator needs:** the arena's alleys and their dressing laid as a chain or ring; a two-storey
+  restaurant (dining room with an open front, videoke bar, kitchen, function hall with a stage and a
+  balcony, staff rooms, two stairs, one behind a grille); a walkable flat roof with a parapet, a plank
+  bridge into a knocked-out window, an outside steel stair, print-shop props (presses, guillotine,
+  paper, light table, laminator: likely not in any pack), shut shop fronts.
+- **Arms:** not set; Mission 1's assumed (.45s, revolvers, shotguns, nothing placed, first aid the
+  only pickup).
 
 ---
 
@@ -10724,6 +10902,34 @@ normal world-space primitives. Consequences:
   for weapons with `HasZoom`), and sets the boom height from the capsule so
   crouching doesn't move the camera (see *Crouch*). Pitch limits −70/+80 in
   `AProjectBopisCameraManager`.
+- **Shoulder pivot (2026-11-13; user, with screenshots of the camera inside the head and right behind it: "need to avoid
+  these when back agains the wall and in tight spaces").**
+  - **Cause:** the boom sweeps from its pivot (the middle of the head) to the camera, and `SocketOffset` only shifts the
+    end. With a wall behind, the only clear spot on that line was in the head.
+  - **Fix:** `UpdateCameraTransition` eases `CurrentCameraOffset` (the old socket-offset target: hip, aim, dive, mirrored
+    on the left shoulder). `ApplyCameraPivot` then turns it by the control rotation into `TargetOffset`, the boom's pivot,
+    and sets `SocketOffset` to zero. In the open, the framing is the same. Against a wall the camera closes in to over the
+    shoulder.
+  - **Pivot check:** a sphere sweep (`ProbeSize`, `ProbeChannel`) from the boom to the shoulder point stops the pivot short
+    of a side wall. If the sweep starts inside something, the pivot falls back to the head.
+  - It also runs in `FollowBodyWithCamera`, so the death camera turns with it.
+  - Compiled clean 2026-11-13 14:10. Works (user, 2026-11-13: "works").
+- **Body hiding (2026-11-13; user: "hard hide first").** The backstop for corners, where even the shoulder point has no
+  room.
+  - **When:** `AProjectBopisCameraManager::UpdateViewTarget` calls `UpdateBodyHiding(POV.Location)` last, after shakes and
+    the kill cam blend, so it uses the camera's final place that frame.
+  - **Test:** `GetMesh()->GetClosestPointOnCollision`, the physics-asset bodies, which read 0 inside. It works in any pose
+    (prone, ragdoll). Below `CameraHideDistance` (Camera, 20 cm) the body hides. It never hides while the actor is
+    hidden, as the inspect double is.
+  - **What hides:** the actor's own `UMeshComponent`s, so the Character Customizer's pieces too, plus other actors' meshes
+    under the body (the gun in hand, a grenade). They get `SetOwnerNoSee`, which hides them from the player's own view
+    only. Nothing else sets it, so holster and muzzle-flash hiding is untouched. It re-applies every frame while hidden,
+    to catch a gun drawn meanwhile. The setters are no-ops when nothing changes.
+  - **Shadow:** `SetCastHiddenShadow` is set on our own meshes only, so the shadow stays. A holstered gun is hidden as an
+    actor and would cast a shadow with it set.
+  - **Gotcha (C4458):** a local named `Mesh` hides `ACharacter::Mesh`, and UE builds treat that as an error.
+  - Compiled clean 2026-11-13 14:17. Works (user, 2026-11-13: "works"). A dither fade comes later only if the cut bothers
+    the user.
 - **Shoulder swap (2026-11-10, user: "We are adding shoulder switch").** `ShoulderSwapAction`
   (`/Game/Input/Actions/IA_ShoulderSwap`, a copy of `IA_Interact`, Boolean; set on `BP_PlayerCharacter`,
   inherited by `BP_Player_CC`) toggles `bLeftShoulder` (`DoShoulderSwap`, not during the kill cam;
@@ -11970,6 +12176,34 @@ and doesn't edit it.
     soft lock (snap, slowdown, follow) is unchanged.
   - Not included: a separate aim sensitivity, invert Y.
   - Compiled clean 2026-11-09 13:27.
+- **Frame rate cap and V-sync (2026-11-13; user: "Add framerate cap, default at 60 and V-sync on. Add it to the options
+  menu").** Both are the engine's own settings on `UGameUserSettings`: `FrameRateLimit` and `bUseVSync`.
+  `UGameEngine::Init` loads them and applies them with `ApplyNonResolutionSettings` before the first frame.
+  - **Defaults (step 1, compiled clean 16:45):**
+    - `SetToDefaults` is overridden: Super, then `DefaultFrameRateLimit` **60** and V-sync on. The engine calls it for
+      a new file, or one whose engine version it doesn't know. From its own constructor it calls the base version,
+      as C++ does in constructors.
+    - Files saved before this (no cap, V-sync off) get 60 and on once, in `LoadSettings`, keyed by
+      `BopisSettingsVersion` (Config, now 1). After that the player's pick stands.
+    - `UBopisGameInstance::ApplyDeckOverrides` no longer forces 60 and V-sync on every start, so the menu's choice
+      holds on the Deck too. The defaults are the same values.
+  - **The choice row (step 2, compiled clean 16:50):** `USettingChoiceWidget` (`UI/SettingChoiceWidget.h/.cpp`) on
+    `UMenuItemWidget`, with `EPlayerChoice` FrameRateLimit / VSync.
+    - **Choices:** caps 30, 60, 120, 144 and Unlimited (0) in a file-local array; V-sync Off / On. A cap not on the
+      list, from a hand-edited file, counts as 60.
+    - **Widgets:** optional `ValueText`, `PrevArrow`, `NextArrow` (Text Blocks) and `Background` (Border). The value
+      and arrows take the label's colours.
+    - **Input:** the row is focusable itself. Left and right step through the list, wrapping round, in
+      `NativeOnNavigation`, which returns `Stop` so the focus doesn't move; up and down navigate as usual. Accept
+      (`GetNavigationActionFromKey`, plus pad A) steps on. A left click on `PrevArrow` steps back, anywhere else on.
+    - **Each step:** sets the setting, then `UBopisGameUserSettings::ApplyFrameRateSettings` (only `SetMaxFPS` and
+      `r.VSync` at `ECVF_SetByGameSetting`, the same as the engine's start-up path), then `SaveSettings`. Not
+      `ApplyNonResolutionSettings`: from Play-in-editor that would also push the game's saved quality levels onto the
+      editor.
+    - **In PIE** the cap and V-sync apply to the editor too, until it's restarted or they're changed back.
+  - **Assets (step 3):** `WBP_SettingChoice`'s tree comes from `Tools/MakeMenuTrees.ps1 -Clipboard SettingChoice`: the
+    slider row's look with "<  value  >" (a 420 px box) in place of the slider and number. `WBP_OptionsPage`'s tree now
+    has `FrameRateLimit` ("Frame Rate Cap") and `VSync` ("V-Sync") above Back.
 - **The Options page:** one shared `WBP_OptionsPage` placed in both menus (user: "shared options page"), as a child
   named `OptionsPage` of each menu's `Pages`. `UWidgetTree::ForEachWidgetAndChildrenUntil` doesn't enter a nested
   user widget's own tree (only panels and named slots), hence the walk below.
@@ -12017,7 +12251,8 @@ and doesn't edit it.
   Quit Game. The fade to black runs in real seconds, so it works from the paused game.
 - **Opening:** `AProjectBopisPlayerController::PauseAction` (Enhanced Input, Started) → `OpenPauseMenu`, which adds
   `PauseMenuClass` at Z-order 50 (over the HUD) unless already paused, the level-start curtain is up, the pawn is dead,
-  or a level change is fading out. In PIE, Escape stops PIE before the game sees it: test with the gamepad's Start.
+  or a level change is fading out. In PIE, Escape stops PIE before the game sees it: test with the gamepad's Start, or P (the user mapped `IA_Pause` to P too,
+  2026-11-13).
 - **Assets (2026-11-07):** `/Game/Input/Actions/IA_Pause` (Boolean), set as `PauseAction` on `BP_PlayerController`, with
   `PauseMenuClass` = `/Game/UI/Menu/WBP_PauseMenu` (parent `PauseMenuWidget`). Its tree comes from
   `Tools/MakeMenuTrees.ps1`: Overlay "Root" → a full-screen BackgroundBlur "Blur" (strength 10; the user: "Use a blur, not

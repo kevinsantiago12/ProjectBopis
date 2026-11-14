@@ -7,6 +7,7 @@
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 #include "NavLinkComponent.h"
+#include "AI/NavigationSystemBase.h"
 
 ASwingDoor::ASwingDoor()
 {
@@ -76,15 +77,63 @@ void ASwingDoor::BeginPlay()
 {
 	Super::BeginPlay();
 	PushZone->OnComponentBeginOverlap.AddDynamic(this, &ASwingDoor::OnPushZoneEnter);
+	if (bLocked)
+	{
+		ApplyLock();
+	}
 }
 
 void ASwingDoor::OnPushZoneEnter(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
 	int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	if (Cast<APawn>(OtherActor))
+	// Locked, nobody pushes it.
+	if (Cast<APawn>(OtherActor) && !bLocked)
 	{
 		SetActorTickEnabled(true);
 	}
+}
+
+void ASwingDoor::Unlock()
+{
+	if (!bLocked)
+	{
+		return;
+	}
+	bLocked = false;
+	ApplyLock();
+
+	if (bSwingOpenOnUnlock)
+	{
+		// Swings open by itself, and stays open until someone comes through.
+		OpenDir = bUnlockOpensTowardPlusY ? 1.0f : -1.0f;
+		Target = OpenDir * OpenAngle;
+		bHeldOpen = true;
+		if (OpenSound)
+		{
+			UGameplayStatics::PlaySoundAtLocation(this, OpenSound, GetActorLocation());
+		}
+		SetActorTickEnabled(true);
+	}
+}
+
+void ASwingDoor::ApplyLock()
+{
+	// Locked, the leaf stops pawns as a wall would; unlocked, it lets them in to push it.
+	Leaf->SetCollisionResponseToChannel(ECC_Pawn, bLocked ? ECR_Block : ECR_Ignore);
+
+	// And the AI's way through is put away while it's locked: the navmesh is rebuilt round the
+	// doorway either way (it's built at runtime).
+	if (bLocked && NavLink->Links.Num() > 0)
+	{
+		LockedAwayLinks = NavLink->Links;
+		NavLink->Links.Reset();
+	}
+	else if (!bLocked && LockedAwayLinks.Num() > 0)
+	{
+		NavLink->Links = LockedAwayLinks;
+		LockedAwayLinks.Reset();
+	}
+	FNavigationSystem::UpdateComponentData(*NavLink);
 }
 
 void ASwingDoor::ApplySwing()
@@ -104,6 +153,8 @@ void ASwingDoor::Tick(float DeltaSeconds)
 	if (Pawns.Num() > 0)
 	{
 		EmptyTime = 0.0f;
+		// Held open by an unlock: whoever's come to it has it from here, and it shuts behind them.
+		bHeldOpen = false;
 		// Each pawn pushes away from the side it stands on. The direction is picked only while the door is
 		// (nearly) shut, from whoever is coming at it fastest, and kept while anyone's here, so it doesn't
 		// flip as they walk through.
@@ -146,7 +197,7 @@ void ASwingDoor::Tick(float DeltaSeconds)
 	else
 	{
 		EmptyTime += DeltaSeconds;
-		if (EmptyTime >= CloseDelay && Target != 0.0f)
+		if (EmptyTime >= CloseDelay && Target != 0.0f && !bHeldOpen)
 		{
 			Target = 0.0f;
 			bCloseSoundDue = FMath::Abs(Swing) > 30.0f;
@@ -185,6 +236,12 @@ void ASwingDoor::Tick(float DeltaSeconds)
 		SwingSpeed = 0.0f;
 		OpenDir = 0.0f;
 		ApplySwing();
+		SetActorTickEnabled(false);
+	}
+
+	// Held open and settled there: stop ticking until someone walks in.
+	if (bHeldOpen && Pawns.Num() == 0 && FMath::Abs(Swing - Target) < 0.2f && FMath::Abs(SwingSpeed) < 1.0f)
+	{
 		SetActorTickEnabled(false);
 	}
 }

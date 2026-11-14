@@ -24,7 +24,13 @@
 # Pages, named "OptionsPage", which its Options button opens. Paste WBP_SettingSlider before
 # WBP_OptionsPage, which is made of its copies. In menus already pasted and restyled, add the page and
 # set the Options button by hand rather than re-pasting the menu.
-param([ValidateSet("MenuButton", "MainMenu", "PauseMenu", "SettingSlider", "OptionsPage")][string]$Clipboard)
+#
+# Frame rate cap and V-sync (2026-11-13, spec *Player settings*): WBP_SettingChoice is a setting picked
+# from a short list (USettingChoiceWidget; Label, PrevArrow, ValueText, NextArrow, a Border "Background"
+# and FocusFrame, all optional), the slider row's look with "<  60  >" where the slider was. The Options
+# page gets two copies, Frame Rate Cap and V-Sync, above Back. Paste WBP_SettingChoice before
+# WBP_OptionsPage.
+param([ValidateSet("MenuButton", "MainMenu", "PauseMenu", "SettingSlider", "SettingChoice", "OptionsPage")][string]$Clipboard)
 
 $inv = [Globalization.CultureInfo]::InvariantCulture
 function F([double]$v) { return $v.ToString("F6", $inv) }
@@ -32,6 +38,7 @@ function F([double]$v) { return $v.ToString("F6", $inv) }
 $bold = "/Script/Engine.Font'/Game/antonio/Antonio-Bold_Font.Antonio-Bold_Font'"
 $buttonClass = "/Game/UI/Menu/WBP_MenuButton.WBP_MenuButton_C"
 $sliderClass = "/Game/UI/Menu/WBP_SettingSlider.WBP_SettingSlider_C"
+$choiceClass = "/Game/UI/Menu/WBP_SettingChoice.WBP_SettingChoice_C"
 $optionsClass = "/Game/UI/Menu/WBP_OptionsPage.WBP_OptionsPage_C"
 $backAlley = "/Game/ThirdPerson/Lvl_BackAlleys_Arena.Lvl_BackAlleys_Arena"
 
@@ -197,9 +204,43 @@ $settingSlider = Panel "Overlay" "Root" "OverlaySlot" @(
   @{ name = "Background"; cls = "/Script/UMG.Border"; slot = $fill; block = $background },
   @{ name = "FocusFrame"; cls = "/Script/UMG.Image"; slot = $fill; block = $focusFrame })
 
+# --- WBP_SettingChoice: the slider row's look, with "<  value  >" where the slider and number were ----------
+# The arrows and the value take the label's colours from the C++, so they read on both backgrounds. The
+# value's box is as wide as the slider row's slider and number together, so the two kinds of row line up.
+# The texts here only show in the designer; the C++ fills in the value.
+function Text30([string]$name, [string]$text, [string]$extra = "") {
+  $s = "Begin Object Class=/Script/UMG.TextBlock Name=`"$name`"`r`n"
+  if ($text) { $s += "   Text=INVTEXT(`"$text`")`r`n" }
+  $s += "   $text30`r`n"
+  if ($extra) { $s += "   $extra`r`n" }
+  return $s + "End Object`r`n"
+}
+$choiceRow = Panel "HorizontalBox" "Row" "HorizontalBoxSlot" @(
+  @{ name = "Label"; cls = "/Script/UMG.TextBlock"
+     slot = @("Size=(SizeRule=Fill)", (Pad 0 0 32 0), "VerticalAlignment=VAlign_Center")
+     block = (Text30 "Label" "") },
+  @{ name = "PrevArrow"; cls = "/Script/UMG.TextBlock"; slot = @((Pad 0 0 12 0), "VerticalAlignment=VAlign_Center")
+     block = (Text30 "PrevArrow" "<") },
+  @{ name = "ChoiceBox"; cls = "/Script/UMG.SizeBox"; slot = @("VerticalAlignment=VAlign_Center")
+     block = (SizeBox "ChoiceBox" 420 @{ name = "ValueText"; cls = "/Script/UMG.TextBlock"
+       slot = @("HorizontalAlignment=HAlign_Center", "VerticalAlignment=VAlign_Center")
+       block = (Text30 "ValueText" "60" "Justification=Center") }) },
+  @{ name = "NextArrow"; cls = "/Script/UMG.TextBlock"; slot = @((Pad 12 0 0 0), "VerticalAlignment=VAlign_Center")
+     block = (Text30 "NextArrow" ">") })
+$choiceBackground = Panel "Border" "Background" "BorderSlot" @(
+  @{ name = "Row"; cls = "/Script/UMG.HorizontalBox"; block = $choiceRow
+     slot = @((Pad 28 6 28 6), "HorizontalAlignment=HAlign_Fill", "VerticalAlignment=VAlign_Center") }
+) @("BrushColor=(R=0.020000,G=0.020000,B=0.020000,A=0.650000)")
+$settingChoice = Panel "Overlay" "Root" "OverlaySlot" @(
+  @{ name = "Background"; cls = "/Script/UMG.Border"; slot = $fill; block = $choiceBackground },
+  @{ name = "FocusFrame"; cls = "/Script/UMG.Image"; slot = $fill; block = $focusFrame })
+
 # --- WBP_OptionsPage: the settings, then Back, as wide as the widest, 10 px apart -----------------------
 function SettingSlider([string]$name, [string]$text, [string]$setting) {
   return "Begin Object Class=$sliderClass Name=`"$name`"`r`n   Text=INVTEXT(`"$text`")`r`n   Setting=$setting`r`nEnd Object`r`n"
+}
+function SettingChoice([string]$name, [string]$text, [string]$setting) {
+  return "Begin Object Class=$choiceClass Name=`"$name`"`r`n   Text=INVTEXT(`"$text`")`r`n   Setting=$setting`r`nEnd Object`r`n"
 }
 $rowSlot = @((Pad 0 0 0 10), "HorizontalAlignment=HAlign_Fill")
 $optionsPage = Panel "VerticalBox" "OptionsList" "VerticalBoxSlot" @(
@@ -207,11 +248,15 @@ $optionsPage = Panel "VerticalBox" "OptionsList" "VerticalBoxSlot" @(
      block = (SettingSlider "MouseSensitivity" "Mouse Sensitivity" "MouseSensitivity") },
   @{ name = "ControllerSensitivity"; cls = $sliderClass; slot = $rowSlot
      block = (SettingSlider "ControllerSensitivity" "Controller Sensitivity" "ControllerSensitivity") },
+  @{ name = "FrameRateLimit"; cls = $choiceClass; slot = $rowSlot
+     block = (SettingChoice "FrameRateLimit" "Frame Rate Cap" "FrameRateLimit") },
+  @{ name = "VSync"; cls = $choiceClass; slot = $rowSlot
+     block = (SettingChoice "VSync" "V-Sync" "VSync") },
   @{ name = "OptionsBackButton"; cls = $buttonClass; slot = $rowSlot
      block = (MenuButton "OptionsBackButton" "Back" "Back") })
 
 $trees = [ordered]@{ MenuButton = $menuButton; MainMenu = $mainMenu; PauseMenu = $pauseMenu
-                     SettingSlider = $settingSlider; OptionsPage = $optionsPage }
+                     SettingSlider = $settingSlider; SettingChoice = $settingChoice; OptionsPage = $optionsPage }
 foreach ($key in $trees.Keys) {
   $out = Join-Path $PSScriptRoot "WBP_$($key)_Tree.txt"
   [IO.File]::WriteAllText($out, $trees[$key], (New-Object System.Text.UTF8Encoding $false))

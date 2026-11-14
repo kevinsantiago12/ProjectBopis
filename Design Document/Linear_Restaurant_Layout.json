@@ -12,9 +12,9 @@
    15,
    45
   ],
-  "route_m": 499,
+  "route_m": 552,
   "minutes": [
-   25,
+   26,
    45
   ]
  },
@@ -60,32 +60,92 @@
      60
     ],
     [
-     36.4,
+     33,
+     58.6
+    ],
+    [
+     30,
+     58.6
+    ],
+    [
+     24.6,
+     60.2
+    ],
+    [
+     22.5,
+     64.4
+    ],
+    [
+     22.5,
+     63
+    ],
+    [
+     22.5,
      58.2
     ],
     [
-     36.4,
-     57
+     24.5,
+     57.2
     ],
     [
-     36.4,
-     55.2
+     28.5,
+     62.6
     ],
     [
-     33.2,
-     54
+     30,
+     62.6
     ],
     [
-     36.4,
-     55.2
+     37.5,
+     60.5
+    ],
+    [
+     41.6,
+     56.5
+    ],
+    [
+     41.6,
+     55.5
+    ],
+    [
+     38,
+     52.1
+    ],
+    [
+     34.5,
+     52.1
+    ],
+    [
+     31.5,
+     50.1
+    ],
+    [
+     31.5,
+     50.7
+    ],
+    [
+     31.5,
+     55.5
+    ],
+    [
+     33.6,
+     56.2
+    ],
+    [
+     33.6,
+     53.6
+    ],
+    [
+     34.5,
+     53.6
     ],
     [
      42,
-     55.2
+     54.8
     ],
     [
      43.1,
-     51
+     49.5
     ]
    ]
   },
@@ -94,15 +154,15 @@
    "pts": [
     [
      43.1,
-     51
-    ],
-    [
-     43.1,
      49.5
     ],
     [
+     43.1,
+     48
+    ],
+    [
      52.4,
-     49.2
+     48
     ],
     [
      54,
@@ -269,32 +329,28 @@
      34.1
     ],
     [
-     62,
-     32
+     59.6,
+     30
     ],
     [
-     65.6,
-     28
-    ],
-    [
-     65.6,
+     59.6,
      27
     ],
     [
-     62,
-     25.8
-    ],
-    [
-     53,
+     56,
      25.6
     ],
     [
-     50,
-     22
+     52.4,
+     25.4
+    ],
+    [
+     49.5,
+     23.3
     ],
     [
      48,
-     21.75
+     23.25
     ]
    ]
   },
@@ -303,15 +359,15 @@
    "pts": [
     [
      48,
-     21.75
+     23.25
     ],
     [
      40,
-     24.2
+     21.9
     ],
     [
      30.75,
-     24.2
+     22.4
     ],
     [
      30.75,
@@ -578,7 +634,7 @@
    "name": "The street",
    "ground": "0",
    "kind": "walk-around",
-   "what": "A street, the restaurant's open front halfway along. The informant waits at an eskinita mouth near the start: the passport maker is inside. No civilians in play (the recognition cutscene gets the customers out).",
+   "what": "A street by day, the restaurant's open front halfway along. The informant waits at an eskinita mouth near the start: the passport maker is inside. No civilians in play (the recognition cutscene gets the customers out).",
    "route_m": 36,
    "mins": [
     0,
@@ -588,13 +644,13 @@
   {
    "id": 2,
    "name": "The restaurant",
-   "ground": "0",
-   "kind": "wave encounter + fight",
-   "what": "Dining room, counter, kitchen, dry store. He's recognised a few steps in; a cutscene gets the customers and staff out, then the waves. Kill the count and the kitchen door opens.",
-   "route_m": 28,
+   "ground": "0 / +3.5",
+   "kind": "two wave encounters + a fight",
+   "what": "The biggest building on the street: two storeys, 24 m of frontage. Downstairs the dining room and a videoke bar; upstairs the family's rooms, a function hall over the dining room with a balcony on the street, and the staff rooms. He's recognised a few steps in and a cutscene gets the customers and staff out. Downstairs is a wave encounter whose last wave comes down the bar's stair and leaves its grille open; upstairs is another, whose last wave comes out of the staff rooms. Down their back stair into the kitchen, then out the back.",
+   "route_m": 91,
    "mins": [
-    3,
-    5.5
+    5.5,
+    9
    ]
   },
   {
@@ -603,7 +659,7 @@
    "ground": "0",
    "kind": "fights · loop 1",
    "what": "The covered service lane behind the kitchen, a small courtyard where the lanes meet, and a chained lane north. Crossed twice: west to east first, then from the north, out of the flats.",
-   "route_m": 32,
+   "route_m": 31,
    "mins": [
     2.5,
     4.5
@@ -629,8 +685,8 @@
    "what": "Safe rooms above the storage hall, out onto the workshop's flat roof, a plank across the lane into the next building's upper floor, then down its stair and out its front door into the courtyard again.",
    "route_m": 71,
    "mins": [
-    3,
-    5.5
+    2.5,
+    5
    ]
   },
   {
@@ -638,11 +694,11 @@
    "name": "Workshop + burn yard",
    "ground": "0",
    "kind": "fights",
-   "what": "A workshop off the lane, then a narrow yard where they're burning papers in drums. A side gate at its west end lets out into the back alleys.",
-   "route_m": 31,
+   "what": "A workshop off the lane, then a small yard where they're burning papers in drums (made smaller 2026-11-14, for the restaurant). A side gate at its west end lets out into the back alleys.",
+   "route_m": 20,
    "mins": [
-    2.5,
-    5
+    1.5,
+    4
    ]
   },
   {
@@ -651,10 +707,10 @@
    "ground": "0",
    "kind": "fights · loop 2",
    "what": "Alleys as the arena's: 4.5 m between houses, bending every 15 m or so, posts, tanks and parked bikes in them. They ring a block of houses, through a half-court where they make a stand, and come back round to the first alley's corner from the north, where the safe house's side door is.",
-   "route_m": 86,
+   "route_m": 88,
    "mins": [
-    4.5,
-    8
+    4,
+    7
    ]
   },
   {
@@ -665,8 +721,8 @@
    "what": "Two storeys of stash and safe rooms: the front room and stash room, up the stair, round the floor, down the back stair into the back room, which they've knocked through into the print shop's front.",
    "route_m": 75,
    "mins": [
-    2.5,
-    4.5
+    2,
+    4
    ]
   },
   {
@@ -677,8 +733,8 @@
    "what": "A print shop with its shutters down, presses half pulled apart. Upstairs, the document lab, the photo room and the passport maker's office. Out by the side stair to the next street.",
    "route_m": 111,
    "mins": [
-    4.5,
-    9
+    4,
+    8.5
    ]
   }
  ],
@@ -702,11 +758,11 @@
    "to": 3,
    "a": [
     42,
-    51
+    49.5
    ],
    "b": [
     44.25,
-    51
+    49.5
    ],
    "door": true,
    "note": "the kitchen's back door"
@@ -772,11 +828,11 @@
    "to": 7,
    "a": [
     48,
-    21
+    22.5
    ],
    "b": [
     48,
-    22.5
+    24
    ],
    "door": true,
    "note": "a side gate at the burn yard's west end"
@@ -835,12 +891,23 @@
    "label": "dining room"
   },
   {
+   "id": "BAR",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 21,
+   "y0": 57,
+   "x1": 30,
+   "y1": 66,
+   "label": "videoke bar"
+  },
+  {
    "id": "KIT",
    "sec": 2,
    "f": 0,
    "kind": "room",
    "x0": 34.5,
-   "y0": 51,
+   "y0": 49.5,
    "x1": 45,
    "y1": 57,
    "label": "kitchen"
@@ -851,10 +918,87 @@
    "f": 0,
    "kind": "room",
    "x0": 30,
-   "y0": 51,
+   "y0": 49.5,
    "x1": 34.5,
    "y1": 57,
    "label": "dry store"
+  },
+  {
+   "id": "RFAM",
+   "sec": 2,
+   "f": 1,
+   "kind": "room",
+   "x0": 21,
+   "y0": 55.5,
+   "x1": 30,
+   "y1": 66,
+   "label": "family rooms"
+  },
+  {
+   "id": "SW6",
+   "sec": 2,
+   "f": 1,
+   "kind": "void",
+   "x0": 21.6,
+   "y0": 58.2,
+   "x1": 23.4,
+   "y1": 63,
+   "label": ""
+  },
+  {
+   "id": "FH",
+   "sec": 2,
+   "f": 1,
+   "kind": "room",
+   "x0": 30,
+   "y0": 55.5,
+   "x1": 45,
+   "y1": 66,
+   "label": "function hall"
+  },
+  {
+   "id": "SQ1",
+   "sec": 2,
+   "f": 1,
+   "kind": "room",
+   "x0": 34.5,
+   "y0": 49.5,
+   "x1": 45,
+   "y1": 55.5,
+   "label": "staff rooms"
+  },
+  {
+   "id": "SQ2",
+   "sec": 2,
+   "f": 1,
+   "kind": "room",
+   "x0": 30,
+   "y0": 49.5,
+   "x1": 34.5,
+   "y1": 55.5,
+   "label": ""
+  },
+  {
+   "id": "SW7",
+   "sec": 2,
+   "f": 1,
+   "kind": "void",
+   "x0": 30.6,
+   "y0": 50.7,
+   "x1": 32.4,
+   "y1": 55.5,
+   "label": ""
+  },
+  {
+   "id": "BAL",
+   "sec": 2,
+   "f": 1,
+   "kind": "open",
+   "x0": 31.5,
+   "y0": 66,
+   "x1": 43.5,
+   "y1": 67.5,
+   "label": "balcony"
   },
   {
    "id": "LA",
@@ -862,9 +1006,9 @@
    "f": 0,
    "kind": "cov",
    "x0": 39,
-   "y0": 48,
+   "y0": 46.5,
    "x1": 48,
-   "y1": 51,
+   "y1": 49.5,
    "label": "service lane"
   },
   {
@@ -1082,8 +1226,8 @@
    "f": 0,
    "kind": "open",
    "x0": 48,
-   "y0": 21,
-   "x1": 72,
+   "y0": 22.5,
+   "x1": 63,
    "y1": 27,
    "label": "burn yard"
   },
@@ -1392,13 +1536,13 @@
    "f": 0,
    "a": [
     30,
-    59.25
+    57.5
    ],
    "b": [
     30,
-    60.35
+    59.75
    ],
-   "k": "door1"
+   "k": "door"
   },
   {
    "f": 0,
@@ -1416,11 +1560,11 @@
    "f": 0,
    "a": [
     42,
-    51
+    49.5
    ],
    "b": [
     44.25,
-    51
+    49.5
    ],
    "k": "door"
   },
@@ -1499,11 +1643,11 @@
   {
    "f": 0,
    "a": [
-    64.5,
+    58.5,
     27
    ],
    "b": [
-    66.75,
+    60.75,
     27
    ],
    "k": "door"
@@ -1565,6 +1709,66 @@
    "b": [
     51.75,
     12
+   ],
+   "k": "door"
+  },
+  {
+   "f": 1,
+   "a": [
+    30,
+    61.5
+   ],
+   "b": [
+    30,
+    63.75
+   ],
+   "k": "door"
+  },
+  {
+   "f": 1,
+   "a": [
+    34,
+    66
+   ],
+   "b": [
+    35.1,
+    66
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    40,
+    66
+   ],
+   "b": [
+    41.1,
+    66
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    40.5,
+    55.5
+   ],
+   "b": [
+    42.75,
+    55.5
+   ],
+   "k": "door"
+  },
+  {
+   "f": 1,
+   "a": [
+    34.5,
+    51
+   ],
+   "b": [
+    34.5,
+    53.25
    ],
    "k": "door"
   },
@@ -1737,7 +1941,7 @@
     39
    ],
    "k": "gate",
-   "label": "chained gate (F8's wave opens it)"
+   "label": "chained gate (F9's wave opens it)"
   },
   {
    "f": 0,
@@ -1755,21 +1959,8 @@
   {
    "f": 0,
    "a": [
-    66,
-    21
-   ],
-   "b": [
-    72,
-    21
-   ],
-   "k": "wall",
-   "label": ""
-  },
-  {
-   "f": 0,
-   "a": [
     48,
-    22.5
+    24
    ],
    "b": [
     48,
@@ -1777,6 +1968,19 @@
    ],
    "k": "wall",
    "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    21.3,
+    63.2
+   ],
+   "b": [
+    23.7,
+    63.2
+   ],
+   "k": "gate",
+   "label": "stair grille (F1's last wave opens it)"
   },
   {
    "f": 0,
@@ -1789,7 +1993,7 @@
     21
    ],
    "k": "gate",
-   "label": "chained gate (F14's wave opens it)"
+   "label": "chained gate (F15's wave opens it)"
   },
   {
    "f": 0,
@@ -1873,6 +2077,29 @@
    "up": "N",
    "rise": 3.5,
    "label": "wooden"
+  },
+  {
+   "f": 0,
+   "r": [
+    21.6,
+    58.2,
+    23.4,
+    63
+   ],
+   "up": "N",
+   "rise": 3.5
+  },
+  {
+   "f": 0,
+   "r": [
+    30.6,
+    50.7,
+    32.4,
+    55.5
+   ],
+   "up": "N",
+   "rise": 3.5,
+   "label": "back"
   }
  ],
  "landings": [],
@@ -2023,6 +2250,39 @@
   {
    "f": 0,
    "r": [
+    25.5,
+    57.6,
+    29,
+    58.6
+   ],
+   "tall": false,
+   "label": "bar counter"
+  },
+  {
+   "f": 0,
+   "r": [
+    25,
+    61,
+    26.5,
+    62.5
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    27.4,
+    64,
+    29.4,
+    65.6
+   ],
+   "tall": true,
+   "label": "videoke"
+  },
+  {
+   "f": 0,
+   "r": [
     37,
     53,
     41.5,
@@ -2035,31 +2295,75 @@
    "f": 0,
    "r": [
     43.6,
-    51.6,
+    50.4,
     44.9,
-    54.2
+    53
    ],
    "tall": false,
    "label": "stoves"
   },
   {
-   "f": 0,
+   "f": 1,
    "r": [
     30.6,
-    51.6,
-    31.8,
-    56.2
+    63,
+    33,
+    65.4
+   ],
+   "tall": false,
+   "label": "stage"
+  },
+  {
+   "f": 1,
+   "r": [
+    35,
+    59.6,
+    38,
+    60.8
+   ],
+   "tall": false,
+   "label": "tables"
+  },
+  {
+   "f": 1,
+   "r": [
+    37.4,
+    63.6,
+    38.6,
+    64.8
    ],
    "tall": true,
-   "label": "shelves"
+   "label": "pillar"
+  },
+  {
+   "f": 1,
+   "r": [
+    42.6,
+    61,
+    44.4,
+    62.4
+   ],
+   "tall": true,
+   "label": "stacked chairs"
+  },
+  {
+   "f": 1,
+   "r": [
+    36.4,
+    51.6,
+    37.6,
+    54.6
+   ],
+   "tall": false,
+   "label": "bunk"
   },
   {
    "f": 0,
    "r": [
     45.4,
-    48.3,
+    47,
     46.7,
-    49.6
+    48.3
    ],
    "tall": false,
    "label": "drums"
@@ -2265,21 +2569,21 @@
   {
    "f": 0,
    "r": [
-    58.5,
-    22,
-    62,
-    24.6
+    50.6,
+    25.2,
+    51.8,
+    26.4
    ],
-   "tall": true,
-   "label": "multicab"
+   "tall": false,
+   "label": "burn drum"
   },
   {
    "f": 0,
    "r": [
-    51,
+    60.2,
     23,
-    52.4,
-    24.4
+    61.4,
+    24.2
    ],
    "tall": false,
    "label": "burn drum"
@@ -2287,21 +2591,21 @@
   {
    "f": 0,
    "r": [
-    64,
-    24.6,
-    65.2,
-    25.8
+    55.4,
+    22.8,
+    57.4,
+    24
    ],
    "tall": false,
-   "label": "burn drum"
+   "label": "crates"
   },
   {
    "f": 0,
    "r": [
     36,
-    21,
+    22.8,
     39.5,
-    22.8
+    25.5
    ],
    "tall": true,
    "label": "owner-type jeep"
@@ -2631,9 +2935,9 @@
    "f": 0,
    "r": [
     39,
+    46.5,
     48,
-    48,
-    51
+    49.5
    ],
    "label": ""
   },
@@ -2672,11 +2976,11 @@
    70.5,
    6,
    78,
-   13.5
+   19.5
   ],
   [
    70.5,
-   13.5,
+   19.5,
    79.5,
    21
   ],
@@ -2693,9 +2997,21 @@
    22.5
   ],
   [
+   48,
+   21,
+   79.5,
+   22.5
+  ],
+  [
    33,
    25.5,
    48,
+   27
+  ],
+  [
+   63,
+   22.5,
+   79.5,
    27
   ],
   [
@@ -2738,12 +3054,18 @@
    22.5,
    45,
    48,
-   48
+   46.5
   ],
   [
    22.5,
-   48,
+   46.5,
    39,
+   49.5
+  ],
+  [
+   45,
+   49.5,
+   48,
    51
   ],
   [
@@ -2754,14 +3076,20 @@
   ],
   [
    72,
-   21,
+   27,
    79.5,
    54
   ],
   [
-   22.5,
-   51,
+   13.5,
+   49.5,
    30,
+   57
+  ],
+  [
+   13.5,
+   57,
+   21,
    58.5
   ],
   [
@@ -2773,7 +3101,7 @@
   [
    -6,
    58.5,
-   30,
+   21,
    66
   ],
   [
@@ -2805,7 +3133,7 @@
   {
    "id": "F1",
    "sec": 2,
-   "room": "Dining room",
+   "room": "Dining room + videoke bar",
    "kind": "waves",
    "start": 4,
    "wave": 7,
@@ -2816,7 +3144,7 @@
    "waves": [
     {
      "n": 4,
-     "from": "at the tables, once the room is cleared"
+     "from": "at the tables and the bar, once the room is cleared"
     },
     {
      "n": 4,
@@ -2824,10 +3152,10 @@
     },
     {
      "n": 3,
-     "from": "down the stair from the rooms above"
+     "from": "down the bar's stair, unlocking its grille"
     }
    ],
-   "opens": "the kitchen door: the last of them kick it open and fall back through the kitchen",
+   "opens": "the stair up: the last wave leaves the grille open behind them",
    "foes": [
     [
      33.6,
@@ -2842,8 +3170,8 @@
      60
     ],
     [
-     41.6,
-     59.3,
+     26.6,
+     59.4,
      "c"
     ]
    ],
@@ -2853,29 +3181,95 @@
      66.4
     ],
     [
-     30,
-     59.8
+     22.5,
+     63.6
     ]
    ],
    "lab": [
     37.6,
     60.2
    ],
-   "note": "A wave encounter: kill 11 and the kitchen door opens. It's barred from the kitchen side until then. A cutscene, not live civilians, shows him recognised and the customers and staff got out. Then four at the tables, four in at the front off the street, three down the stair from the family's rooms above. Never more than 5 up at once. Tables and the counter are low cover, the pillar is the only full cover."
+   "note": "A wave encounter across the dining room and the videoke bar, joined by a doorway. Kill 11 and the way up is open: the last wave comes down the bar's stair, unlocking the grille at its foot. The kitchen door is barricaded from their side. Never more than 5 up at once. Tables and the counters are low cover; the pillar and the videoke machine are full cover."
   },
   {
    "id": "F2",
+   "sec": 2,
+   "room": "Function hall (+3.5)",
+   "kind": "waves",
+   "start": 4,
+   "wave": 6,
+   "max": 5,
+   "killTo": 10,
+   "trigger": "the top of the bar's stair",
+   "f": 1,
+   "waves": [
+    {
+     "n": 4,
+     "from": "waiting in the function hall"
+    },
+    {
+     "n": 3,
+     "from": "in off the balcony, up from the street"
+    },
+    {
+     "n": 3,
+     "from": "out of the staff rooms"
+    }
+   ],
+   "opens": "the staff-room door: the last wave comes out of it and it stays open",
+   "foes": [
+    [
+     33,
+     58.4,
+     "c"
+    ],
+    [
+     38,
+     62.4
+    ],
+    [
+     43.4,
+     58
+    ],
+    [
+     41.2,
+     64.6,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     34.5,
+     66.4
+    ],
+    [
+     40.5,
+     66.4
+    ],
+    [
+     41.6,
+     55.5
+    ]
+   ],
+   "lab": [
+    37.6,
+    57.8
+   ],
+   "note": "Upstairs, the second wave encounter: a function hall over the dining room, a videoke stage, tables stacked for a party. Through the family's rooms from the stair. Kill 10: three climb onto the balcony from the street, and the last three come out of the staff rooms, which is the way on."
+  },
+  {
+   "id": "F3",
    "sec": 2,
    "room": "Kitchen",
    "start": 4,
    "wave": 0,
    "max": 4,
-   "trigger": "the kitchen door",
+   "trigger": "the foot of the back stair",
    "f": 0,
    "foes": [
     [
      39.5,
-     52.2,
+     51.6,
      "c"
     ],
     [
@@ -2883,8 +3277,8 @@
      55.6
     ],
     [
-     33.2,
-     54.4
+     33.6,
+     50.4
     ],
     [
      41.6,
@@ -2896,10 +3290,10 @@
     39.6,
     56.2
    ],
-   "note": "Close quarters round the prep table, one in the dry store. They're going out the back door, not holding."
+   "note": "Down the staff rooms' back stair into the dry store. They hold the kitchen round the prep table, then go out the back door."
   },
   {
-   "id": "F3",
+   "id": "F4",
    "sec": 3,
    "room": "Service lane + courtyard",
    "start": 4,
@@ -2910,7 +3304,7 @@
    "foes": [
     [
      46.2,
-     49.4,
+     48,
      "c"
     ],
     [
@@ -2940,7 +3334,7 @@
    "note": "Out of the kitchen into a 3 m lane under a lean-to roof, then the courtyard where the lanes meet. The wave comes out of the storage side door, the way on."
   },
   {
-   "id": "F4",
+   "id": "F5",
    "sec": 4,
    "room": "Storage hall",
    "start": 5,
@@ -2987,12 +3381,12 @@
    "note": "Stacks of boxes break the hall into short lanes. One holds the head of the stair in the far corner; one comes in from the loading room."
   },
   {
-   "id": "F5",
+   "id": "F6",
    "sec": 5,
    "room": "Rooms over the hall",
-   "start": 4,
+   "start": 3,
    "wave": 0,
-   "max": 4,
+   "max": 3,
    "trigger": "the top of the stair",
    "f": 1,
    "foes": [
@@ -3004,10 +3398,6 @@
      61.6,
      51.6,
      "c"
-    ],
-    [
-     62.6,
-     43.4
     ],
     [
      58.6,
@@ -3022,7 +3412,7 @@
    "note": "Room to room, a loop round the floor: stash room, kitchen, bunks, the safe room. The safe room's door is the way out onto the roof."
   },
   {
-   "id": "F6",
+   "id": "F7",
    "sec": 5,
    "room": "The workshop roof",
    "start": 3,
@@ -3058,7 +3448,7 @@
    "note": "In the open, among water tanks, with the lane below. The last one comes across the plank from the flats."
   },
   {
-   "id": "F7",
+   "id": "F8",
    "sec": 5,
    "room": "The flats",
    "start": 4,
@@ -3094,7 +3484,7 @@
    "note": "Two small rooms and the front room upstairs, then one waiting at the foot of the stair, by the front door."
   },
   {
-   "id": "F8",
+   "id": "F9",
    "sec": 3,
    "room": "Courtyard, from the north",
    "start": 3,
@@ -3124,7 +3514,7 @@
     ],
     [
      43.1,
-     50.6
+     49.1
     ]
    ],
    "lab": [
@@ -3134,12 +3524,12 @@
    "note": "Loop 1: the courtyard again, from the other side. They've moved across the block: men in the service lane where he came from, and a wave that comes down the chained lane (opening its gate, which is the way on) and out of the kitchen."
   },
   {
-   "id": "F9",
+   "id": "F10",
    "sec": 6,
    "room": "Lane + workshop",
-   "start": 5,
+   "start": 4,
    "wave": 0,
-   "max": 5,
+   "max": 4,
    "trigger": "through the lane gate",
    "f": 0,
    "foes": [
@@ -3160,76 +3550,64 @@
     [
      69.8,
      31.2
-    ],
-    [
-     61.5,
-     37.4
     ]
    ],
    "lab": [
     64.5,
     40.8
    ],
-   "note": "One at the lane's dead end, four in the workshop among the benches. The plank you crossed is over your head."
+   "note": "One at the lane's dead end, three in the workshop among the benches. The plank you crossed is over your head."
   },
   {
-   "id": "F10",
+   "id": "F11",
    "sec": 6,
    "room": "Burn yard",
-   "start": 4,
-   "wave": 2,
-   "max": 4,
+   "start": 3,
+   "wave": 1,
+   "max": 3,
    "trigger": "the workshop's back door",
    "f": 0,
    "foes": [
     [
-     51.8,
-     25.4
+     52.6,
+     23.8
     ],
     [
-     57.6,
-     23.2,
+     57.8,
+     25.6,
      "c"
     ],
     [
-     66.4,
-     22.6
-    ],
-    [
-     70,
-     25.6
+     61.8,
+     25.4
     ]
    ],
    "waveDoors": [
     [
      48.4,
-     21.75
+     23.25
     ]
    ],
    "lab": [
-    60.2,
-    28.2
+    55.4,
+    21.6
    ],
-   "note": "They're feeding papers into drums as he comes out. A parked multicab splits the yard. The wave comes in through the side gate from the alleys, the way on."
+   "note": "A small yard (made smaller on 2026-11-14, for the restaurant). They're feeding papers into drums as he comes out. One more comes in through the side gate from the alleys, the way on."
   },
   {
-   "id": "F11",
+   "id": "F12",
    "sec": 7,
    "room": "The first alley",
-   "start": 4,
+   "start": 3,
    "wave": 0,
-   "max": 4,
+   "max": 3,
    "trigger": "the side gate",
    "f": 0,
    "foes": [
     [
      42.6,
-     23.6,
+     21.8,
      "c"
-    ],
-    [
-     34.4,
-     24.2
     ],
     [
      30.2,
@@ -3248,11 +3626,11 @@
    "note": "Out of the gate, an owner-type jeep parked across half the alley, then the turn south. The chained gate north of the corner stays shut: that's where you'll come back to."
   },
   {
-   "id": "F12",
+   "id": "F13",
    "sec": 7,
    "room": "The long alley",
    "start": 4,
-   "wave": 1,
+   "wave": 0,
    "max": 4,
    "trigger": "the turn west",
    "f": 0,
@@ -3276,23 +3654,17 @@
      "c"
     ]
    ],
-   "waveDoors": [
-    [
-     22,
-     33
-    ]
-   ],
    "lab": [
     21.6,
     39.6
    ],
-   "note": "West under a lean-to, then the turn north. One comes out of a house door behind the bench."
+   "note": "West under a lean-to, then the turn north."
   },
   {
-   "id": "F13",
+   "id": "F14",
    "sec": 7,
    "room": "The half-court",
-   "start": 5,
+   "start": 4,
    "wave": 2,
    "max": 5,
    "trigger": "the mouth of the half-court",
@@ -3315,10 +3687,6 @@
      16.8,
      15.6,
      "c"
-    ],
-    [
-     9,
-     15.4
     ]
    ],
    "waveDoors": [
@@ -3338,11 +3706,11 @@
    "note": "The widest place in the alleys, 12 × 10.5 m, a sari-sari stall in one corner. They make a stand here; the wave comes in from the alley east and a house on the west side."
   },
   {
-   "id": "F14",
+   "id": "F15",
    "sec": 7,
    "room": "Back at the corner, from the north",
    "start": 3,
-   "wave": 3,
+   "wave": 2,
    "max": 4,
    "trigger": "the end of the alley east",
    "f": 0,
@@ -3374,7 +3742,7 @@
    "note": "Loop 2: the alleys come round to the first alley's corner from the north. The safe house's side door is here; men are waiting at it, and the wave opens the chained gate from the first alley, so you're shooting back down the way you came in."
   },
   {
-   "id": "F15",
+   "id": "F16",
    "sec": 8,
    "room": "Safe house, ground",
    "start": 4,
@@ -3409,12 +3777,12 @@
    "note": "The front room and the stash room. The stair up is along the front room's south wall."
   },
   {
-   "id": "F16",
+   "id": "F17",
    "sec": 8,
    "room": "Safe house, upstairs",
-   "start": 5,
+   "start": 4,
    "wave": 0,
-   "max": 5,
+   "max": 4,
    "trigger": "the top of the stair",
    "f": 1,
    "foes": [
@@ -3426,10 +3794,6 @@
      45,
      20.2,
      "c"
-    ],
-    [
-     46.6,
-     15.4
     ],
     [
      38.4,
@@ -3448,7 +3812,7 @@
    "note": "Round the floor: the landing room, the safe room, the bunk room. Down the wooden back stair into the back room, knocked through into the print shop."
   },
   {
-   "id": "F17",
+   "id": "F18",
    "sec": 9,
    "room": "Print shop",
    "start": 6,
@@ -3491,11 +3855,11 @@
    "note": "In through the shop front, shutters down. Behind it the presses are half pulled apart, one in the paper store."
   },
   {
-   "id": "F18",
+   "id": "F19",
    "sec": 9,
    "room": "Document lab (+3.5)",
    "start": 5,
-   "wave": 2,
+   "wave": 1,
    "max": 5,
    "trigger": "the top of the stair",
    "f": 1,
@@ -3579,8 +3943,8 @@
   {
    "id": "I4",
    "f": 0,
-   "x": 53,
-   "y": 24.8,
+   "x": 52.4,
+   "y": 25.4,
    "sec": 6,
    "name": "The burn drums",
    "req": false,
@@ -3626,7 +3990,7 @@
    "src": "scenario",
    "what": "Printers, fake seals, blank papers, passport photos and incomplete identity documents, matching the ones from Mission 1: the passports were made here.",
    "sug": "",
-   "does": "Saves CP14 and unbars his office."
+   "does": "Saves CP16 and unbars his office."
   },
   {
    "id": "I8",
@@ -3652,7 +4016,7 @@
    "src": "scenario",
    "what": "Cornered, he says he's only a forger and smuggler. Threatened with the trafficking case, he breaks: a big batch, no questions, through intermediaries. He gives the address he delivered to: an active construction site.",
    "sug": "",
-   "does": "Saves CP15; the way out."
+   "does": "Saves CP17; the way out."
   },
   {
    "id": "I10",
@@ -3688,13 +4052,29 @@
   {
    "id": "CP3",
    "f": 0,
+   "x": 24.6,
+   "y": 64.6,
+   "sec": 2,
+   "at": "the bar's stair, F1 done"
+  },
+  {
+   "id": "CP4",
+   "f": 1,
    "x": 41.6,
-   "y": 49.6,
+   "y": 54.4,
+   "sec": 2,
+   "at": "the staff rooms, F2 done"
+  },
+  {
+   "id": "CP5",
+   "f": 0,
+   "x": 41.6,
+   "y": 48,
    "sec": 3,
    "at": "the kitchen's back door"
   },
   {
-   "id": "CP4",
+   "id": "CP6",
    "f": 0,
    "x": 58.4,
    "y": 43.9,
@@ -3702,7 +4082,7 @@
    "at": "inside the storage side door"
   },
   {
-   "id": "CP5",
+   "id": "CP7",
    "f": 1,
    "x": 69.2,
    "y": 42.2,
@@ -3710,7 +4090,7 @@
    "at": "the top of the stair"
   },
   {
-   "id": "CP6",
+   "id": "CP8",
    "f": 1,
    "x": 63.1,
    "y": 37.6,
@@ -3718,7 +4098,7 @@
    "at": "out on the roof"
   },
   {
-   "id": "CP7",
+   "id": "CP9",
    "f": 0,
    "x": 50.4,
    "y": 36.8,
@@ -3726,7 +4106,7 @@
    "at": "the flats' front room, at the foot of the stair"
   },
   {
-   "id": "CP8",
+   "id": "CP10",
    "f": 0,
    "x": 55.5,
    "y": 37.2,
@@ -3734,15 +4114,15 @@
    "at": "through the lane gate"
   },
   {
-   "id": "CP9",
+   "id": "CP11",
    "f": 0,
-   "x": 66.8,
-   "y": 25.6,
+   "x": 59.6,
+   "y": 25.8,
    "sec": 6,
    "at": "the workshop's back door"
   },
   {
-   "id": "CP10",
+   "id": "CP12",
    "f": 0,
    "x": 46.4,
    "y": 22.4,
@@ -3750,7 +4130,7 @@
    "at": "through the side gate into the alleys"
   },
   {
-   "id": "CP11",
+   "id": "CP13",
    "f": 0,
    "x": 13.6,
    "y": 23.4,
@@ -3758,7 +4138,7 @@
    "at": "the mouth of the half-court"
   },
   {
-   "id": "CP12",
+   "id": "CP14",
    "f": 0,
    "x": 34.6,
    "y": 15.2,
@@ -3766,7 +4146,7 @@
    "at": "inside the safe house's side door"
   },
   {
-   "id": "CP13",
+   "id": "CP15",
    "f": 1,
    "x": 64.6,
    "y": 9.6,
@@ -3774,7 +4154,7 @@
    "at": "the top of the print shop's stair"
   },
   {
-   "id": "CP14",
+   "id": "CP16",
    "f": 1,
    "x": 57,
    "y": 19.6,
@@ -3782,7 +4162,7 @@
    "at": "the lab inspected (I7)"
   },
   {
-   "id": "CP15",
+   "id": "CP17",
    "f": 1,
    "x": 64.4,
    "y": 16.4,
@@ -3793,8 +4173,14 @@
  "pickups": [
   {
    "f": 0,
-   "x": 32.2,
-   "y": 52.6,
+   "x": 33.6,
+   "y": 50.4,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 27.6,
+   "y": 57.2,
    "label": "first aid"
   },
   {
@@ -3841,27 +4227,27 @@
    ]
   },
   "2": {
-   "len": 22.25,
+   "len": 24,
    "floor": 0,
    "a": [
-    37.13,
-    51.38
+    37.88,
+    49.88
    ],
    "b": [
-    34.03,
-    73.41
+    32.89,
+    73.35
    ]
   },
   "3": {
-   "len": 19.25,
+   "len": 21,
    "floor": 0,
    "a": [
-    56.63,
-    44.63
+    45.38,
+    47.63
    ],
    "b": [
-    42.78,
-    31.25
+    30.79,
+    62.73
    ]
   },
   "4": {
@@ -3889,15 +4275,15 @@
    ]
   },
   "6": {
-   "len": 23.5,
+   "len": 23,
    "floor": 0,
    "a": [
-    48.38,
-    25.13
+    62.63,
+    23.63
    ],
    "b": [
-    71.88,
-    25.13
+    39.64,
+    22.82
    ]
   },
   "7": {

@@ -403,8 +403,12 @@ he's too cheap.
 
 He walks in meaning to ask questions and is recognised almost at once. Customers
 and staff scramble for the door, and the first fight breaks out in the
-dining room. It comes in waves: he has to hold out until
-the last of them break and run through the kitchen. Behind the restaurant
+dining room. It's broad daylight, and the restaurant is the biggest
+building on the street, two floors of it: a dining room and a videoke bar
+downstairs, a function hall over them. The gang comes at him in waves on
+each floor, in off the street, down the stairs, over the balcony, until the
+last of them break and run down the back stairs and out through the
+kitchen. Behind the restaurant
 is a whole block of storerooms, flats, a workshop and a print shop, joined
 not by hallways but by back lanes, side gates and a plank laid across an
 alley between rooftops. The fight goes building to building through those

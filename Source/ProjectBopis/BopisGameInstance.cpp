@@ -46,13 +46,12 @@ void UBopisGameInstance::ApplyDeckOverrides()
 
 	// Every start, not just the first, so neither saved settings nor how the game was launched
 	// can leave the Deck on another level: High, at DeckResolutionScale (a single overall level
-	// would otherwise set High's own 87%), native 1280x800, fullscreen, locked to 60.
+	// would otherwise set High's own 87%), native 1280x800, fullscreen. The frame rate cap and
+	// V-sync are the player's own (Options; 60 and on by default).
 	Settings->SetOverallScalabilityLevel(2);
 	Settings->SetResolutionScaleValueEx(DeckResolutionScale);
 	Settings->SetScreenResolution(FIntPoint(1280, 800));
 	Settings->SetFullscreenMode(EWindowMode::Fullscreen);
-	Settings->SetFrameRateLimit(60.0f);
-	Settings->SetVSyncEnabled(true);
 	Settings->ApplySettings(false);
 	Settings->SaveSettings();
 

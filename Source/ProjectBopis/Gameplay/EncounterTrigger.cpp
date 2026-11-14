@@ -69,8 +69,8 @@ void AEncounterTrigger::OnConstruction(const FTransform& Transform)
 		WaveText = FString::Printf(TEXT("\nWaves %d (%d spawns)"), Waves.Num(), WaveSpawns);
 	}
 	Label->SetRelativeLocation(FVector(0.0f, 0.0f, Volume->GetUnscaledBoxExtent().Z + 40.0f));
-	Label->SetText(FText::FromString(FString::Printf(TEXT("TRIGGER\n%s\nEnemies %d  Spawns %d (ahead %d)%s"),
-		*GetActorLabel(), Enemies.Num(), Spawns.Num(), SpawnAhead, *WaveText)));
+	Label->SetText(FText::FromString(FString::Printf(TEXT("TRIGGER%s\n%s\nEnemies %d  Spawns %d (ahead %d)%s"),
+		bStartEnabled ? TEXT("") : TEXT(" (starts off)"), *GetActorLabel(), Enemies.Num(), Spawns.Num(), SpawnAhead, *WaveText)));
 #endif
 }
 
@@ -204,6 +204,8 @@ void AEncounterTrigger::BeginPlay()
 	// The link lines are editor-only; nothing to tick in play.
 	SetActorTickEnabled(false);
 
+	bEnabled = bStartEnabled;
+
 	Volume->OnComponentBeginOverlap.AddDynamic(this, &AEncounterTrigger::OnVolumeOverlap);
 
 	for (AEnemyBase* Enemy : Enemies)
@@ -247,7 +249,23 @@ void AEncounterTrigger::AddEnemy(AEnemyBase* Enemy, bool bWait)
 void AEncounterTrigger::OnVolumeOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	if (OtherActor && OtherActor == UGameplayStatics::GetPlayerPawn(this, 0))
+	if (bEnabled && OtherActor && OtherActor == UGameplayStatics::GetPlayerPawn(this, 0))
+	{
+		Fire();
+	}
+}
+
+void AEncounterTrigger::Enable()
+{
+	if (bEnabled)
+	{
+		return;
+	}
+	bEnabled = true;
+
+	// Already standing in it: there's no walking in to come, so it goes now.
+	APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (Player && Volume->IsOverlappingActor(Player))
 	{
 		Fire();
 	}
@@ -293,7 +311,8 @@ void AEncounterTrigger::BringIn(int32 WaveIndex)
 	PendingSpawns += List.Num();
 	for (int32 Index = 0; Index < List.Num(); ++Index)
 	{
-		if (List[Index].Delay > 0.0f)
+		// One a cutscene left in place is already there: no stagger for it.
+		if (List[Index].Delay > 0.0f && !HandedOver.Contains(FIntPoint(WaveIndex, Index)))
 		{
 			FTimerHandle Timer;
 			GetWorldTimerManager().SetTimer(Timer,
@@ -325,10 +344,15 @@ void AEncounterTrigger::SpawnOne(int32 WaveIndex, int32 Index)
 		return;
 	}
 
-	// Stood on the point, not sunk into the floor (as the director does).
+	// Stood on the point, not sunk into the floor (as the director does); or where a cutscene
+	// left it (HandOver).
 	const float HalfHeight = Class->GetDefaultObject<AEnemyBase>()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-	const FTransform SpawnTransform(FRotator(0.0f, Spawn.SpawnPoint->GetActorRotation().Yaw, 0.0f),
+	FTransform SpawnTransform(FRotator(0.0f, Spawn.SpawnPoint->GetActorRotation().Yaw, 0.0f),
 		Spawn.SpawnPoint->GetActorLocation() + FVector(0.0f, 0.0f, HalfHeight));
+	if (const FTransform* Placed = HandedOver.Find(FIntPoint(WaveIndex, Index)))
+	{
+		SpawnTransform = *Placed;
+	}
 
 	// Its reserve, built asleep at the start, wakes on the point; without one, it's built now.
 	TWeakObjectPtr<AEnemyBase> Reserve;
@@ -377,6 +401,43 @@ void AEncounterTrigger::SpawnOne(int32 WaveIndex, int32 Index)
 	{
 		Enemy->SetWaitingForTrigger(true);
 		Enemy->TriggerAmbush(Player);
+	}
+}
+
+void AEncounterTrigger::GetTaggedEnemies(TArray<TPair<FName, AEnemyBase*>>& OutTagged) const
+{
+	// Its first Spawns, still asleep in reserve, by their Tag.
+	for (int32 Index = 0; Index < Spawns.Num(); ++Index)
+	{
+		const TWeakObjectPtr<AEnemyBase>* Reserve = Reserves.Find(FIntPoint(INDEX_NONE, Index));
+		if (!Spawns[Index].Tag.IsNone() && Reserve && Reserve->IsValid())
+		{
+			OutTagged.Emplace(Spawns[Index].Tag, Reserve->Get());
+		}
+	}
+
+	// Then the ones it sets off (placed, or come in already), by their actor tags.
+	for (AEnemyBase* Enemy : Enemies)
+	{
+		if (IsValid(Enemy) && !Enemy->IsDead())
+		{
+			for (const FName& Tag : Enemy->Tags)
+			{
+				OutTagged.Emplace(Tag, Enemy);
+			}
+		}
+	}
+}
+
+void AEncounterTrigger::HandOver(AEnemyBase* Enemy, const FTransform& Where)
+{
+	for (const TPair<FIntPoint, TWeakObjectPtr<AEnemyBase>>& Reserve : Reserves)
+	{
+		if (Enemy && Reserve.Value.Get() == Enemy)
+		{
+			HandedOver.Add(Reserve.Key, Where);
+			return;
+		}
 	}
 }
 

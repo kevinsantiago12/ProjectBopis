@@ -17,6 +17,16 @@ public:
 
 	virtual void LoadSettings(bool bForceReload = false) override;
 
+	/** The engine's defaults, but a 60 fps cap with V-sync on. */
+	virtual void SetToDefaults() override;
+
+	/** The frame rate cap a new player starts with. */
+	static constexpr float DefaultFrameRateLimit = 60.0f;
+
+	/** Puts the frame rate cap and V-sync into effect now, and nothing else: applying all the
+	    settings would also reset the editor's own quality levels when this runs in Play-in-editor. */
+	void ApplyFrameRateSettings();
+
 	/** The range both sensitivities are kept in, and the step the menu's sliders move by. */
 	static constexpr float MinSensitivity = 0.2f;
 	static constexpr float MaxSensitivity = 3.0f;
@@ -36,4 +46,9 @@ private:
 
 	UPROPERTY(Config)
 	float ControllerSensitivity = 1.0f;
+
+	/** Which one-time updates this saved file has had. 1 (2026-11-13): the 60 fps cap and V-sync,
+	    put on files saved before they were the defaults. */
+	UPROPERTY(Config)
+	int32 BopisSettingsVersion = 0;
 };

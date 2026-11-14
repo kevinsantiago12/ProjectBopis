@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "AI/Navigation/NavLinkDefinition.h"
 #include "SwingDoor.generated.h"
 
 class UBoxComponent;
@@ -16,6 +17,7 @@ class UNavLinkComponent;
  *  anyone with a pawn) pushes it open away from them, harder the faster they come, and a spring
  *  swings it back through shut once they're gone. The leaf never blocks a pawn or the camera and
  *  doesn't cut the navmesh; it does stop shots. A nav link (NavLink) carries the AI through the doorway.
+ *  A locked one (bLocked) stays shut and stops pawns like a wall until Unlock.
  *  Origin: the doorway's centre on the floor, local X along the wall (the generator's doors.json).
  */
 UCLASS()
@@ -28,6 +30,14 @@ public:
 
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void Tick(float DeltaSeconds) override;
+
+	/** Frees a locked door to swing again; with bSwingOpenOnUnlock it also swings open, and stays
+	    open until someone comes through. */
+	UFUNCTION(BlueprintCallable, Category = "Door")
+	void Unlock();
+
+	UFUNCTION(BlueprintPure, Category = "Door")
+	bool IsLocked() const { return bLocked; }
 
 protected:
 	virtual void BeginPlay() override;
@@ -104,6 +114,19 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Door|Swing", meta = (ClampMin = "0.0"))
 	float CloseDelay = 0.5f;
 
+	/** Locked: it stays shut, stops anyone walking into it as a wall would, and the AI has no way
+	    through, until Unlock (a cutscene's Doors To Unlock, say). */
+	UPROPERTY(EditAnywhere, Category = "Door|Lock")
+	bool bLocked = false;
+
+	/** Unlocking swings it open too, rather than only freeing it to be pushed. */
+	UPROPERTY(EditAnywhere, Category = "Door|Lock", meta = (EditCondition = "bLocked"))
+	bool bSwingOpenOnUnlock = false;
+
+	/** The way it swings open on unlocking: toward its +Y (ticked) or its -Y. */
+	UPROPERTY(EditAnywhere, Category = "Door|Lock", meta = (EditCondition = "bLocked && bSwingOpenOnUnlock"))
+	bool bUnlockOpensTowardPlusY = true;
+
 	UPROPERTY(EditAnywhere, Category = "Door|Sound")
 	TObjectPtr<USoundBase> OpenSound;
 
@@ -113,6 +136,15 @@ protected:
 
 private:
 	void ApplySwing();
+
+	/** Locked or not: whether the leaf stops pawns, and whether the AI's way through is there. */
+	void ApplyLock();
+
+	/** The AI's way through, kept aside while it's locked. */
+	TArray<FNavigationLink> LockedAwayLinks;
+
+	/** Swung open by Unlock: it stays open until someone comes through. */
+	bool bHeldOpen = false;
 
 	float Swing = 0.0f;          // degrees; + is the leaf toward the door's +Y
 	float SwingSpeed = 0.0f;     // degrees per second

@@ -137,8 +137,26 @@ public:
 	    has already fired, it's set off now. */
 	void AddEnemy(AEnemyBase* Enemy, bool bWait = true);
 
-	/** Goes off as if the player had walked in (a scripted event's Set Off Encounter step). */
+	/** Goes off as if the player had walked in (a scripted event's Set Off Encounter step). Works
+	    whether it's switched on or not. */
 	void Fire();
+
+	/** Switches on one that started off (Start Enabled unticked): walking in sets it off from now,
+	    and if the player's already standing in the box, it goes off at once. */
+	UFUNCTION(BlueprintCallable, Category = "Encounter")
+	void Enable();
+
+	/** Walking in sets it off (see bStartEnabled, Enable). */
+	UFUNCTION(BlueprintPure, Category = "Encounter")
+	bool IsEnabled() const { return bEnabled; }
+
+	/** For a cutscene that runs into this fight: its tagged enemies, each with its tag. Its first
+	    Spawns with a Tag (still asleep in reserve), then the enemies it sets off, by their actor tags. */
+	void GetTaggedEnemies(TArray<TPair<FName, AEnemyBase*>>& OutTagged) const;
+
+	/** A cutscene played Enemy and left it at Where: one of the reserve comes in there (at once,
+	    when this goes off) instead of at its spawn point. */
+	void HandOver(AEnemyBase* Enemy, const FTransform& Where);
 
 	/** Every enemy it set off or brought in is down, with no one (and no wave) left to come. */
 	UFUNCTION(BlueprintPure, Category = "Encounter")
@@ -198,6 +216,11 @@ protected:
 	/** Goes off once. Off: every time the player walks in (already-alerted enemies just stay alerted). */
 	UPROPERTY(EditAnywhere, Category = "Encounter")
 	bool bTriggerOnce = true;
+
+	/** Off: walking in does nothing until it's switched on (Enable: a cutscene's Triggers To Enable,
+	    say). Its enemies wait for it all the same, and Fire still sets it off. */
+	UPROPERTY(EditAnywhere, Category = "Encounter")
+	bool bStartEnabled = true;
 
 	/** Its enemies wait for it: they don't see, hear or take allies' alerts until the player walks
 	    in (being shot still wakes them). Off: they can start on their own; the trigger just makes
@@ -277,6 +300,9 @@ private:
 
 	bool bTriggered = false;
 
+	/** Walking in sets it off: bStartEnabled at the start, then Enable. */
+	bool bEnabled = true;
+
 	bool bCleared = false;
 
 	/** Delayed spawns that haven't come in yet: the room isn't cleared without them. */
@@ -291,4 +317,7 @@ private:
 
 	/** The sleeping enemies, by (WaveIndex, Index): one for each spawn still to come. */
 	TMap<FIntPoint, TWeakObjectPtr<AEnemyBase>> Reserves;
+
+	/** Spawns a cutscene left somewhere (HandOver), by (WaveIndex, Index): they come in there. */
+	TMap<FIntPoint, FTransform> HandedOver;
 };

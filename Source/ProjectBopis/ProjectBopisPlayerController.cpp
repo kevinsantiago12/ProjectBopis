@@ -127,6 +127,13 @@ bool AProjectBopisPlayerController::TickCurtain(float DeltaTime)
 				PlayerPawn->EnableInput(this);
 			}
 			bCurtainFading = true;
+
+			// A level-start cutscene plays from here, its first shot what fades up (it takes the
+			// input again).
+			if (ULevelStartSubsystem* LevelStart = GetWorld() ? GetWorld()->GetSubsystem<ULevelStartSubsystem>() : nullptr)
+			{
+				LevelStart->NotifyFadeIn();
+			}
 		}
 		return true;
 	}

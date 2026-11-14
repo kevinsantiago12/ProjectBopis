@@ -2,21 +2,19 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "MovieSceneObjectBindingID.h"
 #include "Gameplay/Interactable.h"
+#include "Gameplay/CutscenePlayerComponent.h"
 #include "InspectPoint.generated.h"
 
 class USphereComponent;
 class UArrowComponent;
 class ULevelSequence;
-class ULevelSequencePlayer;
-class ALevelSequenceActor;
+class UCutscenePlayerComponent;
 
 /**
- *  A story beat the player can inspect (lore: Inspects): a mini cutscene. The Cutscene plays its own
- *  double of the player (a BP_Player_Cutscene, its binding tagged PlayerTag) while the real one is
- *  hidden and out of play; Interact skips. After it the player is back where the double finished,
- *  and OnInspected fires.
+ *  A story beat the player can inspect (lore: Inspects): a mini cutscene, played by its
+ *  CutscenePlayer (the player hidden and out of play, his double in the sequence, Interact skips).
+ *  After it the player is back where the double finished, and OnInspected fires.
  */
 UCLASS()
 class PROJECTBOPIS_API AInspectPoint : public AActor, public IInteractable
@@ -25,8 +23,6 @@ class PROJECTBOPIS_API AInspectPoint : public AActor, public IInteractable
 
 public:
 	AInspectPoint();
-
-	virtual void Tick(float DeltaSeconds) override;
 
 	// IInteractable
 	virtual FVector GetInteractLocation() const override { return GetActorLocation(); }
@@ -52,6 +48,10 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Inspect")
 	TObjectPtr<UArrowComponent> Mark;
 
+	/** Plays the Cutscene. */
+	UPROPERTY(VisibleAnywhere, Category = "Inspect")
+	TObjectPtr<UCutscenePlayerComponent> CutscenePlayer;
+
 	UPROPERTY(EditAnywhere, Category = "Inspect")
 	FText Prompt = NSLOCTEXT("Inspect", "Prompt", "Inspect");
 
@@ -72,56 +72,14 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Inspect|Cutscene")
 	TSoftClassPtr<AActor> DoubleClass;
 
+	/** What it sets going once inspected (as its cutscene ends; without one, at the press): doors
+	    to unlock, encounter triggers to switch on or set off, scripted events. Then OnInspected. */
+	UPROPERTY(EditInstanceOnly, Category = "Inspect|After", meta = (ShowOnlyInnerProperties))
+	FCutsceneAftermath After;
+
 private:
-	/** Takes the player out of play and starts the cutscene. False if there's none to play. */
-	bool StartCutscene(AProjectBopisCharacter* Player);
-
-	/** Finished, stopped or skipped: the player back where the double finished, then OnInspected. */
-	UFUNCTION()
-	void EndCutscene();
-
-	/** Interact during the cutscene. */
-	void Skip();
-
-	/** Notes where the double stands now, if the cutscene has one and it's spawned. */
-	void RecordDouble();
-
-	/** The player and his gun, hidden or shown. */
-	void SetPlayerHidden(AProjectBopisCharacter* Player, bool bHide) const;
-
-	/** Builds the double on the Mark (on the floor under it), hidden and still, for the cutscene. */
-	void PrepareDouble();
-
-	/** The double shown and animating, or hidden and still. */
-	void SetDoubleActive(bool bActive) const;
-
-	/** The Character Customizer shows its character once its clothes and hair have loaded
-	    (UnhideCharacter): while the double waits, that puts it back out of sight. */
-	void WatchDouble(float DeltaSeconds);
-
-	UPROPERTY()
-	TObjectPtr<AActor> Double;
-
-	/** Seconds spent watching the waiting double; it stops after 30. */
-	float DoubleWatchTime = 0.0f;
-
-	TWeakObjectPtr<AProjectBopisCharacter> InspectingPlayer;
-
-	UPROPERTY()
-	TObjectPtr<ULevelSequencePlayer> SequencePlayer;
-
-	UPROPERTY()
-	TObjectPtr<ALevelSequenceActor> SequenceActor;
-
-	FMovieSceneObjectBindingID DoubleBinding;
-	FTransform DoubleEnd;
-	bool bHasDouble = false;
-	bool bHasDoubleEnd = false;
-	bool bDamageableBefore = true;
-
-	/** The player was taken out of play, so the end gives him back. */
-	bool bTookPlayer = false;
+	/** The cutscene is over (or there was none): After, then OnInspected. */
+	void HandleCutsceneFinished(AProjectBopisCharacter* Player);
 
 	bool bDone = false;
-	bool bEnded = false;
 };

@@ -269,7 +269,8 @@ protected:
 	// ---- Hit chance ----
 	// Every shot rolls to hit. A hit goes at the chest (led); a miss is a near miss, cracking
 	// past the head or into the wall beside the player. The chance is BaseHitChance × the
-	// distance and player-state factors below, capped at MaxHitChance.
+	// distance and player-state factors below, capped at MaxHitChance; up close,
+	// PointBlankHitBonus goes on top.
 
 	/** This archetype's chance to hit per shot, at MidHitRange against a player standing still. */
 	UPROPERTY(EditAnywhere, Category = "Enemy|Shooting|Hit Chance", meta = (ClampMin = "0.0", ClampMax = "1.0"))
@@ -316,6 +317,20 @@ protected:
 	    or evading still scales it down. */
 	UPROPERTY(EditAnywhere, Category = "Enemy|Shooting|Hit Chance", meta = (ClampMin = "0.0", ClampMax = "1.0"))
 	float CampedHitChance = 1.0f;
+
+	/** Point blank (cm): this close, the chance gets PointBlankHitBonus on top, at once, and
+	    loses it the moment the player is back out. Not against a dive or a roll. */
+	UPROPERTY(EditAnywhere, Category = "Enemy|Shooting|Hit Chance", meta = (ClampMin = "0.0"))
+	float PointBlankRange = 300.0f;
+
+	/** Added to the hit chance at point blank, after everything else: 0.3 becomes 0.8. */
+	UPROPERTY(EditAnywhere, Category = "Enemy|Shooting|Hit Chance", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float PointBlankHitBonus = 0.5f;
+
+	/** Seconds the player must have been in sight before the point-blank bonus applies, so an
+	    enemy that has only just seen them (round a corner, through a door) doesn't get it at once. */
+	UPROPERTY(EditAnywhere, Category = "Enemy|Shooting|Hit Chance", meta = (ClampMin = "0.0"))
+	float PointBlankSightDelay = 0.5f;
 
 	// ---- Performance ----
 
@@ -378,6 +393,14 @@ public:
 	void Wake(const FTransform& Where);
 
 	bool IsAsleep() const { return bAsleep; }
+
+	/** Plays itself in a cutscene: shown and animating but out of play (no collision or movement
+	    of its own; the cutscene hold has its AI), the sequence moving it. A sleeping reserve too. */
+	void BeginCutscenePuppet();
+
+	/** The cutscene's over: it stands at Where. One in play is back in play from there; a sleeping
+	    reserve stays shown there until its trigger wakes it. */
+	void EndCutscenePuppet(const FTransform& Where);
 
 	/** Asleep, it stays hidden whoever asks: the Character Customizer shows its character once
 	    the outfit has loaded, which would otherwise show a sleeper where it waits. */
@@ -593,6 +616,9 @@ private:
 	FVector LastKnownPlayerLocation = FVector::ZeroVector;
 	float TimeSinceSeenPlayer = 0.0f;
 
+	/** How long the player has been in sight without a break; 0 while out of sight. */
+	float TimeInSight = 0.0f;
+
 	/** Seen the player since being alerted. Suppressing fire needs a sighting to lose; an alert
 	    from a sound (or an ally, or the level) is searched, not shot at. */
 	bool bSeenSinceAlert = false;
@@ -642,6 +668,9 @@ private:
 
 	/** Asleep in an encounter's reserve (see Sleep). */
 	bool bAsleep = false;
+
+	/** Playing itself in a cutscene (see BeginCutscenePuppet): shown even if asleep. */
+	bool bCutscenePuppet = false;
 
 	/** The components that were ticking when it fell asleep, restarted on waking. */
 	TArray<TWeakObjectPtr<UActorComponent>> SleepingTickers;

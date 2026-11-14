@@ -1995,6 +1995,43 @@ cant proceed and you also added a wall at the entrance of the eskinita and I can
   length; the Megapack woods are atlases) on the world-mapped material, `TileU` 60, `TileV` 250 (stretched along the grain so a stud
   crosses at most one or two repeats: its edges match only roughly), Wood surface. All 87 studs in the map (S5 20, S6 53, S7 14), saved
   01:04; `story_interiors` `TIMBER`. Not looked at in the viewport.
+- **The alley's lights (user: "do a light pass on the alley", then "Yes, place them"):** the covered alley (S5) had only its three
+  plywood rooms' bulbs; nothing lit the alley itself or the open alley to the bodega. Four lights, all from fittings the level already
+  uses, each fitting and light copying a template's settings in the map (`analysis/alley_lights.py` → `Saved/LinearSlums/alley_lights.json`,
+  placed by the bridge, saved, read back headless): a door bulb on a rust arm beside H4's back door, under the upper floor's trim (z 351,
+  proud to y 407); the rooms' bulb hanging from the lean-to between the second and third rooms; the street's tube on the open alley's east
+  compound wall (face y 2330); a door bulb over the bodega's door. All static point lights (no spot light, so no fill), the fittings
+  shadowless and volumetric. Faces read with `analysis/alley_faces_ue.py`. Labels `Bulb_CA1_*`, `Bulb_CA2_*`, `Tube_CA2_E*`, folder
+  `Slums/Lights`. **Not in the generator:** `gen_level.py linear_slums` can't run yet (`KeyError: 'open'`), so the script holds them.
+  The bake is stale in S5.
+- **Light fixture Blueprints (user: "you have mesh and lights together, can you mae those into BPs so I can place them easily?"):**
+  `/Game/ThirdPerson/Blueprints/Lights/`, built headless by `Tools/LevelGen/create_light_fixtures_ue.py` (new assets only, never
+  overwrites; the bridge has no tool that adds Blueprint components). `BP_Light_WallBulb` (door bulb on its arm; pivot on the wall face,
+  +X out), `BP_Light_HangingBulb` (pivot at the ceiling), `BP_Light_WallTube` (pivot on the wall face, centred on the tube, +X out),
+  `BP_Light_StreetLamp` (cobra lamp, spot down at the head plus its fill; pivot on the wall or pole, +X along the arm). All Static; the
+  fittings no collision, no navigation, no shadow, volumetric lightmap; brightness and colour as the placed ones. Checked headless
+  (`analysis/fixtures_check_ue.py`: every component's settings, and each part's bounds spawned at the origin). The cobra lamp mesh's arm
+  runs along its own -X: every placed lamp has its head at yaw + 180. The lights already placed stay loose actors.
+- **The level's fixtures swapped for the Blueprints (user: "swap it throughout the level, put those new BPs in a lighting folder"):**
+  all 102 in `Lvl_01_Slum` (68 hanging bulbs, 3 wall bulbs, 17 tubes, 14 lamps), outliner folder `Slums/Lighting`, each labelled as its
+  fitting was and tagged with its section; 237 loose pieces removed. Backup `Saved/Backups/Lvl_01_Slum_before_fixture_bps_20261113_1222.umap`.
+  `analysis/fixtures_dump_ue.py` (read) → `analysis/fixture_swap.py` (plan, 4 batches) → bridge → `analysis/fixtures_verify_ue.py` (fresh
+  load) + `analysis/fixtures_compare.py`. Checked: 117 lights before and after, each within 2.2 cm of its old place, same brightness,
+  reach, colour, mobility (5 lamps Stationary), cones, shadows and cull distances. Two room bulbs that hung unusually low (102 and 114 cm
+  drops) now hang at 93 cm.
+  - **Bridge gotcha: a Blueprint instance's part transforms don't stick.** `ObjectTools.set_properties` on an inherited component's
+    `RelativeLocation` / `RelativeRotation` / `RelativeScale3D` snaps back to the Blueprint's at once (the construction script reruns);
+    its other properties (intensity, radius, colour, mobility, shadows, `LDMaxDrawDistance`) do stick and survive save and load, set
+    one property per call (`LDMaxDrawDistance` didn't take inside a bigger set). Size a fixture with its actor's scale instead.
+  - **Found in the data:** three lamps' fills were named after the next lamp (`..._Fill2`); matched by position (25 cm under the spot).
+    Tube `M29h2_N1_0_1`'s light was labelled `_0_2`, and `_0_1` was the light of a tube the cull removed: that orphan light stays a loose
+    actor (`Light_Tube_M29h2_N1_0_2`, at its old place). Two lamps stood on one spot (`Lamp_M28h5_E1_0_0` Static and `_0_1`
+    Stationary); on the user's "Yes, remove one" the Static copy went (`Tools/LevelGen/lamp_unstack_ue.py`, headless, with the map
+    closed in the editor; backup `Saved/Backups/Lvl_01_Slum_before_unstack_*.umap`), the Stationary one kept for lighting moving
+    characters.
+  - The generator still writes loose fixtures (the slum's can't run yet; the arena's lights are off).
+- **A wall tube's rotation:** the street's tube is built by axes (X along the wall, Y down, Z out of the wall). On a wall facing -y that's
+  X = -x, so the rotation is (0, 180, 90); running it along +x would flip Y up and hang the tube upside down.
 - **Runner gotcha:** `RunUnreal.ps1` passes the script's path with backslashes, and the pythonscript commandlet reads `\t` in it as a tab:
   a script named `t…` in a subfolder fails to load ("Could not load Python file …analysis	imber…"). Don't start a script's name with
   `t` (or another escape letter); `wood_timber_tex_ue.py` runs.

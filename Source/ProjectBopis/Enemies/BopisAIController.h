@@ -53,6 +53,10 @@ private:
 	/** Hands the pawn's StateTree to the component and starts it. */
 	void StartBehaviour();
 
+	/** A cutscene's hold (see ULevelStartSubsystem): on, it freezes where it stands, its
+	    behaviour paused; off, it carries on, and whoever can see the player now has seen him. */
+	void OnCutsceneHold(bool bHeld);
+
 	/** StartBehaviour is queued on the level start's hold (see ULevelStartSubsystem). */
 	bool bWaitingForLevelStart = false;
 };

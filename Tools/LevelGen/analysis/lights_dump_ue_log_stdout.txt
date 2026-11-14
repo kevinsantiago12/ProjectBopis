@@ -1,0 +1,194 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ProjectBopis.uproject" -log="C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Saved\Logs\AutoSDKInfo.txt
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\kevin\AppData\Local\UnrealBuildTool\Trace.uba with size 344b
+[2026.11.13-12.05.01:619][  0]LogInit: Display: Running engine for game: ProjectBopis
+[2026.11.13-12.05.01:619][  0]LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+[2026.11.13-12.05.01:619][  0]LogTrace: Display: Control listening on port 34483
+[2026.11.13-12.05.01:619][  0]LogCsvProfiler: Display: Metadata set : platform="Windows"
+[2026.11.13-12.05.01:619][  0]LogCsvProfiler: Display: Metadata set : config="Development"
+[2026.11.13-12.05.01:619][  0]LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
+[2026.11.13-12.05.01:620][  0]LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
+[2026.11.13-12.05.01:620][  0]LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
+[2026.11.13-12.05.01:620][  0]LogCsvProfiler: Display: Metadata set : os="Windows 11 (25H2) [10.0.26200.9974] "
+[2026.11.13-12.05.01:620][  0]LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|12th Gen Intel(R) Core(TM) i5-12600K"
+[2026.11.13-12.05.01:620][  0]LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+[2026.11.13-12.05.01:620][  0]LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+[2026.11.13-12.05.01:620][  0]LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+[2026.11.13-12.05.01:621][  0]LogCsvProfiler: Display: Metadata set : asan="0"
+[2026.11.13-12.05.01:621][  0]LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+[2026.11.13-12.05.01:621][  0]LogCsvProfiler: Display: Metadata set : compacttset="0"
+[2026.11.13-12.05.01:621][  0]LogCsvProfiler: Display: Metadata set : commandline="" "C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\ProjectBopis.uproject" -run=pythonscript -script="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\LevelGen\analysis\lights_dump_ue.py" -unattended -nosplash -nop4 -abslog="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\LevelGen\analysis\lights_dump_ue_log.txt" -nullrhi -NoShaderCompile""
+[2026.11.13-12.05.01:621][  0]LogCsvProfiler: Display: Metadata set : loginid="64fa6c7d4316c6cf5db437a7e0c7890c"
+[2026.11.13-12.05.01:621][  0]LogCsvProfiler: Display: Metadata set : llm="0"
+[2026.11.13-12.05.01:621][  0]LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+[2026.11.13-12.05.01:621][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+[2026.11.13-12.05.01:622][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.11.13-12.05.01:622][  0]LogConfig: Display: Loading VulkanPC ini files took 0.06 seconds
+[2026.11.13-12.05.01:622][  0]LogConfig: Display: Loading Unix ini files took 0.08 seconds
+[2026.11.13-12.05.01:622][  0]LogConfig: Display: Loading Windows ini files took 0.08 seconds
+[2026.11.13-12.05.01:622][  0]LogConfig: Display: Loading Mac ini files took 0.09 seconds
+[2026.11.13-12.05.01:622][  0]LogConfig: Display: Loading Android ini files took 0.10 seconds
+[2026.11.13-12.05.01:622][  0]LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+[2026.11.13-12.05.01:622][  0]LogConfig: Display: Loading IOS ini files took 0.10 seconds
+[2026.11.13-12.05.01:622][  0]LogConfig: Display: Loading VisionOS ini files took 0.11 seconds
+[2026.11.13-12.05.01:623][  0]LogConfig: Display: Loading TVOS ini files took 0.11 seconds
+[2026.11.13-12.05.01:623][  0]LogConfig: Display: Loading Linux ini files took 0.11 seconds
+[2026.11.13-12.05.01:623][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.11.13-12.05.01:623][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.11.13-12.05.01:623][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.11.13-12.05.01:623][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.11.13-12.05.01:623][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.11.13-12.05.01:623][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.11.13-12.05.01:624][  0]LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=373MiB, MaxMemoryAvailable=71536MiB
+[2026.11.13-12.05.01:624][  0]RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+[2026.11.13-12.05.01:624][  0]LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.11.13-12.05.01:624][  0]LogHAL: Display: Platform has ~ 32 GB [34137300992 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.11.13-12.05.01:624][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.11.13-12.05.01:624][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.11.13-12.05.02:428][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.11.13-12.05.06:360][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.11.13-12.05.06:372][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.11.13-12.05.06:388][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.11.13-12.05.06:393][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.11.13-12.05.06:405][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.11.13-12.05.06:407][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.11.13-12.05.06:439][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.11.13-12.05.06:446][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.11.13-12.05.06:448][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.11.13-12.05.06:461][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.11.13-12.05.06:464][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.11.13-12.05.06:479][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.11.13-12.05.06:481][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.11.13-12.05.06:495][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.11.13-12.05.06:497][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.11.13-12.05.06:639][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.11.13-12.05.06:698][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.11.13-12.05.06:764][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.11.13-12.05.06:830][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.11.13-12.05.06:834][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.11.13-12.05.06:902][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.11.13-12.05.06:903][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.11.13-12.05.06:903][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.11.13-12.05.06:904][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.11.13-12.05.06:904][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.11.13-12.05.06:928][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.11.13-12.05.07:911][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
+[2026.11.13-12.05.07:934][  0]LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.11.13-12.05.08:199][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.11.13-12.05.08:208][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.13-12.05.08:209][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.13-12.05.08:209][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.11.13-12.05.08:542][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.11.13-12.05.08:552][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.11.13-12.05.08:630][  0]LogDerivedDataCache: Display: C:/Users/kevin/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.09ms. RandomReadSpeed=14.01MBs, RandomWriteSpeed=98.08MBs. Assigned SpeedClass 'Local'
+[2026.11.13-12.05.08:648][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.11.13-12.05.09:281][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.11.13-12.05.09:284][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.11.13-12.05.09:348][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.11.13-12.05.09:369][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.11.13-12.05.09:431][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.11.13-12.05.09:433][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.11.13-12.05.09:433][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.11.13-12.05.09:526][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.11.13-12.05.09:528][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.11.13-12.05.09:528][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.11.13-12.05.09:528][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.11.13-12.05.09:991][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.11.13-12.05.09:991][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.11.13-12.05.10:527][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.11.13-12.05.10:572][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 44.033 ms
+[2026.11.13-12.05.13:072][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.11.13-12.05.13:077][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.11.13-12.05.15:565][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.11.13-12.05.15:566][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.11.13-12.05.17:274][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.11.13-12.05.17:486][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.11.13-12.05.17:489][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.11.13-12.05.17:489][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.11.13-12.05.17:489][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.11.13-12.05.17:880][  0]LogAssetRegistry: Display: Asset registry cache read as 215.4 MiB from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_E249BBC24B91E76F10AE6893A26B3DA7.bin (memory-mapped=yes)
+[2026.11.13-12.05.17:888][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.409s loading caches from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry.
+[2026.11.13-12.05.18:472][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.11.13-12.05.18:723][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.11.13-12.05.19:093][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.11.13-12.05.19:402][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+[2026.11.13-12.05.19:403][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+[2026.11.13-12.05.19:464][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
+[2026.11.13-12.05.19:672][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
+[2026.11.13-12.05.19:673][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
+[2026.11.13-12.05.19:677][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
+[2026.11.13-12.05.19:677][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
+[2026.11.13-12.05.19:678][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
+[2026.11.13-12.05.19:678][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
+[2026.11.13-12.05.19:679][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
+[2026.11.13-12.05.19:680][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
+[2026.11.13-12.05.19:681][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
+[2026.11.13-12.05.19:681][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
+[2026.11.13-12.05.19:683][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
+[2026.11.13-12.05.19:685][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
+[2026.11.13-12.05.19:686][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
+[2026.11.13-12.05.19:686][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
+[2026.11.13-12.05.19:686][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
+[2026.11.13-12.05.19:687][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
+[2026.11.13-12.05.19:687][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 222.337 ms
+[2026.11.13-12.05.19:687][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.11.13-12.05.19:701][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 14.186 ms (total: 236.523 ms)
+[2026.11.13-12.05.19:702][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.11.13-12.05.19:747][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 46.054 ms (total: 282.578 ms)
+[2026.11.13-12.05.19:748][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
+[2026.11.13-12.05.19:781][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 33.457 ms (total: 316.035 ms)
+[2026.11.13-12.05.19:781][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\LevelGen\analysis\lights_dump_ue.py
+[2026.11.13-12.05.22:261][  0]LogBlueprint: Warning: FMemberReference::ResolveMember (K2_GetComponentsByClass) bSelfContext == true, but no scope supplied!
+[2026.11.13-12.05.23:973][  0]LogBlueprint: Warning: FMemberReference::ResolveMember (GetOwningPlayer) bSelfContext == true, but no scope supplied!
+[2026.11.13-12.05.26:225][  0]LogStaticMesh: Warning: Mesh cal9mm_Cartridge is recomputing physics on load. It must be resaved before it will cook deterministically. Please resave /Game/AmmoSet/Models/cal9mm/cal9mm_Cartridge.cal9mm_Cartridge.
+[2026.11.13-12.05.26:225][  0]LogStaticMesh: Warning: Mesh cal45_Full is recomputing physics on load. It must be resaved before it will cook deterministically. Please resave /Game/AmmoSet/Models/cal45/cal45_Full.cal45_Full.
+[2026.11.13-12.05.26:229][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1914.273438 MiB 
+[2026.11.13-12.05.26:229][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1914.273438 MiB 
+[2026.11.13-12.05.26:232][  0]LogStaticMesh: Warning: Mesh cal12Gauge_Used is recomputing physics on load. It must be resaved before it will cook deterministically. Please resave /Game/AmmoSet/Models/cal12Gauge/cal12Gauge_Used.cal12Gauge_Used.
+[2026.11.13-12.05.26:333][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1852.773438 MiB 
+[2026.11.13-12.05.26:333][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1852.757812 MiB 
+[2026.11.13-12.05.27:172][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1742.882812 MiB 
+[2026.11.13-12.05.27:176][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1742.882812 MiB 
+[2026.11.13-12.05.27:261][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1739.636719 MiB 
+[2026.11.13-12.05.27:262][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1739.636719 MiB 
+[2026.11.13-12.05.27:372][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1728.296875 MiB 
+[2026.11.13-12.05.27:372][  0]LogAsyncCompilation: Display: BEWARE: AssetCompile memory estimate is greater than available, but we're running it [SkinnedAsset] anyway! RequiredMemory = 0.000 MiB + 4608.000 MiB, MemoryLimit = 1728.296875 MiB 
+[2026.11.13-12.05.27:400][  0]LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/LevelGen/analysis/lights_dump_ue.py:33: RuntimeWarning: EditorLoadingAndSavingUtils: /Game/CharacterCustomizer/Components/Tools/Tool_Smartphone/Smartphone_Talking : Mismatch between number of stored bone animation keys 1 and value stored on the DataModel 2, biggest found number of keys will be used.
+  unreal.EditorLoadingAndSavingUtils.load_map(MAP)
+
+[2026.11.13-12.05.28:293][  0]LogPython: Warning: [LIGHTS] 118 lights, 118 fittings -> ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/LinearSlums\lights_dump.json
+[2026.11.13-12.05.28:293][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.11.13-12.05.28:293][  0]LogInit: Display: 
+[2026.11.13-12.05.28:293][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.11.13-12.05.28:294][  0]LogInit: Display: -----------------------------------
+[2026.11.13-12.05.28:294][  0]LogInit: Display: LogBlueprint: Warning: FMemberReference::ResolveMember (K2_GetComponentsByClass) bSelfContext == true, but no scope supplied!
+[2026.11.13-12.05.28:294][  0]LogInit: Display: LogBlueprint: Warning: FMemberReference::ResolveMember (GetOwningPlayer) bSelfContext == true, but no scope supplied!
+[2026.11.13-12.05.28:294][  0]LogInit: Display: LogStaticMesh: Warning: Mesh cal9mm_Cartridge is recomputing physics on load. It must be resaved before it will cook deterministically. Please resave /Game/AmmoSet/Models/cal9mm/cal9mm_Cartridge.cal9mm_Cartridge.
+[2026.11.13-12.05.28:294][  0]LogInit: Display: LogStaticMesh: Warning: Mesh cal45_Full is recomputing physics on load. It must be resaved before it will cook deterministically. Please resave /Game/AmmoSet/Models/cal45/cal45_Full.cal45_Full.
+[2026.11.13-12.05.28:294][  0]LogInit: Display: LogStaticMesh: Warning: Mesh cal12Gauge_Used is recomputing physics on load. It must be resaved before it will cook deterministically. Please resave /Game/AmmoSet/Models/cal12Gauge/cal12Gauge_Used.cal12Gauge_Used.
+[2026.11.13-12.05.28:294][  0]LogInit: Display: LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/LevelGen/analysis/lights_dump_ue.py:33: RuntimeWarning: EditorLoadingAndSavingUtils: /Game/CharacterCustomizer/Components/Tools/Tool_Smartphone/Smartphone_Talking : Mismatch between number of stored bone animation keys 1 and value stored on the DataModel 2, biggest found number of keys will be used.
+  unreal.EditorLoadingAndSavingUtils.load_map(MAP)
+
+[2026.11.13-12.05.28:295][  0]LogInit: Display: LogPython: Warning: [LIGHTS] 118 lights, 118 fittings -> ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/LinearSlums\lights_dump.json
+[2026.11.13-12.05.28:295][  0]LogInit: Display: 
+[2026.11.13-12.05.28:295][  0]LogInit: Display: Success - 0 error(s), 7 warning(s)
+[2026.11.13-12.05.28:295][  0]LogInit: Display: 
+Execution of commandlet took:  8.83 seconds, PeakPhysMemoryMB=3062 MB, PeakVirtMemoryMB=2987 MB
+[2026.11.13-12.05.28:303][  0]LogCrowdFollowing: Warning: Unable to find RecastNavMesh instance while trying to create UCrowdManager instance
+[2026.11.13-12.05.28:476][  0]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.11.13-12.05.28:806][  0]LogPython: Display: Object '/EditorToolset/Python/editor_toolset/toolsets/blueprint_PY.ContainerType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.11.13-12.05.28:807][  0]LogPython: Display: Object '/EditorToolset/Python/editor_toolset/toolsets/material_instance_PY.MaterialParameterType' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.11.13-12.05.28:807][  0]LogPython: Display: Object '/ControlRig/Python/RigHierarchy/add_controls_for_selected_PY.ControlOutputFormat' was externally referenced when shutting down Python. Forcibly releasing its Python resources!
+[2026.11.13-12.05.28:825][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.11.13-12.05.28:825][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)

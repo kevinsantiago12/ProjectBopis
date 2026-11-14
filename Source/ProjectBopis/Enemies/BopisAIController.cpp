@@ -50,6 +50,11 @@ void ABopisAIController::BeginPlay()
 
 	Perception->OnTargetPerceptionUpdated.AddDynamic(this, &ABopisAIController::OnTargetPerceived);
 
+	if (ULevelStartSubsystem* Holds = GetWorld()->GetSubsystem<ULevelStartSubsystem>())
+	{
+		Holds->OnCutsceneHoldChanged.AddUObject(this, &ABopisAIController::OnCutsceneHold);
+	}
+
 	// Possessed before play began (placed in the level): start now that the components are up.
 	if (GetPawn())
 	{
@@ -100,6 +105,14 @@ void ABopisAIController::OnTargetPerceived(AActor* Actor, FAIStimulus Stimulus)
 		return;
 	}
 
+	// In a cutscene the player isn't really there (he's hidden, and his double plays him): what's
+	// seen then is checked again when it ends (OnCutsceneHold).
+	const ULevelStartSubsystem* Holds = GetWorld()->GetSubsystem<ULevelStartSubsystem>();
+	if (Holds && Holds->IsCutsceneHolding())
+	{
+		return;
+	}
+
 	// Seeing the player, or hearing any gunfire (the player's, or an ally shooting at them):
 	// either way the fight is on, and it's the player it's about.
 	const bool bSawPlayer = Actor == Player && Stimulus.Type == UAISense::GetSenseID<UAISense_Sight>();
@@ -113,5 +126,37 @@ void ABopisAIController::OnTargetPerceived(AActor* Actor, FAIStimulus Stimulus)
 	if (bHeardGunfire && Actor == Player)
 	{
 		Enemy->HearPlayer(Stimulus.StimulusLocation);
+	}
+}
+
+void ABopisAIController::OnCutsceneHold(bool bHeld)
+{
+	if (bHeld)
+	{
+		// Frozen where it stands for the cutscene: no move under way, its behaviour paused.
+		StopMovement();
+		if (StateTree->IsRunning() && !StateTree->IsPaused())
+		{
+			StateTree->PauseLogic(TEXT("Cutscene"));
+		}
+		return;
+	}
+
+	if (StateTree->IsPaused())
+	{
+		StateTree->ResumeLogic(TEXT("Cutscene"));
+	}
+
+	// Sightings during it didn't count (OnTargetPerceived): whoever can see the player now, has.
+	AEnemyBase* Enemy = Cast<AEnemyBase>(GetPawn());
+	APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (Enemy && Player)
+	{
+		TArray<AActor*> Seen;
+		Perception->GetCurrentlyPerceivedActors(UAISense_Sight::StaticClass(), Seen);
+		if (Seen.Contains(Player))
+		{
+			Enemy->Alert(Player);
+		}
 	}
 }

@@ -280,6 +280,10 @@ list, not just chat.
   is for actually plywood walls". "use less boards on the Alley section": the covered alley's plywood rooms are one piece per stretch
   of wall, with studs only at the ends. The studs are timber, grain along their length ("Give them timber":
   `MI_BackAlleys_Timber_World`), never the plank texture squeezed onto them.
+- **Light fixtures are Blueprints (2026-11-13):** "you have mesh and lights together, can you mae those into BPs so I can place them
+  easily?", then "swap it throughout the level, put those new BPs in a lighting folder". A fitting and its light(s) go in as one of the
+  `BP_Light_*` Blueprints (`/Game/ThirdPerson/Blueprints/Lights/`), placed in the outliner folder `Slums/Lighting`, never as loose mesh
+  and light actors.
 - **Loops (2026-11-12):** "we will try to think about loops and when designing levels from now on when we can use it, such as going
   to the midpoint of the level, to the final rooms then going back to the mid room for another encounter"; "by going back to the
   midroom I mean from another entrance". "If we are using short sightlined and croocked paths, then doing a reverse run is an option
