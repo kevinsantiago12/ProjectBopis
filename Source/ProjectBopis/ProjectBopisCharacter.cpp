@@ -24,6 +24,7 @@
 #include "Weapons/Grenade.h"
 #include "Gameplay/HealthComponent.h"
 #include "Gameplay/LevelTravelSubsystem.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "Gameplay/MeleeDamageType.h"
 #include "Engine/DamageEvents.h"
 #include "Engine/OverlapResult.h"
@@ -142,9 +143,16 @@ void AProjectBopisCharacter::BeginPlay()
 
 	if (IsLocallyControlled() && HUDWidgetClass)
 	{
-		if (UPlayerHUDWidget* HUDWidget = CreateWidget<UPlayerHUDWidget>(GetWorld(), HUDWidgetClass))
+		HUD = CreateWidget<UPlayerHUDWidget>(GetWorld(), HUDWidgetClass);
+		if (HUD)
 		{
-			HUDWidget->AddToViewport();
+			HUD->AddToViewport();
+
+			// A walk-around that held the player before the HUD existed: out from the first frame.
+			if (IsCombatBlocked())
+			{
+				HUD->SetHiddenFor(EHUDHideReason::WalkAround, true, true);
+			}
 		}
 	}
 
@@ -158,6 +166,17 @@ void AProjectBopisCharacter::BeginPlay()
 	if (UWeaponHolderComponent* Holder = GetWeaponHolder(); Holder && StartingFirstAidKits > 0)
 	{
 		Holder->AddAmmo(EAmmoType::FirstAid, StartingFirstAidKits);
+	}
+
+	// Back from a death at a checkpoint: what he had there, in place of the starting loadout.
+	if (IsLocallyControlled())
+	{
+		UGameInstance* Game = GetGameInstance();
+		UCheckpointSubsystem* Checkpoints = Game ? Game->GetSubsystem<UCheckpointSubsystem>() : nullptr;
+		if (const FPlayerCheckpoint* Saved = Checkpoints ? Checkpoints->GetRestore(GetWorld()) : nullptr)
+		{
+			ApplyCheckpoint(*Saved);
+		}
 	}
 }
 
@@ -303,10 +322,21 @@ void AProjectBopisCharacter::LookInput(const FInputActionValue& Value)
 		return;
 	}
 
-	// The player's mouse sensitivity, from Options. Not for the wheel above: it points, it doesn't turn.
-	if (const UBopisGameUserSettings* Settings = UBopisGameUserSettings::Get())
+	// The player's mouse sensitivity, from Options, and aiming their aim sensitivity on top. Not
+	// for the wheel above: it points, it doesn't turn.
+	const UBopisGameUserSettings* Settings = UBopisGameUserSettings::Get();
+	if (Settings)
 	{
 		LookAxisVector *= Settings->GetMouseSensitivity();
+	}
+
+	// Aiming, the mouse turns slower, as the stick does. Through a zoom slower still, by how much
+	// narrower the view is, so the crosshair crosses the view at the same speed.
+	if (bIsAiming)
+	{
+		const float AimSensitivity = Settings ? Settings->GetMouseAimSensitivity() : 1.0f;
+		LookAxisVector *= AimSensitivity * MouseAimSpeedScale
+			* (DefaultFOV > 0.0f ? FollowCamera->FieldOfView / DefaultFOV : 1.0f);
 	}
 
 	// pass the axis values to the aim input
@@ -789,6 +819,11 @@ void AProjectBopisCharacter::DoFire()
 
 void AProjectBopisCharacter::PullTrigger(bool bFreshPull)
 {
+	if (IsCombatBlocked())
+	{
+		return;
+	}
+
 	// Wheel up from the keyboard: the click is the pick, not a shot.
 	if (IsWeaponWheelOpen())
 	{
@@ -870,7 +905,7 @@ void AProjectBopisCharacter::PullTrigger(bool bFreshPull)
 
 void AProjectBopisCharacter::DoShootdodge()
 {
-	if (IsWeaponWheelOpen() || IsInKillCam() || (Roll && Roll->IsRolling()) || !Shootdodge)
+	if (IsCombatBlocked() || IsWeaponWheelOpen() || IsInKillCam() || (Roll && Roll->IsRolling()) || !Shootdodge)
 	{
 		return;
 	}
@@ -893,7 +928,7 @@ void AProjectBopisCharacter::DoRoll()
 
 	// One button for both: pushed past RollInputThreshold, it rolls that way; otherwise it's
 	// the crouch key (down, or back up).
-	if (!IsPushingStick())
+	if (!IsPushingStick() || IsCombatBlocked())
 	{
 		DoCrouchStart();
 		return;
@@ -1095,10 +1130,42 @@ void AProjectBopisCharacter::RestartLevel()
 	// A fade to black first. Called every tick once it's time; the subsystem ignores repeats.
 	if (UGameInstance* Game = GetGameInstance())
 	{
+		// A death's reload goes back to the last checkpoint (none yet: from the top, as before).
+		if (UCheckpointSubsystem* Checkpoints = Game->GetSubsystem<UCheckpointSubsystem>())
+		{
+			Checkpoints->RequestRestore();
+		}
 		if (ULevelTravelSubsystem* Travel = Game->GetSubsystem<ULevelTravelSubsystem>())
 		{
 			Travel->FadeAndOpenLevel(TSoftObjectPtr<UWorld>(), RestartFadeTime);
 		}
+	}
+}
+
+void AProjectBopisCharacter::FillCheckpoint(FPlayerCheckpoint& Out) const
+{
+	const UHealthComponent* HealthComp = GetHealthComponent();
+	Out.Health = HealthComp ? HealthComp->GetHealth() : 0.0f;
+	Out.FocusMeter = Focus ? Focus->GetMeter() : 0.0f;
+	if (const UWeaponHolderComponent* Holder = GetWeaponHolder())
+	{
+		Holder->SaveLoadout(Out.Weapons, Out.EquippedClass, Out.ReserveAmmo);
+	}
+}
+
+void AProjectBopisCharacter::ApplyCheckpoint(const FPlayerCheckpoint& Saved)
+{
+	if (UHealthComponent* HealthComp = GetHealthComponent())
+	{
+		HealthComp->SetHealth(FMath::Max(Saved.Health, HealthComp->GetMaxHealth() * CheckpointMinHealth));
+	}
+	if (Focus)
+	{
+		Focus->AddMeter(Saved.FocusMeter - Focus->GetMeter());
+	}
+	if (UWeaponHolderComponent* Holder = GetWeaponHolder())
+	{
+		Holder->RestoreLoadout(Saved.Weapons, Saved.EquippedClass, Saved.ReserveAmmo);
 	}
 }
 
@@ -1125,7 +1192,7 @@ void AProjectBopisCharacter::SetAnimationDrivenRotation(bool bAnimationDriven)
 void AProjectBopisCharacter::DoToggleFocus()
 {
 	// The kill cam holds the world's speed itself.
-	if (IsWeaponWheelOpen() || IsInKillCam())
+	if (IsCombatBlocked() || IsWeaponWheelOpen() || IsInKillCam())
 	{
 		return;
 	}
@@ -1145,7 +1212,7 @@ void AProjectBopisCharacter::DoToggleFocus()
 void AProjectBopisCharacter::DoSelectWeaponSlot(int32 Slot)
 {
 	// The held (pointer) wheel owns the keys while it's up.
-	if ((IsWeaponWheelOpen() && !WeaponWheel->IsKeyMode()) || IsInKillCam())
+	if (IsCombatBlocked() || (IsWeaponWheelOpen() && !WeaponWheel->IsKeyMode()) || IsInKillCam())
 	{
 		return;
 	}
@@ -1160,7 +1227,7 @@ void AProjectBopisCharacter::DoSelectWeaponSlot(int32 Slot)
 
 void AProjectBopisCharacter::DoSelectWeapon(AWeaponBase* Weapon)
 {
-	if ((Shootdodge && Shootdodge->IsWindingUp()) || (Roll && Roll->IsRolling()))
+	if (IsCombatBlocked() || (Shootdodge && Shootdodge->IsWindingUp()) || (Roll && Roll->IsRolling()))
 	{
 		return;
 	}
@@ -1174,7 +1241,7 @@ void AProjectBopisCharacter::DoSelectWeapon(AWeaponBase* Weapon)
 
 void AProjectBopisCharacter::OpenWeaponWheel(bool bKeyMode)
 {
-	if (IsDead() || IsWeaponWheelOpen() || IsInKillCam())
+	if (IsCombatBlocked() || IsDead() || IsWeaponWheelOpen() || IsInKillCam())
 	{
 		return;
 	}
@@ -1269,6 +1336,65 @@ bool AProjectBopisCharacter::IsInKillCam() const
 	return KillCam && KillCam->IsPlaying();
 }
 
+bool AProjectBopisCharacter::IsSteady() const
+{
+	return !IsDead() && !IsHidden() && !IsInKillCam()
+		&& !(Shootdodge && Shootdodge->IsDodging())
+		&& !(Roll && Roll->IsRolling())
+		&& GetCharacterMovement()->IsMovingOnGround();
+}
+
+void AProjectBopisCharacter::BlockCombat()
+{
+	++CombatBlocks;
+	if (CombatBlocks > 1)
+	{
+		return;
+	}
+
+	// Whatever combat was running ends with the first block: the gun comes down, the wheel
+	// closes without picking, and Focus's slow motion stops.
+	bIsAiming = false;
+	CloseWeaponWheel(false);
+	if (Focus)
+	{
+		Focus->StopFocus();
+	}
+
+	// The gun goes away, and a reload in progress with it.
+	StopReloadAnimation();
+	if (UWeaponHolderComponent* Holder = GetWeaponHolder())
+	{
+		Holder->SetHolstered(true);
+	}
+	if (HUD)
+	{
+		HUD->SetHiddenFor(EHUDHideReason::WalkAround, true);
+	}
+}
+
+void AProjectBopisCharacter::UnblockCombat(bool bGunInHand)
+{
+	if (CombatBlocks == 0)
+	{
+		return; // An unblock with no block to match does nothing.
+	}
+	--CombatBlocks;
+
+	// The last block let go: the gun's drawn again.
+	if (CombatBlocks == 0)
+	{
+		if (UWeaponHolderComponent* Holder = GetWeaponHolder())
+		{
+			Holder->SetHolstered(false, !bGunInHand);
+		}
+		if (HUD)
+		{
+			HUD->SetHiddenFor(EHUDHideReason::WalkAround, false);
+		}
+	}
+}
+
 void AProjectBopisCharacter::HoldReloadForRoll()
 {
 	UWeaponHolderComponent* Holder = GetWeaponHolder();
@@ -1288,7 +1414,7 @@ void AProjectBopisCharacter::HoldReloadForRoll()
 
 void AProjectBopisCharacter::DoReload()
 {
-	if (IsWeaponWheelOpen() || (Roll && Roll->IsRolling()) || IsMeleeing())
+	if (IsCombatBlocked() || IsWeaponWheelOpen() || (Roll && Roll->IsRolling()) || IsMeleeing())
 	{
 		return;
 	}
@@ -1315,6 +1441,11 @@ void AProjectBopisCharacter::DoReload()
 
 void AProjectBopisCharacter::DoQuickAction()
 {
+	if (IsCombatBlocked())
+	{
+		return;
+	}
+
 	if (QuickAction == EQuickAction::Melee)
 	{
 		DoMelee();
@@ -1971,7 +2102,7 @@ void AProjectBopisCharacter::DoFireReleased()
 
 void AProjectBopisCharacter::DoAimStart()
 {
-	if (IsWeaponWheelOpen())
+	if (IsCombatBlocked() || IsWeaponWheelOpen())
 	{
 		return;
 	}

@@ -10,6 +10,7 @@
 #include "Engine/Engine.h"
 #include "EngineUtils.h"
 #include "Gameplay/LevelTravelSubsystem.h"
+#include "Gameplay/CheckpointSubsystem.h"
 
 static TAutoConsoleVariable<FString> CVarStartAt(TEXT("Bopis.StartAt"), TEXT(""),
 	TEXT("Spawn at the PlayerStart with this Player Start Tag (a test start, e.g. S3). Empty: the level's own, untagged start."),
@@ -145,6 +146,19 @@ AActor* AProjectBopisGameMode::ChoosePlayerStart_Implementation(AController* Pla
 
 	// The untagged start; a level with none falls back to the engine's pick.
 	return OwnStart ? OwnStart : Super::ChoosePlayerStart_Implementation(Player);
+}
+
+void AProjectBopisGameMode::RestartPlayer(AController* NewPlayer)
+{
+	UGameInstance* Game = GetGameInstance();
+	UCheckpointSubsystem* Checkpoints = Game ? Game->GetSubsystem<UCheckpointSubsystem>() : nullptr;
+	const FPlayerCheckpoint* Saved = Checkpoints ? Checkpoints->GetRestore(GetWorld()) : nullptr;
+	if (Saved && NewPlayer && NewPlayer->IsPlayerController())
+	{
+		RestartPlayerAtTransform(NewPlayer, Saved->RespawnAt);
+		return;
+	}
+	Super::RestartPlayer(NewPlayer);
 }
 
 void AProjectBopisGameMode::StartAt(const FString& Tag)

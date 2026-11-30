@@ -2,7 +2,8 @@
 motorcab (motorcab_clean_bl.py, motorcab_textures_bl.py) under /Game/ThirdPerson/Vehicles/Motorcab:
 
 - SM_Motorcab: one mesh, slot 0 Bike, slot 1 Cab, 2 BikeSpokes, 3 CabSpokes (the spoke wheels' discs), its own
-  normals, complex-as-simple collision, no Nanite.
+  normals, no Nanite. Simple collision (10 boxes, simple as complex) and lightmap UVs generated into UV1
+  (light_map_coordinate_index 1, 64), both from motorcab_collision_ue.py's apply(), after every mesh import.
   LODs (LODS) are asked for, but set_lods returns -1 in a commandlet (with -Render too): set them in the editor.
 - Textures: Bike and Cab BC/N/ORM (4096 source, 2048 in game), the Cab's NoNumber set, the paint masks, the bike's
   emissive. Normals are glTF's (OpenGL), so their green is flipped. The masks' B is the base colour's alpha.
@@ -39,6 +40,8 @@ import unreal
 
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "AnimAuthoring", "lib"))
 import uelib  # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import motorcab_collision_ue as collision  # noqa: E402
 
 TAG = "MOTORCAB"
 ROOT = "/Game/ThirdPerson/Vehicles/Motorcab"
@@ -401,6 +404,10 @@ def import_mesh(info):
         return unreal.load_asset(path), False
     if reimport:
         say("SM_Motorcab reimported in place")
+        # a reimport over the asset follows the import options stored on it, not the task's: set them first
+        ad = unreal.load_asset(path).get_editor_property("asset_import_data")
+        for prop, val in (("generate_lightmap_u_vs", True), ("auto_generate_collision", False)):
+            uelib.attempt(info, "stored_" + prop, lambda: ad.set_editor_property(prop, val))
     uelib.use_legacy_fbx_import()
     ui = unreal.FbxImportUI()
     ui.set_editor_property("import_mesh", True)
@@ -414,7 +421,7 @@ def import_mesh(info):
     d.set_editor_property("combine_meshes", True)
     d.set_editor_property("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
     d.set_editor_property("auto_generate_collision", False)
-    d.set_editor_property("generate_lightmap_u_vs", False)
+    d.set_editor_property("generate_lightmap_u_vs", True)   # into UV1; the texture UVs overlap and mirror
     d.set_editor_property("import_uniform_scale", 1.0)
     uelib.attempt(info, "nanite_off", lambda: d.set_editor_property("build_nanite", False))
     task = unreal.AssetImportTask()
@@ -496,8 +503,7 @@ def body(info):
             mesh.set_material(i, mis[(part, "Spokes" if "spokes" in s.lower() else DEFAULT[part])])
         eal.save_loaded_asset(mesh)
     if fresh:
-        bs = mesh.get_editor_property("body_setup")
-        bs.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+        collision.apply(mesh, info.setdefault("collision", {}))   # boxes, not complex as simple (2026-11-15)
 
         def lods():
             o = unreal.EditorScriptingMeshReductionOptions()

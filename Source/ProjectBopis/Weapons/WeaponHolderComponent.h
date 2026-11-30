@@ -9,6 +9,19 @@
 
 class AWeaponBase;
 
+/** One carried gun and its magazine, as a checkpoint keeps it. */
+USTRUCT()
+struct FCarriedWeaponRecord
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	TSubclassOf<AWeaponBase> WeaponClass;
+
+	UPROPERTY()
+	int32 RoundsInMagazine = 0;
+};
+
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class PROJECTBOPIS_API UWeaponHolderComponent : public UActorComponent
 {
@@ -76,6 +89,23 @@ public:
 	/** Everything carried, by slot, then SlotOrder. */
 	const TArray<TObjectPtr<AWeaponBase>>& GetCarriedWeapons() const { return CarriedWeapons; }
 
+	/** Puts the gun in hand away (hidden, still equipped and loaded), or brings it back: with its
+	    draw, or with bDraw off already in hand. While holstered, a swap or a pickup stays hidden and
+	    plays no draw. Walk-around sections (the player's BlockCombat). */
+	void SetHolstered(bool bHolster, bool bDraw = true);
+
+	UFUNCTION(BlueprintPure, Category = "Weapon Holder")
+	bool IsHolstered() const { return bHolstered; }
+
+	/** What's carried, for a checkpoint: each gun and its magazine, the class in hand, the reserve. */
+	void SaveLoadout(TArray<FCarriedWeaponRecord>& OutWeapons, TSubclassOf<AWeaponBase>& OutEquipped,
+		TMap<EAmmoType, int32>& OutReserve) const;
+
+	/** Replaces everything carried with a loadout SaveLoadout made: the guns and their magazines,
+	    the one in hand, and the whole reserve (grenades and first aid too). */
+	void RestoreLoadout(const TArray<FCarriedWeaponRecord>& Weapons, TSubclassOf<AWeaponBase> Equipped,
+		const TMap<EAmmoType, int32>& Reserve);
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -95,6 +125,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Holder")
 	TObjectPtr<AWeaponBase> EquippedWeapon;
+
+	/** The gun is put away (SetHolstered). */
+	bool bHolstered = false;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Holder")
 	FName WeaponAttachSocketName = TEXT("hand_r");

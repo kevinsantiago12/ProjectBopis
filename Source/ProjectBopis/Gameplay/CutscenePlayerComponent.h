@@ -13,6 +13,7 @@ class ASwingDoor;
 class AEncounterTrigger;
 class AEncounterEvent;
 class AEnemyBase;
+class AWalkAroundVolume;
 
 /** The cutscene's over (finished or skipped) and the player is back in play. */
 DECLARE_MULTICAST_DELEGATE_OneParam(FCutsceneFinishedSignature, AProjectBopisCharacter*);
@@ -22,6 +23,17 @@ USTRUCT(BlueprintType)
 struct FCutsceneAftermath
 {
 	GENERATED_BODY()
+
+	/** Saves a checkpoint as it ends, before the rest of this list runs. A death after it comes back
+	    where the cutscene left the player, and the list runs again: the fights it sets off start
+	    fresh. Not while a fight is already on. */
+	UPROPERTY(EditAnywhere, Category = "After")
+	bool bCheckpoint = false;
+
+	/** Walk-around sections it ends, first: combat is back with the gun in hand (no draw: the cut
+	    hides it), whether or not the player is still in the box, and the box blocks no more. */
+	UPROPERTY(EditAnywhere, Category = "After")
+	TArray<TObjectPtr<AWalkAroundVolume>> WalkAroundsToEnd;
 
 	/** Locked doors it unlocks (each swings open too, if it's set to). */
 	UPROPERTY(EditAnywhere, Category = "After")
@@ -42,7 +54,8 @@ struct FCutsceneAftermath
 	UPROPERTY(EditAnywhere, Category = "After")
 	TArray<TObjectPtr<AEncounterEvent>> EventsToStart;
 
-	/** All of it, in that order: the doors, the triggers switched on, those set off, the events. */
+	/** All of it, in that order: the walk-arounds, the doors, the triggers switched on, those set
+	    off, the events. */
 	void Apply() const;
 };
 

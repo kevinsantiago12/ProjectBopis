@@ -1,0 +1,4385 @@
+{
+ "name": "Mission 5: the pier warehouses",
+ "drafted": "2026-11-28",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "survival_s": [
+   180,
+   240
+  ],
+  "route_m": 588,
+  "minutes": [
+   30,
+   48
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "f": 0,
+   "pts": [
+    [
+     7.6,
+     66
+    ],
+    [
+     10,
+     66.6
+    ],
+    [
+     12.6,
+     68.6
+    ],
+    [
+     14,
+     69
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "f": 0,
+   "pts": [
+    [
+     14,
+     69
+    ],
+    [
+     18,
+     66
+    ],
+    [
+     23.6,
+     63
+    ],
+    [
+     23.6,
+     56
+    ],
+    [
+     23.6,
+     49
+    ],
+    [
+     26,
+     46
+    ],
+    [
+     29.6,
+     42
+    ],
+    [
+     30,
+     29.6
+    ],
+    [
+     32,
+     29.6
+    ],
+    [
+     37,
+     30
+    ],
+    [
+     37.6,
+     36
+    ],
+    [
+     41,
+     44
+    ],
+    [
+     44,
+     52
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "f": 0,
+   "pts": [
+    [
+     44,
+     52
+    ],
+    [
+     50,
+     51.4
+    ],
+    [
+     56,
+     51.4
+    ],
+    [
+     56,
+     60
+    ],
+    [
+     72,
+     60
+    ],
+    [
+     88,
+     60.4
+    ],
+    [
+     88,
+     51
+    ],
+    [
+     78,
+     51
+    ],
+    [
+     78,
+     41
+    ],
+    [
+     73,
+     39
+    ],
+    [
+     73,
+     36
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 0,
+   "pts": [
+    [
+     73,
+     36
+    ],
+    [
+     73,
+     31
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     86,
+     30
+    ],
+    [
+     87,
+     10
+    ],
+    [
+     95,
+     9
+    ],
+    [
+     100,
+     6.9
+    ],
+    [
+     104.2,
+     6.9
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 1,
+   "pts": [
+    [
+     104.2,
+     6.9
+    ],
+    [
+     106,
+     6.6
+    ],
+    [
+     112,
+     10
+    ],
+    [
+     106,
+     6.6
+    ],
+    [
+     104.2,
+     6.9
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 0,
+   "pts": [
+    [
+     104.2,
+     6.9
+    ],
+    [
+     100,
+     6.9
+    ],
+    [
+     103,
+     12
+    ],
+    [
+     110,
+     20
+    ],
+    [
+     118,
+     17
+    ],
+    [
+     124,
+     17
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 0,
+   "pts": [
+    [
+     124,
+     17
+    ],
+    [
+     128,
+     20
+    ],
+    [
+     132,
+     26
+    ],
+    [
+     144,
+     25.8
+    ],
+    [
+     136,
+     22
+    ],
+    [
+     136.4,
+     13.2
+    ],
+    [
+     128,
+     30
+    ],
+    [
+     126,
+     40
+    ],
+    [
+     125,
+     44
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "f": 0,
+   "pts": [
+    [
+     124,
+     44
+    ],
+    [
+     122,
+     44
+    ],
+    [
+     118,
+     52
+    ],
+    [
+     121,
+     62
+    ],
+    [
+     122,
+     67
+    ],
+    [
+     118,
+     72
+    ],
+    [
+     120,
+     82
+    ],
+    [
+     117,
+     90
+    ],
+    [
+     114,
+     90
+    ],
+    [
+     104,
+     92
+    ],
+    [
+     92,
+     90
+    ],
+    [
+     80,
+     93
+    ],
+    [
+     70,
+     91
+    ],
+    [
+     64,
+     95
+    ],
+    [
+     64,
+     96
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "f": 0,
+   "pts": [
+    [
+     64,
+     96
+    ],
+    [
+     64,
+     98
+    ],
+    [
+     70,
+     100
+    ],
+    [
+     78,
+     102.6
+    ],
+    [
+     90,
+     100
+    ],
+    [
+     104.6,
+     103
+    ],
+    [
+     104.6,
+     104
+    ],
+    [
+     103,
+     108
+    ],
+    [
+     97,
+     110.6
+    ],
+    [
+     96,
+     110.6
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "f": 0,
+   "pts": [
+    [
+     96,
+     110.6
+    ],
+    [
+     88,
+     116
+    ],
+    [
+     80,
+     124
+    ],
+    [
+     70,
+     130
+    ],
+    [
+     62,
+     132
+    ],
+    [
+     56,
+     126
+    ],
+    [
+     54,
+     120
+    ],
+    [
+     60,
+     112.6
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1 (C1, alone)",
+  "2 (north, then east)",
+  "3 (west to north, on the ground)",
+  "4 (the racking, the office)",
+  "5 (2 loads, C2)",
+  "6 (back over the yard, on top)",
+  "7 (over the wall)",
+  "8 (hold out, C3, the boss, C4)"
+ ],
+ "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
+ "container_m": {
+  "l": 12.2,
+  "w": 2.44,
+  "h": 2.6
+ },
+ "sheets": {
+  "0": "the ground and the stack tops",
+  "1": "the warehouses' upper floors"
+ },
+ "storey_m": 3.5,
+ "sections": [
+  {
+   "id": 1,
+   "name": "The gate",
+   "ground": "ground",
+   "kind": "cutscene",
+   "what": "The port road outside the complex's west gate at night: his car, the gatehouse dark, a chain-link fence. He calls for backup on the police radio and decides not to wait (C1).",
+   "route_m": 7,
+   "mins": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The storage sheds",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "Inside the gate: the dockside storage, sheds and stacks of pallets, sacks and drums, a box truck, a forklift. Through one shed and out of another, north then east.",
+   "route_m": 77,
+   "mins": [
+    4.5,
+    8
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The container yard",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "Rows of containers stacked one and two high, 4-5 m lanes between them. First crossing, on the ground, west to north, to the trafficking warehouse's loading door.",
+   "route_m": 90,
+   "mins": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The trafficking warehouse",
+   "ground": "ground, +3.5",
+   "kind": "fights",
+   "what": "The local operation's warehouse: 76 x 32 m, a steel shell, pallet racking in rows that leave a gap at one end or the other, so the way through zigzags. A mezzanine office at the east end, up a steel stair (I1).",
+   "route_m": 109,
+   "mins": [
+    5.5,
+    9.5
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The cargo berth",
+   "ground": "ground",
+   "kind": "fight + the rescue",
+   "what": "The quay north-east of the warehouse: bollards, a site cabin, stacked containers, the berth's gate to the port road. Two container slots: one empty (I2, the second load gone), one container still on its chassis. He opens it (C2).",
+   "route_m": 75,
+   "mins": [
+    3,
+    5.5
+   ]
+  },
+  {
+   "id": 6,
+   "name": "The stack tops",
+   "ground": "+5.2, +2.6",
+   "kind": "fight",
+   "what": "The customs fence closes the quay south, so the way to the second warehouse is over the containers: up a ladder onto the two-high row along the yard's east side, south along its top, down onto the one-high row and west along it, looking down into the lanes he fought through, then down over the boss's yard wall.",
+   "route_m": 108,
+   "mins": [
+    2.5,
+    4
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The boss's yard",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "The second warehouse's yard behind its wall: parked cars, a guard hut, the front office in the warehouse's corner, the way in.",
+   "route_m": 57,
+   "mins": [
+    3.5,
+    6.5
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The boss's warehouse",
+   "ground": "ground, +4.5",
+   "kind": "survival + the boss + the end",
+   "what": "A 70 x 36 m warehouse floor: crate stacks, a container, a forklift, the boss's car. Catwalks along the north and south walls, his office up a stair at the west end. Three to four minutes of his men coming in (F13), then the boss comes down (C3, F14). At the body: the woman (C4). The level ends.",
+   "route_m": 65,
+   "mins": [
+    5.5,
+    9
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 0,
+   "a": [
+    14,
+    66
+   ],
+   "b": [
+    14,
+    72
+   ],
+   "note": "the gate"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 0,
+   "a": [
+    44,
+    48
+   ],
+   "b": [
+    44,
+    56
+   ],
+   "note": "into the yard"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 0,
+   "a": [
+    70,
+    36
+   ],
+   "b": [
+    76,
+    36
+   ],
+   "note": "the loading door"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 0,
+   "a": [
+    124,
+    14
+   ],
+   "b": [
+    124,
+    20
+   ],
+   "note": "the quay door"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 0,
+   "a": [
+    124,
+    43
+   ],
+   "b": [
+    124,
+    45
+   ],
+   "note": "the ladder up the stacks (L1)"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 0,
+   "a": [
+    60,
+    96
+   ],
+   "b": [
+    68,
+    96
+   ],
+   "note": "down off the stacks (D2)"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 0,
+   "a": [
+    96,
+    110
+   ],
+   "b": [
+    96,
+    111.2
+   ],
+   "note": "the front office's far door"
+  }
+ ],
+ "streaming": "The complex is flat and open between its buildings, so the yard (3) is seen from the gate side, the berth and the stack tops: it stays loaded from 2 to 7. The two warehouses are closed boxes: each loads with the section at its door and unloads behind him. The harbour and the port road are a low-detail backdrop.",
+ "areas": [
+  {
+   "id": "XW",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": -10,
+   "y0": -6,
+   "x1": -2,
+   "y1": 146,
+   "h": 9,
+   "label": "warehouses"
+  },
+  {
+   "id": "RW",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": -2,
+   "y0": -6,
+   "x1": 4,
+   "y1": 146,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "RW2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 4,
+   "y0": -6,
+   "x1": 14,
+   "y1": 58,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "RW3",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 4,
+   "y0": 80,
+   "x1": 14,
+   "y1": 146,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "RN",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 14,
+   "y0": -6,
+   "x1": 164,
+   "y1": 0,
+   "h": 0,
+   "label": "the port road"
+  },
+  {
+   "id": "CZ",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 124,
+   "y0": 46,
+   "x1": 164,
+   "y1": 146,
+   "h": 0,
+   "label": "the customs zone, fenced"
+  },
+  {
+   "id": "CS",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 14,
+   "y0": 96,
+   "x1": 44,
+   "y1": 146,
+   "h": 7,
+   "label": "a cold store"
+  },
+  {
+   "id": "XE",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 114,
+   "y0": 96,
+   "x1": 124,
+   "y1": 146,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "XS",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 44,
+   "y0": 140,
+   "x1": 114,
+   "y1": 146,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "BAY",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 164,
+   "y0": -6,
+   "x1": 186,
+   "y1": 146,
+   "h": -1,
+   "label": "the harbour"
+  },
+  {
+   "id": "G",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 4,
+   "y0": 58,
+   "x1": 14,
+   "y1": 80,
+   "h": 0,
+   "label": "the port road"
+  },
+  {
+   "id": "Y2a",
+   "sec": 2,
+   "f": 0,
+   "kind": "flat",
+   "x0": 14,
+   "y0": 0,
+   "x1": 48,
+   "y1": 40,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "Y2b",
+   "sec": 2,
+   "f": 0,
+   "kind": "flat",
+   "x0": 14,
+   "y0": 40,
+   "x1": 44,
+   "y1": 96,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "SH2",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 18,
+   "y0": 50,
+   "x1": 30,
+   "y1": 62,
+   "h": 0,
+   "label": "shed"
+  },
+  {
+   "id": "SH4",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 32,
+   "y0": 24,
+   "x1": 42,
+   "y1": 36,
+   "h": 0,
+   "label": "shed"
+  },
+  {
+   "id": "Y3",
+   "sec": 3,
+   "f": 0,
+   "kind": "flat",
+   "x0": 44,
+   "y0": 40,
+   "x1": 114,
+   "y1": 88,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "Y3s",
+   "sec": 3,
+   "f": 0,
+   "kind": "flat",
+   "x0": 44,
+   "y0": 88,
+   "x1": 56,
+   "y1": 96,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "AP",
+   "sec": 3,
+   "f": 0,
+   "kind": "flat",
+   "x0": 48,
+   "y0": 36,
+   "x1": 124,
+   "y1": 42,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "B1",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 48,
+   "y0": 44,
+   "x1": 60,
+   "y1": 48.9,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "B2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 64,
+   "y0": 44,
+   "x1": 76,
+   "y1": 48.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B3",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 80,
+   "y0": 44,
+   "x1": 92,
+   "y1": 48.9,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "B4",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 96,
+   "y0": 44,
+   "x1": 110,
+   "y1": 48.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B5",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 48,
+   "y0": 54,
+   "x1": 54.4,
+   "y1": 66.2,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B6",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 58,
+   "y0": 53,
+   "x1": 70,
+   "y1": 57.9,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "B7",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 74,
+   "y0": 54,
+   "x1": 86,
+   "y1": 58.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B8",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 90,
+   "y0": 53,
+   "x1": 102,
+   "y1": 57.9,
+   "h": 7.800000000000001,
+   "label": ""
+  },
+  {
+   "id": "B9",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 62,
+   "y0": 62,
+   "x1": 74,
+   "y1": 66.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B10",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 78,
+   "y0": 63,
+   "x1": 90,
+   "y1": 67.9,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "B11",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 94,
+   "y0": 62,
+   "x1": 106,
+   "y1": 66.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B12",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 48,
+   "y0": 72,
+   "x1": 60,
+   "y1": 76.9,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "B13",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 64,
+   "y0": 71,
+   "x1": 76,
+   "y1": 75.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B14",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 82,
+   "y0": 72,
+   "x1": 94,
+   "y1": 76.9,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "B15",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 98,
+   "y0": 71,
+   "x1": 110,
+   "y1": 75.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B16",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 52,
+   "y0": 80,
+   "x1": 64,
+   "y1": 84.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B17",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 70,
+   "y0": 80,
+   "x1": 82,
+   "y1": 84.9,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "B18",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 88,
+   "y0": 80,
+   "x1": 100,
+   "y1": 84.9,
+   "h": 5.2,
+   "label": ""
+  },
+  {
+   "id": "B19",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 104,
+   "y0": 80,
+   "x1": 112,
+   "y1": 82.44,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "WA",
+   "sec": 4,
+   "f": 0,
+   "kind": "room",
+   "x0": 48,
+   "y0": 4,
+   "x1": 124,
+   "y1": 36,
+   "h": 0,
+   "label": "the trafficking warehouse"
+  },
+  {
+   "id": "WAv",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 48,
+   "y0": 4,
+   "x1": 124,
+   "y1": 36,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "MZ",
+   "sec": 4,
+   "f": 1,
+   "kind": "flat",
+   "x0": 100,
+   "y0": 4,
+   "x1": 106,
+   "y1": 10,
+   "h": 3.5,
+   "label": ""
+  },
+  {
+   "id": "OFA",
+   "sec": 4,
+   "f": 1,
+   "kind": "room",
+   "x0": 106,
+   "y0": 4,
+   "x1": 124,
+   "y1": 16,
+   "h": 3.5,
+   "label": "the office"
+  },
+  {
+   "id": "ASTh",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 100,
+   "y0": 6,
+   "x1": 104.2,
+   "y1": 7.8,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "BR",
+   "sec": 5,
+   "f": 0,
+   "kind": "flat",
+   "x0": 124,
+   "y0": 0,
+   "x1": 164,
+   "y1": 46,
+   "h": 0,
+   "label": "the cargo berth"
+  },
+  {
+   "id": "SP",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 114,
+   "y0": 42,
+   "x1": 124,
+   "y1": 92,
+   "h": 5.2,
+   "label": "two high"
+  },
+  {
+   "id": "SR",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 56,
+   "y0": 88,
+   "x1": 114,
+   "y1": 96,
+   "h": 2.6,
+   "label": "one high"
+  },
+  {
+   "id": "SRe",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 114,
+   "y0": 92,
+   "x1": 124,
+   "y1": 96,
+   "h": 2.6,
+   "label": ""
+  },
+  {
+   "id": "YB",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 44,
+   "y0": 96,
+   "x1": 114,
+   "y1": 104,
+   "h": 0,
+   "label": "the boss's yard"
+  },
+  {
+   "id": "WB",
+   "sec": 8,
+   "f": 0,
+   "kind": "room",
+   "x0": 44,
+   "y0": 104,
+   "x1": 114,
+   "y1": 140,
+   "h": 0,
+   "label": "the boss's warehouse"
+  },
+  {
+   "id": "FO",
+   "sec": 7,
+   "f": 0,
+   "kind": "room",
+   "x0": 96,
+   "y0": 104,
+   "x1": 114,
+   "y1": 116,
+   "h": 0,
+   "label": "front office"
+  },
+  {
+   "id": "WBv",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 44,
+   "y0": 104,
+   "x1": 114,
+   "y1": 140,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "OFB",
+   "sec": 8,
+   "f": 1,
+   "kind": "room",
+   "x0": 44,
+   "y0": 104,
+   "x1": 58,
+   "y1": 116,
+   "h": 4.5,
+   "label": "his office"
+  },
+  {
+   "id": "LD",
+   "sec": 8,
+   "f": 1,
+   "kind": "plank",
+   "x0": 58,
+   "y0": 104,
+   "x1": 62.2,
+   "y1": 108,
+   "h": 4.5,
+   "label": ""
+  },
+  {
+   "id": "CWN",
+   "sec": 8,
+   "f": 1,
+   "kind": "plank",
+   "x0": 62.2,
+   "y0": 104,
+   "x1": 96,
+   "y1": 105.6,
+   "h": 4.5,
+   "label": ""
+  },
+  {
+   "id": "CWS",
+   "sec": 8,
+   "f": 1,
+   "kind": "plank",
+   "x0": 44,
+   "y0": 138.4,
+   "x1": 114,
+   "y1": 140,
+   "h": 4.5,
+   "label": ""
+  },
+  {
+   "id": "BSTh",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 59,
+   "y0": 108,
+   "x1": 61,
+   "y1": 112.2,
+   "h": -1,
+   "label": ""
+  }
+ ],
+ "openings": [
+  {
+   "f": 0,
+   "a": [
+    23,
+    62
+   ],
+   "b": [
+    24.2,
+    62
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    23,
+    50
+   ],
+   "b": [
+    24.2,
+    50
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    32,
+    29
+   ],
+   "b": [
+    32,
+    30.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    37,
+    36
+   ],
+   "b": [
+    38.2,
+    36
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    70,
+    36
+   ],
+   "b": [
+    76,
+    36
+   ],
+   "k": "roll"
+  },
+  {
+   "f": 0,
+   "a": [
+    124,
+    14
+   ],
+   "b": [
+    124,
+    20
+   ],
+   "k": "roll"
+  },
+  {
+   "f": 0,
+   "a": [
+    48,
+    18
+   ],
+   "b": [
+    48,
+    20
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    106,
+    6
+   ],
+   "b": [
+    106,
+    7.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    104,
+    104
+   ],
+   "b": [
+    105.2,
+    104
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    96,
+    110
+   ],
+   "b": [
+    96,
+    111.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    58,
+    105
+   ],
+   "b": [
+    58,
+    106.2
+   ],
+   "k": "door1"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 0,
+   "a": [
+    14,
+    -6
+   ],
+   "b": [
+    14,
+    66
+   ],
+   "k": "fence",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    14,
+    72
+   ],
+   "b": [
+    14,
+    96
+   ],
+   "k": "fence",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    124,
+    46
+   ],
+   "b": [
+    164,
+    46
+   ],
+   "k": "fence",
+   "label": "customs fence"
+  },
+  {
+   "f": 0,
+   "a": [
+    124,
+    36
+   ],
+   "b": [
+    124,
+    42
+   ],
+   "k": "fence",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    124,
+    92
+   ],
+   "b": [
+    124,
+    96
+   ],
+   "k": "fence",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    124,
+    0
+   ],
+   "b": [
+    126,
+    0
+   ],
+   "k": "fence",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    134,
+    0
+   ],
+   "b": [
+    164,
+    0
+   ],
+   "k": "fence",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    14,
+    96
+   ],
+   "b": [
+    56,
+    96
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    44,
+    96
+   ],
+   "b": [
+    44,
+    104
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    114,
+    96
+   ],
+   "b": [
+    114,
+    104
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    70,
+    104
+   ],
+   "b": [
+    76,
+    104
+   ],
+   "k": "gate",
+   "label": "roll-up, shut"
+  },
+  {
+   "f": 0,
+   "a": [
+    114,
+    122
+   ],
+   "b": [
+    114,
+    128
+   ],
+   "k": "gate",
+   "label": "quay door"
+  },
+  {
+   "f": 0,
+   "a": [
+    78,
+    140
+   ],
+   "b": [
+    79.2,
+    140
+   ],
+   "k": "gate",
+   "label": "side door"
+  }
+ ],
+ "stairs": [
+  {
+   "f": 0,
+   "r": [
+    100,
+    6,
+    104.2,
+    7.8
+   ],
+   "up": "E",
+   "h": 0,
+   "rise": 3.5,
+   "sec": 4,
+   "label": "to the office"
+  },
+  {
+   "f": 0,
+   "r": [
+    59,
+    108,
+    61,
+    112.2
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 4.5,
+   "sec": 8,
+   "label": "to his office"
+  }
+ ],
+ "ladders": [
+  {
+   "id": "L1",
+   "at": [
+    124,
+    44
+   ],
+   "from": 0,
+   "to": 5.2,
+   "sec": 5,
+   "label": "up the stacks"
+  }
+ ],
+ "drops": [
+  {
+   "id": "D1",
+   "a": [
+    114,
+    88
+   ],
+   "b": [
+    114,
+    92
+   ],
+   "from": 5.2,
+   "to": 2.6,
+   "sec": 6
+  },
+  {
+   "id": "D2",
+   "a": [
+    60,
+    96
+   ],
+   "b": [
+    68,
+    96
+   ],
+   "from": 2.6,
+   "to": 0,
+   "sec": 6
+  }
+ ],
+ "cover": [
+  {
+   "f": 0,
+   "r": [
+    5,
+    60,
+    7,
+    64.6
+   ],
+   "tall": true,
+   "label": "his car"
+  },
+  {
+   "f": 0,
+   "r": [
+    9,
+    74,
+    13,
+    78
+   ],
+   "tall": true,
+   "label": "gatehouse"
+  },
+  {
+   "f": 0,
+   "r": [
+    14.4,
+    72,
+    30,
+    84
+   ],
+   "tall": true,
+   "label": "shed"
+  },
+  {
+   "f": 0,
+   "r": [
+    14.4,
+    26,
+    28,
+    40
+   ],
+   "tall": true,
+   "label": "shed"
+  },
+  {
+   "f": 0,
+   "r": [
+    32,
+    60,
+    34.4,
+    67
+   ],
+   "tall": true,
+   "label": "box truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    48,
+    36.4,
+    50
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    56,
+    39.6,
+    57.6
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    20,
+    44,
+    23,
+    45.4
+   ],
+   "tall": false,
+   "label": "sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    36,
+    42,
+    37.4,
+    44.6
+   ],
+   "tall": true,
+   "label": "forklift"
+  },
+  {
+   "f": 0,
+   "r": [
+    36,
+    72,
+    39,
+    75
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    24,
+    12,
+    27,
+    15
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    18,
+    6,
+    21,
+    8
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    32,
+    2,
+    46,
+    14
+   ],
+   "tall": true,
+   "label": "shed"
+  },
+  {
+   "f": 0,
+   "r": [
+    32,
+    78,
+    44,
+    90
+   ],
+   "tall": true,
+   "label": "shed"
+  },
+  {
+   "f": 0,
+   "r": [
+    30.4,
+    66,
+    32.8,
+    76
+   ],
+   "tall": true,
+   "label": "a container"
+  },
+  {
+   "f": 0,
+   "r": [
+    28.4,
+    14,
+    30.8,
+    24
+   ],
+   "tall": true,
+   "label": "a container"
+  },
+  {
+   "f": 0,
+   "r": [
+    18,
+    88,
+    26,
+    92
+   ],
+   "tall": true,
+   "label": "tarp-covered pile"
+  },
+  {
+   "f": 0,
+   "r": [
+    32,
+    86,
+    36,
+    89
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    58,
+    45,
+    61
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    39.6,
+    48,
+    42.4,
+    51
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    34.4,
+    53,
+    38,
+    56
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    44.4,
+    66,
+    47.6,
+    70
+   ],
+   "tall": true,
+   "label": "pallets, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    43,
+    22,
+    46.6,
+    25
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    24,
+    66.6,
+    27,
+    68
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    33,
+    10,
+    35,
+    12
+   ],
+   "tall": false,
+   "label": "sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    19,
+    52,
+    20.2,
+    59
+   ],
+   "tall": true,
+   "label": "shelves"
+  },
+  {
+   "f": 0,
+   "r": [
+    25,
+    55,
+    27.4,
+    57
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    26,
+    36.4,
+    28
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    40.6,
+    25,
+    41.8,
+    33
+   ],
+   "tall": true,
+   "label": "shelves"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    50,
+    47.4,
+    52
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    49.4,
+    70,
+    52.6
+   ],
+   "tall": true,
+   "label": "prime mover"
+  },
+  {
+   "f": 0,
+   "r": [
+    100,
+    49.4,
+    104,
+    52.6
+   ],
+   "tall": true,
+   "label": "container on a chassis"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    59,
+    69,
+    61
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    59.6,
+    84,
+    61
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    94,
+    59,
+    100,
+    61.4
+   ],
+   "tall": true,
+   "label": "container on a chassis"
+  },
+  {
+   "f": 0,
+   "r": [
+    78.6,
+    36.2,
+    81,
+    38.6
+   ],
+   "tall": true,
+   "label": "pallets, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    110.4,
+    62,
+    113.6,
+    66
+   ],
+   "tall": true,
+   "label": "pallets, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    68,
+    62,
+    70
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    69,
+    88.4,
+    71.4
+   ],
+   "tall": true,
+   "label": "forklift"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    78,
+    48,
+    80
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    102,
+    68,
+    104.4,
+    70
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    77,
+    80,
+    79.6
+   ],
+   "tall": true,
+   "label": "container on a chassis"
+  },
+  {
+   "f": 0,
+   "r": [
+    96,
+    77.2,
+    100,
+    79.6
+   ],
+   "tall": true,
+   "label": "prime mover"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    85.4,
+    68,
+    87.6
+   ],
+   "tall": true,
+   "label": "container on a chassis"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    85.4,
+    96,
+    87.6
+   ],
+   "tall": true,
+   "label": "prime mover"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    38,
+    62,
+    40.4
+   ],
+   "tall": true,
+   "label": "prime mover"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    37,
+    89,
+    39.6
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    40,
+    72,
+    43.4
+   ],
+   "tall": true,
+   "label": "prime mover"
+  },
+  {
+   "f": 0,
+   "r": [
+    100,
+    40.6,
+    104,
+    43.6
+   ],
+   "tall": true,
+   "label": "forklift"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    40,
+    98.2,
+    42.44
+   ],
+   "tall": true,
+   "label": "container on a chassis"
+  },
+  {
+   "f": 0,
+   "r": [
+    104,
+    37,
+    108,
+    40
+   ],
+   "tall": true,
+   "label": "site cabin"
+  },
+  {
+   "f": 0,
+   "r": [
+    54,
+    4,
+    55.2,
+    26
+   ],
+   "tall": true,
+   "label": "racking"
+  },
+  {
+   "f": 0,
+   "r": [
+    62,
+    14,
+    63.2,
+    36
+   ],
+   "tall": true,
+   "label": "racking"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    4,
+    83.2,
+    26
+   ],
+   "tall": true,
+   "label": "racking"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    14,
+    91.2,
+    36
+   ],
+   "tall": true,
+   "label": "racking"
+  },
+  {
+   "f": 0,
+   "r": [
+    98,
+    12,
+    99.2,
+    36
+   ],
+   "tall": true,
+   "label": "racking"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    28,
+    53,
+    31
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    68,
+    20,
+    71,
+    23
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    10,
+    79,
+    13
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    24,
+    79,
+    27
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    94,
+    20,
+    96,
+    22
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    22,
+    112,
+    26
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    116,
+    26,
+    119,
+    32
+   ],
+   "tall": true,
+   "label": "box truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    112,
+    7,
+    114.6,
+    9.6
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    110,
+    12,
+    113,
+    15
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    58,
+    6,
+    60,
+    8
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 1,
+   "r": [
+    108,
+    12,
+    111,
+    13.4
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    116,
+    5,
+    118.6,
+    6.4
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    122.4,
+    8,
+    123.8,
+    12
+   ],
+   "tall": true,
+   "label": "filing"
+  },
+  {
+   "f": 1,
+   "r": [
+    112,
+    4.2,
+    114,
+    4.8
+   ],
+   "tall": true,
+   "label": "cabinet"
+  },
+  {
+   "f": 0,
+   "r": [
+    138,
+    12,
+    150.2,
+    14.44
+   ],
+   "tall": true,
+   "label": "the container"
+  },
+  {
+   "f": 0,
+   "r": [
+    126,
+    4,
+    132,
+    8
+   ],
+   "tall": true,
+   "label": "site cabin"
+  },
+  {
+   "f": 0,
+   "r": [
+    130,
+    32,
+    142.2,
+    36.9
+   ],
+   "tall": true,
+   "label": "stack, one high"
+  },
+  {
+   "f": 0,
+   "r": [
+    148,
+    30,
+    160.2,
+    34.9
+   ],
+   "tall": true,
+   "label": "stack, two high"
+  },
+  {
+   "f": 0,
+   "r": [
+    156,
+    16,
+    158,
+    20
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    148.4,
+    20.4,
+    153,
+    23.6
+   ],
+   "tall": true,
+   "label": "site cabin"
+  },
+  {
+   "f": 0,
+   "r": [
+    145,
+    18,
+    147.6,
+    21
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    160.6,
+    6,
+    163,
+    18.2
+   ],
+   "tall": true,
+   "label": "a container"
+  },
+  {
+   "f": 0,
+   "r": [
+    129.4,
+    14,
+    132.8,
+    17.4
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    159,
+    20,
+    161.6,
+    24
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    124.4,
+    22,
+    126.8,
+    26
+   ],
+   "tall": true,
+   "label": "pallets, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    140,
+    27,
+    144,
+    30
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    136,
+    2,
+    139.4,
+    6
+   ],
+   "tall": true,
+   "label": "site cabin"
+  },
+  {
+   "f": 0,
+   "r": [
+    128,
+    24,
+    130,
+    26
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    162.6,
+    22,
+    163.4,
+    22.8
+   ],
+   "tall": false,
+   "label": "bollard"
+  },
+  {
+   "f": 0,
+   "r": [
+    162.6,
+    30,
+    163.4,
+    30.8
+   ],
+   "tall": false,
+   "label": "bollard"
+  },
+  {
+   "f": 0,
+   "r": [
+    162.6,
+    38,
+    163.4,
+    38.8
+   ],
+   "tall": false,
+   "label": "bollard"
+  },
+  {
+   "f": 0,
+   "r": [
+    144,
+    4,
+    148,
+    6.4
+   ],
+   "tall": true,
+   "label": "reach stacker"
+  },
+  {
+   "f": 0,
+   "r": [
+    121.4,
+    74,
+    124,
+    76.4
+   ],
+   "tall": true,
+   "label": "third container"
+  },
+  {
+   "f": 0,
+   "r": [
+    114,
+    60,
+    116.4,
+    75
+   ],
+   "tall": true,
+   "label": "third container"
+  },
+  {
+   "f": 0,
+   "r": [
+    114,
+    77,
+    116.4,
+    88
+   ],
+   "tall": true,
+   "label": "third container"
+  },
+  {
+   "f": 0,
+   "r": [
+    114,
+    42,
+    115.6,
+    50
+   ],
+   "tall": true,
+   "label": "third container"
+  },
+  {
+   "f": 0,
+   "r": [
+    120.4,
+    55,
+    122.4,
+    57.4
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    118,
+    63,
+    120.4,
+    65.4
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    116.4,
+    79,
+    118.6,
+    83
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    90.6,
+    95,
+    93.4
+   ],
+   "tall": true,
+   "label": "second container"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    93.6,
+    98.2,
+    96
+   ],
+   "tall": true,
+   "label": "second container"
+  },
+  {
+   "f": 0,
+   "r": [
+    72,
+    88,
+    76,
+    90.4
+   ],
+   "tall": true,
+   "label": "second container"
+  },
+  {
+   "f": 0,
+   "r": [
+    114,
+    50,
+    117.6,
+    58.4
+   ],
+   "tall": true,
+   "label": "third container"
+  },
+  {
+   "f": 0,
+   "r": [
+    100,
+    88,
+    104,
+    90.4
+   ],
+   "tall": true,
+   "label": "second container"
+  },
+  {
+   "f": 0,
+   "r": [
+    48,
+    98,
+    52.6,
+    100
+   ],
+   "tall": true,
+   "label": "SUV"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    97,
+    80.6,
+    99
+   ],
+   "tall": true,
+   "label": "sedan"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    101.6,
+    89,
+    103.8
+   ],
+   "tall": true,
+   "label": "guard hut"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    98.6,
+    84,
+    100.6
+   ],
+   "tall": true,
+   "label": "pickup"
+  },
+  {
+   "f": 0,
+   "r": [
+    100,
+    97,
+    102,
+    98.6
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    100.4,
+    64.6,
+    102.4
+   ],
+   "tall": true,
+   "label": "car"
+  },
+  {
+   "f": 0,
+   "r": [
+    95,
+    98.4,
+    99.4,
+    100.4
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    97.6,
+    112.6,
+    99.6
+   ],
+   "tall": true,
+   "label": "box truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    58,
+    102,
+    60,
+    103.6
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    98,
+    106,
+    101,
+    107.4
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 0,
+   "r": [
+    110,
+    110,
+    113.6,
+    111.4
+   ],
+   "tall": true,
+   "label": "filing"
+  },
+  {
+   "f": 0,
+   "r": [
+    106,
+    114.4,
+    109,
+    115.6
+   ],
+   "tall": false,
+   "label": "bench"
+  },
+  {
+   "f": 0,
+   "r": [
+    48,
+    122,
+    52,
+    126
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    126,
+    68,
+    129.6
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    78,
+    112,
+    82,
+    116
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    124,
+    90,
+    128
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    118,
+    72.2,
+    120.44
+   ],
+   "tall": true,
+   "label": "a container"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    118,
+    93.4,
+    120.6
+   ],
+   "tall": true,
+   "label": "forklift"
+  },
+  {
+   "f": 0,
+   "r": [
+    100,
+    126,
+    102,
+    131
+   ],
+   "tall": true,
+   "label": "his car"
+  },
+  {
+   "f": 0,
+   "r": [
+    74,
+    132,
+    77,
+    134
+   ],
+   "tall": true,
+   "label": "pallets, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    132,
+    59,
+    135
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    84,
+    133.4,
+    88,
+    140
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    110,
+    69,
+    114.6
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    62.4,
+    104.4,
+    65,
+    107.4
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    74,
+    121,
+    77,
+    124
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    116.4,
+    83,
+    119
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    128.6,
+    85,
+    131.6
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    126,
+    111,
+    129
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    106,
+    134,
+    109,
+    137
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    104,
+    120,
+    110,
+    121.2
+   ],
+   "tall": false,
+   "label": "workbench"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    132,
+    85,
+    134
+   ],
+   "tall": false,
+   "label": "sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    96,
+    132,
+    99,
+    135
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    114,
+    73,
+    117
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    100,
+    122,
+    103,
+    125.4
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    108,
+    54,
+    110
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    108,
+    73,
+    110
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 1,
+   "r": [
+    46,
+    108,
+    50,
+    109.4
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    52,
+    112,
+    56,
+    113.4
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 1,
+   "r": [
+    44.2,
+    114,
+    46,
+    115.8
+   ],
+   "tall": true,
+   "label": "safe"
+  }
+ ],
+ "arms": "not set yet: Mission 1's .45 pistols, revolvers and shotguns assumed; his pistol runs dry in C4 (a cutscene)",
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 2,
+   "room": "Inside the gate",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "C1 ends, through the gate",
+   "f": 0,
+   "foes": [
+    [
+     20,
+     69.6
+    ],
+    [
+     28,
+     64.6,
+     "c"
+    ],
+    [
+     33,
+     70
+    ],
+    [
+     36,
+     58
+    ],
+    [
+     34.6,
+     76,
+     "c"
+    ],
+    [
+     40,
+     66
+    ]
+   ],
+   "waveDoors": [
+    [
+     40,
+     90
+    ]
+   ],
+   "lab": [
+    27,
+    87
+   ],
+   "note": "Guards between the sheds by the gate: a box truck, drums, pallets. Three more come from the south sheds."
+  },
+  {
+   "id": "F2",
+   "sec": 2,
+   "room": "The first shed",
+   "start": 4,
+   "wave": 0,
+   "max": 4,
+   "trigger": "the shed's south door",
+   "f": 0,
+   "foes": [
+    [
+     21.4,
+     54
+    ],
+    [
+     27,
+     52,
+     "c"
+    ],
+    [
+     22.6,
+     60.6
+    ],
+    [
+     28.4,
+     59,
+     "c"
+    ]
+   ],
+   "lab": [
+    24,
+    64.8
+   ],
+   "note": "In one door and out of the other, between shelves and crates: close."
+  },
+  {
+   "id": "F3",
+   "sec": 2,
+   "room": "The north sheds",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "out of the first shed",
+   "f": 0,
+   "foes": [
+    [
+     24,
+     46.6
+    ],
+    [
+     33,
+     47,
+     "c"
+    ],
+    [
+     26,
+     19
+    ],
+    [
+     35,
+     32
+    ],
+    [
+     39,
+     29,
+     "c"
+    ],
+    [
+     40.6,
+     40.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     30,
+     2
+    ]
+   ],
+   "lab": [
+    38,
+    18.6
+   ],
+   "note": "North past the sheds, through the north shed and out of its south door to the yard. Three come down from the port-road side."
+  },
+  {
+   "id": "F4",
+   "sec": 3,
+   "room": "The yard, west lanes",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "into the yard",
+   "f": 0,
+   "foes": [
+    [
+     46,
+     60
+    ],
+    [
+     56,
+     68
+    ],
+    [
+     60,
+     51.4,
+     "c"
+    ],
+    [
+     66,
+     60.4
+    ],
+    [
+     52,
+     70,
+     "c"
+    ],
+    [
+     72,
+     69.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     50,
+     86.6
+    ]
+   ],
+   "lab": [
+    60,
+    78.8
+   ],
+   "note": "The lanes between the stacks: one high and two high, so a gunman can be round any corner. Three more come up the south lanes."
+  },
+  {
+   "id": "F5",
+   "sec": 3,
+   "room": "The yard, east lanes",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "the lane east",
+   "f": 0,
+   "foes": [
+    [
+     80,
+     61
+    ],
+    [
+     92,
+     61.6
+    ],
+    [
+     90.6,
+     69.6,
+     "c"
+    ],
+    [
+     96,
+     51.4,
+     "c"
+    ],
+    [
+     104,
+     60
+    ],
+    [
+     100,
+     69,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     108,
+     86
+    ]
+   ],
+   "lab": [
+    96,
+    79
+   ],
+   "note": "East, then north up a cross lane to the warehouse's apron. A forklift and a chassis in the lanes."
+  },
+  {
+   "id": "F6",
+   "sec": 4,
+   "room": "The warehouse, west",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "the loading door",
+   "f": 0,
+   "foes": [
+    [
+     70,
+     31
+    ],
+    [
+     66,
+     22,
+     "c"
+    ],
+    [
+     78,
+     20
+    ],
+    [
+     60,
+     10
+    ],
+    [
+     76,
+     8,
+     "c"
+    ],
+    [
+     86,
+     32
+    ]
+   ],
+   "waveDoors": [
+    [
+     50,
+     19
+    ]
+   ],
+   "lab": [
+    70,
+    2.6
+   ],
+   "note": "In at the loading door, into the racking: each row leaves a gap at one end, so the way east zigzags and no line runs the building's length. Three come in at the west door behind him."
+  },
+  {
+   "id": "F7",
+   "sec": 4,
+   "room": "The warehouse, east",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "past the third row",
+   "f": 0,
+   "foes": [
+    [
+     88,
+     20,
+     "c"
+    ],
+    [
+     94,
+     28
+    ],
+    [
+     96,
+     10
+    ],
+    [
+     106,
+     30
+    ],
+    [
+     114,
+     34,
+     "c"
+    ],
+    [
+     120,
+     12
+    ]
+   ],
+   "waveDoors": [
+    [
+     122,
+     30
+    ]
+   ],
+   "lab": [
+    108,
+    2.6
+   ],
+   "note": "The last rows to the steel stair, a box truck backed in by the quay door."
+  },
+  {
+   "id": "F8",
+   "sec": 4,
+   "room": "The office",
+   "start": 6,
+   "wave": 0,
+   "max": 5,
+   "trigger": "the top of the stair",
+   "f": 1,
+   "foes": [
+    [
+     110,
+     8
+    ],
+    [
+     116,
+     12,
+     "c"
+    ],
+    [
+     120,
+     6
+    ],
+    [
+     103,
+     8.6,
+     "c"
+    ],
+    [
+     119.4,
+     14
+    ],
+    [
+     109,
+     14.4,
+     "c"
+    ]
+   ],
+   "lab": [
+    114,
+    18.4
+   ],
+   "note": "The operation's office over the floor: desks, filing, a window onto the racking. I1 is here."
+  },
+  {
+   "id": "F9",
+   "sec": 5,
+   "room": "The cargo berth",
+   "start": 7,
+   "wave": 4,
+   "max": 6,
+   "trigger": "the quay door",
+   "f": 0,
+   "foes": [
+    [
+     128,
+     12
+    ],
+    [
+     134,
+     22,
+     "c"
+    ],
+    [
+     152,
+     17.4
+    ],
+    [
+     154,
+     10
+    ],
+    [
+     156,
+     26,
+     "c"
+    ],
+    [
+     140,
+     40
+    ],
+    [
+     128,
+     34
+    ]
+   ],
+   "waveDoors": [
+    [
+     130,
+     2
+    ]
+   ],
+   "lab": [
+    146,
+    43.4
+   ],
+   "note": "Out onto the quay: the cabin, a reach stacker, stacks, bollards. Four come in at the berth's gate from the port road. Then the two slots (I2) and the container."
+  },
+  {
+   "id": "F10",
+   "sec": 6,
+   "room": "The stack tops",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "the top of the ladder",
+   "f": 0,
+   "foes": [
+    [
+     118,
+     66
+    ],
+    [
+     121,
+     84,
+     "c"
+    ],
+    [
+     104,
+     92
+    ],
+    [
+     80.6,
+     90.4,
+     "c"
+    ],
+    [
+     104,
+     78.4
+    ],
+    [
+     96,
+     86.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     70,
+     92
+    ]
+   ],
+   "lab": [
+    100,
+    101.4
+   ],
+   "note": "On the tops in the open, two on the stacks with him and the rest in the lanes below and on the low row ahead. The yard he fought through on the ground, from above. Three climb up onto the low row ahead."
+  },
+  {
+   "id": "F11",
+   "sec": 7,
+   "room": "The boss's yard",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "down off the stacks",
+   "f": 0,
+   "foes": [
+    [
+     70,
+     100.6
+    ],
+    [
+     82,
+     101,
+     "c"
+    ],
+    [
+     92,
+     100.4
+    ],
+    [
+     100,
+     101,
+     "c"
+    ],
+    [
+     106,
+     102
+    ],
+    [
+     56,
+     100.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     104.6,
+     104.8
+    ]
+   ],
+   "lab": [
+    76,
+    94.8
+   ],
+   "note": "Behind the wall, his yard: two cars, a guard hut, a box truck. Three come out of the front office."
+  },
+  {
+   "id": "F12",
+   "sec": 7,
+   "room": "The front office",
+   "start": 6,
+   "wave": 0,
+   "max": 5,
+   "trigger": "the front office door",
+   "f": 0,
+   "foes": [
+    [
+     100,
+     109
+    ],
+    [
+     108,
+     112.6,
+     "c"
+    ],
+    [
+     111,
+     106
+    ],
+    [
+     99,
+     114.6,
+     "c"
+    ],
+    [
+     104,
+     108
+    ],
+    [
+     112,
+     114.6,
+     "c"
+    ]
+   ],
+   "lab": [
+    105,
+    118.4
+   ],
+   "note": "A small room, close: the desk, the filing. I3 is here. The far door opens onto the warehouse floor."
+  },
+  {
+   "id": "F13",
+   "sec": 8,
+   "room": "The warehouse: hold out",
+   "kind": "survive",
+   "secs": [
+    180,
+    240
+   ],
+   "start": 6,
+   "wave": 0,
+   "max": 6,
+   "trigger": "onto the floor",
+   "f": 0,
+   "waves": [
+    {
+     "n": 0,
+     "from": "in at the quay door (east)"
+    },
+    {
+     "n": 0,
+     "from": "in at the side door (south)"
+    },
+    {
+     "n": 0,
+     "from": "onto the catwalks, firing down"
+    },
+    {
+     "n": 0,
+     "from": "out of the front office behind him"
+    }
+   ],
+   "foes": [
+    [
+     80,
+     120
+    ],
+    [
+     70,
+     126,
+     "c"
+    ],
+    [
+     88,
+     132
+    ],
+    [
+     60,
+     132
+    ],
+    [
+     52,
+     116,
+     "c"
+    ],
+    [
+     76,
+     108.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     112.6,
+     125
+    ],
+    [
+     78.6,
+     138.6
+    ],
+    [
+     97.4,
+     110.6
+    ]
+   ],
+   "lab": [
+    80,
+    142.8
+   ],
+   "note": "The scenario's three to four minutes: his remaining men keep coming, at most 6 up, from every door and along the catwalks, until the boss comes down. A timer, not a kill count. Crate stacks, the container, the forklift, his car."
+  },
+  {
+   "id": "F14",
+   "sec": 8,
+   "room": "The boss",
+   "start": 3,
+   "wave": 0,
+   "max": 3,
+   "extraS": [
+    30,
+    60
+   ],
+   "trigger": "C3 ends",
+   "f": 0,
+   "foes": [
+    [
+     56.6,
+     113
+    ],
+    [
+     62,
+     114.6,
+     "c"
+    ],
+    [
+     52,
+     119
+    ]
+   ],
+   "lab": [
+    56,
+    103
+   ],
+   "note": "The boss comes down from his office with two of his own. How he fights is yours (an open call): tougher, armoured, a shotgun, or just a man."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 1,
+   "x": 114,
+   "y": 9.6,
+   "sec": 4,
+   "name": "The office",
+   "req": false,
+   "src": "suggestion",
+   "what": "",
+   "sug": "The shipping board: two container numbers on one line marked \"2\", one crossed through, a time beside it.",
+   "does": ""
+  },
+  {
+   "id": "I2",
+   "f": 0,
+   "x": 144,
+   "y": 25.8,
+   "sec": 5,
+   "name": "The empty slot",
+   "req": true,
+   "src": "scenario",
+   "what": "What \"2 loads\" meant: two containers holding people. Only one is still at the pier; the other has already been moved.",
+   "sug": "The second slot empty: fresh tyre marks, a chassis gone, water bottles and a bucket on the ground where the doors were.",
+   "does": ""
+  },
+  {
+   "id": "I3",
+   "f": 0,
+   "x": 103,
+   "y": 106.8,
+   "sec": 7,
+   "name": "The front office",
+   "req": false,
+   "src": "scenario",
+   "what": "He hopes to find something about the missing container and the people responsible.",
+   "sug": "Nothing about where it went: the trail goes cold here. A ledger, cash, the boss's name on the gate pass.",
+   "does": ""
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 0,
+   "x": 9,
+   "y": 64,
+   "sec": 1,
+   "at": "the level's start",
+   "src": "scenario",
+   "shows": "He pulls up at the pier warehouse the hit-squad leader named and calls for backup on the police radio: the detective who answers is a friend he trusts, honest, nobody's man. He won't wait: they could move the rest. He goes in alone. F1 starts as it ends.",
+   "path": []
+  },
+  {
+   "id": "C2",
+   "f": 0,
+   "x": 137,
+   "y": 13.2,
+   "sec": 5,
+   "at": "the container's doors, F9 done",
+   "src": "scenario",
+   "shows": "He opens the container and frees the people inside. He calls the detective on his mobile: they're coming out and need protecting. The detective will secure them when the police arrive. They go out through the berth's gate; he doesn't take them. He knows there's another warehouse.",
+   "path": [
+    [
+     134,
+     12
+    ],
+    [
+     130,
+     4
+    ],
+    [
+     130,
+     -4
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "f": 0,
+   "x": 60,
+   "y": 113.2,
+   "sec": 8,
+   "at": "F13's time runs out",
+   "src": "scenario",
+   "shows": "The boss comes out of his office and down the stair to face him himself (the scenario has him emerge and confront him directly). F14 starts as it ends.",
+   "path": [
+    [
+     52,
+     110
+    ],
+    [
+     60,
+     108
+    ],
+    [
+     60,
+     112
+    ]
+   ]
+  },
+  {
+   "id": "C4",
+   "f": 0,
+   "x": 58,
+   "y": 119.6,
+   "sec": 8,
+   "at": "the boss's body, F14 done",
+   "src": "scenario",
+   "shows": "He goes toward the body. A metal cleaning can comes rolling across the floor; he turns and fires his last two bullets at it. The woman is behind him. He turns, pulls the trigger: click, empty. She winks and knocks him out with her pistol, and leaves him alive. The level ends on it.",
+   "path": [
+    [
+     66,
+     131
+    ],
+    [
+     62,
+     124
+    ]
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 0,
+   "x": 11,
+   "y": 67,
+   "sec": 1,
+   "at": "level start (after C1)"
+  },
+  {
+   "id": "CP2",
+   "f": 0,
+   "x": 23.6,
+   "y": 64,
+   "sec": 2,
+   "at": "the first shed, F1 done"
+  },
+  {
+   "id": "CP3",
+   "f": 0,
+   "x": 23.6,
+   "y": 48.6,
+   "sec": 2,
+   "at": "out of the first shed, F2 done"
+  },
+  {
+   "id": "CP4",
+   "f": 0,
+   "x": 41,
+   "y": 42,
+   "sec": 2,
+   "at": "out of the north shed, F3 done"
+  },
+  {
+   "id": "CP5",
+   "f": 0,
+   "x": 72,
+   "y": 61,
+   "sec": 3,
+   "at": "the yard, F4 done"
+  },
+  {
+   "id": "CP6",
+   "f": 0,
+   "x": 73,
+   "y": 38.6,
+   "sec": 3,
+   "at": "the loading door, F5 done"
+  },
+  {
+   "id": "CP7",
+   "f": 0,
+   "x": 86,
+   "y": 31,
+   "sec": 4,
+   "at": "the third row, F6 done"
+  },
+  {
+   "id": "CP8",
+   "f": 0,
+   "x": 99.4,
+   "y": 8.8,
+   "sec": 4,
+   "at": "the stair, F7 done"
+  },
+  {
+   "id": "CP9",
+   "f": 0,
+   "x": 120,
+   "y": 18.4,
+   "sec": 4,
+   "at": "the quay door, F8 done"
+  },
+  {
+   "id": "CP10",
+   "f": 0,
+   "x": 133,
+   "y": 18,
+   "sec": 5,
+   "at": "F9 done, before C2 (Checkpoint Before)"
+  },
+  {
+   "id": "CP11",
+   "f": 0,
+   "x": 126.4,
+   "y": 41,
+   "sec": 5,
+   "at": "the ladder, after C2"
+  },
+  {
+   "id": "CP12",
+   "f": 0,
+   "x": 115.6,
+   "y": 89,
+   "sec": 6,
+   "at": "the drop to the low row"
+  },
+  {
+   "id": "CP13",
+   "f": 0,
+   "x": 64,
+   "y": 98.4,
+   "sec": 7,
+   "at": "down in the boss's yard, F10 done"
+  },
+  {
+   "id": "CP14",
+   "f": 0,
+   "x": 104.6,
+   "y": 102.6,
+   "sec": 7,
+   "at": "the front office door, F11 done"
+  },
+  {
+   "id": "CP15",
+   "f": 0,
+   "x": 95,
+   "y": 111.6,
+   "sec": 8,
+   "at": "onto the floor, F12 done (before F13)"
+  },
+  {
+   "id": "CP16",
+   "f": 0,
+   "x": 62.4,
+   "y": 116,
+   "sec": 8,
+   "at": "F13 done, before C3 (Checkpoint Before)"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 0,
+   "x": 27,
+   "y": 46.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 39.4,
+   "y": 34,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 84,
+   "y": 62,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 80,
+   "y": 32,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 123,
+   "y": 14.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 160,
+   "y": 40,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 120,
+   "y": 90.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 112,
+   "y": 101.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 104,
+   "y": 124,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 76,
+   "y": 136,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 48,
+   "y": 132,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": {
+  "f": 0,
+  "x": 7.6,
+  "y": 66
+ },
+ "sightlines_measured": {
+  "1": {
+   "same": {
+    "len": 23.25,
+    "sheet": 0,
+    "from_h": 0,
+    "a": [
+     13.5,
+     58.5
+    ],
+    "b": [
+     4.04,
+     79.74
+    ]
+   }
+  },
+  "2": {
+   "same": {
+    "len": 40.75,
+    "sheet": 0,
+    "from_h": 0,
+    "a": [
+     26.5,
+     40.5
+    ],
+    "b": [
+     43.07,
+     77.73
+    ]
+   }
+  },
+  "3": {
+   "same": {
+    "len": 41.5,
+    "sheet": 0,
+    "from_h": 0,
+    "a": [
+     85.5,
+     69.5
+    ],
+    "b": [
+     44.03,
+     70.95
+    ]
+   }
+  },
+  "4": {
+   "same": {
+    "len": 41,
+    "sheet": 0,
+    "from_h": 0,
+    "a": [
+     123.5,
+     13.5
+    ],
+    "b": [
+     83.4,
+     4.98
+    ]
+   }
+  },
+  "5": {
+   "same": {
+    "len": 42,
+    "sheet": 0,
+    "from_h": 0,
+    "a": [
+     142.5,
+     1.5
+    ],
+    "b": [
+     124.09,
+     39.25
+    ]
+   }
+  },
+  "6": {
+   "same": {
+    "len": 43.75,
+    "sheet": 0,
+    "from_h": 2.5999999046325684,
+    "a": [
+     99.5,
+     88.5
+    ],
+    "b": [
+     56.18,
+     94.59
+    ]
+   },
+   "down": {
+    "len": 28.5,
+    "sheet": 0,
+    "from_h": 5.199999809265137,
+    "a": [
+     123.5,
+     88.5
+    ],
+    "b": [
+     95.28,
+     92.47
+    ]
+   }
+  },
+  "7": {
+   "same": {
+    "len": 33.25,
+    "sheet": 0,
+    "from_h": 0,
+    "a": [
+     82.5,
+     101.5
+    ],
+    "b": [
+     49.57,
+     96.87
+    ]
+   }
+  },
+  "8": {
+   "same": {
+    "len": 48.5,
+    "sheet": 0,
+    "from_h": 0,
+    "a": [
+     95.5,
+     113.5
+    ],
+    "b": [
+     54.37,
+     139.2
+    ]
+   }
+  }
+ }
+}

@@ -27,6 +27,7 @@ class AGrenade;
 class UCameraShakeBase;
 class USoundBase;
 struct FInputActionValue;
+struct FPlayerCheckpoint;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
 
@@ -306,6 +307,11 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Camera")
 	FVector AimSocketOffset = FVector(0.0f, 65.0f, 15.0f);
 
+	/** Aiming (ADS), mouse turns are scaled by this, as the stick's are by the gamepad aim's
+	    AimSpeedScale. On top of the player's mouse sensitivity, and slowed further through a zoom. */
+	UPROPERTY(EditAnywhere, Category = "Camera", meta = (ClampMin = "0.05", ClampMax = "1.0"))
+	float MouseAimSpeedScale = 0.55f;
+
 	/** How fast the camera settles between hip and aim. Higher is snappier. */
 	UPROPERTY(EditAnywhere, Category = "Camera")
 	float CameraTransitionSpeed = 12.0f;
@@ -359,6 +365,29 @@ public:
 
 	/** The kill cam has the view: no moving, looking or anything but shooting and reloading. */
 	bool IsInKillCam() const;
+
+	/** On his feet and in play: not mid-dive or roll, not down from a dive or getting up, not in
+	    the air, not in the kill cam, not hidden by a cutscene. A checkpoint can be taken where he stands. */
+	bool IsSteady() const;
+
+	/** The player's state for a checkpoint: health, Focus, guns and ammo (where he comes back is the checkpoint's). */
+	void FillCheckpoint(FPlayerCheckpoint& Out) const;
+
+	/** Walk-around sections: while any block holds, every combat input is off (fire, aim,
+	    reload, weapon switching and the wheel, Focus, shootdodge, roll, grenade and melee).
+	    Walking, jumping, crouching, shoulder swap, interact and first aid stay. Counted: each
+	    BlockCombat needs its own UnblockCombat, so two volumes that overlap, or a volume and a
+	    cutscene, can't let combat back early. The first block ends aim, the wheel and Focus. */
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	void BlockCombat();
+
+	/** Lets one block go. The last one brings the gun back: drawn, or with bGunInHand already in
+	    hand (no draw). */
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	void UnblockCombat(bool bGunInHand = false);
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	bool IsCombatBlocked() const { return CombatBlocks > 0; }
 
 protected:
 
@@ -506,6 +535,10 @@ protected:
 	/** Real seconds from death to the level reloading (slow motion doesn't stretch it). */
 	UPROPERTY(EditAnywhere, Category = "Health|Death", meta = (ClampMin = "0.0"))
 	float DeathRestartDelay = 3.0f;
+
+	/** Back from a checkpoint with at least this share of MaxHealth, so one saved nearly dead isn't a trap. */
+	UPROPERTY(EditAnywhere, Category = "Health|Death", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float CheckpointMinHealth = 0.5f;
 
 	/** Real seconds of fade to black after DeathRestartDelay, before the level reloads. */
 	UPROPERTY(EditAnywhere, Category = "Health|Death", meta = (ClampMin = "0.0"))
@@ -841,6 +874,10 @@ protected:
 	/** The body is hidden from the player's camera (UpdateBodyHiding). */
 	bool bBodyHiddenFromCamera = false;
 
+	/** The HUD made at BeginPlay (locally controlled only). */
+	UPROPERTY(Transient)
+	TObjectPtr<UPlayerHUDWidget> HUD;
+
 public:
 
 	/** Returns the camera boom **/
@@ -854,6 +891,8 @@ public:
 	UKillCamComponent* GetKillCam() const { return KillCam; }
 
 	UInteractComponent* GetInteraction() const { return Interaction; }
+
+	UPlayerHUDWidget* GetHUD() const { return HUD; }
 
 	UInputAction* GetInteractAction() const { return InteractAction; }
 
@@ -961,6 +1000,9 @@ public:
 
 private:
 
+	/** How many blocks hold combat off (BlockCombat). */
+	int32 CombatBlocks = 0;
+
 	/** One trigger pull's worth of firing: DoFire's work. bFreshPull: a new press (DoFire), not
 	    the held trigger (DoFireHeld), so semi-autos may beat their held rate. */
 	void PullTrigger(bool bFreshPull);
@@ -1020,6 +1062,9 @@ private:
 	void FollowBodyWithCamera(float DeltaSeconds);
 
 	void RestartLevel();
+
+	/** Puts a checkpoint's health (at least CheckpointMinHealth), Focus, guns and ammo back. */
+	void ApplyCheckpoint(const FPlayerCheckpoint& Saved);
 
 	/** Died diving, landing or prone: no death animation, and the dive's momentum goes
 	    into the ragdoll. */

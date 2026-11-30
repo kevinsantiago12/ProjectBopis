@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "AI/Navigation/NavLinkDefinition.h"
+#include "Gameplay/CheckpointState.h"
 #include "SwingDoor.generated.h"
 
 class UBoxComponent;
@@ -21,11 +22,15 @@ class UNavLinkComponent;
  *  Origin: the doorway's centre on the floor, local X along the wall (the generator's doors.json).
  */
 UCLASS()
-class PROJECTBOPIS_API ASwingDoor : public AActor
+class PROJECTBOPIS_API ASwingDoor : public AActor, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: 1 once unlocked.
+	virtual int32 SaveCheckpointState() const override { return bLockedAtStart && !bLocked ? 1 : 0; }
+	virtual void RestoreCheckpointState(int32 State) override;
+
 	ASwingDoor();
 
 	virtual void OnConstruction(const FTransform& Transform) override;
@@ -145,6 +150,9 @@ private:
 
 	/** Swung open by Unlock: it stays open until someone comes through. */
 	bool bHeldOpen = false;
+
+	/** Locked when the level began (a checkpoint keeps it unlocked once it's been). */
+	bool bLockedAtStart = false;
 
 	float Swing = 0.0f;          // degrees; + is the leaf toward the door's +Y
 	float SwingSpeed = 0.0f;     // degrees per second

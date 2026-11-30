@@ -22,13 +22,15 @@
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Script,
-    [switch]$Render
+    [switch]$Render,
+    [string]$Project = ''   # another .uproject to run against (e.g. a pack's side project); default ProjectBopis
 )
 
 $ErrorActionPreference = 'Stop'
 
 $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $UProject    = Join-Path $ProjectRoot 'ProjectBopis.uproject'
+if ($Project) { $UProject = (Resolve-Path $Project).Path }
 $EditorCmd   = 'C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe'
 $ScriptPath  = (Resolve-Path $Script).Path
 $Log         = $ScriptPath -replace '\.py$', '_log.txt'

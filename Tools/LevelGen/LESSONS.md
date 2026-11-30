@@ -2039,6 +2039,25 @@ cant proceed and you also added a wall at the entrance of the eskinita and I can
   isn't read yet, as the spec says. Not from this change; the story pass's edit is compile-checked only. The arena ran, and its checks are
   clean.
 
+### Shells for the story levels (2026-11-29)
+User: "Can you start shells for each level? only rooms, no obstacles, or stairs, just the rooms, although pick appropriate texture if you can?"
+- **From the paper layouts' JSON, not the page.** `shell_plans.mjs` reads `Design Document/Linear_*_Layout.json`. Missions 2 and 3's JSON have no
+  `h` on areas (older format): `f * storey`. The layout treats blank ground as solid, so the shell puts backdrop masses there; without them
+  alleys ran along nothing.
+- **"flat" means indoors and outdoors alike** in the newer layouts (Missions 4-15); only Missions 2-3 say `open` for outdoors. Telling them apart
+  by sheet and name works: upper-sheet flats are indoor unless named as outside; ground-sheet flats are outdoor unless a lobby or corridor.
+- **Double height is a void above,** not a tall room. The first build capped every atrium at the first floor; a void over indoor floor is now a
+  well that carries the room up.
+- **Walls across storeys:** the walls are made per sheet, so a ground-floor room's outer face ran up through the room above's inner face
+  (z-fighting, hotel). Merge per spot, inner faces first.
+- **Headless captures work** (`-Render`, a `SceneCapture2D` and `RenderingLibrary.export_render_target`), with catches:
+  - materials show as the default material until compiled. `MaterialEditingLibrary.get_statistics(m)` compiles one and waits.
+  - Textures new to the project (our copies) show the default checker until built. The console command
+    `Editor.AsyncTextureCompilationFinishAll` waits for them.
+  - Inside, the sun doesn't reach and the sky light isn't captured: a temporary shadowless point light at the camera shows the room.
+- **A camera at a route point can start inside a mass** when the point is on a stair (no area there): the "blue floor" in two captures was the
+  sky seen from inside the block under a landing, not a hole.
+
 ### Not decided (the user's call)
 - **Wall material: hollow blocks only on faces with no door or window
   (2026-11-03).** The user's rules, latest first:

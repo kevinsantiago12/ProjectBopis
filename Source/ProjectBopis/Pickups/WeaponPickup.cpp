@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Pickups/WeaponPickup.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "ProjectBopisCharacter.h"
 #include "Weapons/WeaponBase.h"
 #include "Weapons/WeaponHolderComponent.h"
@@ -60,6 +61,12 @@ void AWeaponPickup::BeginPlay()
 	RoundsRemaining = AmmoMode == EPickupAmmoMode::Random
 		? FMath::RandRange(Base, Base + Extra)
 		: FixedRounds;
+
+	// Taken before the checkpoint: gone (RegisterPlaced destroyed it). Otherwise its rounds left, over the roll.
+	if (!UCheckpointSubsystem::RegisterPlaced(this))
+	{
+		return;
+	}
 
 	TriggerComponent->OnComponentBeginOverlap.AddDynamic(this, &AWeaponPickup::OnTriggerOverlap);
 }

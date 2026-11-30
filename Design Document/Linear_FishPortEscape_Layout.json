@@ -1,0 +1,3332 @@
+{
+ "name": "Mission 10: the commercial fish port, part II",
+ "level": "Lvl_10_FishPortEscape",
+ "drafted": "2026-11-29",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "route_m": 274,
+  "minutes": [
+   20,
+   34
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "f": 0,
+   "pts": [
+    [
+     137.5,
+     53
+    ],
+    [
+     135.6,
+     56.5
+    ],
+    [
+     134.6,
+     57.4
+    ],
+    [
+     134.6,
+     58
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "f": 0,
+   "pts": [
+    [
+     134.6,
+     58
+    ],
+    [
+     134.6,
+     59
+    ],
+    [
+     132.6,
+     61
+    ],
+    [
+     132,
+     70
+    ],
+    [
+     120,
+     70
+    ],
+    [
+     118.5,
+     60
+    ],
+    [
+     117,
+     58
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "f": 0,
+   "pts": [
+    [
+     117,
+     58
+    ],
+    [
+     117,
+     56
+    ],
+    [
+     114,
+     53
+    ],
+    [
+     114,
+     52
+    ],
+    [
+     114.5,
+     49
+    ],
+    [
+     114.5,
+     41
+    ],
+    [
+     110,
+     38
+    ],
+    [
+     110,
+     24
+    ],
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     20.5
+    ],
+    [
+     104,
+     20.5
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 0,
+   "pts": [
+    [
+     104,
+     20.5
+    ],
+    [
+     98,
+     20.4
+    ],
+    [
+     92.6,
+     20.4
+    ],
+    [
+     90.5,
+     14.6
+    ],
+    [
+     80,
+     15.5
+    ],
+    [
+     72,
+     16
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 0,
+   "pts": [
+    [
+     72,
+     16
+    ],
+    [
+     60,
+     13.5
+    ],
+    [
+     54.5,
+     13
+    ],
+    [
+     54.5,
+     20.5
+    ],
+    [
+     45,
+     20.5
+    ],
+    [
+     39,
+     21
+    ],
+    [
+     39,
+     22
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "f": 0,
+   "pts": [
+    [
+     39,
+     22
+    ],
+    [
+     39,
+     24
+    ],
+    [
+     44,
+     26
+    ],
+    [
+     44,
+     37.8
+    ],
+    [
+     36,
+     38.5
+    ],
+    [
+     31,
+     41.5
+    ],
+    [
+     30,
+     41.5
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "f": 0,
+   "pts": [
+    [
+     30,
+     41.5
+    ],
+    [
+     28,
+     41.5
+    ],
+    [
+     28,
+     36
+    ],
+    [
+     21.5,
+     35.5
+    ],
+    [
+     21.5,
+     27
+    ],
+    [
+     21.5,
+     26
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "f": 0,
+   "pts": [
+    [
+     21.5,
+     26
+    ],
+    [
+     21.5,
+     24.5
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     3,
+     10
+    ]
+   ]
+  },
+  {
+   "sec": 9,
+   "f": 0,
+   "pts": [
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     -3
+    ],
+    [
+     5,
+     -5
+    ],
+    [
+     5,
+     -8
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1 (C1, the net shed)",
+  "2 (the fuel depot, the van (I1))",
+  "3 (the dock, the cold storage from the south, the quay's east end)",
+  "4 (the quay going west)",
+  "5 (the west quay)",
+  "6 (the hall from the north (waves), the radio (I2))",
+  "7 (the ice plant, east to north)",
+  "8 (the landing ramps)",
+  "9 (the breakwater, C2)"
+ ],
+ "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
+ "sheets": {
+  "0": "ground",
+  "1": "the hall's gallery, +5"
+ },
+ "sections": [
+  {
+   "id": 1,
+   "name": "The net shed",
+   "ground": "ground",
+   "kind": "cutscene + fight",
+   "what": "Where they dragged him at the end of Mission 9: nets, an ice cart, a bench. He breaks free (C1) and takes a pistol.",
+   "route_m": 6,
+   "mins": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The fuel depot",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "New: the port's fuel tanks, pumps, a tanker, drums, the captors' van (I1). Out the back of the net shed, away from the quay.",
+   "route_m": 37,
+   "mins": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The loading dock, the cold storage",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "The reefer trucks at the dock, then the cold storage from the south through its dock doors, the other way from Mission 9, and out onto the quay.",
+   "route_m": 47,
+   "mins": [
+    4.5,
+    7.5
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The quay",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "West along the quay Mission 9 went east along: a burning boat, the truck, the crates.",
+   "route_m": 36,
+   "mins": [
+    2,
+    3.5
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The west quay",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "New: the crates that closed it in Mission 9 are knocked down; the quay in front of the auction hall, a burnt-out truck at its far end.",
+   "route_m": 42,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 6,
+   "name": "The auction hall",
+   "ground": "ground",
+   "kind": "wave encounter",
+   "what": "From the north this time, through the quay's roller door: tubs overturned, stacks fallen, the gallery's glass shot out. Waves (F8). A dead man's radio (I2).",
+   "route_m": 34,
+   "mins": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The ice plant",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "In by its east door and out by the chute's loading door to the north: the other way from Mission 9.",
+   "route_m": 24,
+   "mins": [
+    1.5,
+    2.5
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The landing ramps",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "New: where the boats land the catch: tubs, crates, the ramps to the water.",
+   "route_m": 29,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 9,
+   "name": "The breakwater",
+   "ground": "ground",
+   "kind": "fight + the end",
+   "what": "New: the concrete arm out into the harbour. The Criminal at its end (C2).",
+   "route_m": 19,
+   "mins": [
+    1,
+    2
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 0,
+   "a": [
+    134,
+    58
+   ],
+   "b": [
+    135.2,
+    58
+   ],
+   "note": "out the back of the net shed"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 0,
+   "a": [
+    104,
+    58
+   ],
+   "b": [
+    130,
+    58
+   ],
+   "note": "onto the loading dock"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 0,
+   "a": [
+    104,
+    10
+   ],
+   "b": [
+    104,
+    22
+   ],
+   "note": "along the quay"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 0,
+   "a": [
+    72,
+    10
+   ],
+   "b": [
+    72,
+    22
+   ],
+   "note": "over the fallen crates"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 0,
+   "a": [
+    36,
+    22
+   ],
+   "b": [
+    42,
+    22
+   ],
+   "note": "the hall's roller door"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 0,
+   "a": [
+    30,
+    40
+   ],
+   "b": [
+    30,
+    43
+   ],
+   "note": "the ice plant's east door"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 0,
+   "a": [
+    20,
+    26
+   ],
+   "b": [
+    23,
+    26
+   ],
+   "note": "the chute's loading door"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "f": 0,
+   "a": [
+    0,
+    10
+   ],
+   "b": [
+    6,
+    10
+   ],
+   "note": "onto the breakwater"
+  }
+ ],
+ "streaming": "Mission 9's port, east to west: the shed and the depot (1, 2), the cold storage and the quay (3, 4), the west quay and the hall (5, 6), the ice plant, the ramps and the breakwater (7 to 9). The yard, the gallery, the back lane and the sheds Mission 9 used are shut off this time: a burning alley, a chained gate, roller doors down.",
+ "areas": [
+  {
+   "id": "WATERn",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": -14,
+   "y0": -14,
+   "x1": 152,
+   "y1": 10,
+   "h": 0,
+   "label": "the harbour"
+  },
+  {
+   "id": "WATERe",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 140,
+   "y0": 10,
+   "x1": 152,
+   "y1": 80,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "BW",
+   "sec": 9,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": -12,
+   "x1": 6,
+   "y1": 10,
+   "h": 0,
+   "label": "breakwater"
+  },
+  {
+   "id": "QW",
+   "sec": 8,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": 10,
+   "x1": 30,
+   "y1": 26,
+   "h": 0,
+   "label": "the landing ramps"
+  },
+  {
+   "id": "QE1",
+   "sec": 5,
+   "f": 0,
+   "kind": "flat",
+   "x0": 30,
+   "y0": 10,
+   "x1": 72,
+   "y1": 22,
+   "h": 0,
+   "label": "quay"
+  },
+  {
+   "id": "QE2",
+   "sec": 4,
+   "f": 0,
+   "kind": "flat",
+   "x0": 72,
+   "y0": 10,
+   "x1": 104,
+   "y1": 22,
+   "h": 0,
+   "label": "quay"
+  },
+  {
+   "id": "QE3",
+   "sec": 3,
+   "f": 0,
+   "kind": "flat",
+   "x0": 104,
+   "y0": 10,
+   "x1": 130,
+   "y1": 22,
+   "h": 0,
+   "label": "quay"
+  },
+  {
+   "id": "QX",
+   "sec": 0,
+   "f": 0,
+   "kind": "flat",
+   "x0": 130,
+   "y0": 10,
+   "x1": 140,
+   "y1": 44,
+   "h": 0,
+   "label": "east quay"
+  },
+  {
+   "id": "NETS",
+   "sec": 1,
+   "f": 0,
+   "kind": "room",
+   "x0": 130,
+   "y0": 44,
+   "x1": 140,
+   "y1": 58,
+   "h": 0,
+   "label": "net shed"
+  },
+  {
+   "id": "CSR",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 0,
+   "y0": 26,
+   "x1": 10,
+   "y1": 46,
+   "h": 0,
+   "label": "cold room"
+  },
+  {
+   "id": "ENG",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 46,
+   "x1": 10,
+   "y1": 56,
+   "h": 4,
+   "label": "plant"
+  },
+  {
+   "id": "ICE",
+   "sec": 7,
+   "f": 0,
+   "kind": "room",
+   "x0": 10,
+   "y0": 26,
+   "x1": 30,
+   "y1": 56,
+   "h": 0,
+   "label": "ice plant"
+  },
+  {
+   "id": "HALL",
+   "sec": 6,
+   "f": 0,
+   "kind": "room",
+   "x0": 30,
+   "y0": 22,
+   "x1": 72,
+   "y1": 52,
+   "h": 0,
+   "label": "auction hall"
+  },
+  {
+   "id": "BACK",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 30,
+   "y0": 52,
+   "x1": 72,
+   "y1": 64,
+   "h": 4,
+   "label": "stores"
+  },
+  {
+   "id": "ALA",
+   "sec": 0,
+   "f": 0,
+   "kind": "flat",
+   "x0": 72,
+   "y0": 22,
+   "x1": 76,
+   "y1": 56,
+   "h": 0,
+   "label": "alley"
+  },
+  {
+   "id": "BRN",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 76,
+   "y0": 22,
+   "x1": 104,
+   "y1": 40,
+   "h": 0,
+   "label": "brine room"
+  },
+  {
+   "id": "PKR",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 76,
+   "y0": 40,
+   "x1": 104,
+   "y1": 64,
+   "h": 0,
+   "label": "packing room"
+  },
+  {
+   "id": "CSW",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 104,
+   "y0": 22,
+   "x1": 130,
+   "y1": 52,
+   "h": 0,
+   "label": "cold storage"
+  },
+  {
+   "id": "DOCK",
+   "sec": 3,
+   "f": 0,
+   "kind": "flat",
+   "x0": 104,
+   "y0": 52,
+   "x1": 130,
+   "y1": 58,
+   "h": 0,
+   "label": "loading dock"
+  },
+  {
+   "id": "YARD",
+   "sec": 0,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": 56,
+   "x1": 30,
+   "y1": 78,
+   "h": 0,
+   "label": "truck yard"
+  },
+  {
+   "id": "GATE",
+   "sec": 0,
+   "f": 0,
+   "kind": "flat",
+   "x0": 10,
+   "y0": 78,
+   "x1": 20,
+   "y1": 84,
+   "h": 0,
+   "label": "the gate"
+  },
+  {
+   "id": "BLN",
+   "sec": 0,
+   "f": 0,
+   "kind": "flat",
+   "x0": 30,
+   "y0": 64,
+   "x1": 104,
+   "y1": 72,
+   "h": 0,
+   "label": "back lane"
+  },
+  {
+   "id": "SHEDS",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 30,
+   "y0": 72,
+   "x1": 104,
+   "y1": 80,
+   "h": 4,
+   "label": "net makers, stores"
+  },
+  {
+   "id": "FUEL",
+   "sec": 2,
+   "f": 0,
+   "kind": "flat",
+   "x0": 104,
+   "y0": 58,
+   "x1": 140,
+   "y1": 78,
+   "h": 0,
+   "label": "fuel depot"
+  },
+  {
+   "id": "HV",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 30,
+   "y0": 22,
+   "x1": 72,
+   "y1": 47,
+   "h": 5,
+   "label": "the hall below"
+  },
+  {
+   "id": "GAL",
+   "sec": 0,
+   "f": 1,
+   "kind": "flat",
+   "x0": 40,
+   "y0": 47,
+   "x1": 72,
+   "y1": 52,
+   "h": 5,
+   "label": "gallery"
+  },
+  {
+   "id": "OFF1",
+   "sec": 0,
+   "f": 1,
+   "kind": "room",
+   "x0": 54,
+   "y0": 52,
+   "x1": 72,
+   "y1": 60,
+   "h": 5,
+   "label": "auctioneers' office"
+  },
+  {
+   "id": "LND1",
+   "sec": 0,
+   "f": 1,
+   "kind": "flat",
+   "x0": 72,
+   "y0": 52,
+   "x1": 76,
+   "y1": 56,
+   "h": 5,
+   "label": ""
+  }
+ ],
+ "openings": [
+  {
+   "f": 0,
+   "a": [
+    18,
+    56
+   ],
+   "b": [
+    21,
+    56
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    10,
+    30
+   ],
+   "b": [
+    10,
+    31.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    30,
+    40
+   ],
+   "b": [
+    30,
+    43
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    36,
+    22
+   ],
+   "b": [
+    42,
+    22
+   ],
+   "k": "roller"
+  },
+  {
+   "f": 0,
+   "a": [
+    60,
+    22
+   ],
+   "b": [
+    66,
+    22
+   ],
+   "k": "roller"
+  },
+  {
+   "f": 0,
+   "a": [
+    72,
+    30
+   ],
+   "b": [
+    72,
+    33
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    88,
+    64
+   ],
+   "b": [
+    90.4,
+    64
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    84,
+    40
+   ],
+   "b": [
+    87,
+    40
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    88,
+    22
+   ],
+   "b": [
+    92,
+    22
+   ],
+   "k": "roller"
+  },
+  {
+   "f": 0,
+   "a": [
+    108,
+    22
+   ],
+   "b": [
+    112,
+    22
+   ],
+   "k": "roller"
+  },
+  {
+   "f": 0,
+   "a": [
+    130,
+    40
+   ],
+   "b": [
+    130,
+    43
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    134,
+    44
+   ],
+   "b": [
+    136.4,
+    44
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    134,
+    58
+   ],
+   "b": [
+    135.2,
+    58
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    60,
+    52
+   ],
+   "b": [
+    62.4,
+    52
+   ],
+   "k": "double"
+  },
+  {
+   "f": 1,
+   "a": [
+    72,
+    53
+   ],
+   "b": [
+    72,
+    54.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    112,
+    52
+   ],
+   "b": [
+    116,
+    52
+   ],
+   "k": "roller"
+  },
+  {
+   "f": 0,
+   "a": [
+    122,
+    52
+   ],
+   "b": [
+    126,
+    52
+   ],
+   "k": "roller"
+  },
+  {
+   "f": 0,
+   "a": [
+    20,
+    26
+   ],
+   "b": [
+    23,
+    26
+   ],
+   "k": "roller"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 1,
+   "a": [
+    40,
+    47
+   ],
+   "b": [
+    72,
+    47
+   ],
+   "k": "glass",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    30,
+    10
+   ],
+   "b": [
+    30,
+    22
+   ],
+   "k": "gate",
+   "label": "a burnt-out truck across the quay"
+  },
+  {
+   "f": 0,
+   "a": [
+    72,
+    22
+   ],
+   "b": [
+    76,
+    22
+   ],
+   "k": "gate",
+   "label": "the alley, burning"
+  },
+  {
+   "f": 0,
+   "a": [
+    104,
+    64
+   ],
+   "b": [
+    104,
+    72
+   ],
+   "k": "gate",
+   "label": "the depot's gate, chained"
+  },
+  {
+   "f": 0,
+   "a": [
+    88,
+    22
+   ],
+   "b": [
+    92,
+    22
+   ],
+   "k": "shutter",
+   "label": "the brine room's roller door, down"
+  },
+  {
+   "f": 0,
+   "a": [
+    134,
+    44
+   ],
+   "b": [
+    136.4,
+    44
+   ],
+   "k": "shutter",
+   "label": "the net shed's quay door, padlocked"
+  },
+  {
+   "f": 0,
+   "a": [
+    18,
+    56
+   ],
+   "b": [
+    21,
+    56
+   ],
+   "k": "shutter",
+   "label": "the ice plant's yard door, jammed"
+  }
+ ],
+ "stairs": [
+  {
+   "id": "H",
+   "f": 0,
+   "r": [
+    34,
+    47,
+    40,
+    51
+   ],
+   "up": "E",
+   "h": 0,
+   "rise": 5,
+   "label": "the hall's stair, up to the auction gallery",
+   "sec": 0,
+   "dir": "up"
+  },
+  {
+   "id": "O",
+   "f": 0,
+   "r": [
+    72,
+    56,
+    76,
+    64
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 5,
+   "label": "the office's outside stair, between the landing and the back lane",
+   "sec": 0,
+   "dir": "up"
+  }
+ ],
+ "cover": [
+  {
+   "f": 0,
+   "r": [
+    8,
+    3,
+    22,
+    9
+   ],
+   "tall": true,
+   "label": "banca"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    2,
+    52,
+    9.6
+   ],
+   "tall": true,
+   "label": "fishing boat"
+  },
+  {
+   "f": 0,
+   "r": [
+    58,
+    4,
+    70,
+    9.6
+   ],
+   "tall": true,
+   "label": "fishing boat"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    4,
+    122,
+    9.6
+   ],
+   "tall": true,
+   "label": "carrier"
+  },
+  {
+   "f": 0,
+   "r": [
+    141,
+    24,
+    148,
+    44
+   ],
+   "tall": true,
+   "label": "the boat out"
+  },
+  {
+   "f": 0,
+   "r": [
+    6,
+    14,
+    10,
+    16
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    12,
+    22,
+    14.4
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    24,
+    20,
+    28,
+    24
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    2,
+    -6,
+    4,
+    -4
+   ],
+   "tall": false,
+   "label": "bollard"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    14,
+    44,
+    16
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    11,
+    53,
+    19
+   ],
+   "tall": true,
+   "label": "crate stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    15,
+    59,
+    21.75
+   ],
+   "tall": true,
+   "label": "ice truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    12,
+    69,
+    14
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    12,
+    84,
+    14
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    15,
+    89,
+    21.75
+   ],
+   "tall": true,
+   "label": "crate stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    94,
+    11,
+    97,
+    18
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    100,
+    16,
+    102,
+    18
+   ],
+   "tall": false,
+   "label": "nets"
+  },
+  {
+   "f": 0,
+   "r": [
+    110,
+    12,
+    114,
+    14
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    107,
+    15,
+    112,
+    17
+   ],
+   "tall": true,
+   "label": "ice boxes"
+  },
+  {
+   "f": 0,
+   "r": [
+    116,
+    15,
+    119,
+    21.75
+   ],
+   "tall": true,
+   "label": "container"
+  },
+  {
+   "f": 0,
+   "r": [
+    124,
+    11,
+    127,
+    16
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    132,
+    16,
+    134,
+    22
+   ],
+   "tall": true,
+   "label": "net pile"
+  },
+  {
+   "f": 0,
+   "r": [
+    136,
+    21,
+    139.75,
+    24
+   ],
+   "tall": true,
+   "label": "fish crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    136,
+    28,
+    139.75,
+    30
+   ],
+   "tall": false,
+   "label": "bollards"
+  },
+  {
+   "f": 0,
+   "r": [
+    131,
+    34,
+    134,
+    38
+   ],
+   "tall": true,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    131,
+    50,
+    134,
+    56
+   ],
+   "tall": true,
+   "label": "nets"
+  },
+  {
+   "f": 0,
+   "r": [
+    133.6,
+    46,
+    136.8,
+    47.6
+   ],
+   "tall": true,
+   "label": "ice cart"
+  },
+  {
+   "f": 0,
+   "r": [
+    136,
+    47,
+    139.75,
+    49
+   ],
+   "tall": false,
+   "label": "bench"
+  },
+  {
+   "f": 0,
+   "r": [
+    2,
+    30,
+    8,
+    31.4
+   ],
+   "tall": true,
+   "label": "fish racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    2,
+    37,
+    8,
+    38.4
+   ],
+   "tall": true,
+   "label": "fish racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    2,
+    43,
+    6,
+    45.75
+   ],
+   "tall": false,
+   "label": "boxes"
+  },
+  {
+   "f": 0,
+   "r": [
+    13,
+    29,
+    19,
+    33
+   ],
+   "tall": true,
+   "label": "ice crusher"
+  },
+  {
+   "f": 0,
+   "r": [
+    23,
+    30,
+    29.75,
+    31.6
+   ],
+   "tall": true,
+   "label": "ice chute"
+  },
+  {
+   "f": 0,
+   "r": [
+    14,
+    38,
+    20,
+    39.4
+   ],
+   "tall": false,
+   "label": "ice blocks"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    42,
+    25,
+    48
+   ],
+   "tall": true,
+   "label": "ice store"
+  },
+  {
+   "f": 0,
+   "r": [
+    12,
+    47,
+    16,
+    50
+   ],
+   "tall": false,
+   "label": "trolleys"
+  },
+  {
+   "f": 0,
+   "r": [
+    25,
+    52,
+    29.75,
+    55.75
+   ],
+   "tall": false,
+   "label": "sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    3,
+    60,
+    9,
+    63
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    14,
+    62,
+    17,
+    68
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    66,
+    28,
+    69
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    6,
+    70,
+    9,
+    72
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    20,
+    59,
+    23,
+    60.5
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    1,
+    74,
+    6,
+    77.75
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    24,
+    74,
+    26,
+    76
+   ],
+   "tall": false,
+   "label": "scale"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    28,
+    42,
+    29.4
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    34,
+    42,
+    35.4
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    30,
+    58,
+    31.4
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    36,
+    56,
+    41
+   ],
+   "tall": true,
+   "label": "weigh station"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    26,
+    62,
+    32
+   ],
+   "tall": true,
+   "label": "box stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    34,
+    70,
+    35.4
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    40,
+    40,
+    46
+   ],
+   "tall": true,
+   "label": "box stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    44,
+    42,
+    50,
+    43.4
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    42,
+    70,
+    43.4
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    41.4,
+    36,
+    42.6,
+    37.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    65.4,
+    47,
+    66.6,
+    48.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    22.25,
+    54,
+    25
+   ],
+   "tall": true,
+   "label": "box stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    54,
+    31.5,
+    56,
+    35
+   ],
+   "tall": true,
+   "label": "ice machine"
+  },
+  {
+   "f": 0,
+   "r": [
+    63,
+    39,
+    65,
+    42
+   ],
+   "tall": true,
+   "label": "box stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    62,
+    44,
+    64,
+    46
+   ],
+   "tall": true,
+   "label": "box stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    47.4,
+    47,
+    48.6,
+    48.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    72.25,
+    36,
+    74.6,
+    38
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    73.4,
+    46,
+    75.75,
+    48
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    72.25,
+    26,
+    74,
+    27.4
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    26,
+    88,
+    30
+   ],
+   "tall": true,
+   "label": "brine tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    26,
+    100,
+    30
+   ],
+   "tall": true,
+   "label": "brine tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    33,
+    86,
+    34.4
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    94,
+    34,
+    100,
+    35.4
+   ],
+   "tall": false,
+   "label": "tubs"
+  },
+  {
+   "f": 0,
+   "r": [
+    89,
+    32,
+    91,
+    37
+   ],
+   "tall": true,
+   "label": "pump"
+  },
+  {
+   "f": 0,
+   "r": [
+    79,
+    44,
+    92,
+    45.4
+   ],
+   "tall": false,
+   "label": "packing tables"
+  },
+  {
+   "f": 0,
+   "r": [
+    79,
+    50,
+    92,
+    51.4
+   ],
+   "tall": false,
+   "label": "packing tables"
+  },
+  {
+   "f": 0,
+   "r": [
+    95,
+    43,
+    96.4,
+    56
+   ],
+   "tall": true,
+   "label": "conveyor, boxes"
+  },
+  {
+   "f": 0,
+   "r": [
+    99,
+    46,
+    103.75,
+    50
+   ],
+   "tall": true,
+   "label": "box stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    56,
+    84,
+    60
+   ],
+   "tall": true,
+   "label": "box stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    88,
+    58,
+    92,
+    59.4
+   ],
+   "tall": false,
+   "label": "scales"
+  },
+  {
+   "f": 0,
+   "r": [
+    98,
+    58,
+    103.75,
+    63.75
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    65,
+    63,
+    70
+   ],
+   "tall": true,
+   "label": "tricycle, crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    68,
+    76,
+    71.75
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    64.25,
+    85,
+    67
+   ],
+   "tall": true,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    67,
+    98,
+    71.75
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": 0,
+   "r": [
+    106,
+    26,
+    108,
+    48
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    111,
+    26,
+    113,
+    36
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    111,
+    40,
+    113,
+    50
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    116,
+    30,
+    118,
+    48
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    121,
+    24.25,
+    123,
+    34
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    121,
+    38,
+    123,
+    50
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    126,
+    26,
+    128,
+    40
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    125,
+    46,
+    129.75,
+    51.75
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    114,
+    37,
+    115.6,
+    39
+   ],
+   "tall": false,
+   "label": "forklift"
+  },
+  {
+   "f": 0,
+   "r": [
+    106,
+    53,
+    112,
+    57
+   ],
+   "tall": true,
+   "label": "reefer truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    120,
+    53,
+    126,
+    57
+   ],
+   "tall": true,
+   "label": "reefer truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    62,
+    116,
+    68
+   ],
+   "tall": true,
+   "label": "fuel tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    122,
+    62,
+    130,
+    68
+   ],
+   "tall": true,
+   "label": "fuel tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    134,
+    62,
+    138,
+    66
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    112,
+    72,
+    118,
+    74
+   ],
+   "tall": false,
+   "label": "pumps"
+  },
+  {
+   "f": 0,
+   "r": [
+    126,
+    72,
+    132,
+    76
+   ],
+   "tall": true,
+   "label": "tanker"
+  },
+  {
+   "f": 1,
+   "r": [
+    44,
+    50.6,
+    48,
+    51.75
+   ],
+   "tall": false,
+   "label": "benches"
+  },
+  {
+   "f": 1,
+   "r": [
+    56,
+    50.6,
+    60,
+    51.75
+   ],
+   "tall": false,
+   "label": "benches"
+  },
+  {
+   "f": 1,
+   "r": [
+    66,
+    47.25,
+    67.2,
+    48.4
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 1,
+   "r": [
+    56,
+    54,
+    60,
+    56
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    64,
+    56,
+    68,
+    58
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    69,
+    57.6,
+    71.75,
+    59.75
+   ],
+   "tall": true,
+   "label": "safe, files"
+  },
+  {
+   "f": 1,
+   "r": [
+    54.25,
+    57,
+    56,
+    59.75
+   ],
+   "tall": true,
+   "label": "cabinets"
+  },
+  {
+   "f": 0,
+   "r": [
+    78,
+    2,
+    96,
+    9.6
+   ],
+   "tall": true,
+   "label": "burning boat"
+  },
+  {
+   "f": 0,
+   "r": [
+    45,
+    27,
+    49,
+    31
+   ],
+   "tall": false,
+   "label": "fallen boxes"
+  },
+  {
+   "f": 0,
+   "r": [
+    57,
+    45,
+    61,
+    49
+   ],
+   "tall": false,
+   "label": "fallen boxes"
+  },
+  {
+   "f": 0,
+   "r": [
+    136,
+    72,
+    139.75,
+    77
+   ],
+   "tall": true,
+   "label": "the captors' van"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    12,
+    29.75,
+    20
+   ],
+   "tall": true,
+   "label": "burnt-out truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    30,
+    42,
+    34.5
+   ],
+   "tall": true,
+   "label": "ice boxes"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    26,
+    48,
+    29
+   ],
+   "tall": true,
+   "label": "half a stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    58,
+    44,
+    60,
+    47
+   ],
+   "tall": true,
+   "label": "half a stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    45,
+    52,
+    51.75
+   ],
+   "tall": true,
+   "label": "overturned cart"
+  }
+ ],
+ "arms": "not set yet: he starts with a captor's pistol and picks up more as he goes (I1, the shotgun in the depot, the rifle in the hall); they're the network's professional men",
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 1,
+   "room": "The net shed",
+   "start": 3,
+   "wave": 2,
+   "max": 4,
+   "trigger": "C1 ends",
+   "f": 0,
+   "foes": [
+    [
+     138,
+     56
+    ],
+    [
+     132,
+     46
+    ],
+    [
+     138.5,
+     45.4,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     134.6,
+     58.6
+    ]
+   ],
+   "lab": [
+    145,
+    50
+   ],
+   "note": "A pistol off the man he killed in C1 and close quarters: nets and the ice cart. Two in from the depot, the way out."
+  },
+  {
+   "id": "F2",
+   "sec": 2,
+   "room": "The fuel depot",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "out of the net shed",
+   "f": 0,
+   "foes": [
+    [
+     124,
+     60
+    ],
+    [
+     110,
+     70,
+     "c"
+    ],
+    [
+     118,
+     76
+    ],
+    [
+     130,
+     70.6
+    ],
+    [
+     106,
+     60
+    ],
+    [
+     128,
+     77
+    ]
+   ],
+   "waveDoors": [
+    [
+     104.6,
+     68
+    ]
+   ],
+   "lab": [
+    121,
+    81.6
+   ],
+   "note": "The tanks and the tanker are full height; the pumps low. A rifle in the van (I1). Three over the back lane's gate."
+  },
+  {
+   "id": "F3",
+   "sec": 3,
+   "room": "The loading dock",
+   "start": 4,
+   "wave": 2,
+   "max": 4,
+   "trigger": "past the tanks",
+   "f": 0,
+   "foes": [
+    [
+     108,
+     58.6
+    ],
+    [
+     114,
+     55,
+     "c"
+    ],
+    [
+     128,
+     55
+    ],
+    [
+     119,
+     53
+    ]
+   ],
+   "waveDoors": [
+    [
+     124,
+     52.6
+    ]
+   ],
+   "lab": [
+    134,
+    64.6
+   ],
+   "note": "Two reefer trucks backed onto the dock doors. Two out of the cold storage."
+  },
+  {
+   "id": "F4",
+   "sec": 3,
+   "room": "The cold storage, from the south",
+   "start": 6,
+   "wave": 2,
+   "max": 5,
+   "trigger": "through the dock doors",
+   "f": 0,
+   "foes": [
+    [
+     119.5,
+     30
+    ],
+    [
+     124.5,
+     44,
+     "c"
+    ],
+    [
+     109.5,
+     30
+    ],
+    [
+     129,
+     44
+    ],
+    [
+     114.5,
+     28
+    ],
+    [
+     124.5,
+     28,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     110,
+     22.6
+    ]
+   ],
+   "lab": [
+    117,
+    57.4
+   ],
+   "note": "The aisles from the other end; the forklift left across aisle B since Mission 9. Two in from the quay."
+  },
+  {
+   "id": "F5",
+   "sec": 3,
+   "room": "The quay's east end",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "out of the north door",
+   "f": 0,
+   "foes": [
+    [
+     106,
+     12
+    ],
+    [
+     118,
+     12,
+     "c"
+    ],
+    [
+     126,
+     19
+    ],
+    [
+     114,
+     19.6
+    ],
+    [
+     122,
+     18.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     128.6,
+     12
+    ]
+   ],
+   "lab": [
+    117,
+    6
+   ],
+   "note": "Out of the door Mission 9 went in by, so the quay is met from the south. Two along from the east quay."
+  },
+  {
+   "id": "F6",
+   "sec": 4,
+   "room": "The quay, going west",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "past the container",
+   "f": 0,
+   "foes": [
+    [
+     84,
+     18
+    ],
+    [
+     78,
+     12,
+     "c"
+    ],
+    [
+     92,
+     12.5
+    ],
+    [
+     76,
+     20
+    ],
+    [
+     96,
+     20,
+     "c"
+    ],
+    [
+     88,
+     11
+    ]
+   ],
+   "waveDoors": [
+    [
+     71.4,
+     16
+    ]
+   ],
+   "lab": [
+    88,
+    6
+   ],
+   "note": "The burning boat lights it. The same crates and truck as Mission 9, from the east. Three from the west quay."
+  },
+  {
+   "id": "F7",
+   "sec": 5,
+   "room": "The west quay",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "over the fallen crates",
+   "f": 0,
+   "foes": [
+    [
+     64,
+     19
+    ],
+    [
+     52,
+     21,
+     "c"
+    ],
+    [
+     46,
+     13
+    ],
+    [
+     38,
+     18
+    ],
+    [
+     34,
+     12,
+     "c"
+    ],
+    [
+     60,
+     11
+    ]
+   ],
+   "waveDoors": [
+    [
+     39,
+     22.6
+    ],
+    [
+     31,
+     16
+    ]
+   ],
+   "lab": [
+    52,
+    6
+   ],
+   "note": "New ground: the crate stack and the ice truck, the burnt-out truck closing its end. Two out of the hall's door."
+  },
+  {
+   "id": "F8",
+   "sec": 6,
+   "room": "The auction hall, from the north",
+   "kind": "waves",
+   "start": 6,
+   "wave": 12,
+   "max": 6,
+   "killTo": 18,
+   "trigger": "into the hall",
+   "f": 0,
+   "waves": [
+    {
+     "n": 6,
+     "from": "on the floor, among the overturned tubs"
+    },
+    {
+     "n": 6,
+     "from": "down the gallery stair"
+    },
+    {
+     "n": 6,
+     "from": "in from the alley door, behind him"
+    }
+   ],
+   "opens": "the ice plant door",
+   "foes": [
+    [
+     56,
+     28
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     64,
+     30
+    ],
+    [
+     36,
+     32
+    ],
+    [
+     60,
+     40
+    ],
+    [
+     48,
+     46,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     40.4,
+     49
+    ],
+    [
+     71.4,
+     31.5
+    ],
+    [
+     63,
+     22.6
+    ]
+   ],
+   "lab": [
+    51,
+    57.4
+   ],
+   "note": "The mid room of the two missions, from its third side. Two of the box stacks have come down. Kill 18, at most 6 up."
+  },
+  {
+   "id": "F9",
+   "sec": 7,
+   "room": "The ice plant",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "through the east door",
+   "f": 0,
+   "foes": [
+    [
+     16,
+     44
+    ],
+    [
+     26,
+     50,
+     "c"
+    ],
+    [
+     12,
+     52
+    ],
+    [
+     16,
+     36
+    ],
+    [
+     27,
+     34
+    ]
+   ],
+   "waveDoors": [
+    [
+     19.5,
+     55.4
+    ]
+   ],
+   "lab": [
+    20,
+    60
+   ],
+   "note": "From the east this time, out by the chute door north. Two through the jammed yard door."
+  },
+  {
+   "id": "F10",
+   "sec": 8,
+   "room": "The landing ramps",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "out of the chute door",
+   "f": 0,
+   "foes": [
+    [
+     10,
+     12
+    ],
+    [
+     18,
+     16,
+     "c"
+    ],
+    [
+     24,
+     14
+    ],
+    [
+     6,
+     22
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     22,
+     20
+    ]
+   ],
+   "waveDoors": [
+    [
+     3,
+     -2
+    ]
+   ],
+   "lab": [
+    14,
+    6
+   ],
+   "note": "Tubs and crates, the water on one side. Two off the breakwater: The Criminal's own men."
+  },
+  {
+   "id": "F11",
+   "sec": 9,
+   "room": "The breakwater",
+   "start": 4,
+   "wave": 0,
+   "max": 4,
+   "trigger": "onto the breakwater",
+   "f": 0,
+   "foes": [
+    [
+     3,
+     4
+    ],
+    [
+     1.5,
+     -2,
+     "c"
+    ],
+    [
+     4.5,
+     -8
+    ],
+    [
+     2,
+     -10
+    ]
+   ],
+   "waveDoors": [],
+   "lab": [
+    -8,
+    2
+   ],
+   "note": "Six metres wide, water both sides: nothing to hide behind but a bollard. Then him."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 0,
+   "x": 135,
+   "y": 74.5,
+   "sec": 2,
+   "name": "The captors' van",
+   "req": false,
+   "src": "scenario",
+   "what": "He gradually recovers the means to defend himself.",
+   "sug": "A rifle and magazines in the back; the radio on: the police want him for the associate's murder.",
+   "does": ""
+  },
+  {
+   "id": "I2",
+   "f": 0,
+   "x": 66,
+   "y": 30,
+   "sec": 6,
+   "name": "A dead man's radio",
+   "req": false,
+   "src": "scenario",
+   "what": "The organisation understands his knowledge is a serious threat to its political ambitions.",
+   "sug": "The Criminal's voice on it: he's coming to see it finished himself, at the breakwater where his boat ties up.",
+   "does": ""
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 0,
+   "x": 137.5,
+   "y": 53,
+   "sec": 1,
+   "at": "the level's start",
+   "src": "scenario",
+   "shows": "In the net shed, tied, the gunmen getting ready to kill him and dispose of the body. He breaks free and takes one of their pistols. F1 starts as it ends.",
+   "path": []
+  },
+  {
+   "id": "C2",
+   "f": 0,
+   "x": 4.4,
+   "y": -6,
+   "sec": 9,
+   "at": "the end of the breakwater",
+   "src": "scenario",
+   "shows": "The Criminal, furious: the network he's broken, a feud he never understood; the container he couldn't save, and two more loads going out in a couple of days. Shot twice, the shoulder and the side; into the harbour; the water closes over him. Cut to black. The end of Act II.",
+   "path": [
+    [
+     4.5,
+     -9
+    ],
+    [
+     8,
+     -11
+    ]
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 0,
+   "x": 137.4,
+   "y": 51,
+   "sec": 1,
+   "at": "level start (after C1)"
+  },
+  {
+   "id": "CP2",
+   "f": 0,
+   "x": 133,
+   "y": 60.6,
+   "sec": 2,
+   "at": "out of the net shed, F1 done"
+  },
+  {
+   "id": "CP3",
+   "f": 0,
+   "x": 117.4,
+   "y": 57.4,
+   "sec": 3,
+   "at": "the loading dock, F2 done"
+  },
+  {
+   "id": "CP4",
+   "f": 0,
+   "x": 114.5,
+   "y": 50.6,
+   "sec": 3,
+   "at": "inside the dock door, F3 done"
+  },
+  {
+   "id": "CP5",
+   "f": 0,
+   "x": 110,
+   "y": 24,
+   "sec": 3,
+   "at": "the north door, F4 done"
+  },
+  {
+   "id": "CP6",
+   "f": 0,
+   "x": 103,
+   "y": 20.6,
+   "sec": 4,
+   "at": "the quay, F5 done"
+  },
+  {
+   "id": "CP7",
+   "f": 0,
+   "x": 73,
+   "y": 16,
+   "sec": 5,
+   "at": "the west quay, F6 done"
+  },
+  {
+   "id": "CP8",
+   "f": 0,
+   "x": 39,
+   "y": 24.6,
+   "sec": 6,
+   "at": "inside the hall's door, F7 done"
+  },
+  {
+   "id": "CP9",
+   "f": 0,
+   "x": 28.4,
+   "y": 41.5,
+   "sec": 7,
+   "at": "the ice plant, F8 done"
+  },
+  {
+   "id": "CP10",
+   "f": 0,
+   "x": 21.5,
+   "y": 24.6,
+   "sec": 8,
+   "at": "the chute door, F9 done"
+  },
+  {
+   "id": "CP11",
+   "f": 0,
+   "x": 3,
+   "y": 9,
+   "sec": 9,
+   "at": "the foot of the breakwater, F10 done"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 0,
+   "x": 139,
+   "y": 57,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 138,
+   "y": 60,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 105,
+   "y": 76,
+   "label": "weapon: a shotgun"
+  },
+  {
+   "f": 0,
+   "x": 129.4,
+   "y": 56.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 104.6,
+   "y": 27,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 104.4,
+   "y": 12,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 73,
+   "y": 20.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 31,
+   "y": 23.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 31,
+   "y": 50,
+   "label": "weapon: a rifle"
+  },
+  {
+   "f": 0,
+   "x": 11,
+   "y": 27.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 1.4,
+   "y": 24.4,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": {
+  "f": 0,
+  "x": 137.5,
+  "y": 53
+ },
+ "sightlines_measured": {
+  "1": {
+   "same": {
+    "len": 14,
+    "sheet": 0,
+    "a": [
+     138.5,
+     44.5
+    ],
+    "b": [
+     134.17,
+     57.81
+    ]
+   }
+  },
+  "2": {
+   "same": {
+    "len": 37,
+    "sheet": 0,
+    "a": [
+     139.5,
+     65.5
+    ],
+    "b": [
+     104.31,
+     76.93
+    ]
+   }
+  },
+  "3": {
+   "same": {
+    "len": 35.5,
+    "sheet": 0,
+    "a": [
+     113.5,
+     22.5
+    ],
+    "b": [
+     114.74,
+     57.98
+    ]
+   }
+  },
+  "4": {
+   "same": {
+    "len": 23.75,
+    "sheet": 0,
+    "a": [
+     93.5,
+     10.5
+    ],
+    "b": [
+     72.15,
+     20.91
+    ]
+   }
+  },
+  "5": {
+   "same": {
+    "len": 26,
+    "sheet": 0,
+    "a": [
+     30.5,
+     12.5
+    ],
+    "b": [
+     54.93,
+     21.39
+    ]
+   }
+  },
+  "6": {
+   "same": {
+    "len": 37.5,
+    "sheet": 0,
+    "a": [
+     60.5,
+     22.5
+    ],
+    "b": [
+     36.4,
+     51.23
+    ]
+   }
+  },
+  "7": {
+   "same": {
+    "len": 31.5,
+    "sheet": 0,
+    "a": [
+     11.5,
+     55.5
+    ],
+    "b": [
+     22.27,
+     25.9
+    ]
+   }
+  },
+  "8": {
+   "same": {
+    "len": 32.5,
+    "sheet": 0,
+    "a": [
+     0.5,
+     10.5
+    ],
+    "b": [
+     29.71,
+     24.75
+    ]
+   }
+  },
+  "9": {
+   "same": {
+    "len": 22,
+    "sheet": 0,
+    "a": [
+     0.5,
+     -11.5
+    ],
+    "b": [
+     5.82,
+     9.85
+    ]
+   }
+  }
+ }
+}

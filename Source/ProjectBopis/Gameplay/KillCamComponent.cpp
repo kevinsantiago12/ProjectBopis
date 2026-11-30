@@ -6,6 +6,7 @@
 #include "Gameplay/EncounterDirector.h"
 #include "Enemies/EnemyBase.h"
 #include "ProjectBopisCharacter.h"
+#include "UI/PlayerHUDWidget.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/CameraTypes.h"
 #include "Camera/PlayerCameraManager.h"
@@ -111,10 +112,14 @@ void UKillCamComponent::Start(AEnemyBase* Victim, EKillCamStyle Shot)
 	}
 
 	bActive = true;
+	SetHUDHidden(true);
 	bBlendingOut = false;
 	bSpinHeld = false;
 	HiddenTime = 0.0f;
+	bPulledIn = false;
 	Elapsed = 0.0f;
+	bHasLastBodyPoint = false;
+	StillTime = 0.0f;
 	EndAt = MinDuration;
 	BlendOutElapsed = 0.0f;
 	Weight = 0.0f;
@@ -252,8 +257,21 @@ void UKillCamComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 	const float RealDelta = FApp::GetDeltaTime();
 	Elapsed += RealDelta;
 
-	// Over, or someone's joined in (the next room, a straggler who heard it): the view goes back.
-	if (!bBlendingOut && (Elapsed >= EndAt || IsAnyoneFighting(nullptr)))
+	// The body's speed from how far it moved this frame, in world time (DeltaTime is slowed with
+	// the world): near still for SettleTime and it's down.
+	if (const AEnemyBase* Body = Target.Get())
+	{
+		const FVector Point = GetBodyPoint(Body);
+		const float Speed = (bHasLastBodyPoint && DeltaTime > 0.0f) ? (Point - LastBodyPoint).Size() / DeltaTime : 0.0f;
+		StillTime = (bHasLastBodyPoint && Speed <= SettleSpeed) ? StillTime + RealDelta : 0.0f;
+		LastBodyPoint = Point;
+		bHasLastBodyPoint = true;
+	}
+	const bool bBodyDown = !bWaitForBody || !Target.IsValid() || StillTime >= SettleTime;
+
+	// Over (its time up and the body down, or the safety cap), or someone's joined in (the next room,
+	// a straggler who heard it): the view goes back.
+	if (!bBlendingOut && ((Elapsed >= EndAt && bBodyDown) || Elapsed >= MaxDuration || IsAnyoneFighting(nullptr)))
 	{
 		BeginBlendOut();
 	}
@@ -289,6 +307,7 @@ void UKillCamComponent::BeginBlendOut()
 	bBlendingOut = true;
 	BlendOutElapsed = 0.0f;
 	BlendOutFrom = Weight;
+	SetHUDHidden(false);
 }
 
 void UKillCamComponent::Stop()
@@ -308,6 +327,16 @@ void UKillCamComponent::Finish()
 	if (UFocusComponent* Focus = GetFocus())
 	{
 		Focus->ClearTimeDilationOverride();
+	}
+	SetHUDHidden(false);
+}
+
+void UKillCamComponent::SetHUDHidden(bool bHidden) const
+{
+	const AProjectBopisCharacter* Player = Cast<AProjectBopisCharacter>(GetOwner());
+	if (UPlayerHUDWidget* HUD = Player ? Player->GetHUD() : nullptr)
+	{
+		HUD->SetHiddenFor(EHUDHideReason::KillCam, bHidden);
 	}
 }
 
@@ -407,6 +436,31 @@ bool UKillCamComponent::CanSee(const FVector& From, const FVector& To) const
 	return !GetWorld()->LineTraceTestByChannel(From, To, ECC_Camera, GetProbeParams());
 }
 
+bool UKillCamComponent::FindPulledIn(const FVector& Wanted, FVector& OutLocation) const
+{
+	const FVector FromBody = Wanted - LookPoint;
+	const float Distance = FromBody.Size();
+	if (Distance <= PullInMinDistance)
+	{
+		return false;
+	}
+	const FVector Direction = FromBody / Distance;
+
+	// The camera's own size swept from just off the body out to the wanted spot: it stops where it
+	// first touches, a little short so it isn't touching.
+	const FVector From = LookPoint + Direction * BodyClearance;
+	FHitResult Hit;
+	const bool bHit = GetWorld()->SweepSingleByChannel(Hit, From, Wanted, FQuat::Identity, ECC_Camera,
+		FCollisionShape::MakeSphere(ProbeRadius), GetProbeParams());
+	const FVector Spot = bHit ? Hit.Location - Direction * 2.0f : Wanted;
+	if (FVector::Dist(Spot, LookPoint) < PullInMinDistance || !HasRoom(Spot))
+	{
+		return false;
+	}
+	OutLocation = Spot;
+	return true;
+}
+
 FCollisionQueryParams UKillCamComponent::GetProbeParams() const
 {
 	FCollisionQueryParams Params(SCENE_QUERY_STAT(KillCamProbe), false, GetOwner());
@@ -445,25 +499,32 @@ void UKillCamComponent::UpdateCamera(float RealDelta)
 
 void UKillCamComponent::UpdateSwing(float RealDelta)
 {
-	// On while the next spot has room and sees the body. Anything in the way stops it: the
-	// camera holds where it last had a clear view, still watching the body, rather than going
-	// through the wall or jumping in close. Swinging back, it may pass where the body's hidden
-	// for a while, coming round to where it was seen.
+	// On while the next spot has room and sees the body. Something in the way: in along the line to
+	// the body, past it, and on round from there (eased, in and back out). Only when even that can't
+	// see the body does it stop: holding where it last had a clear view rather than going through
+	// the wall. Swinging back, it may pass where the body's hidden for a while, coming round to
+	// where it was seen.
 	const FVector Wanted = GetSwingLocation(Elapsed, OrbitSign);
-	if (HasRoom(Wanted))
+	if (IsClearView(Wanted))
 	{
-		if (SeesBody(Wanted))
-		{
-			CameraLocation = Wanted;
-			HiddenTime = 0.0f;
-			return;
-		}
-		if (bSwungBack && HiddenTime < SwingBackGrace)
-		{
-			CameraLocation = Wanted;
-			HiddenTime += RealDelta;
-			return;
-		}
+		CameraLocation = bPulledIn ? FMath::VInterpTo(CameraLocation, Wanted, RealDelta, PullInSpeed) : Wanted;
+		bPulledIn = bPulledIn && FVector::DistSquared(CameraLocation, Wanted) > 1.0f;
+		HiddenTime = 0.0f;
+		return;
+	}
+	FVector PulledIn;
+	if (bPullIn && FindPulledIn(Wanted, PulledIn))
+	{
+		CameraLocation = FMath::VInterpTo(CameraLocation, PulledIn, RealDelta, PullInSpeed);
+		bPulledIn = true;
+		HiddenTime = 0.0f;
+		return;
+	}
+	if (HasRoom(Wanted) && bSwungBack && HiddenTime < SwingBackGrace)
+	{
+		CameraLocation = Wanted;
+		HiddenTime += RealDelta;
+		return;
 	}
 	bSpinHeld = true;
 }
@@ -472,18 +533,30 @@ void UKillCamComponent::UpdateStill(float RealDelta)
 {
 	// The body can drop out of sight from here for HiddenTolerance. Any longer, a stopped orbit
 	// swings back the other way (once), and anything else is over early.
-	HiddenTime = SeesBody(CameraLocation) ? 0.0f : HiddenTime + RealDelta;
+	// Out of sight from here (the body's fallen behind something): first in along the line to it.
+	FVector PulledIn;
+	if (SeesBody(CameraLocation))
+	{
+		HiddenTime = 0.0f;
+	}
+	else if (bPullIn && FindPulledIn(CameraLocation, PulledIn))
+	{
+		CameraLocation = FMath::VInterpTo(CameraLocation, PulledIn, RealDelta, PullInSpeed);
+		HiddenTime = 0.0f;
+	}
+	else
+	{
+		HiddenTime += RealDelta;
+	}
 	if (bBlendingOut || HiddenTime < HiddenTolerance)
 	{
 		return;
 	}
+	// A stopped orbit turns back the other way, once. Otherwise it holds here, still watching:
+	// the body out of sight never ends it.
 	if (Playing == EKillCamStyle::Orbit && !bSwungBack)
 	{
 		SwingBack();
-	}
-	else
-	{
-		BeginBlendOut();
 	}
 }
 

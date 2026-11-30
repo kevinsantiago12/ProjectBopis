@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Pickups/AmmoPickup.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "ProjectBopisCharacter.h"
 #include "Weapons/WeaponHolderComponent.h"
 #include "UI/GameMessageSubsystem.h"
@@ -27,6 +28,12 @@ AAmmoPickup::AAmmoPickup()
 void AAmmoPickup::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Taken before the checkpoint: gone (RegisterPlaced destroyed it).
+	if (!UCheckpointSubsystem::RegisterPlaced(this))
+	{
+		return;
+	}
 
 	TriggerComponent->OnComponentBeginOverlap.AddDynamic(this, &AAmmoPickup::OnTriggerOverlap);
 }

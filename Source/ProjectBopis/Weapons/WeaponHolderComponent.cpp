@@ -155,9 +155,47 @@ void UWeaponHolderComponent::EquipWeapon(AWeaponBase* WeaponToEquip)
 
 	AttachWeaponToHand();
 
-	EquippedWeapon->SetActorHiddenInGame(false);
+	// Put away, a swap stays in the holster: no gun in hand, no draw.
+	EquippedWeapon->SetActorHiddenInGame(bHolstered);
+	if (bHolstered)
+	{
+		return;
+	}
 
 	// The owner animates the change; the holder only swaps the weapon.
+	if (ABopisCharacterBase* OwningCharacter = Cast<ABopisCharacterBase>(GetOwner()))
+	{
+		OwningCharacter->PlayEquipAnimation(EquippedWeapon);
+	}
+}
+
+void UWeaponHolderComponent::SetHolstered(bool bHolster, bool bDraw)
+{
+	if (bHolstered == bHolster)
+	{
+		return;
+	}
+	bHolstered = bHolster;
+
+	if (!EquippedWeapon)
+	{
+		return;
+	}
+
+	if (bHolster)
+	{
+		// Or the reload finishes on a gun that's been put away.
+		EquippedWeapon->CancelReload();
+		EquippedWeapon->SetActorHiddenInGame(true);
+		return;
+	}
+
+	// Back in hand: with its draw, or already there (after a cut).
+	EquippedWeapon->SetActorHiddenInGame(false);
+	if (!bDraw)
+	{
+		return;
+	}
 	if (ABopisCharacterBase* OwningCharacter = Cast<ABopisCharacterBase>(GetOwner()))
 	{
 		OwningCharacter->PlayEquipAnimation(EquippedWeapon);
@@ -236,6 +274,70 @@ AWeaponBase* UWeaponHolderComponent::GiveWeapon(TSubclassOf<AWeaponBase> WeaponC
 	}
 
 	return NewWeapon;
+}
+
+void UWeaponHolderComponent::SaveLoadout(TArray<FCarriedWeaponRecord>& OutWeapons, TSubclassOf<AWeaponBase>& OutEquipped,
+	TMap<EAmmoType, int32>& OutReserve) const
+{
+	OutWeapons.Reset();
+	for (const AWeaponBase* Weapon : CarriedWeapons)
+	{
+		if (Weapon)
+		{
+			FCarriedWeaponRecord& Record = OutWeapons.AddDefaulted_GetRef();
+			Record.WeaponClass = Weapon->GetClass();
+			Record.RoundsInMagazine = Weapon->GetAmmoInMagazine();
+		}
+	}
+	OutEquipped = EquippedWeapon ? EquippedWeapon->GetClass() : nullptr;
+	OutReserve = ReserveAmmo;
+}
+
+void UWeaponHolderComponent::RestoreLoadout(const TArray<FCarriedWeaponRecord>& Weapons, TSubclassOf<AWeaponBase> Equipped,
+	const TMap<EAmmoType, int32>& Reserve)
+{
+	// Out with what's carried (the starting loadout).
+	if (EquippedWeapon)
+	{
+		EquippedWeapon->CancelReload();
+	}
+	for (AWeaponBase* Weapon : CarriedWeapons)
+	{
+		if (Weapon)
+		{
+			Weapon->Destroy();
+		}
+	}
+	CarriedWeapons.Reset();
+	EquippedWeapon = nullptr;
+
+	// Each gun, hidden until equipped. Adding a dual brings its single along; when the single's
+	// own record comes, it's already carried and only gets its magazine.
+	for (const FCarriedWeaponRecord& Record : Weapons)
+	{
+		AWeaponBase* Weapon = FindCarriedWeapon(Record.WeaponClass);
+		if (!Weapon && Record.WeaponClass)
+		{
+			Weapon = GetWorld()->SpawnActor<AWeaponBase>(Record.WeaponClass);
+			if (Weapon)
+			{
+				Weapon->SetActorHiddenInGame(true);
+				AddWeapon(Weapon, false);
+			}
+		}
+		if (Weapon)
+		{
+			Weapon->SetAmmoInMagazine(Record.RoundsInMagazine);
+		}
+	}
+
+	// After the guns: a dual's single loaded itself from the pool on the way in.
+	ReserveAmmo = Reserve;
+
+	if (AWeaponBase* InHand = FindCarriedWeapon(Equipped))
+	{
+		EquipWeapon(InHand);
+	}
 }
 
 void UWeaponHolderComponent::InsertCarried(AWeaponBase* Weapon)

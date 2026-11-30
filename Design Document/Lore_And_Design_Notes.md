@@ -37,6 +37,17 @@
 >   smuggler compound, which also makes the patrolman scenario Mission 1. Now
 >   *LEVEL SCENARIO — MISSION 2* at the end of PART 2. The user: "ignore the
 >   Navarro name, To be decided": **the lead's name is not final.**
+> - **2026-11-25 — Mission 3 from the user** (pasted in chat, "Mission 3 level
+>   design"): the construction site, the blueprints of Politician A ("The
+>   Despot") and the later truth about Politician B ("The Criminal"). Now
+>   *LEVEL SCENARIO — MISSION 3* at the end of PART 2.
+> - **2026-11-28 — the campaign breakdown from the user**
+>   (`Project_Bopis_Complete_Mission_Breakdown.txt`, a working draft: 3 acts, 15 missions,
+>   an epilogue). "the level setups, Im ok to go with, the level types will not change";
+>   the narrative may change. Imported one mission at a time as each is laid out: Missions 4
+>   to 15, *LEVEL SCENARIO — MISSION 4* to *— MISSION 15* at the end of PART 2 (9 to 15 on
+>   2026-11-29: "go all the way to Level 15 with the paper layout"). The epilogue is a cutscene, not a level.
+
 >
 > **Gameplay content in both 2026-09-28 sources was deliberately excluded per
 > the user's standing instruction** ("take only the lore notes, ignore any
@@ -566,6 +577,18 @@ door start". See PART 4, *Wave encounters*. Then, also the same day:
   appropriate. I would shrink the burnyard part in place of restaurant".
   **Mission 2 is set by day.** The restaurant is two storeys, with a wave
   fight on each.
+- **2026-11-25, the chase, not the cover-up:** "De-emphasize the goons trying
+  to destroy evidence. Focus on the chase, for inspects. Just a revelation on
+  what illegal activites these guys are doing is enough." Beat 6's evidence
+  destruction (burning papers, moving boxes, pulling equipment apart) is
+  played down: not a fight beat and not an inspect. The level plays as a
+  chase, and the inspects only reveal what the ring does (smuggling,
+  counterfeiting).
+- **2026-11-25, the passport maker seen running:** "not in real gameplay, in
+  short cutscenes done via trigger, ie; you go thru a door and it show the
+  guy running out of the immediate room with some voice lines". He's only
+  ever seen in short cutscenes on door triggers, getting away ahead of the
+  lead, with a few voice lines. [UNDECIDED] What he says.
 
 - [UNDECIDED] What kind of restaurant, who recognises him. (Time of day: day,
   2026-11-14.)
@@ -574,6 +597,614 @@ door start". See PART 4, *Wave encounters*. Then, also the same day:
   interrogation.
 
 Paper layout: `Design Document/Linear_Restaurant_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 3: THE CONSTRUCTION SITE *(stated 2026-11-25)*
+
+*From the user, pasted in chat ("Mission 3 level design"). The order of events and
+every story item below are theirs. The pasted text names the lead **Navarro**; the
+name is still not final (see Mission 2), so this entry says "the lead".*
+
+1. **The address.** The lead follows the delivery address the counterfeiter gave
+   him in Mission 2 to a large construction site operating on the edge of the
+   city. According to the counterfeiter, the latest batch of forged passports was
+   delivered here.
+2. **A legitimate site, at first.** An unfinished multi-storey development behind
+   temporary fencing: material storage, scaffolding, exposed concrete, rebar,
+   plywood partitions, machinery and portable work lights. He goes in looking for
+   whoever received the documents.
+3. **Not construction security.** Deeper in he starts meeting armed men who are
+   clearly not ordinary site security. Once they realise he's investigating the
+   delivery, they try to stop him reaching the project's **administrative
+   section**.
+4. **The first firefight** is around the lower construction areas. He pushes
+   through unfinished concrete rooms, equipment storage, temporary corridors and
+   partly completed floors while the gunmen retreat further into the building.
+5. **Vertical.** The vertical construction site is the defining feature of the
+   mission. Enemies fire from unfinished upper floors, scaffolding, temporary
+   platforms and openings overlooking the levels below. He follows them upward
+   through incomplete stairwells, temporary wooden walkways, service ramps and
+   exposed sections of the structure.
+6. **Another use.** As he advances, signs that part of the site has been used for
+   things unrelated to construction: storage areas with packages and paperwork that
+   don't belong with the building materials; vehicles arriving outside normal
+   working hours; rooms temporarily taken over for meetings and deliveries. The
+   site is **not a permanent criminal headquarters**: somebody has been using it as
+   a temporary place where transactions can happen unnoticed among the normal
+   movement of workers, vehicles and supplies.
+7. **The foreman's office** in the site's administrative area is the main
+   investigative payoff. The paperwork there connects to the forged passports from
+   Mission 2 and confirms they were **delivered here before being moved somewhere
+   else**.
+8. **The blueprints.** Spread across desks and pinned to walls: architectural
+   plans, property layouts and blueprints of several buildings associated with
+   **Politician A, "The Despot"**. Some carry handwritten markings: entrances
+   circled, service access points highlighted, security positions, parking
+   entrances, maintenance routes and other vulnerable areas studied closely.
+9. **The wrong conclusion.** The lead has followed a chain from kidnapped people to
+   forged passports to organised criminals, and it ends in an office full of
+   detailed plans of properties belonging to one of the most powerful politicians
+   in the country. The obvious conclusion: **The Despot owns or controls the
+   construction site**, and so the trafficking operation may ultimately be his.
+   Neither the lead nor the player understands yet what the blueprints really are.
+10. **The later truth (not revealed here).** The opposite: the construction project
+    is not part of The Despot's organisation. The blueprints are there because
+    people working for his political rival, **Politician B, "The Criminal"**, have
+    been studying The Despot's properties to find places to attack as the feud
+    between the two escalates. The site is only a temporary meeting and logistics
+    point.
+11. **"2 loads".** Among the remaining documents, repeated references to "2 loads",
+    unexplained, beside delivery information and other logistical notes, so it's
+    easy to read as building materials or smuggled goods.
+12. **The voicemail.** Connected to the recent activity at the site: extremely
+    short, no names, no address, no description of what's being moved. **Only a
+    specific time.** Something is going to happen, and he doesn't yet know where.
+13. **They converge.** Before he can search further, the remaining gunmen converge
+    on the office: they know he's reached the records, and they try to destroy the
+    evidence and stop him leaving with it.
+14. **The fight back down.** Through the unfinished structure, downward through
+    part of the route he climbed, but reinforcements now hold different positions
+    and try to trap him between floors. He fights his way back to ground level and
+    escapes with the documents.
+15. **The end.** He believes he's made his first major breakthrough: the
+    trafficking operation appears to connect directly to The Despot; plans of the
+    politician's properties were found beside the trafficking paperwork; the forged
+    passports passed through the same place; and something involving "2 loads" is
+    scheduled to happen soon. The pieces seem to fall into place. **He's assembling
+    them into the wrong picture.**
+
+- **Night** *(user, 2026-11-26)*. [UNDECIDED] Whether anyone besides the gunmen is on
+  site (a watchman, workers sleeping in their quarters).
+- [UNDECIDED] How they realise he's investigating the delivery (who he asks).
+- [UNDECIDED] The time in the voicemail, whose voice it is, what it's on.
+- [UNDECIDED] Which of The Despot's buildings are in the blueprints; the
+  developer's or project's name; Politicians A and B beyond their labels.
+- [UNDECIDED] What "2 loads" is (the scenario keeps it unexplained here).
+
+Paper layout: `Design Document/Linear_Construction_Layout.html`.
+
+## LEVEL SCENARIO — MISSION 4: THE APARTMENT COMPLEX *(stated 2026-11-28)*
+
+*From the user's working draft, `Project_Bopis_Complete_Mission_Breakdown.txt` (3 acts, 15
+missions and an epilogue). The user, 2026-11-28: "Narrative elements here may change, but the
+level setups, Im ok to go with, the level types will not change." So **the level type and its
+flow are settled; the story beats below are a working draft.** The draft names the lead
+**Navarro** and the woman **Isa** (Isabel Manalo); both are working names.*
+
+1. **Home.** After the construction site, the lead goes back to his apartment. He's trying to
+   work out what the documents mean and how to find the missing victims. The criminals have
+   realised he's getting too close.
+2. **The hit squad.** An armed hit squad comes to his residential complex to kill him. The mission
+   opens with a sudden confrontation inside his home. In the struggle he wounds the squad leader
+   in the leg and torso. The leader gets out of the apartment while his men keep up the attack.
+3. **The pursuit.** He fights his way out of his damaged home and goes after the wounded man.
+   ~~The apartment complex is the whole playable environment: residential corridors, stairwells,
+   communal areas, neighbouring units and the exterior parts of the property.~~ **Changed by the
+   user, 2026-11-28, after the first layout came out short: "legthen it, make it so that its a
+   rooftop only chase. like this, dont follow the arrow"**, with a concept sheet (night, wet
+   roofs, rooftop rooms, a water tank on a steel stand, aerials and dishes, laundry, corrugated
+   tin, ladders, plank walkways, the city's towers beyond). It still opens in his home; from his
+   building's roof on, **the chase is on the roofs only**. The sheet's arrow is not the route.
+4. **Personal.** Unlike the earlier missions, this isn't an unfamiliar hideout. The violence has
+   come into the place where he lives. Residents try to escape or shelter from the gunfight.
+5. **The trail.** He follows the wounded leader by the signs of his passage while fighting the
+   other attackers, away from the apartment and through several parts of the complex. The leader is
+   less and less able to keep running.
+6. **Cornered.** He corners him and demands to know why they want him dead and where the
+   trafficking victims were taken. Afraid for his life, the leader gives up the current operation:
+   **a pier warehouse.** That's the place the construction-site voicemail didn't give. *(How the
+   voicemail's time and the shipment fit together is a small detail still to settle.)*
+7. **Isa.** Before he can get more, an unseen woman shoots the wounded man. The lead glimpses the
+   sniper, Isa, but she disappears before he can confront her. To him she looks like an assassin
+   sent to silence a witness. Her identity and motives are not explained.
+8. **The police** respond chaotically, or late. This is no longer evidence that the police chief
+   works for the trafficking syndicate: the chief's allegiance is to **The Despot**, not **The
+   Criminal**.
+9. **The end.** His apartment is badly damaged and no longer safe. He has survived the attempt on
+   his life and has a lead that may let him find the captives before they disappear again. Next:
+   the pier warehouses (Mission 5).
+
+- [UNDECIDED] Time of day: Mission 3 is at night and he goes straight home, and the user's
+  rooftop concept sheet (2026-11-28) is night, after rain. Not yet confirmed as canon.
+- [UNDECIDED] How the squad gets in; how many of them there are; who the leader is.
+- [UNDECIDED] Where Isa shoots from, and what the lead sees of her.
+- [UNDECIDED] What the residents do on screen (live, cutscene, or only heard).
+- [UNDECIDED] How the police response shows.
+
+Paper layout: `Design Document/Linear_Rooftops_Layout.html` (replaces the same day's
+apartment-complex draft).
+
+---
+
+## LEVEL SCENARIO — MISSION 5: THE PIER WAREHOUSES *(stated 2026-11-28)*
+
+*From the same working draft (`Project_Bopis_Complete_Mission_Breakdown.txt`): the level type
+and its flow are settled, the story beats are a draft. It ends Act I. The draft names the
+backup detective **Salcedo**; a working name.*
+
+1. **Arrival.** The lead arrives at the pier warehouse the hit-squad leader named. He calls for
+   backup over the police radio. This introduces **Salcedo**, a trusted fellow detective,
+   genuinely committed to the job and part of neither politician's corrupt machine.
+2. **Alone.** He believes waiting would let the traffickers move the remaining captives, so he
+   goes into the warehouse complex alone.
+3. **The first section:** dockside storage areas and warehouse interiors run by the local
+   trafficking operation. Armed men try to keep him from the cargo area.
+4. **"2 loads".** Deeper in, he finds what "2 loads" meant: **two shipping containers holding
+   people.** Only one is still at the pier; the other has already been moved.
+5. **The rescue.** He opens the remaining container and frees the people inside. He calls
+   Salcedo on his mobile: rescued victims are coming out and need protecting. Salcedo takes
+   responsibility for securing them when the police arrive. **He does not escort the group**
+   through the rest of the mission.
+6. **The second warehouse.** He knows there's another warehouse he hasn't checked. He leaves the
+   rescued people in Salcedo's care and goes on alone, hoping to find something about the missing
+   container and the people responsible.
+7. **The boss.** The second warehouse belongs to **the local syndicate boss**, whose name has
+   come up throughout Act I. He fights through the boss's remaining men. It develops into **a
+   three-to-four-minute survival-style shootout** before the boss comes out and confronts him
+   directly. He defeats the boss. The local operation is badly damaged, but the larger
+   organisation is still unidentified and the second container is still missing.
+8. **Isa, the second time.** As he approaches the body, Isa, hidden nearby, sends **a metal
+   cleaning can** rolling across the floor. He turns and fires his last two bullets at the
+   noise. She appears behind him. He turns and pulls the trigger again: click, empty. She winks
+   and knocks him out with her pistol, deliberately leaving him alive. Nothing in the scene
+   explains it. *(Later: she was protecting an undercover investigation and keeping him from
+   interfering with the remaining shipment.)*
+9. **After.** Coming round, he's left with the question of why a supposed syndicate assassin
+   would spare him; something in how she acts suggests a law-enforcement background, unconfirmed.
+   The trafficking trail has largely gone cold: the rescued are safe for now, the local boss is
+   dead, the second container has disappeared. His remaining political lead is the blueprints
+   that seem to tie the case to The Despot.
+10. **End of Act I:** one load rescued, one missing; the woman unidentified; his attention turns
+    to The Despot. Next: The Despot's headquarters (Mission 6).
+
+- [UNDECIDED] Time of day: straight after Mission 4 (night) or later.
+- [UNDECIDED] The local syndicate boss: who he is, his name, what he fights with.
+- [UNDECIDED] How the rescued people get out (on screen or not), and where Salcedo arrives.
+- [UNDECIDED] Where the second container went (left open by the draft, on purpose).
+- [UNDECIDED] What the lead sees of the empty slot: how he knows a second container was there.
+
+Paper layout: `Design Document/Linear_Pier_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 6: THE DESPOT'S HEADQUARTERS *(stated 2026-11-28)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act II, chapter 1.*
+
+1. **The visit.** With the local trafficking operation destroyed and the second container
+   missing, the lead follows the political connection found in the foreman's office. He goes to
+   **The Despot's headquarters** to ask why blueprints of the politician's properties were found
+   alongside trafficking documents.
+2. **The place.** An affluent corporate and political environment, markedly unlike Act I's
+   cramped neighbourhoods and industrial sites: the wealth and legitimacy The Despot uses to
+   project authority.
+3. **The denial.** The Despot rejects the accusation. He owns or controls many properties and has
+   little patience for a detective treating architectural plans as proof of a crime: arrogant,
+   dismissive, sure his connections put him beyond ordinary scrutiny. It doesn't reassure the lead;
+   The Despot behaves like a man with something to hide. What the lead doesn't know is that he's
+   investigating **the wrong man** for the trafficking, though The Despot is genuinely corrupt in
+   other ways.
+4. **The attack.** While he's inside, a large armed attack begins. The attackers are associated
+   with The Criminal, but **their ultimate employer isn't established to the player**. It's a
+   violent answer to The Despot using his wealth and influence against his rival's interests.
+5. **The fight down.** The headquarters becomes a combat environment: **offices, meeting spaces,
+   corridors, stairwells and service areas**, moving **from the upper floors toward the lower
+   sections of the building** as he tries to protect the people inside and contain the attack.
+6. **He saves The Despot's life**, not out of political loyalty or belief in his denials, but
+   because he's doing his job as a police officer.
+7. **The police** respond rapidly and in force. The chief does not hold his officers back: his
+   allegiance is to The Despot, so this building's protection is a priority. **The chief takes
+   control of the scene and the evidence**, uses the attack to justify a wider crackdown on The
+   Despot's opponents, pushes the lead's trafficking investigation aside, and warns him against
+   drawing conclusions about The Despot without the department's approval.
+8. **Transition (provisional):** the lead keeps **a separate lead about the attackers and a drug
+   operation**; **Salcedo** quietly agrees to look into the chief's handling of the investigation.
+   *The exact piece of evidence linking the attackers to the drug den is not yet fixed.*
+9. **End:** he has saved the man he first suspected of trafficking. The attack shows a separate,
+   heavily armed organisation is involved; its leadership is still unknown. Next: the drug den
+   (Mission 7).
+
+- [UNDECIDED] The Despot's name, look, and how many people are in the building with him.
+- [UNDECIDED] How the attack begins, and how the attackers get in.
+- [UNDECIDED] How he saves The Despot (a fight, a defence, a cutscene).
+- [UNDECIDED] The evidence that points to the drug operation.
+- [UNDECIDED] Time of day (office hours make the most sense for a visit).
+
+Paper layout: `Design Document/Linear_HQ_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 7: THE DRUG DEN *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act II, chapter 2.*
+
+1. **The lead.** He follows the lead from the headquarters attack to **a drug operation hidden in
+   a built-up neighbourhood**. It isn't a narcotics case for its own sake: he wants **the
+   organisation that attacked The Despot**, and whether it's tied to the trafficking network.
+2. **The place.** It starts as **unremarkable structures and back rooms**, then opens into **a
+   larger processing and storage operation**. Grimy, improvised and industrial: **stained walls,
+   plastic sheeting, fluorescent lights, drums, abandoned furniture, makeshift partitions**. The
+   point is the atmosphere and the operation's scale, **not how drugs are made**.
+3. **The fight.** He goes in looking for the people responsible; armed guards try to drive him off,
+   and it becomes **a running shootout through the compound**.
+4. **The progression.** From **the outer den** to **the more heavily controlled areas**. Street
+   criminals give way to **men with a more professional manner**: this isn't just a local gang.
+   **Civilians and addicts are not combat targets.**
+5. **The core.** He finds evidence that **its management helped finance or support the violence
+   around the headquarters attack**, and signs that **the drug business overlaps with the network
+   that supplied Act I's trafficking**. For the first time he can show **the attacks on The Despot
+   and the trafficking network are connected**. It **doesn't yet name The Criminal** as the
+   mastermind.
+6. **The chief** is unusually keen on this find: it's useful against The Despot's rival, and he
+   wants it in his wider crackdown. But the same political policing reaches **legitimate
+   businesses, critics and anyone whose only offence is opposing The Despot**.
+7. **Salcedo (provisional):** while the lead works the drug den, Salcedo starts finding evidence of
+   these abuses: perhaps a legitimate business targeted under false pretences, or a journalist or
+   witness pressured by the police. The first proof that **the chief's allegiance is political,
+   not professional**.
+8. **The next lead.** He finds **a reference to a planned operation at a luxury hotel and casino**.
+   It's incomplete, but he remembers **The Despot is due at a political fundraiser there**. The
+   headquarters attack wasn't a one-off; another attempt looks imminent.
+9. **End:** he connects the underworld operation to the political attacks and sees **the hotel /
+   casino fundraiser** as the next point of conflict. Next: Mission 8.
+
+- [UNDECIDED] Who runs the den, and whether he meets anyone in charge (a boss fight, a capture,
+  nobody).
+- [UNDECIDED] What the evidence at the core is (ledgers, payments, a phone, a person).
+- [UNDECIDED] What the hotel/casino reference is, and where he finds it.
+- [UNDECIDED] How addicts and other people who aren't fighting are shown, given that live
+  civilians are out of fights (2026-11-13); and whether he can hurt them.
+- [UNDECIDED] Time of day, and how he gets in (walks in, forced in, through a back way).
+- [UNDECIDED] Whether the chief and Salcedo appear in this level or only after it.
+
+Paper layout: `Design Document/Linear_DrugDen_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 8: THE LUXURY HOTEL / CASINO *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act II, chapter 3.*
+
+1. **The warning.** He goes to **the luxury hotel and casino** where The Despot is at **a major
+   political fundraiser**. He believes another attack is imminent and wants to stop it **before the
+   violence spreads to the people at the event**.
+2. **The place.** A different side of the city: **expensive rooms, polished interiors, function
+   spaces and a casino** full of the wealth and influence round The Despot's campaign. The feud has
+   grown past private political manoeuvring and is **spilling into public venues**.
+3. **Too late.** **Armed men are already there** when he arrives, and it quickly becomes **a major
+   shootout**. The attackers are **the same violent network** as the headquarters attack. **Staff
+   and guests try to flee or shelter** as it spreads through the building.
+4. **The hotel wing.** He fights through it while trying to find out **where The Despot is**:
+   **corridors, suites, function rooms and back-of-house areas**. The threat isn't only to the
+   politician; **many civilians are trapped** in a building caught in somebody else's political war.
+5. **The casino.** The action moves into **the connected casino**. **Casino security** tries to
+   respond but can't contain it. The change from the hotel's enclosed spaces to **the larger casino
+   floor** is the level's escalation in scale and intensity.
+6. **The rescue.** He reaches The Despot and **gets him out of immediate danger**: he has now
+   **saved the politician twice**, with no reason to trust him.
+7. **The blueprints, again.** The aftermath starts to change what he makes of **the construction
+   site's blueprints**: **the headquarters and the hotel's properties** can be recognised among the
+   buildings in the plans, where it fits. What looked like The Despot's own paperwork **may have
+   been collected by people planning to attack his properties**.
+8. **Not yet an answer.** The Despot is still a corrupt politician, and **the chief's selective
+   policing** is more and more obvious. But the assumption that **The Despot runs the trafficking**
+   is starting to fall apart.
+9. **Transition (provisional):** The Despot and his people want him away from the danger. **A
+   departure by boat is arranged through a commercial fish port**, and the lead is drawn into the
+   transfer because the hotel's surroundings are no longer safe. *Who arranges it, and why he goes
+   along, are open for scripting.*
+10. **End:** The Despot survives another attack. The violence looks like **a planned campaign
+    against his interests**, and the lead begins to rethink the blueprints. Next: the commercial
+    fish port, part I (Mission 9).
+
+- [UNDECIDED] How staff, guests and casino security are shown, given that live civilians are out of
+  fights (2026-11-13); and whether casino security fight beside him, against him or neither.
+- [UNDECIDED] Time of day (a fundraiser points to evening), and how he gets in (the front, a side
+  entrance, as a guest).
+- [UNDECIDED] Where The Despot is found, and how he's got out (a fight, a defence, a cutscene).
+- [UNDECIDED] How the blueprints are recognised: on site, or only afterwards.
+- [UNDECIDED] Who arranges the boat, and why the lead goes with him.
+- [UNDECIDED] Whether the chief and Salcedo appear in this level.
+
+Paper layout: `Design Document/Linear_Hotel_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 9: THE COMMERCIAL FISH PORT, PART I *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act II, chapter 4.*
+
+1. **The transfer.** He arrives at **a commercial fish port** for the departure arranged after the
+   hotel attack: it is meant to take The Despot away from the danger. **The feud follows him there**
+   and it erupts into another large armed confrontation.
+2. **The place.** A working industrial complex: **warehouses, loading areas, fish auction spaces,
+   storage buildings, trucks, crates, ice facilities, service offices and docks**. **Larger
+   industrial interiors with narrow passages, exterior work areas and waterside spaces**, visually
+   distinct from the casino and the Act I pier warehouses.
+3. **A push through.** The first part is **a push through the complex**: he fights **to protect the
+   people in his care** and reach a place where they can get away.
+4. **The scale.** The men are not disconnected gang members: they belong to **a larger criminal
+   infrastructure** behind an escalating political campaign.
+5. **The blueprints, unravelled.** They were never evidence that The Despot owned the construction
+   site or ran the trafficking: they concerned **his properties** because **The Criminal's
+   organisation had been studying them** to attack its rival.
+6. **The Criminal revealed** as the figure behind **the trafficking network and the armed
+   attacks**: his criminal enterprises fund his challenge to The Despot's political machine, and he
+   has chosen **direct violence** to gain and keep power.
+7. **Two corrupt systems.** The reveal doesn't absolve The Despot: one has **weaponised
+   institutions**, the other **organised crime**, and their feud has killed people on both sides
+   and innocents between.
+8. **The frame-up (provisional, not locked):** one of **The Despot's senior security or campaign
+   associates** is killed during the port incident and **his firearm is used to implicate him**.
+   The Despot survives, so his machine stays a direct force in Act III.
+9. **Captured.** He is **overpowered and taken by The Criminal's men**; his weapon is taken, his
+   investigation compromised, and they mean to kill him. The death at the port gives the public a
+   false explanation for his disappearance.
+10. **End:** he knows the truth about The Criminal and the blueprints, but is captured before he
+    can act; the police have grounds to treat him as **a murder suspect**. Next: part II.
+
+- [UNDECIDED] Who is murdered, how, and how his gun is used (the draft's proposal is provisional).
+- [UNDECIDED] Who "the people in his care" are in play (The Despot, his people), given live
+  civilians are out of fights (2026-11-13); how The Despot gets away.
+- [UNDECIDED] How The Criminal is revealed (seen, overheard, a document, a captured man).
+- [UNDECIDED] How he is overpowered: in a fight, a cutscene, a trap.
+- [UNDECIDED] Time of day (the departure and the auction point to before dawn).
+
+Paper layout: `Design Document/Linear_FishPort_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 10: THE COMMERCIAL FISH PORT, PART II *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act II, chapter 5; the end of Act II.*
+
+1. **Held.** It begins with him **in The Criminal's custody**, implicated in a murder he didn't
+   commit; the gunmen mean to **kill him and dispose of his body**.
+2. **Free.** He **breaks free** before they can. **The player stays him** (no switch to Isa).
+3. **A desperate escape.** Where Mission 9 advanced through the port to protect somebody else,
+   this is **isolated, hunted, surviving** long enough to expose what he knows.
+4. **The same port, changed.** The level **revisits sections of the same port in reverse**, with
+   **routes and spaces not visited in Mission 9**. Areas have changed: **damaged structures,
+   abandoned equipment, disrupted activity, renewed enemy presence**: familiar, not identical.
+5. **Re-arming.** He **gradually recovers the means to defend himself**. The organisation knows his
+   knowledge threatens its political ambitions.
+6. **The Criminal, face to face,** near the end: furious that he has destroyed parts of his network
+   and interfered in the feud without understanding it. He reminds him of **the victims he could
+   not rescue in Act I**: the missing container was only part of it, and **two more loads ship out
+   in the coming days**. *"Oh, and don't worry about the other container. I've got two more loads
+   shipping out with them in a couple of days."*
+7. **Shot and left for dead.** He is **shot twice, in the shoulder and side, and falls into the
+   harbour**; The Criminal leaves him for dead. **No rescue is shown**; Isa does not appear in Act
+   II. **Cut to black.**
+8. **End of Act II:** The Criminal is exposed to him, but he is presumed dead and wanted for murder;
+   the victims are still in danger. Next: the palengke (Mission 11).
+
+- [UNDECIDED] Where he is held and how he breaks free (a fight, a cutscene, a stealth start).
+- [UNDECIDED] How he re-arms (taken back from his captors, found, a stash).
+- [UNDECIDED] Whether the meeting with The Criminal is a fight, a standoff or a cutscene.
+- [UNDECIDED] Time of day (the same night, or the next).
+
+Paper layout: `Design Document/Linear_FishPortEscape_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 11: THE PALENGKE / PUBLIC MARKET *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act III, chapter 1.*
+
+1. **Awake.** He wakes in **an anonymous safe location** about a day after the port, pulled from the
+   harbour and treated, in pain, insisting on getting up. He is **publicly wanted for murder**; The
+   Despot's hold on senior police means no fair hearing.
+2. **The message.** **Jun-Jun** brings word from a woman who wants to meet him at **a nearby
+   palengke**: attractive, worried, always looking over her shoulder. *"She said next time, learn to
+   count your bullets."* He knows the reference (the end of Act I) and goes.
+3. **The place.** **A dense network of market stalls, wet concrete floors, metal shutters, storage
+   rooms, service alleys and covered passages**: a uniquely Filipino setting for the reunion.
+4. **The reveal.** He confronts **Isa**: the wounded hitman, the pier, why she left him alive, her
+   link to the trafficking. She pulled him from the harbour. She is **a police officer working
+   undercover**, unknown to the syndicate in Act I; her operation is **compromised** and she no
+   longer knows whom to trust.
+5. **The two loads.** She meant to **follow both containers** to their destination to identify the
+   wider network; he rescued the first group before she could, and she knocked him out at the pier
+   to protect what was left. He is furious she would let people be moved; she argues for the whole
+   network. **Neither gives in** (unresolved until the epilogue).
+6. **The fight.** **Armed criminals interrupt**: her cover is gone and he is a target too. **They
+   fight together for the first time**: **a running fight across the market**, stalls, covered
+   aisles, storage, service lanes (not the old villa defence), and **escape in a vehicle**.
+7. **In the car.** *"Why did you call on me? Infatuated?"* *"Desperate."* He is one of the few people
+   she is sure isn't the syndicate's; both are police officers now **operating outside the law**.
+8. **Connective beat (provisional):** **Salcedo's findings** reach him through Jun-Jun or another
+   safe channel (the chief's loyalty to The Despot, politically motivated police abuses; Salcedo
+   lies low). Isa's knowledge and his drug-den evidence give the lead to **The Criminal's weapons
+   operation**.
+9. **End:** her identity is revealed and an uneasy partnership begins: weaken The Criminal's armed
+   infrastructure, find the victims before the shipment leaves. Next: the gun workshops.
+
+- [UNDECIDED] How Isa fights beside him in play (an AI companion, scripted, or both).
+- [UNDECIDED] The market's state: open with vendors (cutscene only, 2026-11-13), or closing / closed.
+- [UNDECIDED] Where the meeting happens in the market, and the vehicle and where it waits.
+- [UNDECIDED] The safe location and Jun-Jun's scene (cutscene before the level, or playable).
+- [UNDECIDED] Time of day.
+
+Paper layout: `Design Document/Linear_Palengke_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 12: THE ILLEGAL GUN WORKSHOPS *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act III, chapter 2.*
+
+1. **The target.** An illegal weapons operation that **supplies The Criminal's armed organisation**,
+   tied to **The Criminal's right-hand man**, who coordinates his security and hired gunmen.
+2. **Two objectives.** **Remove its leadership** (the violence can't be sustained without it) and
+   **destroy its inventory** (the weapons supply). He also needs **better equipment**.
+3. **Alone.** Isa wants to come; he asks her to **find the trafficking victims** instead: there is no
+   time for both on one place.
+4. **The place.** An industrial compound: **machining areas, storage rooms, metalworking spaces,
+   offices, rooms of completed and unfinished weapons**. Oil, metal shavings, worn machinery, harsh
+   lighting, distinct from the drug den. **Environmental storytelling, never instructions** for
+   making firearms.
+5. **The push.** The defenders are under pressure and **defend aggressively**. He fights through
+   **the outer storage and workshop spaces** to **the more heavily controlled sections**; the
+   opposition grows **more organised**, as befits the place that supplies the trained gunmen.
+6. **The right-hand man.** He confronts and **defeats him**, taking him out of the operation.
+7. **The stock.** The remaining weapons and the operation are **damaged or made unavailable**; he
+   **acquires equipment and ammunition**: **the campaign's major gear-up mission**.
+8. **Meanwhile** Isa uses her contacts to **locate the vessel** meant to carry the captives overseas,
+   and contacts him with a location by the end: close enough to intercept, guarded by some of The
+   Criminal's most capable men.
+9. **End:** another major blow to the armed operation, and the ship is found. Next: the dockside and
+   the trafficking ship.
+
+- [UNDECIDED] The right-hand man's name, motive and encounter format (a boss fight or not).
+- [UNDECIDED] How the stock is destroyed (a fire, explosives, a cutscene) and when.
+- [UNDECIDED] What equipment he gets and where (a weapons-room pickup, a choice, a loadout).
+- [UNDECIDED] Where the compound is (a barangay's back streets, an industrial estate, a province).
+- [UNDECIDED] Time of day.
+
+Paper layout: `Design Document/Linear_GunWorkshop_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 13: THE DOCKSIDE / TRAFFICKING SHIP *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act III, chapter 3.*
+
+1. **The ship.** He and Isa move on **the vessel meant to take the victims overseas**: the people
+   who disappeared in Act I and the further captives The Criminal threatened to ship.
+2. **On land first.** Docked in **a heavily guarded industrial area**: it begins **around dock
+   houses, storage buildings and waterfront facilities**. The guards are **among the most
+   professional enemies** so far.
+3. **Sniper support.** **Isa supports him with a sniper rifle from outside** while he advances
+   through the dockside buildings. The player stays him; she supports, she is **not an escort**.
+4. **Boarding.** Once he is inside the vessel **her view and help are limited**: **a solo assault
+   through the ship**.
+5. **The ship.** **Steel corridors, cargo decks, crew quarters, stairs, machinery areas, large
+   storage compartments**: enclosed passages against big cargo spaces, a rhythm distinct from the
+   Act I warehouses. The objective is **the people on board**, not the vessel.
+6. **The captives.** He reaches where they are held and **frees them**: the payoff of the missing
+   container and The Criminal's threat. **No graphic exploitation**: the focus is on them being
+   found and rescued.
+7. **Isa takes them.** Both are wanted, so **she covertly arranges** their handover to trustworthy
+   authorities or people able to protect them. **No escort of a large group** through the fight: the
+   rescue is established in the story.
+8. **The hideout.** He returns to **the current hideout to collect his belongings** and move on
+   before it is found.
+9. **End:** the victims are rescued; Isa stays with them; at the hideout **an unexpected visitor is
+   waiting**. Next: The Criminal's estate, part I.
+
+- [UNDECIDED] How Isa's sniper support plays (scripted kills, marked targets, the player's call).
+- [UNDECIDED] The ship's type and size (a coaster, an inter-island ferry, a cargo ship).
+- [UNDECIDED] How many captives and how their release is shown (cutscene only, 2026-11-13).
+- [UNDECIDED] Time of day (a night raid fits; the epilogue's dawn is the first daylight).
+
+Paper layout: `Design Document/Linear_Ship_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 14: THE CRIMINAL'S ESTATE / COMPOUND, PART I *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act III, chapter 4.*
+
+1. **Deal with the Devil (the opening scene).** He returns alone to the hideout to pack. **A man in a
+   clean suit** is waiting: he represents **the political establishment and The Despot's
+   interests**. The Criminal's public violence has brought scrutiny on the political class; The
+   Despot's camp sees a chance to remove a rival and restore the appearance of order.
+2. **The offer.** He is wanted for murder; Isa's status can't protect her from what she's publicly
+   tied to. If he **removes The Criminal**, he and his "girlfriend" can start over: the case
+   **cleared or suppressed**, Isa back in the police.
+3. **Refused, and taken anyway.** He rejects the man as a respectable ally (The Despot's machine is
+   corrupt too). The last pressure: *"You know this guy will keep kidnapping and selling people unless
+   you get rid of him, right?"* **A moral trap.** He decides to **assault the compound alone**: not
+   joining The Despot's machine, not granting it moral superiority, choosing to stop The Criminal
+   knowing another corrupt faction benefits.
+4. **The estate.** **The last major stronghold** of the organisation, defended by **the remaining
+   gunmen and security**. He enters alone through **the exterior sections: the grounds, service
+   buildings and ancillary structures**, the wealth and power bought with illicit money.
+5. **Concentrating.** Closer to **the main residence** the opposition concentrates. The Criminal has
+   lost his wider network: the right-hand man is gone, the weapons operation damaged, the shipment
+   intercepted.
+6. **Half a finale.** The chapter builds toward the main estate **without resolving it**: **the first
+   half of one extended finale**, after **A Better Tomorrow II**: sustained action and escalating
+   stakes, no new mystery, no separate location.
+7. **End:** he pushes into the property and the level ends as he **reaches the deeper sections of the
+   estate**. The assault continues directly into Mission 15.
+
+- [UNDECIDED] The representative's name; where the hideout is and whether its scene is playable.
+- [UNDECIDED] Where the estate is (a gated village in the city, a hacienda in the province) and its
+  size; how he gets in (the gate, a wall, the river).
+- [UNDECIDED] Time of day (night, with the epilogue's dawn after Mission 15).
+
+Paper layout: `Design Document/Linear_Estate_Layout.html`.
+
+---
+
+## LEVEL SCENARIO — MISSION 15: THE CRIMINAL'S ESTATE / COMPOUND, PART II *(stated 2026-11-29)*
+
+*From the same working draft: the level type and its flow are settled, the story beats are a
+draft. Act III, chapter 5; the end of Act III.*
+
+1. **Straight on.** It continues **immediately** from Mission 14, **across the same estate**: Missions
+   14 and 15 are **one long final assault**.
+2. **Deeper.** Still alone, he pushes through **more sections of the estate and the main building**:
+   spaces tied to **The Criminal's private life and political power**, the extravagance set against
+   the suffering that paid for it.
+3. **Isa returns.** **Sniper fire suddenly takes down some of his opponents**: she has finished
+   arranging the victims' safety, a callback to the dockside. A brief relief after fighting alone.
+4. **Isa breaks away.** She sees **more gunmen coming from behind him** and goes to cut them off
+   rather than follow him in. *"More coming from behind. Keep moving. I'll cut them off."* *"Go. I'll
+   catch up."* The final confrontation stays his.
+5. **The final boss: The Criminal.** Cornered in his own stronghold, no public persona or political
+   distance left. **A direct boss-fight shootout**; **mechanics, arena and phases not yet
+   established**. **Reactive voice lines** expose his resentment, entitlement and loss of composure:
+   mocking first (power is all that matters), then personal as he loses. Key lines: *"You can't save
+   them all."* *"Once I'm in office, everyone will be in my pocket."* *"Do you have any idea what
+   you've cost me?"* *"All of this, just because you couldn't sit at home!"* The snake belief (a world
+   of snakes is conquered by the biggest snake) stays as a theme; where it's first said is open.
+6. **The execution (cutscene).** Wounded, he crawls away and begs, appealing for the first time to
+   the law he spent the game corrupting: *"You are a cop! You can't shoot men like me in cold blood
+   without trial!"* *"You are no man. You are exactly what you told me you are... a snake."* **BLAM.**
+   It carries the weight of **an extrajudicial execution**, not an uncomplicated celebration.
+7. **What's left.** The wider political system is intact: The Despot and his allies **benefit from the
+   rival's removal**; the machine that controlled the police and silenced critics is not dismantled.
+8. **End of Act III:** The Criminal is dead, the victims rescued, he and Isa alive; the promise to
+   clear their names is still to be kept. Then **the epilogue (dawn)**, a cutscene.
+
+- [UNDECIDED] The boss fight's mechanics, arena and phases.
+- [UNDECIDED] How Isa's sniper return plays, and where she is.
+- [UNDECIDED] The Criminal's backstory and where the snake line is first said.
+
+Paper layout: `Design Document/Linear_EstateFinale_Layout.html`.
 
 ---
 

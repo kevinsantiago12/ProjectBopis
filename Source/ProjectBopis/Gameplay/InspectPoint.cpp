@@ -1,10 +1,13 @@
 #include "Gameplay/InspectPoint.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "Gameplay/InteractSubsystem.h"
 #include "Gameplay/CutscenePlayerComponent.h"
 #include "ProjectBopisCharacter.h"
 #include "ProjectBopis.h"
 #include "Components/SphereComponent.h"
 #include "Components/ArrowComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "TimerManager.h"
 
 AInspectPoint::AInspectPoint()
 {
@@ -39,12 +42,13 @@ float AInspectPoint::GetInteractRange() const
 void AInspectPoint::BeginPlay()
 {
 	Super::BeginPlay();
+	UCheckpointSubsystem::RegisterPlaced(this);
 	if (UInteractSubsystem* Interactables = GetWorld()->GetSubsystem<UInteractSubsystem>())
 	{
 		Interactables->Register(this);
 	}
 	CutscenePlayer->OnFinished.AddUObject(this, &AInspectPoint::HandleCutsceneFinished);
-	if (Cutscene && !DoubleClass.IsNull())
+	if (Cutscene && !DoubleClass.IsNull() && !bDone)
 	{
 		CutscenePlayer->PrepareDouble(DoubleClass, Mark->GetComponentTransform());
 	}
@@ -75,7 +79,31 @@ void AInspectPoint::Interact(AProjectBopisCharacter* Player)
 	}
 }
 
+void AInspectPoint::RestoreCheckpointState(int32 State)
+{
+	bDone = State != 0;
+	// Saved as it ended: no cutscene this time, but its After list runs again, once everyone's begun play.
+	if (State == 2)
+	{
+		GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this]()
+		{
+			RunAfter(Cast<AProjectBopisCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)));
+		}));
+	}
+}
+
 void AInspectPoint::HandleCutsceneFinished(AProjectBopisCharacter* Player)
+{
+	if (After.bCheckpoint)
+	{
+		bAfterDue = true;
+		UCheckpointSubsystem::SaveAtPlayer(this);
+		bAfterDue = false;
+	}
+	RunAfter(Player);
+}
+
+void AInspectPoint::RunAfter(AProjectBopisCharacter* Player)
 {
 	After.Apply();
 	OnInspected(Player);

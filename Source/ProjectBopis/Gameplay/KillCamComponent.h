@@ -97,9 +97,22 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam", meta = (ClampMin = "0.0"))
 	float ExtendPerShot = 0.6f;
 
-	/** The longest it plays, however long the shooting goes on (blend out not counted). */
+	/** The longest it plays (blend out not counted): a safety net for a body that never settles. It
+	    normally ends once the body's down (bWaitForBody). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam", meta = (ClampMin = "0.0"))
-	float MaxDuration = 5.0f;
+	float MaxDuration = 12.0f;
+
+	/** It doesn't end on time while the body's still falling: it waits until the body has been
+	    slower than SettleSpeed (cm/s, world time) for SettleTime (real seconds). MaxDuration still
+	    caps it. Off: it ends on time, wherever the body is. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam")
+	bool bWaitForBody = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam", meta = (ClampMin = "0.0", EditCondition = "bWaitForBody"))
+	float SettleSpeed = 40.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam", meta = (ClampMin = "0.0", EditCondition = "bWaitForBody"))
+	float SettleTime = 0.3f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam", meta = (ClampMin = "0.0"))
 	float BlendInTime = 0.25f;
@@ -137,10 +150,23 @@ public:
 	float BodyClearance = 25.0f;
 
 	/** Standing still (a still shot, or a stopped swing), the body can be out of sight from there
-	    this long (real seconds) before anything's done: a stopped orbit swings back the other
-	    way, once; anything else ends early. */
+	    this long (real seconds) before a stopped orbit swings back the other way, once. It never
+	    ends the kill cam: the camera holds and keeps watching. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam|Camera", meta = (ClampMin = "0.0"))
 	float HiddenTolerance = 0.3f;
+
+	/** Something between the camera and the body (a wall, a post, the floor): the camera comes in
+	    along its line to the body, as the player's camera boom does, and carries on from there,
+	    instead of stopping or ending. Never nearer the body than PullInMinDistance (cm). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam|Camera")
+	bool bPullIn = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam|Camera", meta = (ClampMin = "0.0", EditCondition = "bPullIn"))
+	float PullInMinDistance = 80.0f;
+
+	/** How fast it moves in to where it's pulled in to, and back out once the view clears. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Kill Cam|Camera", meta = (ClampMin = "0.0", EditCondition = "bPullIn"))
+	float PullInSpeed = 10.0f;
 
 	// ---- Orbit Cam ----
 
@@ -230,6 +256,9 @@ private:
 	void BeginBlendOut();
 	void Finish();
 
+	/** Fades the player's HUD out for the kill cam, or lets it back. */
+	void SetHUDHidden(bool bHidden) const;
+
 	/** Each style's place to stand, if it has a clear one: sets CameraLocation (and the orbit's
 	    swing). PlayerSideYaw / PlayerSideRadius: where the player's camera is, round the body. */
 	bool PlaceOrbit(float PlayerSideYaw, float PlayerSideRadius);
@@ -264,6 +293,13 @@ private:
 	/** Both: room, and the body in view. */
 	bool IsClearView(const FVector& Location) const { return HasRoom(Location) && SeesBody(Location); }
 
+	/** Where a camera wanted at Wanted would be, come in along its line to the body to just short of
+	    whatever's in the way: false if that's nearer than PullInMinDistance, or has no room. */
+	bool FindPulledIn(const FVector& Wanted, FVector& OutLocation) const;
+
+	/** The camera is in from where its shot wants it (FindPulledIn): it eases while it is. */
+	bool bPulledIn = false;
+
 	/** Nothing in the way from From to To (the player and the body don't count). */
 	bool CanSee(const FVector& From, const FVector& To) const;
 
@@ -296,6 +332,12 @@ private:
 	    blend out. */
 	float Elapsed = 0.0f;
 	float EndAt = 0.0f;
+
+	/** The body's point last frame, and how long (real seconds) it's been near still. */
+	FVector LastBodyPoint = FVector::ZeroVector;
+	bool bHasLastBodyPoint = false;
+	float StillTime = 0.0f;
+
 	float BlendOutElapsed = 0.0f;
 
 	float Weight = 0.0f;

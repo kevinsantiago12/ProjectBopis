@@ -17,6 +17,7 @@
 #include "Gameplay/FootstepEffectsData.h"
 #include "Gameplay/MeleeDamageType.h"
 #include "Engine/DamageEvents.h"
+#include "Kismet/GameplayStatics.h"
 #include "ProjectBopis.h"
 
 ABopisCharacterBase::ABopisCharacterBase()
@@ -1105,6 +1106,12 @@ void ABopisCharacterBase::PlayDiveLandingThud()
 	{
 		PlayGroundThud(ThudBone, 100.0f, FootstepEffects->GetDiveLandingVolume(), true);
 	}
+	// Attached, so the voice moves with the body through the landing slide.
+	if (DiveLandingGrunt && !bIsRagdoll)
+	{
+		UGameplayStatics::SpawnSoundAttached(DiveLandingGrunt, GetMesh(), NAME_None, FVector::ZeroVector,
+			EAttachLocation::KeepRelativeOffset, true, DiveLandingGruntVolume);
+	}
 }
 
 void ABopisCharacterBase::PlayRollThud()
@@ -1199,7 +1206,8 @@ bool ABopisCharacterBase::IsEquipAnimating() const
 
 void ABopisCharacterBase::UpdateReloadMontage()
 {
-	if (!ActiveReloadMontage)
+	// A paused montage counts as not playing: frozen, it's left alone.
+	if (!ActiveReloadMontage || bReloadPaused)
 	{
 		return;
 	}
@@ -1248,4 +1256,108 @@ void ABopisCharacterBase::UpdateReloadMontage()
 		AnimInstance->Montage_PlayWithBlendIn(ActiveReloadMontage, FAlphaBlendArgs(ReloadLoopBlendTime),
 			ActiveReloadPlayRate, EMontagePlayReturnType::MontageLength, LoopStart, true);
 	}
+}
+
+void ABopisCharacterBase::PauseReload()
+{
+	AWeaponBase* Weapon = WeaponHolder ? WeaponHolder->GetEquippedWeapon() : nullptr;
+	UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
+	if (bReloadPaused || !Weapon || !Weapon->IsReloading() || !AnimInstance)
+	{
+		return;
+	}
+	bReloadPaused = true;
+	Weapon->PauseReload();
+
+	// Where each montage stands, in case something stops one outright while it's frozen.
+	if (ActiveReloadMontage && AnimInstance->Montage_IsActive(ActiveReloadMontage))
+	{
+		PausedReloadPosition = AnimInstance->Montage_GetPosition(ActiveReloadMontage);
+		AnimInstance->Montage_Pause(ActiveReloadMontage);
+	}
+	const TObjectPtr<UAnimMontage>* Offhand = Weapon->IsDualWield()
+		? OffhandReloadMontages.Find(Weapon->GetAnimType()) : nullptr;
+	if (Offhand && *Offhand && AnimInstance->Montage_IsActive(*Offhand))
+	{
+		PausedOffhandReloadMontage = *Offhand;
+		PausedOffhandReloadPosition = AnimInstance->Montage_GetPosition(*Offhand);
+		AnimInstance->Montage_Pause(*Offhand);
+	}
+}
+
+void ABopisCharacterBase::ResumeReload()
+{
+	if (!bReloadPaused)
+	{
+		return;
+	}
+	bReloadPaused = false;
+
+	AWeaponBase* Weapon = WeaponHolder ? WeaponHolder->GetEquippedWeapon() : nullptr;
+	UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
+	UAnimMontage* Offhand = PausedOffhandReloadMontage;
+	PausedOffhandReloadMontage = nullptr;
+	if (Weapon)
+	{
+		Weapon->ResumeReload();
+	}
+	if (!AnimInstance)
+	{
+		return;
+	}
+
+	// Still frozen: on from there. Stopped meanwhile: again from there, but only while the gun
+	// is still reloading (a swap's equip montage has taken over otherwise).
+	const bool bStillReloading = Weapon && Weapon->IsReloading();
+	if (ActiveReloadMontage)
+	{
+		if (AnimInstance->Montage_IsActive(ActiveReloadMontage))
+		{
+			AnimInstance->Montage_Resume(ActiveReloadMontage);
+		}
+		else if (bStillReloading)
+		{
+			AnimInstance->Montage_Play(ActiveReloadMontage, ActiveReloadPlayRate,
+				EMontagePlayReturnType::MontageLength, PausedReloadPosition);
+		}
+		else
+		{
+			ActiveReloadMontage = nullptr;
+		}
+	}
+	if (Offhand)
+	{
+		if (AnimInstance->Montage_IsActive(Offhand))
+		{
+			AnimInstance->Montage_Resume(Offhand);
+		}
+		else if (bStillReloading)
+		{
+			AnimInstance->Montage_Play(Offhand, ActiveReloadPlayRate,
+				EMontagePlayReturnType::MontageLength, PausedOffhandReloadPosition);
+		}
+	}
+}
+
+void ABopisCharacterBase::StopReloadAnimation(float BlendOutTime)
+{
+	UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
+	const AWeaponBase* Weapon = WeaponHolder ? WeaponHolder->GetEquippedWeapon() : nullptr;
+	if (AnimInstance)
+	{
+		// Never Montage_Stop(nullptr): a null montage stops every montage playing.
+		if (ActiveReloadMontage)
+		{
+			AnimInstance->Montage_Stop(BlendOutTime, ActiveReloadMontage);
+		}
+		const TObjectPtr<UAnimMontage>* Offhand = Weapon && Weapon->IsDualWield()
+			? OffhandReloadMontages.Find(Weapon->GetAnimType()) : nullptr;
+		if (Offhand && *Offhand)
+		{
+			AnimInstance->Montage_Stop(BlendOutTime, *Offhand);
+		}
+	}
+	ActiveReloadMontage = nullptr;
+	bReloadPaused = false;
+	PausedOffhandReloadMontage = nullptr;
 }

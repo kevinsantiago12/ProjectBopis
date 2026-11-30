@@ -83,6 +83,8 @@ float USettingSliderWidget::ReadSetting() const
 	{
 	case EPlayerSetting::ControllerSensitivity:
 		return Settings->GetControllerSensitivity();
+	case EPlayerSetting::MouseAimSensitivity:
+		return Settings->GetMouseAimSensitivity();
 	case EPlayerSetting::MouseSensitivity:
 	default:
 		return Settings->GetMouseSensitivity();
@@ -103,6 +105,9 @@ void USettingSliderWidget::WriteSetting(float Value)
 		break;
 	case EPlayerSetting::ControllerSensitivity:
 		Settings->SetControllerSensitivity(Value);
+		break;
+	case EPlayerSetting::MouseAimSensitivity:
+		Settings->SetMouseAimSensitivity(Value);
 		break;
 	}
 }

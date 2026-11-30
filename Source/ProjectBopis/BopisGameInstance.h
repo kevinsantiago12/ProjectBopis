@@ -17,7 +17,20 @@ public:
 	/** After the engine is initialized: only then does ApplySettings apply quality levels. */
 	virtual void OnStart() override;
 
+	/** Puts the editor's own frame rate cap and V-sync back after play-in-editor. */
+	virtual void Shutdown() override;
+
 private:
+	/** Play-in-editor only: the player's frame rate cap and V-sync, which a packaged game applies
+	    at start and the editor never does (PIE tore with V-sync off). Undone in Shutdown. */
+	void ApplyEditorFrameRateSettings();
+
+	/** The editor's own values, from before PIE applied the player's. */
+	float EditorMaxFPS = 0.0f;
+	int32 EditorVSync = 0;
+	int32 EditorVSyncEditor = 0;
+	bool bAppliedEditorFrameRate = false;
+
 	/** First run only: once a benchmark has been recorded, the player's own settings stand. */
 	void ApplyFirstRunGraphics();
 

@@ -1,8 +1,10 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Gameplay/EncounterTrigger.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "Enemies/EnemyBase.h"
 #include "Gameplay/EncounterEvent.h"
+#include "ProjectBopisCharacter.h"
 #include "Weapons/WeaponBase.h"
 #include "Weapons/WeaponHolderComponent.h"
 #include "Components/BoxComponent.h"
@@ -206,6 +208,13 @@ void AEncounterTrigger::BeginPlay()
 
 	bEnabled = bStartEnabled;
 
+	// Back at a checkpoint: as it was there. Cleared, it builds no one and watches nothing.
+	UCheckpointSubsystem::RegisterPlaced(this);
+	if (bCleared)
+	{
+		return;
+	}
+
 	Volume->OnComponentBeginOverlap.AddDynamic(this, &AEncounterTrigger::OnVolumeOverlap);
 
 	for (AEnemyBase* Enemy : Enemies)
@@ -227,6 +236,18 @@ void AEncounterTrigger::BeginPlay()
 	// Watches the room from the start, for its waves and for its being cleared: one shot clear
 	// from the doorway, before the player walks in, counts too.
 	GetWorldTimerManager().SetTimer(RoomTimer, this, &AEncounterTrigger::UpdateRoom, 0.25f, true);
+
+	// A player who starts inside it was in before it listened. Look next frame, once everyone's begun play.
+	GetWorldTimerManager().SetTimerForNextTick(this, &AEncounterTrigger::FireIfPlayerInside);
+}
+
+void AEncounterTrigger::FireIfPlayerInside()
+{
+	APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (bEnabled && Player && Volume->IsOverlappingActor(Player))
+	{
+		Fire();
+	}
 }
 
 void AEncounterTrigger::AddEnemy(AEnemyBase* Enemy, bool bWait)
@@ -527,6 +548,28 @@ void AEncounterTrigger::UpdateRoom()
 		}
 	}
 	OnCleared.Broadcast(this);
+
+	// Last, so the snapshot has this room cleared and whatever it set going already going.
+	if (bCheckpointOnCleared)
+	{
+		TryCheckpointOnCleared();
+	}
+}
+
+void AEncounterTrigger::TryCheckpointOnCleared()
+{
+	const AProjectBopisCharacter* Player = Cast<AProjectBopisCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!Player || Player->IsDead())
+	{
+		return;
+	}
+	// The kill cam over, on his feet, no other fight on: till then, look again shortly.
+	if (!Player->IsSteady() || UCheckpointSubsystem::IsFightOn(GetWorld()))
+	{
+		GetWorldTimerManager().SetTimer(CheckpointTimer, this, &AEncounterTrigger::TryCheckpointOnCleared, 0.25f, false);
+		return;
+	}
+	UCheckpointSubsystem::SaveAtPlayer(this);
 }
 
 void AEncounterTrigger::BuildReserves(int32 WaveIndex, const TArray<FEncounterSpawn>& List)

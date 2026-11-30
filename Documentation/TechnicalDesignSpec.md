@@ -55,6 +55,8 @@
 - [Encounter triggers, ambushes and spawning (2026-10-19)](#encounter-triggers-ambushes-and-spawning-2026-10-19)
 - [Background music (2026-10-24)](#background-music-2026-10-24)
 - [Level exit (2026-10-24)](#level-exit-2026-10-24)
+- [Walk-around sections: no combat (2026-11-16)](#walk-around-sections-no-combat-2026-11-16)
+- [Checkpoints (2026-11-25)](#checkpoints-2026-11-25)
 - [Kill cam (2026-10-30)](#kill-cam-2026-10-30)
 - [Damage flash (2026-10-30)](#damage-flash-2026-10-30)
 - [HUD: cinematic minimal (2026-10-31; bars, layout, background and font built, rest of the strip to do)](#hud-cinematic-minimal-2026-10-31-bars-layout-background-and-font-built-rest-of-the-strip-to-do)
@@ -273,6 +275,35 @@ A shot goes out in a cone of `AWeaponBase::GetCurrentSpread()` degrees:
   fans the pellets around it at a fixed width.
 - **Removed:** `BaseSpreadAngle`, `MaxSpreadAngle`, `BloomPerShot`,
   `BloomDecayRate`, `BloomDecayDelay`, `CurrentBloom` and its decay in `Tick`.
+
+### Dual spread from Max Payne's ratios (2026-11-15)
+
+User: "adjust all the dual weapons to have more spread, use Max Payne internal numbers as basis",
+"relative to its single weapon spread". The numbers are the games' own `BULLETSPREAD` defines
+(`shooting.h`, stored as plain text in `x_data.ras` and `MP2_Init.ras` in the user's installs),
+which the projectiles' `Accuracy` reads. Retail turns it into a random offset of up to
+`Accuracy / 2500` added to the aim, so it's a relative scale, not degrees.
+
+| Game | Single | Dual | Dual ÷ single |
+|---|---|---|---|
+| MP1 Beretta | 100 | 200 | ×2.0 |
+| MP1 Ingram | 300 | 400 | ×1.33 |
+| MP2 Beretta | 100 | 150 | ×1.5 |
+| MP2 Desert Eagle | 25 | 250 | ×10 |
+| MP2 Ingram | 250 | 375 | ×1.5 |
+
+The user's call: **only ever widen**. MP2's ratio where it's wider than what the duals had,
+otherwise the old value. The .45 is matched with the Desert Eagle.
+
+| Dual | Single | Before | Now |
+|---|---|---|---|
+| `BP_DualPistol9mm` | 0.4° | 1.5° (×3.75) | 1.5°, unchanged (×1.5 would be 0.6°) |
+| `BP_DualPistol45` | 0.4° | 1.5° | **4.0°** (×10) |
+| `BP_DualMachinePistol` | 1.2° (+1.5° burst) | 1.7° (+1.8°) | **1.8° (+2.25°)** (×1.5 both) |
+
+Set on the class defaults through the bridge and saved. `FocusSpreadMultiplier` is still 0,
+so in Focus and in dives the duals still fire dead on whatever their spread. Max Payne's
+duals keep their spread in bullet time.
 
 ### Enemy firing pattern — per weapon (increment 2b)
 
@@ -567,6 +598,15 @@ the hardware benchmark, later a graphics menu.
     vignette; textures one mip down (`r.Streaming.MipBias` 1, so 2K shows
     as 1K), pool 1000 MB, anisotropy 2.
   - Hard texture caps (smaller builds) come in step 4.
+  - **2K cap applied (2026-11-16; user: "Add a 2k cap please, I dont ever plan on using 4k textures in
+    game"):** `Config/DefaultDeviceProfiles.ini`, `[Windows]` and `[Linux]` profiles, `MaxLODSize` 2048 on
+    the World, Character, Weapon, Vehicle (each with its normal and specular groups), Cinematic and Effects
+    groups. Low's mip bias makes that 1K. The Deck runs the Windows build, and PIE uses `WindowsEditor`, which
+    inherits from Windows. Each entry replaces the engine's whole group entry, so every field is copied from
+    the engine's `[GlobalDefaults]`. Left uncapped: UI, Lightmap and Shadowmap (baked lighting), Skybox,
+    render targets and the data groups. The cause was the PIE pool warning (about 700 MB over at the editor's
+    Epic level, 1000 MB pool), mostly the vehicle packs' 4096² sets. Textures without mips (non-power-of-two
+    imports) can't be capped; virtual textures (the AsiaSlum land and decal sets) use their own pool.
 - **Suns:** Dynamic Shadow Distance (movable) **4000** on both levels'
   directional lights (user). That gives High 40 m and Low about 24 m (the
   engine's 0.6 scale).
@@ -2849,6 +2889,45 @@ Lyra clips already carry.
     `FallLandingFullSpeed` 1000 (a normal jump lands at ~600–900). Enemies
     too. Skipped when `LandsOnTheBody()` — the player's override returns
     true mid-dive, so the dive's own thud isn't doubled.
+- **Landing puff — DROPPED (2026-11-23; user: "drop the puff altogether, looks
+  bad, we just sell it with a grunt and impact sound").** `NS_LandingPuff`
+  deleted, `DA_FootstepEffects` cleared, and the puff C++ (`LandingPuff`,
+  `SpawnLandingPuff`, `LandingPuffScale`, `PlayGroundThud`'s `bLandingPuff`)
+  taken out again. Kept below as the record of what was tried; don't
+  reintroduce a dive-landing particle.
+- **Dive landing grunt (2026-11-23, replaces the puff):**
+  `ABopisCharacterBase::DiveLandingGrunt` (+ `DiveLandingGruntVolume` 1.0),
+  per Blueprint (EditDefaultsOnly, `Footsteps`). `PlayDiveLandingThud` plays
+  it after the thud with `SpawnSoundAttached` on the mesh, so it follows the
+  landing slide; not while ragdolled. Empty: silent (enemies, unless given
+  one). For variety, a Sound Cue with a Random node. Candidate:
+  `/Game/Audio/Pained_Grunt` (`SC_Barks`). History of the puff:
+- **Landing puff (2026-11-23; user: "can we add a puff on shootdodge landing?"):**
+  `FFootstepEffect::LandingPuff` (Niagara, per surface; empty falls back to
+  `Default`'s). `PlayDiveLandingThud` passes `bLandingPuff` to
+  `PlayGroundThud`, which calls `UFootstepEffectsData::SpawnLandingPuff` at
+  the same ground hit as the thud, oriented to the hit normal (X up), scaled
+  by `LandingPuffScale` (1.0). Dive landing only, enemies too; rolls and
+  falls don't puff.
+  - **`NS_LandingPuff`** (`/Game/ThirdPerson/FX`, a bridge copy of
+    `NS_ImpactDirt`; the pack isn't touched) is `Default`'s `LandingPuff` on
+    `DA_FootstepEffects` (it replaced the user's test `NS_ImpactConcrete`).
+  - As copied it's a bullet hit: 7 emitters. `DirtBase` (`M_DustCloud`, a
+    0.2 s flash) and `DirtSmoke` (`M_Smoke1`, **1** sprite of 100 cm, 2–4 s,
+    shot 650–750 cm/s along X = the ground normal, drag 8, +200 Z
+    acceleration) make dust; `DirtBurst`, `DirtDebris`, `DirtSplash`,
+    `DustChunks`, `DustChunks001` are the spray. On the ground that's an
+    ~80 cm column, not a puff. User: "scale is off, should be tighter".
+  - Module values can't be set by script (only renderer settings), so the
+    reshaping is the user's, in the Niagara editor: spray emitters off;
+    `DirtSmoke` Spawn Count 1 → 6, velocity Min (0, -250, -250) / Max
+    (40, 250, 250) so it spreads flat (Y/Z lie along the ground), Sprite
+    Size 100 → 50, Acceleration Z 200 → 40.
+  - Works (user), "needs to be even smaller": "revert all the settings, just
+    change the scale to 0.25". The emitter values stay as above;
+    `LandingPuffScale` is **0.05** on `DA_FootstepEffects` (0.25, then "0.05"; bridge, saved). Below the property's `ClampMin` 0.1, which only the Details panel enforces: an edit there clamps it back to 0.1.
+  - Values read headless: T3D export, then
+    `RapidIterationParameters` decoded (offset + little-endian floats).
   - User-tested 2026-10-23 ("thuds work"); the volumes above are the user's
     tuning (steps stay at walk 0.6 / jog 1 / crouch 0.4, scale 1).
 - Later: the player's jog as AI noise.
@@ -3007,7 +3086,13 @@ segment per carried weapon; replaced the same day.)*
   pointer mode the number keys are blocked too. **Crosshair:**
   `UReticleWidget::NativeTick` sets its render opacity to 0 while
   `IsWeaponWheelOpen()` (now public on the character) — opacity, not
-  visibility, so it can't fight `WBP_Reticle`.
+  visibility, so it can't fight `WBP_Reticle`. **Since 2026-11-25 it sets its
+  root widget's opacity, not its own:** `UPlayerHUDWidget`'s fade groups set
+  the reticle widget's own opacity (cutscenes, walk-arounds), and the reticle
+  resetting it to 1 each tick kept the crosshair up in both (user: "the
+  crosshair is in the cutscenes and walk around areas"). Opacity multiplies
+  down the tree, so either one at 0 hides it. A HUD element that hides itself
+  must do it below its own widget.
   **On death** (2026-10-24, audit #1) `Die` shuts the wheel before
   `StopFocus` and clears `bWheelOwnsFocus` without `EndFreeFocus` — the
   death slow-mo is a free Focus too, and a later click would have ended it.
@@ -6055,6 +6140,175 @@ editor rebuild, clean 16:49 (DLL newer than every edited source). **Not yet test
   - The section tags (`S1`-`S7`) are actor tags too, so don't tag a binding with one.
 
 
+## Walk-around sections: no combat (2026-11-16)
+
+The user's calls (plan 54): in a walk-around section the gun is "Hidden, empty hands"; "All combat"
+is off; sections are marked by "A volume ... but add setting it on start". Lore: *Walk-around sections*.
+
+- **The block (`AProjectBopisCharacter`):** `BlockCombat` / `UnblockCombat` / `IsCombatBlocked`, all
+  Blueprint callable. Counted: each block needs its own unblock, so overlapping volumes, or a volume and
+  an event, can't bring combat back early; an unblock with no block does nothing.
+  - **Off while blocked:** `PullTrigger` (both fire inputs), `DoReload` (and so auto-reload), the weapon
+    slot keys, `DoSelectWeapon`, the wheel, Focus, shootdodge, the G key (grenade or melee), aim. The roll
+    key only crouches.
+  - **Still on:** walk, jump, crouch, shoulder swap, interact, first aid.
+  - **The first block** ends aim, closes the wheel without picking, stops Focus, stops the reload
+    montages (`ABopisCharacterBase::StopReloadAnimation`, main and offhand, never a null `Montage_Stop`)
+    and holsters the gun. **The last unblock** draws it, with the normal equip montage.
+- **Holstered (`UWeaponHolderComponent::SetHolstered` / `IsHolstered`):** the equipped gun stays
+  equipped and loaded but hidden (actor hidden, so a dual's offhand mesh goes with it); its reload is
+  cancelled. A swap or pickup while holstered stays hidden with no draw. The cutscene player's
+  `SetPlayerHidden` keeps a holstered gun hidden when a cutscene ends.
+- **Empty hands (`UProjectBopisAnimInstance`):** `bIsUnarmed` (= holstered). While set, the anim
+  instance reports `PistolOneHanded`, pistol hold, not dual, whatever is equipped: the lowered one-handed
+  pistol already plays Lyra's unarmed idle and jog (open hands, left arm at the side). The right-hand grip
+  pose layer stays off, so the hand stays open. No AnimBP change. Crouched, it's the pistol crouch clip,
+  whose hand is closed.
+- **HUD (2026-11-23; user: "when on a walking around section, fade out the UI. Fade it in when in
+  combat area"):** `EHUDHideReason::WalkAround`, set by `BlockCombat` (first block) and cleared by
+  `UnblockCombat` (last). `UPlayerHUDWidget` fades two groups:
+  - **Combat** (the bars, the item strip, the reticle, the hit markers) out for every reason.
+  - **Prompts** (any root child holding a `UInteractPromptWidget` or `UGameMessageWidget`) out for
+    the cutscene and kill cam only, so they stay up in a walk-around.
+  - Subtitles never fade. Timings are the HUD's own (`FadeOutSeconds` 0.3, `FadeInSeconds` 0.6, real
+    time).
+  - When the HUD is made after a walk-around already holds the player (the level starts inside one),
+    it goes out at once (`SetHiddenFor(..., bInstant)`).
+  - The reticle, ammo and G widgets no longer snap to 0 on `IsCombatBlocked` themselves (replaces the
+    2026-11-16 behaviour).
+- **`AWalkAroundVolume`** (`Gameplay/WalkAroundVolume`, a green box, 10 × 10 × 4 m to start, label
+  "WALK-AROUND"): holds one block while the player is inside. At its BeginPlay it also checks by hand
+  whether he's already in the box (the overlap list can be empty that early), so a player who starts
+  inside is blocked from the first frame. **Block At Start** blocks from the level start wherever he is,
+  until he leaves the box. `EndWalkAround()` (Blueprint) ends the section from an event, wherever he is.
+  Only a box destroyed mid-level lets go in `EndPlay`.
+- **Ended by a cutscene (2026-11-16; user: "I could go into a combat area initially no combat. But after
+  a cutscene, a combat scenario starts"):** the cutscene trigger's and the inspect's After list has
+  **Walk-Arounds To End** (`FCutsceneAftermath::WalkAroundsToEnd`), applied first, before the doors and
+  fights. Each calls `EndWalkAround(true)`: the box blocks no more, wherever the player is, and the gun is
+  in his hand at once with no draw, since the cut hides it (`UnblockCombat(bGunInHand)` →
+  `UWeaponHolderComponent::SetHolstered(false, bDraw = false)`). Walking out of a box still draws. The
+  After list runs once the player is shown again (the cutscene player's `OnFinished`).
+- **Known gaps:** an unblock during a cutscene would show the gun on the hidden player (the volume can't
+  be left during one). The equip montage of the level-start draw may still play under a block that
+  starts at once, as an empty-handed draw. Pickups in a walk-around section aren't blocked; they're just
+  holstered.
+
+
+## Checkpoints (2026-11-25)
+
+User: "lets put in a checkpoint system then", "checkpoint on trigger, then checkpoint after
+cutscences", "others, you can suggest". Plan 55.
+
+**The user's calls (2026-11-25):**
+- **Health:** as saved, but at least 50% of max (`CheckpointMinHealth` 0.5 on the player), so a
+  checkpoint taken nearly dead isn't a trap. Focus, guns, magazines and the reserve (grenades and
+  first aid too) come back as saved.
+- **Where they save:**
+  - a checkpoint box;
+  - after a cutscene and after an inspect (a tick box on the shared After list);
+  - a fight cleared (a tick box per encounter trigger, off by default).
+- **A box entered mid-fight waits** until no fight is running, then saves. A half-run fight (waves,
+  timers, live gunmen) can't be put back reliably, so a checkpoint never holds one.
+- **In memory while playing.** A save file and a Continue button come later, with the menu work,
+  from the same data.
+
+**How it works:**
+- **`UCheckpointSubsystem`** (game instance subsystem, so it outlives the reload) holds the last
+  checkpoint: the player (`FPlayerCheckpoint`) and the level's package name.
+- **Only a death restores.** `AProjectBopisCharacter::RestartLevel` calls `RequestRestore()`. In the
+  next world, the first `GetRestore(World)` decides: restore if a death asked and the level matches,
+  else clear. So the next level, a restart from the top (an exit with no next level, an arena's
+  restart), `StartAt` and the menu all start clean. Before any checkpoint, a death reloads from
+  the top as before.
+- **The respawn:** `AProjectBopisGameMode::RestartPlayer` spawns the player at the checkpoint's
+  transform (`RestartPlayerAtTransform`; yaw only, so a scaled box can't scale him). This wins over
+  "Play From Here" and `StartAt`.
+- **The player's state:** at the end of `AProjectBopisCharacter::BeginPlay` (after the starting
+  loadout, grenades and kits are given), `ApplyCheckpoint` overwrites them:
+  - `UHealthComponent::SetHealth`;
+  - `UFocusComponent::AddMeter` by the difference;
+  - `UWeaponHolderComponent::RestoreLoadout`. It destroys what's carried, spawns each saved gun with
+    its magazine (a dual's single, added by `AddWeapon`, only gets its magazine set), replaces the
+    whole reserve, and equips the saved class.
+- **`ACheckpointTrigger`:** a blue box (4 x 4 x 3 m to start) with a `RespawnPoint` arrow (the
+  spot and facing to come back at), an editor label "CHECKPOINT".
+  - The player entering saves it once; `TakeCheckpoint()` (Blueprint) does the same from a script.
+  - It waits, retrying every `RetryInterval` 0.25 s, while any `AEncounterTrigger::IsFighting()`
+    (set off, not cleared) or while the player is hidden (a cutscene). A dead player never saves.
+  - It shows "Checkpoint" through `UGameMessageSubsystem`.
+  - Once taken it's never taken again in that run of the level, the reload included (its own
+    `ICheckpointState`, 1 once taken).
+- **Level state (step 2, built 2026-11-25; user after step 1: "The checkpoint worked but the intro
+  cinematic played upon loading"):** `ICheckpointState` (`Gameplay/CheckpointState.h`, C++ only):
+  `SaveCheckpointState()` gives the actor's progress as one `int32`, `RestoreCheckpointState(State)`
+  becomes it quietly (no sounds, events, spawns or cutscenes).
+  - Each one calls `UCheckpointSubsystem::RegisterPlaced(this)` at the start of BeginPlay. Only
+    actors placed in the level count (`IsNetStartupActor()`); ones spawned in play (trigger reserves,
+    wave gunmen, dropped guns) are left alone.
+  - A save records every registered actor still alive in `LevelState` (name → state). On the
+    reload, a registered actor in the map restores; one missing from it was gone by the checkpoint and
+    destroys itself (`RegisterPlaced` returns false, the caller stops).
+  - Each restores its own state, so a cutscene's After list comes back through its targets (door
+    unlocked, fight enabled, walk-around ended) and nothing replays.
+  - The states:
+    - `ACutsceneTrigger` 1 played (BeginPlay stops: no double, no play-at-start).
+    - `AInspectPoint` 1 inspected (no double).
+    - `AEncounterTrigger` 1 cleared (sets `bTriggered` too; BeginPlay stops: no reserves, no room
+      timer), 2 enabled.
+    - `AEncounterEvent` 1 finished.
+    - `ASwingDoor` 1 unlocked (only a door locked at the start; restored open if it swings open on
+      unlock, through `ApplySwing`, silent).
+    - `AWalkAroundVolume` 1 ended.
+    - `AMusicTrigger` 1 triggered, 2 its track was the current one (played again, faded in; a
+      play-at-start trigger doesn't fire again).
+    - `AAmmoPickup` the amount left (first aid too); `AWeaponPickup` the rounds left (after its
+      random roll).
+    - `AEnemyBase` 1 dead → destroyed (placed gunmen only).
+    - `ACheckpointTrigger` 1 taken.
+  - **Starting inside a box (2026-11-25):** a respawned player is in an encounter or cutscene box
+    before its BeginPlay binds the overlap, so no begin-overlap comes. Both look next frame
+    (`FireIfPlayerInside`; the cutscene through `FireWhenFadedIn`, as play-at-start does), so a
+    checkpoint over a fight's trigger starts the fight again. Also true at a normal level start.
+  - Not kept: guns dropped by the dead, bodies (a placed gunman dead at the checkpoint is
+    removed), a wounded gunman's health.
+  - Level Blueprint reactions (`OnCleared`, `OnCutsceneFinished` and the like) aren't seen. Anything
+    that must survive a reload belongs in the C++ lists (After, `TriggersOnCleared`, ...).
+- **After a cutscene or inspect (step 3, built 2026-11-25):** `FCutsceneAftermath::bCheckpoint`
+  ("Checkpoint", first in the After list).
+  - As it ends, `HandleCutsceneFinished` sets `bAfterDue`, calls `UCheckpointSubsystem::SaveAtPlayer`
+    (the player's spot and yaw; not if he's dead or `IsFightOn`), clears it, then `RunAfter` (the list,
+    then the Blueprint's `OnCutsceneFinished` / `OnInspected`).
+  - So the snapshot holds the cutscene or inspect as 2, "played, After list still to run"; a later
+    checkpoint saves it as 1.
+  - Restored as 2, it plays nothing and runs `RunAfter` next tick: walk-arounds end with the gun in
+    hand, doors unlock, the fight it sets off starts fresh.
+  - Different on the reload: a cutscene's puppets (tagged gunmen it handed over) start from their
+    trigger's spawn points, with no cutscene to leave them anywhere.
+  - `IsFightOn` is shared with the checkpoint box.
+- **Before a cutscene (2026-11-25; user: "add a before cutscene, so on load, you pick up from the
+  cutscene"):** `ACutsceneTrigger::bCheckpointBefore` ("Checkpoint Before", by Play At Start).
+  - `Fire` saves through `SaveAtPlayer` before `bPlayed` is set, with `bBeforeDue`, so the snapshot
+    holds the cutscene as 3, "about to play", at the spot where it started.
+  - Restored as 3, it isn't played (`bPlayed` = state 1 or 2 only) and plays again from the top
+    through `FireWhenFadedIn`, the play-at-start path.
+  - **Saved once (user: "No way around not continueouly saving after each reload?"):** the replay sets
+    `bReplaying`, so `Fire` skips the save and no "Checkpoint" shows. The checkpoint held is
+    unchanged, so dying again replays it again. After's Checkpoint, if ticked too, still saves as
+    the replay ends, moving the checkpoint past it.
+  - Inspects have no "before": one not yet done waits where it is after a reload.
+- **Fight cleared (step 4, 2026-11-25):** `AEncounterTrigger::bCheckpointOnCleared` ("Checkpoint On
+  Cleared", under *Cleared*; off by default, so a spawn-ahead line or a room that runs straight on
+  doesn't save).
+  - `UpdateRoom` calls `TryCheckpointOnCleared` last, after its events, its Triggers On Cleared and
+    `OnCleared`, so the snapshot holds the room as cleared (state 1) with what it set going already going.
+  - It saves through `SaveAtPlayer`, at the player, only when `AProjectBopisCharacter::IsSteady()`:
+    alive, not hidden, not in the kill cam, no shootdodge phase (wind-up to getting up, prone
+    included), not rolling, on the ground. And `IsFightOn` is false: a next fight its Triggers On
+    Cleared set off holds the save until that one's over too. Till then it looks again every 0.25 s
+    (`CheckpointTimer`); a dead player stops it.
+  - Restored cleared, the trigger returns early from `BeginPlay`, so it never saves again.
+
 ## Kill cam (2026-10-30)
 User: "something similar to the kill cam in Max Payne 2. Where it goes into
 slomo into the enemy, if they are riddled state, you can keep shooting";
@@ -6248,6 +6502,23 @@ player) that leaves the victim's room done, with no one else still fighting.
   its remaining Set Off Encounter steps name? Then the fight it was leading
   to starts at once, reinforcements and all. Not decided; nothing built.
 - **Tested** by the user 2026-10-31 ("tested, works"): the guardrails, all three styles plus Random, the per-room and per-director picks, the reverse-shot aim fix and the swing-back.
+- **Pull-in (2026-11-23; user: "I dont like the kill cam cutting off early", "i think the killcam ending is because
+  of camera contact"):** before, anything between the camera and the body stopped the orbit; hidden for
+  `HiddenTolerance` it swung back once, and the second time (or a still shot the first time) it ended early. Now
+  (`bPullIn`, on) the camera comes in along its line to the body like the player's camera boom: `FindPulledIn` sweeps
+  a `ProbeRadius` sphere (`ECC_Camera`) from `BodyClearance` off the body out to the wanted spot and stops 2 cm short
+  of the first hit, if that's at least `PullInMinDistance` (80 cm) from the body and has room. `UpdateSwing` keeps
+  orbiting from there (eased by `PullInSpeed` 10, in and back out once the view clears); `UpdateStill` pulls in
+  before counting hidden time. The old swing-back and early end only apply when even that fails (a body against a
+  wall). Tested with the next change.
+- **Plays all the way (2026-11-23; user: "kill cam still cuts off, I want the killcam to play all the way"):**
+  - **Waits for the body (`bWaitForBody`, on):** its time (`EndAt`: `MinDuration` plus `ExtendPerShot` per shot) only
+    ends it once the body is down: `TargetBone` (or the body's middle) slower than `SettleSpeed` 40 cm/s in world time
+    (distance moved ÷ the slowed `DeltaTime`, so death animations count as well as ragdolls) for `SettleTime` 0.3 real s.
+  - **`MaxDuration` 5 → 12 s:** a safety cap only (a full fall at 0.15 speed runs past 5 real seconds).
+  - **The body out of sight never ends it:** `UpdateStill` only swings a stopped orbit back (once); otherwise the
+    camera holds, still watching.
+  - Still ends it: someone else alerted (`IsAnyoneFighting`), the player dead. Not yet tested.
 
 ## Damage flash (2026-10-30)
 User: "red screen flash on death and on damage that does more than 25%
@@ -7041,6 +7312,121 @@ hit bones, physics and weapon attachment all run on it.
   the base outfit rows Casual1–4/Formal2–4 are not in `+`). The customizer's
   Apparel menu lists the preset's `DT Apparel`. `CC_Customizable_Character`
   Presets list starts with `CCMH_Preset_PH_Male`.
+- **PNP police uniform (2026-11-23; user: "I need it to atleast be the same
+  color as PNP police").**
+  - **CC's police set** (ApparelPack_01, master `M_Base_Material_Apparel`):
+    - **Shirt:** `Police_Shirt_01A` (long sleeve) and `01B` (short), male and
+      female, both on the male `MI_Police_Shirt_01`. Its colour is all in the
+      `Print` texture (`T_Police_Shirt_01_Dark` navy, `_Light` light blue;
+      2048, opaque). The master lays Print over the tinted base, so `Tint`
+      never reaches it.
+    - **Trousers:** `Police_Pants_01`. Slot 0 is the trousers: male
+      `MI_Suit_Pants`, female `MI_Slacks_01`, both white × `Tint`. Slot 1 is
+      the duty belt, `MI_Police_Pants_01`.
+    - **Cap:** `Officer_Hat_01`, one mesh for both. Slot 0 `MI_Officer_Hat_01`
+      by ID mask: `Tint` crown, `Tint R` visor, `Tint G` gold. Slot 1 is the
+      badge, `MI_Police_Badge_01_Gold` / `_Silver`.
+    - **No separate belt, badge or patch items.** The sleeve patches are
+      painted into the shirt texture.
+  - **How CC colours them:** each apparel row's colour option (`Material
+    Definitions` → `Material Collection`, one entry per slot) gives `Material
+    Override` (None = the mesh slot's instance), `Main Tint` (→ `Tint`),
+    `Tint R/G/B` and `Print`. CC writes them to its own dynamic instance.
+    CC's rows: shirt Dark/Light; trousers one option, `Main Tint` 0.0625
+    grey (black); cap "Blue". `DT_Outfits_PH_M` → `Police_Officer` was shirt
+    `01A` or `01B`, `Police_Pants_01`, `Combat_Boots_01`, head (30%) aviators /
+    agent glasses / `Cap_01` / `Officer_Hat_01` (now the PNP rows, below).
+  - **Target, 2002:** the PNP general office attire "type A", worn 1997–2014.
+    - **Shirt:** blue-grey (greyish periwinkle) short-sleeve polo shirt with
+      shoulder straps and two flap pockets.
+    - **Trousers:** dark navy. Philstar 2008 adds light-blue side stripes;
+      they aren't visible in the photos found.
+    - **Cap:** navy peaked cap, black visor, gold badge.
+    - **Insignia:** PNP seal patch on the left sleeve, metal badge on the left
+      chest, nameplate on the right chest, a lanyard.
+    - **Later uniforms, not ours:** patrol golf shirts and baseball caps
+      (December 2008), the lighter-blue office uniform (2014).
+  - **Sources:**
+    - Press photos: Reuters, 2000-03-06 (Bridgeman 7751072); AP / Aaron
+      Favila, 2005-01-31, the PNP's 14th anniversary (Alamy 2PEEBWK).
+    - Articles: Coconuts Manila 2014-06-18 (dark blue since 1997, khaki
+      before); SunStar 2014-06-28 (GOA type A since 1997); GMA News 2013-07-28
+      (unchanged for 17 years); Philstar 2008-04-07 and 2008-12-09.
+  - **Instances** (`/Game/Characters/CC/Apparel/Police/`, made by
+    `Tools/AssetGen/police_uniform_ue.py`; values are linear):
+    - **`MI_PNP_Shirt_01`** (parent `MI_Police_Shirt_01`): `Print` →
+      `T_Transparent`, `Base Color` → `T_Police_Shirt_01_Light`, `Tint`
+      (0.95, 0.66, 0.58). The texture goes in as Base Color, where Tint
+      multiplies it, so no texture or material had to be made. Everything
+      painted on it (patches, buttons) takes the tint too.
+    - **`MI_PNP_Trousers_M` / `_F`** (parents `MI_Suit_Pants` /
+      `MI_Slacks_01`): `Tint` navy (0.025, 0.03, 0.07). That's as bright as
+      CC's black trousers, but blue. The female one keeps `Tint R` 0.047.
+    - **`MI_PNP_Cap_01`** (parent `MI_Officer_Hat_01`): `Tint` navy; visor and
+      gold as CC's Blue.
+  - **Checked** in headless renders only
+    (`Tools/AssetGen/police_uniform_preview_ue.py` →
+    `Saved/AssetGen/preview/police/`, `compare_pnp_2002.png` next to the press
+    photos). The pieces are posed on the body with leader pose, or the female
+    cap floats at the male height.
+  - **Hooked up (2026-11-23, user: "Yes, add the rows"):**
+    - **New rows** in all six `+` apparel tables (male and female upper,
+      lower, headwear): `PNP_Shirt_01B`, `PNP_Pants_01`, `PNP_Cap_01`.
+    - **Each is a copy** of CC's `Police_Shirt_01B` / `Police_Pants_01` /
+      `Officer_Hat_01` row (mesh, mask, menu category, icon), with one colour
+      option, "PNP".
+    - **That option sets slot 0 only:** `Material Override` = the instance,
+      plus the same `Main Tint` / `Tint R/G/B`, and `Print` = `T_Transparent`.
+      A colour option overwrites the instance's own `Tint` and `Print`, so
+      the two must agree. The belt and the cap badge keep the mesh's own.
+    - **CC's own rows are unchanged.**
+    - **`DT_Outfits_PH_M` → `Police_Officer`:** upper `PNP_Shirt_01B` only
+      (the 2002 shirt was short-sleeved), lower `PNP_Pants_01`, head
+      `PNP_Cap_01` ×2 in place of `Officer_Hat_01` ×2. The aviators, agent
+      glasses and `Cap_01` stay.
+    - **Script:** `Tools/AssetGen/police_uniform_rows_ue.py`. It's a dry run by
+      default; `POLICE_ROWS_SAVE=1` saves, with the editor closed (it has the
+      tables loaded). It re-exports every table and checks the other rows
+      came back unchanged.
+    - **Checked:** a render built only from the saved rows, applied as CC does,
+      matches the instance renders pixel for pixel. Not yet seen on a spawned
+      NPC or in the creator.
+  - **Flagged, not changed:** the shirt's yellow "POLICE DEPARTMENT" star
+    patches (both sleeves) and the cap's eagle-topped badge are American.
+- **Dead cop (2026-11-25; Mission 1's murdered patrolman, placement `[UNDECIDED]`).**
+  - **`BP_DeadCop`** (`/Game/ThirdPerson/Blueprints/CC/`): a copy of `BP_Player_Cutscene` (a `Character`, no
+    gameplay code, capsule and mesh `NoCollision`; place it on the floor). `Preset` = `CCMH_Preset_DeadCop`,
+    `bUseSavedLook` and `bRandomizeLook` off, so `BuildCCCharacter` applies the preset's Default Options: the same
+    look every construction (user: "Make the CC a Preset so it does not reseed"). `Look` holds the same values.
+  - **`CCMH_Preset_DeadCop`** (`/Game/Characters/CC/Presets/`): a copy of `CCMH_Preset_PH_Male`. Default Options
+    is one run of `RandomizeLook` (Asian head shape, `SidePart_02`, no beard) with the apparel set to
+    `PNP_Shirt_01B`, `PNP_Pants_01`, `Combat_Boots_01` (no cap), all colour option 0.
+  - **Pose:** the mesh is in single-node mode on **`A_DeadCop_Pose`** (one frame on `CCMH_Skeleton`). Apparel
+    follows by leader pose and the head by its copy-pose AnimBP. Made in Blender (`Tools/AssetGen/deadcop_bl.py`):
+    - **Base clip:** the Lyra death clips end mid-fall (the game hands over to ragdoll), so the base is the
+      shootdodge landing `anim_Dodge_End_Bwd_Right_P`'s last frame. The CC body and the Mannequin share their rest
+      skeleton, so rotations copy across exactly.
+    - **Made dead (user, 2026-11-25: "the knees are bent", "his hips are up", "neck is twisted, please, just make
+      him lie down flat"):**
+      - **Spine and neck:** back to their straight rest line, the landing's forward curl and neck turn dropped.
+        The spine is tipped about the waist until the shoulder blades are as low as the seat. The neck nods back
+        (at most 22°, spread over the neck bones and head) to bring the head down.
+      - **Legs:** laid out straight, a little apart, the feet fallen outward 25°.
+      - **Arms:** limp on the floor, one out, one along the body.
+      - **Result:** the pelvis at 16 cm (was 25).
+    - **Not a death clip:** every Mannequin death clip's last frame is still standing (the pelvis stays 80–93 cm
+      up; the game hands over to ragdoll), so none can serve as the pose.
+    - **Placed:** centred on the actor, the lowest point 4 mm above the floor.
+  - **Tarp:** **`SM_DeadCop_Tarp`** (`/Game/Characters/CC/DeadCop/`, `MI_TarpCover_A_001_Blue`, 7.8k triangles,
+    `NoCollision`, attached to the mesh with no offset). It covers the legs and hips, from just above the pelvis to
+    32 cm past the feet. Draped onto the same posed body:
+    - **Cast:** each sheet point is cast down onto the body or floor, 12 mm off, and every support widened by a cell.
+    - **Relaxed:** it sags between supports but never below them.
+    - **Not cloth:** a cloth simulation slid off the raised knee.
+    - **Result:** 0 vertices inside the body.
+  - **Pipeline:** `deadcop_export_ue.py` (`-Render`, the FBX), then `deadcop_bl.py build <clip>`, then
+    `deadcop_build_ue.py`. The last replaces the pose, tarp, preset and Blueprint. `DEADCOP_NEW_LOOK=1` freezes a new
+    look.
 - **Not yet:** body proportion sliders (CC drives them with ModifyBone in its
   `CCMH_Body_AnimBP`, unused under Option B); a civilian Blueprint for the female
   preset (female characters are civilians plus one story character — user,
@@ -9516,6 +9902,19 @@ camera, and Start/Loop/Land/Prone are no longer dynamic montages.
 - **No reload** in the dive's flight. ~~A reload press while prone gets you
   up~~ — superseded 2026-10-14: **reloading prone** happens on the floor (see
   *Dodge roll and the moves around it → Reloading*).
+- **A reload running into the get-up freezes and carries on (2026-11-15).** User: the get-up
+  "cancels the reload anim … I need it to resume the reload anim at the current time the reload is
+  at". The get-up's `DeathSlot` is in its own `DeathGroup`, so it never stopped the reload montage
+  (`DefaultGroup`), and nothing cancelled the gun's reload: the reload ran on underneath the get-up,
+  covered by it, and often finished before he was up. Now `RequestGetUp` calls
+  `ABopisCharacterBase::PauseReload` once the get-up montage starts, and `Finish` calls
+  `ResumeReload` after `EndSlowMotion`. Pause freezes the gun's reload timer and its own animation
+  (`AWeaponBase::PauseReload`: `PauseTimer`, play rate 0) and `Montage_Pause`s the body's reload
+  montage (and the dual off-hand one), keeping their positions. Resume unpauses them; a montage
+  stopped meanwhile is played again from its saved position while the gun is still reloading. A
+  speed change while frozen (`SetReloadSpeed`) keeps the timer paused and the gun's rate at 0.
+  `UpdateReloadMontage` skips while paused (a paused montage reads as not playing). Trade-off: the
+  reload takes the get-up's length longer. Applied by Claude ("go and apply and rebuild"); tested by the user, works.
 - **Focus Max Bloom Multiplier:** a tunable bloom scale during Focus (1
   normal, 0.5 half, 0 none). It replaced a "full accuracy in a shootdodge"
   request. Renamed **`FocusSpreadMultiplier`** 2026-10-15, and a dive is now
@@ -10727,25 +11126,48 @@ until then a cleared arena's director restarts it (user, 2026-11-07; see *Level 
   closed. Then `DefaultEngine.ini`, `DefaultGame.ini` (`MapsToCook`) and the
   `Tools/LevelGen` scripts were pointed at the new path.
 
-**Second one: Mission 2, the restaurant block (paper layout, 2026-11-13, revised 2026-11-14).** Built
-from the user's scenario (lore *LEVEL SCENARIO — MISSION 2*). Not in UE5; name open
-(`Lvl_02_Restaurant` suggested). **Day** (user, 2026-11-14: "make it day"): lamps, bulbs and tubes as
+**Second one: Mission 2, the restaurant block (paper layout, 2026-11-13, revised 2026-11-14 and 2026-11-25).** Built
+from the user's scenario (lore *LEVEL SCENARIO — MISSION 2*). Not in UE5; name `Lvl_02_Restaurant`
+(set 2026-11-29). **Day** (user, 2026-11-14: "make it day"): lamps, bulbs and tubes as
 unlit fittings, no light actors (`STREET_LIGHTS_ON` off), as the arena.
 - **Files:** `Design Document/Linear_Restaurant_Layout.html` and `.json`, both written by
   `Tools/LevelGen/layout_linear_restaurant.mjs` (Mission 1's script with new data; same
   raster, sightline, mass and time code). Edit the script, never the outputs.
-- **Shape:** 9 sections, 19 fights, 100 gunmen, 10 inspects (4 needed), 17 checkpoints, 552 m
-  walked, about 26-45 min on Mission 1's time model. Storeys 3.5 m (`Lvl_01_Slum`'s), two floors
+- **Shape:** 9 sections, 19 fights, 100 gunmen, 6 inspects (4 needed), 17 checkpoints, 552 m
+  walked, about 25-42 min on Mission 1's time model. Storeys 3.5 m (`Lvl_01_Slum`'s), two floors
   (0 and +3.5).
   - 1 the street (the informant), 2 the restaurant (two storeys), 3 the back lanes (service lane,
     courtyard, chained lane), 4 storage, 5 rooms over storage + the workshop's flat roof + a plank
-    over the lane + the flats next door, 6 workshop + burn yard, 7 the back alleys, 8 the safe house
+    over the lane + the flats next door, 6 workshop + back yard, 7 the back alleys, 8 the safe house
     (two storeys, its back room knocked through into the print shop), 9 print shop (press floor;
     upstairs the document lab, photo room and the passport maker's office), out by a steel side
     stair and a gate to the next street.
   - History: the first draft (2026-11-13) was 7 sections and 17-31 min; the back alleys and the
     safe house took it to 25-45; the 2026-11-14 revision moved time from the burn yard into the
-    restaurant.
+    restaurant; on 2026-11-25 four inspects went (below), which took it to 25-42.
+- **The chase (user, 2026-11-25: "De-emphasize the goons trying to destroy evidence. Focus on the
+  chase, for inspects. Just a revelation on what illegal activites these guys are doing is enough").**
+  No evidence-destroying beats: nobody burns papers, carries boxes off or pulls a press apart, and the
+  burn yard is a plain back yard. Survivors fall back building to building. Inspects: the four the route
+  needs (I1 the informant, I4 the document lab, I5 the passport maker, I6 the way out) and two short
+  optional reveals of what the ring runs (I2 smuggled goods in storage, I3 the safe house's stash of
+  cash and blank booklets). Cut: the safe room, the burn drums, the pulled-apart press, the photo room
+  (its photos are part of the lab's reveal).
+- **Chase cutscenes (user, 2026-11-25: "not in real gameplay, in short cutscenes done via trigger, ie;
+  you go thru a door and it show the guy running out of the immediate room with some voice lines").**
+  The passport maker is only seen in these. Data: `CHASE` / `chase_cutscenes` in the JSON (trigger
+  point, section, what it shows, his run as a path). Six, a few seconds each (5-10 s in the time
+  model, about 25-43 min now):
+  - C1 the recognition cutscene: he bolts up the bar's stair, the grille locked behind him; F1 on its end.
+  - C2 the kitchen's back door: he ducks into the storage side door across the courtyard (F4).
+  - C3 the roof door: he crosses the plank into the flats (F7).
+  - C4 the workshop's back door: he goes out the yard's side gate into the alleys (F11).
+  - C5 the half-court's mouth: he runs east toward the safe house (F14).
+  - C6 the knock-through into the print shop: he goes up the stair to his office, where he's cornered (I5).
+  - Each has him leave by the way the route goes on, and ends by starting that room's fight. To build:
+    a trigger (door or volume) that plays a Level Sequence once, with voice and subtitles, then hands
+    back and fires the fight; the inspects' cutscene double and skip carry over. A checkpoint after each
+    (the checkpoint work, plan 55: "checkpoint after cutscences"). The voice lines are the user's.
 - **The restaurant (revised 2026-11-14; user: "make the restaurant bit more prominent. Expand the
   restaurant's area, 2 floors even, make waves for each of them if appropriate. I would shrink the
   burnyard part in place of restaurant").** 24 × 16.5 m, the biggest building on the street, both
@@ -10765,7 +11187,7 @@ unlit fittings, no light actors (`STREET_LIGHTS_ON` off), as the arena.
     service lane (moved 1.5 m north with the bigger kitchen).
   - The pattern for both waves: the last wave comes through the door the count opens, so the event
     reads as them opening it.
-- **The burn yard (shrunk 2026-11-14):** 15 × 4.5 m (was 24 × 6), the multicab gone, F11 3 + 1.
+- **The back yard (shrunk 2026-11-14; the burn yard until 2026-11-25):** 15 × 4.5 m (was 24 × 6), the multicab gone, F11 3 + 1.
   The side gate to the alleys moved to y 22.5-24, and the owner-type jeep in the first alley moved to
   its south side so no line runs through the gate down the alley.
 - **The back alleys (user, 2026-11-13: "add more backalleys, somilar to what we have in the
@@ -10798,10 +11220,10 @@ unlit fittings, no light actors (`STREET_LIGHTS_ON` off), as the arena.
 - **New gameplay it needs** (beyond Mission 1's): a talk inspect (the informant, money changes
   hands); a recognition cutscene that gets the customers and staff out (no live civilians: "remove
   the civilians in real time,we will evacuate them via cutscene"), F1 starting on its end; wave
-  encounters; gunmen busy with a task until they see him (boxes, burning, a press); gates and doors
+  encounters; survivors who fall back to the next building; gates and doors
   opened by an enemy wave (F1's grille, F2's staff door, F9's and F15's gates) and a door unbarred by
-  an event (the office, after I7); a non-hostile NPC for the passport maker, whose interrogation is a
-  mini cutscene (I9).
+  an event (the office, after I4); a non-hostile NPC for the passport maker, whose interrogation is a
+  mini cutscene (I5).
 - **Generator needs:** the arena's alleys and their dressing laid as a chain or ring; a two-storey
   restaurant (dining room with an open front, videoke bar, kitchen, function hall with a stage and a
   balcony, staff rooms, two stairs, one behind a grille); a walkable flat roof with a parapet, a plank
@@ -10809,6 +11231,317 @@ unlit fittings, no light actors (`STREET_LIGHTS_ON` off), as the arena.
   paper, light table, laminator: likely not in any pack), shut shop fronts.
 - **Arms:** not set; Mission 1's assumed (.45s, revolvers, shotguns, nothing placed, first aid the
   only pickup).
+
+**Third one: Mission 3, the construction site (paper layout, 2026-11-25).** Built from the user's
+scenario (lore *LEVEL SCENARIO — MISSION 3*). Not in UE5; name `Lvl_03_Construction` (set 2026-11-29). Set at **night** (user, 2026-11-26): the site is lit by its own work lights, floods and bulbs, so lights are on
+and every one that shines one way gets its fill point light (Claude-Rules §8). Mission 2's daylight-off rule doesn't
+carry over.
+- **Files:** `Design Document/Linear_Construction_Layout.html` and `.json`, both written by
+  `Tools/LevelGen/layout_linear_construction.mjs` (forked from Mission 2's; same raster, sightline,
+  mass and time code). Edit the script, never the outputs. Changes from the fork: floors 0-4
+  (`FLOORS`, `fName`), a `slab` area kind (inside the frame, no walls drawn or rasterised; partitions
+  are `BARRIERS` and cover), columns generated on the 6 m grid as 0.5 m tall cover, upper sheets draw
+  the floor below and the open slab edge, connectors and section labels per floor, `CUTS` (cutscenes
+  on a trigger, `cutscenes` in the JSON) in place of `CHASE`.
+- **Shape:** 9 sections, 14 fights (3 wave encounters), 100 gunmen, 7 inspects (4 needed), 3
+  cutscenes, 16 checkpoints, 474 m walked, about 25-43 min. Storeys 3.5 m. The frame is 36 × 24 m
+  on a 6 m column grid, ground to the top deck at +14.
+  - 1 the street, 2 the yard (hoarding, gate, guard hut, materials, bunkhouse), 3 the ground floor
+    (lobby, equipment store, a hall of shoring round the open atrium), 4 floor 1 west (the plank
+    walkway across the atrium, the timber stair), 5 floor 2 west (shoring) + the north scaffold and its
+    ladder, 6 floor 3 west, 7 the top deck, 8 the site office (floor 3's east wing: records, meeting
+    room, the foreman's office), 9 the way down (east stair, floor 2 east, the east scaffold stair
+    tower, floor 1's workers' quarters, the material ramp), then the yard again and out by the gate.
+- **Up the west, down the east** (Claude-Rules §8, *Loops*: a reverse run only where each fight meets
+  its room from a new side). The climb and the way down share no floor area: plywood hoarding splits
+  floors 1 and 2 at x = 42, and the atrium between the halves lets him see across. The yard is the
+  loop: F1 north from the gate, F14 from the ramp in its north-east corner.
+- **Every way up is a different site feature:** the concrete west stair (0→1); the timber stair (1→2,
+  where the west stair's next flight isn't poured), reached over the plank walkway; the scaffold's
+  ladder (2→3); the west stair again (3→4). Down: the east stair (4→3→2), the east scaffold stair
+  tower (2→1), the 1:4 material ramp (1→0). Cores: west flights 0→1 and 3→4 only, east 2→3 and 3→4
+  only; each flight 1.8 m wide, 4.2 m run, 0.9 m landings.
+- **Fights on more than one floor:** F3, F4, F6, F11 and F12 have gunmen on another floor (the
+  atrium's edges, the scaffold's next lift, the stairwell above and below). Per-floor sightlines are
+  measured; cross-floor ones aren't.
+- **Waves:** F1 the yard (kill 10: 4 + 3 out of the bunkhouse + 3 out of the lobby, 5 up); F10 the
+  office after the voicemail (kill 11: 4 up the east stair + 4 through the office's plywood door, which
+  they break, + 3 down from the deck, 5 up); F14 the yard again (kill 12: 4 + 4 out of a van at the gate
+  + 4 out of the lobby, 6 up).
+- **Cutscenes:** C1 in the yard, they realise he's after the delivery (F1); C2 after the voicemail, the
+  rest converge on the office (F10), with a *Checkpoint Before* (CP12); C3 at the ramp's top, a van of
+  reinforcements at the gate (F14, a suggestion).
+- **Inspects:** I1 the guard hut (after-hours vehicles), I2 the equipment store (packages and
+  paperwork), I3 the meeting room (taken over), all optional; I4 the delivery paperwork and "2 loads",
+  I5 the blueprints, I6 the voicemail (a specific time; saves CP12, then C2), I7 the way out, needed.
+- **Longest sightlines** (1.2 m-wide line): inside the frame 25.8-29.0 m (floor 2 28.5, the deck
+  29.0, the ground floor 28.8 through the lobby's open front), the yard 35.5, the street 28.3. Longer
+  than Mission 2's 24.5: open slabs; columns, props and stacks break them.
+- **Gameplay it needs:** gunmen holding another floor and firing down (spawns and cover on slab
+  edges and the scaffold, navmesh per floor); falling (fall damage or edges you can't walk off: the
+  user's call); a ladder (or a steep stair); a door the enemy breaks (F10); a voicemail inspect (a
+  sound, then C2); streaming that loads the floors an opening joins.
+- **Generator needs:** a concrete frame (slabs, columns, open slab edges), slab holes (atrium,
+  stairs), cores with missing flights, shoring props, scaffold lifts with bracing and a ladder, a
+  scaffold stair tower, a timber stair, a plank walkway, the material ramp, a site yard (hoarding,
+  gate, guard hut, bunkhouse, cement shed, sand and gravel, rebar and block stacks, container, dump
+  truck, mixer, portalets), the top deck (column formwork and starter bars, a crane mast), a finished
+  office wing.
+- **Arms:** not set; Mission 1's assumed.
+
+**Fourth one: Mission 4, the rooftop chase (paper layout, 2026-11-28).** From the user's campaign breakdown
+(`Project_Bopis_Complete_Mission_Breakdown.txt`, a working draft; lore *LEVEL SCENARIO — MISSION 4*), then re-laid the same day
+on the user's word: "legthen it, make it so that its a rooftop only chase. like this, dont follow the arrow" (a concept sheet:
+night, wet roofs, rooftop rooms, tank stands, aerials, laundry, tin, ladders, planks). The first draft (two walk-up blocks round a
+courtyard, 61 gunmen, 15-26 min) and its files are gone. Not in UE5; name `Lvl_04_Rooftops` (set 2026-11-29); night and rain taken
+from the sheet, not confirmed.
+- **Files:** `Design Document/Linear_Rooftops_Layout.html` and `.json`, both from `Tools/LevelGen/layout_linear_rooftops.mjs`.
+  Edit the script, never the outputs. It shares Missions 1-3's drawing and time model but not their floors:
+  - **Two sheets.** f0 is every roof, each area with its own height `h` (m); f1 is his building's top floor (+10.5).
+  - **Area kinds:** `flat`, `tin`, `room`, `plank`, `void` (streets and eskinitas: see-through, no floor), `off` (roofs not walked,
+    at their height).
+  - **Height-aware raster:** a line from a roof at `h` runs over anything no higher and stops at anything higher, so a lower roof
+    never sees into a higher one. Measured per section: *one level* (ends on the same height, same section), *looking down* (ends
+    lower, same section) and *view* (anywhere, console only).
+  - **New lists:** `LADDERS` (both ways), `DROPS` (one way, never climbable), `STAIRS` with a base height (the fire escape ramps).
+  - **Profile:** the height walked along `ROUTE`, sampled from the raster; fights and cutscenes placed on it in the order played.
+  - **`TRAIL`** is generated from the route (every 6 m from his door, off the I2 detour).
+- **Shape:** 9 sections, 16 fights (1 wave encounter), 127 gunmen, 3 inspects (1 needed), 3 cutscenes, 17 checkpoints, 11 first
+  aid, 554 m, **about 30-49 min** (the 12-20 s a gunman spread puts the top past 45). Roofs at +9, +10.5, +12, +14, +17.5.
+  - 1 his flat (+10.5); 2 the corridor west and his building's stair **up** (the van's in the street); 3 his roof (+14);
+  - 4 the tin roofs: D1 2 m down onto tin (+12), down to a terrace (+10.5) and the low roof (+9), up on the drums (L1) to a
+    concrete roof (+10.5), plank P1 over the eskinita; a +12 tin roof the squad holds can't be climbed;
+  - 5 the water-tank roof (+10.5, 36 x 40 m): the mid room, crossed west to north (F6), up L2;
+  - 6 the rooftop village (+14): lanes between rooftop rooms, through a family's room (F8, I3), L3 up;
+  - 7 the high roof (+17.5): billboard frame, cell site, down the fire escape;
+  - 8 the east roofs: a +14 roof, D4 down to tin (+12), plank P3, the long tin roof (+12) that backs onto section 5;
+  - 5 again: **D5, 1.5 m down into the water-tank roof from the east** (C2, then F13);
+  - 9 the road roofs: the footbridge (padlocked until F13), +10.5, D6 to +9, L4 up to +10.5, L5 up to the last roof (+14) over
+    the main road; C3.
+- **Drops gate the loop:** every step down is one way, and the long tin roof is 1.5 m above the water-tank roof, so the way back
+  in can only be taken from the east, at the end of the loop. Edges that aren't a drop, ladder, plank or bridge need a parapet
+  plus a blocking volume.
+- **Waves:** F13 the water-tank roof again (kill 14: 5 on the roof, 5 over the parapet from the village and down L2, 4 across the
+  footbridge; 6 up; opens the footbridge's gate).
+- **Cutscenes:** C1 at the start (F1); C2 at the edge above the water-tank roof (a suggestion: it filling up again; F13), after
+  CP13; C3 at the last roof's corner over the road (the pier warehouse, the shot, Isa on the roof across the road), after CP17;
+  **the level ends on C3**.
+- **Inspects:** I1 his table (needed), I2 the neighbour's flat, I3 the family's rooftop room.
+- **Longest sightlines** (1.2 m-wide line, in a section): one level 29.8-41.5 m on the roofs (the village 41.5, the water-tank
+  roof 39.5); looking down 35.3-39.8 m, except 51.5 m in section 8, from the long tin roof to the lower east roof through the gap
+  the plank crosses. The views across the district run to 120 m and are a backdrop, not a fight. They're cut by height steps,
+  rooftop rooms, tank stands, laundry, a pump shed, stacked drums and lean-tos.
+- **Gameplay it needs:** ladders (him and the AI); one-way drops of 1.5-2 m with AI nav links; blocked edges (what going over
+  does is open); AI fighting up and down across heights, over planks; the tin roofs' metal surface; open and end on a cutscene;
+  F13's wave over a parapet and a footbridge whose gate opens when it's done; rain if the weather is confirmed.
+- **Generator needs:** roofs at set heights wall to wall (concrete with parapets and pipe rails, corrugated tin), finished edges,
+  rooftop rooms (one entered), stair heads, tank stands (the packs' tank and stand), laundry frames, a pigeon coop, aerials and
+  dishes, ladders (none in the packs), planks, a steel fire escape, a footbridge with a gate, a billboard frame (Megapack's
+  `SM_Billboards_*` to check), a cell site, a sign frame (blank), the streets below seen from the edges, the town and a skyline
+  backdrop (an asset gap), his floor, blood-trail decals (none in the packs).
+
+**Fifth one: Mission 5, the pier warehouses (paper layout, 2026-11-28).** From the campaign breakdown (lore *LEVEL SCENARIO —
+MISSION 5*; the end of Act I). Not in UE5; name `Lvl_05_Pier` (set 2026-11-29); time of day open.
+- **Files:** `Design Document/Linear_Pier_Layout.html` and `.json`, both from `Tools/LevelGen/layout_linear_pier.mjs` (Mission
+  4's script forked). Edit the script, never the outputs. Changes from the fork:
+  - **Sheets:** f0 is the ground and the container stack tops (`h` per area: 0, 2.6 one high, 5.2 two high); f1 is the upper
+    floors inside the warehouses.
+  - **Stacks** are `off` areas at `n x 2.6` m; a third container is tall cover.
+  - **Horizon test:** a target's head (1.6 m) must clear every top the line passes over. A two-high stack hides a lane far
+    behind it from someone on another two-high stack; Mission 4's measure didn't do this.
+  - **Upper floors measured apart** (`SIGHTUP`): catwalk-to-catwalk lines cross the warehouse air and aren't floor fights.
+  - **A `survive` fight kind** (`secs`), an `extraS` for the boss, and `fence` barriers (stop movement, not sight).
+  - **Checks:** the script reports any gunman, pickup or route point standing in something solid. `SIGHTDBG=1` lists every
+    distinct line over 38 m.
+- **Shape:** 8 sections, 14 fights (1 survival), 108 gunmen plus F13's, 3 inspects (1 needed), 4 cutscenes, 16 checkpoints, 11
+  first aid, 588 m, about 30-48 min.
+  - 1 the gate (C1, the radio call); 2 the storage sheds (through two sheds); 3 the container yard on the ground (rows of one-
+    and two-high stacks, 4-5 m lanes);
+  - 4 the trafficking warehouse (76 x 32 m; racking rows gapped at alternate ends; the mezzanine office at +3.5 up a steel stair,
+    I1);
+  - 5 the cargo berth (I2 the empty slot, needed; the container on its chassis; C2 the rescue, the people out by the berth's gate);
+  - 6 the stack tops: L1 up the two-high row's quay face (ground to +5.2), south along it, D1 to the one-high row (+2.6), west,
+    D2 down over the boss's yard wall;
+  - 7 the boss's yard and front office (I3); 8 the boss's warehouse (70 x 36 m; his office and catwalks at +4.5).
+- **The loop:** the yard is the mid room, crossed on the ground (west to north), then from the east on top of the stacks. The
+  customs fence (y 46) and the yard's east fence make the stacks the only way; the drops are one way.
+- **Survival:** F13, 180-240 s on a timer, 6 up at most, in at the quay door, the side door and the front office and along the
+  catwalks; then C3 (the boss comes down his office stair) and F14 (the boss and two). C4 at the body (the can, the last two
+  bullets, the empty gun, the woman) ends the level.
+- **Longest sightlines in a section** (ground and stack tops, with the horizon test):
+  - 23.3-44 m everywhere but the survival floor; the survival floor is 48.5 m (the biggest room, its cover spread for moving);
+  - the two-high row looking down: 28.5 m;
+  - upper floors: the office 19.5 m, catwalk to catwalk 69.5 m across the boss's floor.
+- **Gameplay it needs:** a timed survival encounter that ends on a cutscene; a boss (undefined); ladders and one-way drops
+  (shared with Mission 4); gunmen on catwalks and stack tops firing down; doors that open for a wave; end on a cutscene.
+- **Generator needs:** warehouse shells (steel frame, corrugated, roll-up doors), racking rows, mezzanine offices and catwalks,
+  container stacks walkable on top, a container that opens with an interior, the quay (edge, bollards, fenders, water), a reach
+  stacker, site cabins, chain-link and customs fences, the storage sheds and their stock, the boss's warehouse set.
+
+**Sixth one: Mission 6, The Despot's headquarters (paper layout, 2026-11-28).** From the campaign breakdown (lore *LEVEL
+SCENARIO — MISSION 6*; Act II, chapter 1). Not in UE5; name `Lvl_06_HQ` (set 2026-11-29); office hours suggested.
+- **Files:** `Design Document/Linear_HQ_Layout.html` and `.json`, both from `Tools/LevelGen/layout_linear_hq.mjs` (Mission 5's
+  script forked). Edit the script, never the outputs. Changes from the fork:
+  - **One sheet a floor,** -1 to 4, 3.8 m a storey. Every sheet is solid wherever nothing is listed.
+  - **"No floor" is -99,** so floors below ground (-3.8) count as floors.
+  - **Stairs are walkable on any sheet;** the upper sheet has the hole.
+  - **`glass` rooms and barriers** stop movement but not sight.
+  - **`waves` fights may carry `protect`** (a defence).
+  - The profile's start label is `PROF_START`; Mission 5's script got the same fix.
+- **Shape:** 8 sections, 13 fights (2 wave encounters, one a defence), 130 gunmen, 3 inspects (1 needed), 3 cutscenes, 15
+  checkpoints, 13 first aid, 456 m, about 30-50 min (the 12-20 s a gunman spread puts the top past 45).
+  - **The building:** a 48 x 30 m plate with three cores along the north side: the fire stair (west), the main stair and lifts
+    (middle), the service stair (east). The route takes a different core down each floor: E 4→3, W 3→2, M 2→1, E 1→0, W 0→-1.
+  - 1 his office (floor 4; C1, F1, I1);
+  - 2 the executive floor (reception, lounge, glass boardroom, assistants; the main stair shut, they hold it);
+  - 3 the campaign floor (open plan, poster boards, a print room);
+  - 4 the conference floor (glass meeting rooms, the function hall, the press room, the pantry);
+  - 5 the gallery round the atrium (floor 1), the east offices;
+  - 6 back of house (the kitchen, the canteen, behind a staff door);
+  - 7 the lobby (double height under the atrium, the glass front, F10 waves), security (I2) and the mail room;
+  - 8 the car park (-3.8: columns, three rows of cars, the ramp; C2, F13 the defence at his car, I3, C3).
+- **The loop:** the atrium is the mid room: fought round from the gallery (F7, two gunmen below in the lobby), then fought in
+  from the floor, entered from the canteen on the far side (F10).
+- **Waves:** F10 the lobby (kill 16: 5 there, 6 in off the street, 5 down the main stair; 6 up). F13 the car park (`protect`:
+  The Despot in his car; kill 14: 4 there, 5 down the ramp, 5 from the lift lobby and the service stair).
+- **Fire doors:** a propped 1.9 m leaf across each upper corridor leaves 1.1 m to walk past and breaks the corridor's 48 m line.
+- **Longest sightlines in a section:** 14.3-39.8 m on the floors (the executive floor 35.8 through the boardroom's glass), 45.3 m
+  in the car park.
+- **Gameplay it needs:** a defence (a protected thing that can be lost); breakable glass that's seen and shot through; gunmen
+  firing across the atrium between floors; open and end on a cutscene.
+- **Generator needs:** the office building (plate, cores, lift lobby, glass front, atrium and gallery), office interiors and
+  their furniture and finishes (almost none in the packs, per `Documentation/Mission_Asset_Coverage.md`), glass walls, the car
+  park.
+
+**Seventh one: Mission 7, the drug den (paper layout, 2026-11-29).** From the campaign breakdown (lore *LEVEL SCENARIO —
+MISSION 7*; Act II, chapter 2). Not in UE5; name `Lvl_07_DrugDen` (set 2026-11-29); time of day open.
+- **Files:** `Design Document/Linear_DrugDen_Layout.html` and `.json`, both from `Tools/LevelGen/layout_linear_drugden.mjs`
+  (Mission 6's script forked). Edit the script, never the outputs. Changes from the fork:
+  - **Two sheets,** 0 and 1 (+3.5, the slum's storey). Stairs go up as well as down (`dir`).
+  - **`off` areas carry their own height** (the houses round the compound, about 7 m) and stop sight.
+  - **New barrier kinds:** `plastic` (hanging sheeting: rastered solid, so it stops sight; walked through at slits), `shutter`
+    (not rastered: rolled up when he goes through), `wall` (a yard wall). `grille` is a locked steel gate, seen through.
+  - Cutscene labels on the profile sit lower, clear of the fight labels.
+- **Shape:** 8 sections, 14 fights (1 wave encounter), 133 gunmen, 4 inspects (2 needed), 3 cutscenes, 14 checkpoints, 12
+  first aid, 340 m, about 30-51 min (the 12-20 s a gunman spread puts the top past 45).
+  - 1 the eskinita (a 4.5 m dead end off the street; C1, F1);
+  - 2 the den downstairs (four houses knocked together: front room, kitchen through a knocked-out wall, bunk room, back room
+    with the stair up; F2, F3);
+  - 3 the den upstairs (the same houses the other way round: lookouts, bedrooms, back rooms, the front room onto a balcony
+    and its outside stair; F4, F5, I1);
+  - 4 the yard (walled, a gate onto the street; F6 from the balcony, then across to the warehouse's side door);
+  - 5 the processing hall (the warehouse's south half, bays of hanging plastic; F7, F8; the professional men start here);
+  - 6 storage (the north half, racks in aisles; F9, F10, I2);
+  - 7 the garage under the office, out of its shutter into the yard from the north (F11, C2, F12 waves);
+  - 8 the office up an outside stair (outer office, radio room, counting room I3, the manager's office I4; F13, F14, C3).
+- **The loop:** the yard is the mid room: started from the balcony 3.5 m above its west side and crossed (F6), then fought in
+  from the north out of the garage, facing the street gate (F12). The den's upstairs runs over the downstairs the other way
+  round: other rooms on another storey, not a reverse run.
+- **Waves:** F12 the yard (kill 18: 5 there, 7 through the street gate as two vans ram it, 6 down the office stair; 6 up),
+  then the office stair's grille is open.
+- **Longest sightlines in a section:** 14-36.5 m (the eskinita 36.5, the yard 31). The street is broken by a jeepney, a
+  tricycle, a cart and a truck; the yard is walled to the street except its gate.
+- **Gameplay it needs:** plastic sheeting that hides, moves and lets shots through; shooting through plywood; two kinds of
+  gunmen (the den's street guards, the professional men from S5 on); a gate rammed by vans.
+- **Generator needs:** knocked-together slum houses (two storeys, broken party walls, plywood partitions, a balcony and an
+  outside stair), a walled yard, a warehouse (processing hall, racked storage), hanging sheeting, an office over a garage
+  with a roller shutter. Asset gaps per `Documentation/Mission_Asset_Coverage.md`.
+
+**Eighth one: Mission 8, the luxury hotel / casino (paper layout, 2026-11-29).** From the campaign breakdown (lore *LEVEL
+SCENARIO — MISSION 8*; Act II, chapter 3). Not in UE5; name `Lvl_08_Hotel` (set 2026-11-29); time of day open.
+- **Files:** `Design Document/Linear_Hotel_Layout.html` and `.json`, both from `Tools/LevelGen/layout_linear_hotel.mjs`
+  (Mission 7's script forked). Edit the script, never the outputs. Changes from the fork:
+  - **Three sheets,** 0 (ground), 1 (the function floor, +5) and 2 (the guest floor, +10); `off` areas on any sheet.
+  - **A fire stair of two flights** side by side (2 → 1 down south, 1 → 0 down north) with a landing between.
+  - **`glass`** barriers (the atrium's and the VIP gallery's balustrades): not rastered, so they're seen through.
+  - A cutscene with no fight after it sits on the profile within its own section (C4 ends where C1 began).
+- **Shape:** 10 sections, 16 fights (1 wave encounter), 128 gunmen, 4 inspects (2 needed), 4 cutscenes, 16 checkpoints, 16
+  first aid, 611 m, about 31-51 min.
+  - 1 the drive and the lobby (C1, F1);
+  - 2 the mezzanine round the atrium, the prefunction (F2, F3);
+  - 3 the ballroom, the fundraiser (F4, F5, I1);
+  - 4 the servery, the banquet kitchen, the service corridor, the service stair up (F6);
+  - 5 the guest floor: the corridor, two guest rooms by their connecting door, the lift lobby, the suite (F7, F8, F9, I2); the
+    fire stair down two floors;
+  - 6 the back of house below: laundry, staff canteen, receiving (F10, F11);
+  - 7 the casino's cage and security room (F12, I3 needed);
+  - 8 the casino floor (C2, F13 waves), the VIP stair;
+  - 9 the VIP salon over the floor: gallery, salon, bar, private room (F14, C3, I4 needed);
+  - 10 out with him: the floor's south side, the arcade, the lobby from the east, the front doors (F15, F16, C4).
+- **The loop:** the lobby is fought from the front doors (F1), looked down on across the atrium (F2), and come back into from
+  the arcade on the east (F16). The casino floor is crossed twice, north half then south half, each from a new side.
+- **Waves:** F13 the casino floor (kill 18: 6 there, 6 in from the arcade, 6 down the VIP stair; 6 up), then the VIP stair.
+- **Longest sightlines in a section:** 21-38 m. The guest corridor is broken at the lift lobby by a lift core; the lobby's front
+  doors have a screen inside; the casino floor has a centre bar and banks of slots across it.
+- **Gameplay it needs:** glass that breaks (galleries over the lobby and the floor); slots and tables that break up; him with
+  The Despot following for F15-F16 (not an escort mission).
+- **Generator needs:** a hotel wing (lobby with atrium and mezzanine, function floor with a ballroom and airwall, guest floor
+  with rooms and a suite), back of house (kitchen, laundry, canteen, receiving), a casino (double-height floor, cage, security,
+  VIP salon with a gallery), an arcade of shops. Asset gaps per `Documentation/Mission_Asset_Coverage.md` (about 10%).
+
+**Level names (user, 2026-11-29: "for all the levels Name them Lvl_01_LevelName"):** story levels are `Lvl_NN_Name`, the
+mission's number two digits; arena levels end in `_Arena` instead (2026-11-07).
+- 01 `Lvl_01_Slum`: the streets / residential district (built)
+- 02 `Lvl_02_Restaurant`: the restaurant / smuggler compound
+- 03 `Lvl_03_Construction`: the construction site
+- 04 `Lvl_04_Rooftops`: the apartment complex and the rooftop chase
+- 05 `Lvl_05_Pier`: the pier warehouses
+- 06 `Lvl_06_HQ`: The Despot's headquarters
+- 07 `Lvl_07_DrugDen`: the drug den
+- 08 `Lvl_08_Hotel`: the luxury hotel / casino
+- 09 `Lvl_09_FishPort`: the commercial fish port, part I
+- 10 `Lvl_10_FishPortEscape`: the commercial fish port, part II
+- 11 `Lvl_11_Palengke`: the palengke / public market
+- 12 `Lvl_12_GunWorkshop`: the illegal gun workshops
+- 13 `Lvl_13_Ship`: the dockside / trafficking ship
+- 14 `Lvl_14_Estate`: The Criminal's estate, part I
+- 15 `Lvl_15_EstateFinale`: The Criminal's estate, part II
+- The epilogue (dawn on the hill) is a cutscene, not a level.
+
+**Shells (2026-11-29; user: "start shells for each level? only rooms, no obstacles, or stairs, just the rooms, although pick appropriate texture
+if you can?").** Missions 2-15 each have a map made from its paper layout's JSON: `node Tools/LevelGen/shell_plans.mjs [key]` writes
+`Saved/Shells/<key>/plan.json` (and a top-down `preview.html`); `Tools/AnimAuthoring/RunUnreal.ps1 Tools/LevelGen/build_shells_ue.py` (headless,
+`SHELL_ONLY` in the environment to limit it) makes only maps that don't exist, so a shell the user has worked in is never rebuilt over. Rules:
+- One 5 cm raster per sheet; areas overwrite in list order, as on the page. Pieces are `SM_Cube` boxes merged greedily, folders `Shell/<kind>`,
+  tagged `S<n>` by section (off and void areas untagged).
+- At each spot the lowest floor is solid down to the level's bottom (30 cm under its lowest floor or drop), the others 30 cm slabs; raised ground
+  more than 0.9 m up is a mass in the area's mass material under a floor slab. Off areas are masses to their height (on an upper sheet from that
+  sheet's floor). Voids on the ground sheet are drops (`h - 1.5`, or `h` when negative), with water, road or pool tile at the bottom.
+- Indoors: rooms; open floor inside a building (an upper sheet's flat areas unless named as a balcony, terrace, roof, deck, walk, yard and the like;
+  on the ground sheet only a lobby, corridor, car park, ramp, reception, foyer or covered way); and wells (a void over indoor floor). An indoor
+  space's height is the lowest floor or block over it at least 2.2 m up, else its rule's `ceil` or the storey; it gets a roof where nothing
+  is at that height, and none under a well, which carries the space up.
+- Walls: a room's edge, each side 10 cm in its own material (inside: the room's; outside: its `ext`), up to the slab's underside inside and to the
+  roof's top outside. Open indoor floor is walled only against blank ground and off blocks. No outer half where the backdrop or an as-tall off block
+  already stands. Openings cut the wall to their kind's height (2.25 m doors, 3 m fronts and roller doors, stair openings full height).
+  Across storeys a room's inside face wins over another storey's outside face in the same place.
+- Backdrop: blank cells within 8 m of the play space become masses a storey above the tallest thing near them (whole metres).
+- Stairs aren't built; a stair outside every area is flat floor at its foot, counted indoor.
+- Materials per level: defaults and rules by area name in `LEVELS` (`shell_plans.mjs`). Box faces need world mapping: `M_Shell_World` picks the
+  plane by the face normal (x, y on floors; y or x with z on walls), with Tile, Tint, TexAmount and Roughness; the back alleys' wall families
+  (painted walls, CHB, hollow blocks, plywood) map along walls only, so they go on walls only.
+- Lights are Movable (no lighting build needed to see a shell); each level's real lighting is later work.
+- Check: `node Tools/LevelGen/analysis/check_shell_faces.mjs` lists coplanar same-facing faces in different materials that are open to the air.
+
+**Missions 9-15 (paper layouts, 2026-11-29; user: "go all the way to Level 15 with the paper layout").** Each script is Mission
+8's generic part (raster, horizon test, profile, checks) with a shared page part driven by a `META` block in the mission's data;
+the scratch build joins data + generic + page and runs it. Edit the scripts, never the outputs. New in the generic part: a
+`boss` fight kind (`boss`, `phases`, its minutes as `extraS`), a raster grid from -16 m, and stair rows by height.
+- **Ninth: Mission 9, the commercial fish port, part I** (`Lvl_09_FishPort`): `Design Document/Linear_FishPort_Layout.html` + `.json` from
+  `Tools/LevelGen/layout_linear_fishport.mjs`. 8 sections, 12 fights (F4 waves), 100 gunmen, 3 inspects (1 needed), 4 cutscenes, 12 checkpoints, 392 m, about 23-39 min. The gate and the yard, the ice plant and the cold room (I1), the auction hall (C2, waves) and its gallery and office (C3, I2), the back lane and the packing room, the brine room and the quay, the cold storage (I3: The Criminal named), the east quay (C4: the frame-up and the capture). Longest in-section sightline 38.5 m. Notes: the port's geometry is shared with Mission 10 (one copy in each script); the half Mission 9 doesn't play is drawn without a section. Not in UE5.
+- **Tenth: Mission 10, the commercial fish port, part II** (`Lvl_10_FishPortEscape`): `Design Document/Linear_FishPortEscape_Layout.html` + `.json` from
+  `Tools/LevelGen/layout_linear_fishportescape.mjs`. 9 sections, 11 fights (F8 waves), 89 gunmen, 2 inspects, 2 cutscenes, 11 checkpoints, 274 m, about 20-34 min. Mission 9's port east to west: the net shed (C1), the fuel depot (I1, re-arming), the dock and the cold storage from the south, the quay going west, the west quay, the auction hall from the north (waves, I2), the ice plant east to north, the landing ramps, the breakwater (C2: The Criminal; shot, into the harbour). Longest 37.5 m. Notes: damage states on Mission 9's pieces (a burning boat, a burnt-out truck, fallen stacks); each shared room met from a new side. Not in UE5.
+- **Eleventh: Mission 11, the palengke / public market** (`Lvl_11_Palengke`): `Design Document/Linear_Palengke_Layout.html` + `.json` from
+  `Tools/LevelGen/layout_linear_palengke.mjs`. 9 sections, 9 fights (F8 waves), 80 gunmen, 1 inspect, 4 cutscenes, 10 checkpoints, 487 m, about 19-32 min. The street and in (C1), the carinderias upstairs (C2 the reveal, C3, F1: Isa beside him from here), the dry goods upstairs, the vegetables, the storage, the service lane (I1), the covered passage, the wet section from the west (waves), the street and her car (C4). Longest 38.0 m. Notes: two sheets (ground, upper floor +4.5); stall rows staggered so no aisle runs straight. Not in UE5.
+- **Twelfth: Mission 12, the illegal gun workshops** (`Lvl_12_GunWorkshop`): `Design Document/Linear_GunWorkshop_Layout.html` + `.json` from
+  `Tools/LevelGen/layout_linear_gunworkshop.mjs`. 10 sections, 10 fights (F3 waves, F8 boss), 83 gunmen, 3 inspects (1 needed), 4 cutscenes, 10 checkpoints, 453 m, about 21-37 min. The yard (C1), the storage, the machine shop (waves) and the offices over it (I1), the metal shop, his office and the bunkroom (I2), the assembly room, the test range (the right-hand man, boss; C2), the armoury (the gear-up; I3: the stock wrecked; C3: Isa's call), out across the yards (C4). Longest 38.0 m. Notes: a boss fight kind (`kind: "boss"`, its minutes as `extraS`); nothing shows how a gun is made. Not in UE5.
+- **Thirteenth: Mission 13, the dockside / trafficking ship** (`Lvl_13_Ship`): `Design Document/Linear_Ship_Layout.html` + `.json` from
+  `Tools/LevelGen/layout_linear_ship.mjs`. 10 sections, 11 fights (F9 waves), 93 gunmen, 1 inspect (needed), 4 cutscenes, 11 checkpoints, 325 m, about 21-35 min. The road, the dock houses, the warehouse and the quay with Isa's rifle (C1, C2), then the ship alone: the main deck, the crew quarters, the engine room, the after hold (waves), the forward hold (I1, C3: the captives), the deck from the bow (C4). Longest 36.3 m. Notes: three sheets by depth (the dock 0 and the deck +3, the lower deck -1.5, the holds -6), heights per area. Not in UE5.
+- **Fourteenth: Mission 14, The Criminal's estate, part I** (`Lvl_14_Estate`): `Design Document/Linear_Estate_Layout.html` + `.json` from
+  `Tools/LevelGen/layout_linear_estate.mjs`. 10 sections, 11 fights (F5 waves), 93 gunmen, 1 inspect, 3 cutscenes, 11 checkpoints, 416 m, about 21-36 min. Deal with the Devil (C1), the service gate (C2), the service yard, the motor pool (I1), the staff quarters and the kitchen garden, the barracks (waves), his cockpit, the parterre, the fountain court, the pool terrace, the pool house, the front terrace to the residence's doors (C3). Longest 38.5 m. Notes: the estate's geometry is shared with Mission 15; garden walls cut the grounds into courts. Not in UE5.
+- **Fifteenth: Mission 15, The Criminal's estate, part II** (`Lvl_15_EstateFinale`): `Design Document/Linear_EstateFinale_Layout.html` + `.json` from
+  `Tools/LevelGen/layout_linear_estatefinale.mjs`. 9 sections, 9 fights (F9 boss), 66 gunmen, 1 inspect, 5 cutscenes, 9 checkpoints, 210 m, about 17-31 min. In at the front doors: the sala, the great hall, the dining room, the trophy room, the east court (C1 Isa's rifle, C2 she breaks away), the master suite, his study (I1), the gallery (C3), the great hall from the grand stair (The Criminal, boss), the execution (C4), the epilogue (C5). Longest 36.8 m. Notes: the residence of Mission 14's estate, two floors. Not in UE5.
+- **Arms:** not set (what he keeps at home is the user's); Mission 1's assumed after that.
 
 ---
 
@@ -12174,7 +12907,16 @@ and doesn't edit it.
     pointer isn't scaled.
   - **Controller:** `UGamepadAimComponent::ApplyStick` multiplies its `Scale` (hip and aim, the hard-over boost too);
     soft lock (snap, slowdown, follow) is unchanged.
-  - Not included: a separate aim sensitivity, invert Y.
+  - Not included: invert Y.
+  - **Mouse Aim Sensitivity (2026-11-17; a tester on mouse: aiming "feels like it is at 1 ... even when sens is
+    reduced"; user: "put this as a setting actually"):** the mouse had no aim slowdown at all, while the stick turns at
+    `UGamepadAimComponent::AimSpeedScale` (0.55) when aiming. Now, aiming with the mouse, the look is Mouse Sensitivity ×
+    **`MouseAimSensitivity`** (Config, 1.0 default, same range and step) × **`AProjectBopisCharacter::MouseAimSpeedScale`**
+    (0.55, the stick's) × current FOV / `DefaultFOV` (a zoom slows it further). At 1.0 the mouse aims at 0.55 of hip, like
+    the stick; about 1.8 matches hip. `EPlayerSetting::MouseAimSensitivity` (appended, so saved rows keep their values).
+    Row in `MakeMenuTrees.ps1`'s Options page after Mouse Sensitivity; the bridge can't add widgets, so the row in
+    `WBP_OptionsPage` is added by the user (done 2026-11-17). Mouse only: the controller has no aim slider. **Tested (user,
+    2026-11-18): "this is ok".**
   - Compiled clean 2026-11-09 13:27.
 - **Frame rate cap and V-sync (2026-11-13; user: "Add framerate cap, default at 60 and V-sync on. Add it to the options
   menu").** Both are the engine's own settings on `UGameUserSettings`: `FrameRateLimit` and `bUseVSync`.
@@ -12200,6 +12942,15 @@ and doesn't edit it.
       `r.VSync` at `ECVF_SetByGameSetting`, the same as the engine's start-up path), then `SaveSettings`. Not
       `ApplyNonResolutionSettings`: from Play-in-editor that would also push the game's saved quality levels onto the
       editor.
+    - **PIE (2026-11-23; user: "there is screen tearing in the PIE"):** the editor never applies the saved cap and
+      V-sync at start (a packaged game does), so PIE ran with `r.VSync` 0 and its own window tore.
+      `UBopisGameInstance::ApplyEditorFrameRateSettings` (from `OnStart`, `GIsEditor` only) saves the editor's
+      `GetMaxFPS` and `r.VSync`, then calls `ApplyFrameRateSettings`; `Shutdown` puts both back (`r.VSync` at
+      `ECVF_SetByGameSetting`, so the Options page can still set it next session), so the editor isn't left capped.
+      **Still tore (user, same day):** in the editor every Slate window, PIE's own included, presents by
+      **`r.VSyncEditor`**, not `r.VSync` (`SlateRHIRenderer.cpp` `IsVSyncRequired`, `GIsEditor`). So it also sets
+      `r.VSyncEditor` to the saved V-sync (`ECVF_SetByCode`) and puts the editor's back on `Shutdown`. Changing V-sync on
+      the Options page during PIE only takes effect next PIE.
     - **In PIE** the cap and V-sync apply to the editor too, until it's restarted or they're changed back.
   - **Assets (step 3):** `WBP_SettingChoice`'s tree comes from `Tools/MakeMenuTrees.ps1 -Clipboard SettingChoice`: the
     slider row's look with "<  value  >" (a 420 px box) in place of the slider and number. `WBP_OptionsPage`'s tree now

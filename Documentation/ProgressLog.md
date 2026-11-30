@@ -14,6 +14,633 @@
 
 ---
 
+## 2026-11-29 — Shells for Missions 2 to 15
+
+- **User:** "Can you start shells for each level? only rooms, no obstacles, or stairs, just the rooms, although pick appropriate texture if you can?"
+- **Made:** `Lvl_02_Restaurant` to `Lvl_15_EstateFinale`, 14 new maps in `/Game/ThirdPerson/` (one map each, not World Partition, every piece tagged
+  with its section `S1`..`Sn` as `Lvl_01_Slum`). 130-906 boxes a level, 0 failed. `Lvl_01_Slum` untouched (the builder skips any map that exists).
+- **What's in a shell:** every area's floor at its height (the lowest solid to the bottom, so roofs and quays read as blocks); off blocks as masses;
+  drops with water, road or pool tiles at the bottom; each room's walls (20 cm, each side in its own room's material), cut at the layout's
+  openings with a lintel over doors; ceilings or roofs where nothing is above; double-height spaces (atriums, halls) carried up; blank ground
+  near the play space as backdrop masses; "wall" barriers. A player start, and a movable sun, sky light, atmosphere and fog.
+- **Left out, as asked:** stairs (their footprints are flat floor, so no holes), cover, gates, fences, shutters, glass balustrades, pickups, gunmen.
+- **Materials:** 20 new world-mapped instances (`/Game/ThirdPerson/Shells/Materials/`, master `M_Shell_World`, plus `MI_Shell_Glass`), on our own
+  copies of pack textures (`Shells/Textures/`, unedited): concrete, asphalt, checker vinyl, planks, parquet, three tiles, old tile, three
+  plasters, damask, grate, steel deck and hull, tin, grass, water. Plus the back alleys' painted walls, CHB, hollow blocks and plywood on walls.
+  Picked per level and per room by name (kitchens tiled, the casino and the estate's great hall in damask, offices in old tile, the ship in steel).
+- **Tools:** `Tools/LevelGen/shell_plans.mjs` (plans, `Saved/Shells/<key>/plan.json` + a preview), `build_shells_ue.py` (headless, new maps only),
+  `create_shell_materials_ue.py`, `analysis/check_shell_faces.mjs` (coplanar faces in different materials that show: a few m² of slab-edge
+  slivers a level, none seen in captures).
+- **Seen:** headless captures of every level (aerial, start, mid-route) in `Saved/Shells/captures/`. Fixed from them: the double-height spaces came
+  out capped, stair footprints were holes, the grass read brown, a ground floor's outer face ran up through the room above.
+- Not opened in the editor yet. The bridge wasn't used. Nothing committed.
+
+### ▶ RESUME HERE
+1. The user walks the shells (`Lvl_02` to `Lvl_15`) and says what to change; the materials compile on first open.
+2. Missions 4 to 15: the user's calls on each layout's *Open* list.
+3. Mission 3's open calls (plan 56) are still waiting.
+
+## 2026-11-29 — Level names; Missions 9 to 15 paper layouts
+
+- **User:** "for all the levels Name them Lvl_01_LevelName, go all the way to Level 15 with the paper layout".
+- **Names:** `Lvl_01_Slum`, `Lvl_02_Restaurant`, `Lvl_03_Construction`, `Lvl_04_Rooftops`, `Lvl_05_Pier`, `Lvl_06_HQ`, `Lvl_07_DrugDen`, `Lvl_08_Hotel`, `Lvl_09_FishPort`, `Lvl_10_FishPortEscape`, `Lvl_11_Palengke`, `Lvl_12_GunWorkshop`, `Lvl_13_Ship`, `Lvl_14_Estate`, `Lvl_15_EstateFinale` (spec *Level names*; rule in `Claude-Rules.md` §8). Mission 2-8 layouts'
+  *Open* lists now say the name is settled.
+- **Lore:** *LEVEL SCENARIO — MISSION 9* to *— MISSION 15* imported, each with its [UNDECIDED] list.
+- **Layouts** (one script each in `Tools/LevelGen/`, Mission 8's generic part with a shared page part; checks clean, sightlines in a section 36-38.5 m):
+  - **9, the commercial fish port, part I:** `Linear_FishPort_Layout.html`. 8 sections, 12 fights (F4 waves), 100 gunmen, 3 inspects (1 needed), 4 cutscenes, 12 checkpoints, 392 m, about 23-39 min.
+  - **10, the commercial fish port, part II:** `Linear_FishPortEscape_Layout.html`. 9 sections, 11 fights (F8 waves), 89 gunmen, 2 inspects, 2 cutscenes, 11 checkpoints, 274 m, about 20-34 min.
+  - **11, the palengke / public market:** `Linear_Palengke_Layout.html`. 9 sections, 9 fights (F8 waves), 80 gunmen, 1 inspect, 4 cutscenes, 10 checkpoints, 487 m, about 19-32 min.
+  - **12, the illegal gun workshops:** `Linear_GunWorkshop_Layout.html`. 10 sections, 10 fights (F3 waves, F8 boss), 83 gunmen, 3 inspects (1 needed), 4 cutscenes, 10 checkpoints, 453 m, about 21-37 min.
+  - **13, the dockside / trafficking ship:** `Linear_Ship_Layout.html`. 10 sections, 11 fights (F9 waves), 93 gunmen, 1 inspect (needed), 4 cutscenes, 11 checkpoints, 325 m, about 21-35 min.
+  - **14, The Criminal's estate, part I:** `Linear_Estate_Layout.html`. 10 sections, 11 fights (F5 waves), 93 gunmen, 1 inspect, 3 cutscenes, 11 checkpoints, 416 m, about 21-36 min.
+  - **15, The Criminal's estate, part II:** `Linear_EstateFinale_Layout.html`. 9 sections, 9 fights (F9 boss), 66 gunmen, 1 inspect, 5 cutscenes, 9 checkpoints, 210 m, about 17-31 min.
+  - The port is one map for 9 and 10 (10 runs it the other way through the half 9 shuts); the estate is one map for 14 and 15
+    (14 the grounds, 15 the residence).
+- **Docs:** spec, plan 62-68, GDD + html (cases nine to fifteen, changelog), the asset report's layout notes. Not in UE5. Nothing committed.
+
+### (old) RESUME HERE
+1. Missions 4 to 15: the user's calls on each layout's *Open* list.
+2. Mission 3's open calls (plan 56) are still waiting.
+3. Then back to building: which level goes into UE5 next is the user's call.
+
+## 2026-11-29 — Mission 8 paper layout: the luxury hotel / casino
+
+- **User:** "Mission 8". Lore *LEVEL SCENARIO — MISSION 8* imported (Act II, chapter 3), with its [UNDECIDED] list.
+- **Layout:** `Design Document/Linear_Hotel_Layout.html` + `.json` from the new `Tools/LevelGen/layout_linear_hotel.mjs`
+  (Mission 7's forked).
+  - **New in the script:** three sheets (ground, the function floor +5, the guest floor +10); a two-flight fire stair with a
+    landing; glass balustrades; a cutscene with no fight after it placed on the profile within its own section.
+  - **The layout:** 10 sections, 16 fights (F13 waves), 128 gunmen, 4 inspects (2 needed), 4 cutscenes, 16 checkpoints,
+    611 m, about 31-51 min.
+  - **The route:** the drive and the lobby (C1), the mezzanine over the atrium and the prefunction, the ballroom (his empty
+    table, I1), the kitchen and the service stair, the guest floor and the empty suite (I2), down the fire stair to the back
+    of house, the casino's cage and security room (I3, the monitors), the casino floor (C2, waves), the VIP salon (C3, The
+    Despot; I4, the plan), then out with him across the floor, the arcade and the lobby from the east (C4).
+  - **Sightlines in a section:** 21-38 m.
+  - **Docs:** spec *Eighth one*, plan 61 (62-68 now Missions 9-15), GDD + html (*The eighth case*, changelog), the asset
+    report's Mission 8 note. Not in UE5. Nothing committed.
+
+### (old) RESUME HERE
+1. Missions 4 to 8: the user's calls on each layout's *Open* list.
+2. Then Mission 9 (the commercial fish port, part I, about 50% covered): import its scenario, then its paper layout (plan 62).
+3. Mission 3's open calls (plan 56) are still waiting.
+
+## 2026-11-29 — Mission 7 paper layout: the drug den
+
+- **User:** "Mission 7". Lore *LEVEL SCENARIO — MISSION 7* imported (Act II, chapter 2), with its [UNDECIDED] list.
+- **Layout:** `Design Document/Linear_DrugDen_Layout.html` + `.json` from the new `Tools/LevelGen/layout_linear_drugden.mjs`
+  (Mission 6's forked).
+  - **New in the script:** two sheets (ground, +3.5); stairs up and down; `off` areas with their own height (the houses
+    round it); barriers `plastic` (stops sight, walked through at slits), `shutter`, `wall`; cutscene labels lower on the
+    profile.
+  - **The layout:** 8 sections, 14 fights (F12 waves), 133 gunmen, 4 inspects (2 needed), 3 cutscenes, 14 checkpoints,
+    340 m, about 30-51 min.
+  - **The route:** the eskinita (C1), four knocked-together houses downstairs and then upstairs the other way round, the
+    balcony over the yard, across the yard (the loop's first visit), the warehouse's processing hall (bays of plastic; the
+    professional men start) and storage, the garage, the yard again from the north (C2, waves), the office (I3 the books, I4
+    the hotel, C3).
+  - **Sightlines in a section:** 14-36.5 m.
+  - **Docs:** spec *Seventh one*, plan 60 (61-68 now Missions 8-15), GDD + html (*The seventh case*, changelog), the asset
+    report's Mission 7 note. Not in UE5. Nothing committed.
+
+### (old) RESUME HERE
+1. Missions 4 to 7: the user's calls on each layout's *Open* list.
+2. Then Mission 8 (the hotel / casino, about 10% covered): import its scenario, then its paper layout (plan 61).
+3. Mission 3's open calls (plan 56) are still waiting.
+
+## 2026-11-28 — Campaign breakdown, asset coverage, Mission 4 (the rooftop chase) and Mission 5 (the pier) paper layouts
+
+- **User:** the campaign breakdown (`Project_Bopis_Complete_Mission_Breakdown.txt`, Downloads; an earlier txt in
+  `Documents/ChatGPT/Project Bopis/` was "totally incorrect"): 3 acts, 15 missions, an epilogue. "Narrative elements here may
+  change, but the level setups, Im ok to go with, the level types will not change." "Do not force assets to work, I will
+  decide the workarounds."
+- **Asset coverage:** `Documentation/Mission_Asset_Coverage.md`, a % per mission for 4-15 (user: "If we can use current assets
+  to make x% of a level, I need that report"). Ready now: 04 (80%), 07 (70%), 11 (90%). Not worth starting: 06, 08, 15
+  (upmarket interiors), 13's ship. Biggest unlock: a port/dock kit (05, 09, 10, 13). Mission 1 now needs a police patrol car.
+  Note: the setting year is **2003** per lore PART 2 (CLAUDE.md's "2002" is out of date); I told the user otherwise in chat
+  and corrected it.
+- **Layouts:** "Full, one at a time" (asked: rough pass for all 12 vs full one at a time). Plan 57 (Mission 4), 58-68 (5-15).
+  Lore: *LEVEL SCENARIO — MISSION 4* imported (level setup settled, story a draft); the other missions are imported as each
+  is laid out.
+- **Mission 4 layout:** first drawn as an apartment complex (two walk-up blocks round a courtyard, 61 gunmen, about 15-26 min,
+  under the 30-45 target). The user: "legthen it, make it so that its a rooftop only chase. like this, dont follow the arrow",
+  with a concept sheet (night, wet roofs, rooftop rooms, tank stands, aerials, laundry, tin, ladders, planks). That draft
+  (`Linear_Apartment_Layout.*`, `layout_linear_apartment.mjs`, all untracked) is deleted. Lore point 3 is amended with the quote.
+- **Now:** `Design Document/Linear_Rooftops_Layout.html` + `.json` from the new `Tools/LevelGen/layout_linear_rooftops.mjs`.
+  - **New in the script:** roof heights per area, a height-aware raster (a lower roof can't see into a higher one), ladders,
+    one-way drops, and a height profile of the route.
+  - **The layout:** 9 sections, 16 fights (F13 waves), 127 gunmen, 3 inspects (1 needed), 3 cutscenes, 17 checkpoints, 554 m,
+    about 30-49 min.
+  - **The route:** his flat, then up his building's stair; from there it's roofs only, at +9 to +17.5. The water-tank roof is
+    the loop: crossed west to north, then re-entered from the east by a one-way drop. The level ends on C3, on the last roof
+    over the main road.
+  - **Sightlines in a section:** 29.8-41.5 m on one level. Looking down: 35.3-39.8 m, except 51.5 m through the plank gap in
+    section 8.
+  - **Asset coverage** for Mission 4 redone for the roofs: about 70% (ladders, a skyline backdrop, a cell site, blood decals).
+  - **Docs:** spec *Fourth one*, plan 57, GDD + html (*The fourth case: over the roofs*, changelog). Not in UE5. Nothing
+    committed.
+
+- **Mission 5 layout** ("cool move on to mission 5"): lore *LEVEL SCENARIO — MISSION 5* imported (the end of Act I).
+  `Design Document/Linear_Pier_Layout.html` + `.json` from the new `Tools/LevelGen/layout_linear_pier.mjs` (Mission 4's forked).
+  - **New in the script:** container stacks by height, a horizon sight test, the upper floors measured apart, a `survive` fight
+    kind, fences that stop movement but not sight, and checks for gunmen, pickups or the route standing in something solid.
+  - **The layout:** 8 sections, 14 fights (F13 a 3-4 min survival), 108 gunmen plus F13's, 3 inspects (1 needed), 4
+    cutscenes, 16 checkpoints, 588 m, about 30-48 min.
+  - **The route:** the gate (C1), the storage sheds, the container yard on the ground, the trafficking warehouse and its
+    office, the cargo berth (I2 the empty slot; C2 the rescue). Then back over the yard on the stack tops (the loop), the
+    boss's yard and front office, and his warehouse: hold out (F13), the boss (C3, F14), the woman (C4, the end).
+  - **Sightlines in a section:** 23.3-44 m; 48.5 m on the survival floor.
+  - **Docs:** spec *Fifth one*, plan 58 (59-68 now Missions 6-15), GDD + html (*The fifth case: the pier*, changelog), the
+    asset report's Mission 5 gaps. Not in UE5. Nothing committed.
+- **Mission 6 layout** ("Mission 6"): lore *LEVEL SCENARIO — MISSION 6* imported (Act II opens).
+  `Design Document/Linear_HQ_Layout.html` + `.json` from the new `Tools/LevelGen/layout_linear_hq.mjs` (Mission 5's forked).
+  - **New in the script:** a sheet a floor (-1 to 4, 3.8 m), solid by default; glass rooms and barriers; floors below ground
+    measured (void is now -99); `waves` with `protect` for a defence. Mission 5's profile label fixed in passing ("his flat").
+  - **The layout:** 8 sections, 13 fights (F10 waves, F13 a defence), 130 gunmen, 3 inspects (1 needed), 3 cutscenes, 15
+    checkpoints, 456 m, about 30-50 min.
+  - **The route:** his office (C1) down a different core each floor: the executive, campaign and conference floors, the
+    gallery round the atrium, back of house, the lobby from below (the loop), the car park. He keeps them off The Despot's car
+    (F13); I3 is the lead to the drug den; C3 the chief.
+  - **Sightlines in a section:** 14.3-39.8 m on the floors, 45.3 m in the car park (fire doors break the corridors).
+  - **Docs:** spec *Sixth one*, plan 59 (60-68 now Missions 7-15), GDD + html (*The sixth case*, changelog), the asset
+    report's Mission 6 note. Not in UE5. Nothing committed.
+
+### (old) RESUME HERE
+1. Missions 4, 5 and 6: the user's calls on each layout's *Open* list.
+2. Then Mission 7 (the drug den, about 70% covered): import its scenario, then its paper layout (plan 60).
+3. Mission 3's open calls (plan 56) are still waiting.
+
+## 2026-11-25 — Mission 3 paper layout: the construction site
+
+- **User:** the Mission 3 scenario (pasted), "Mission 3 level design". Imported as *LEVEL SCENARIO — MISSION 3* (end of
+  lore PART 2): the construction site, the foreman's office, the blueprints of Politician A ("The Despot"), "2 loads", the
+  voicemail with only a time, the fight back down, and the later truth (Politician B, "The Criminal", is behind the plans).
+- **Layout:** `Design Document/Linear_Construction_Layout.html` + `.json` from the new
+  `Tools/LevelGen/layout_linear_construction.mjs` (Mission 2's script forked for floors 0-4, a `slab` area kind, columns
+  on the 6 m grid as cover, `CUTS` for cutscenes). 9 sections, 14 fights (F1, F10, F14 waves), 100 gunmen, 7 inspects
+  (4 needed), 3 cutscenes, 16 checkpoints, 474 m, about 25-43 min. Up the frame's west half (concrete stair, plank
+  walkway over the atrium, timber stair, scaffold + ladder, the west stair to the top deck), the site office in floor 3's
+  east wing, down the east half (east stair, floor 2 east, a scaffold stair tower, the workers' quarters, the material
+  ramp). The yard is the loop. Longest sightline inside the frame 29.0 m (Mission 2: 24.5), the yard 35.5.
+- **Docs:** spec *Linear levels → Third one*, plan 56, GDD + html (*The third case*, changelog). Open calls are on the
+  layout's page (name, C1, the voicemail, arms, the end). **Time of day: night** (user, 2026-11-26), recorded in the
+  lore, spec, plan and layout. Not in UE5. Nothing committed.
+
+## 2026-11-25 — Checkpoints, step 1
+
+- **User:** "lets put in a checkpoint system then", "checkpoint on trigger, then checkpoint after cutscences", "others, you
+  can suggest". Calls (asked): health as saved but at least 50%; also on a fight cleared and after an inspect; a box
+  entered mid-fight waits for the fight to end; in memory while playing (a save file later). Plan 55 (4 steps), spec
+  *Checkpoints*. Most one-shot state is private bools, and replaying `Fire()` / `Apply()` would replay their effects,
+  so step 2 gives each class a quiet "already done" path.
+- **Step 1 ("apply and rebuild", applied by Claude; rebuild clean 10:27, 6 peers idle, DLL newer than the source, bridge
+  answered; read back):** new `UCheckpointSubsystem` and `ACheckpointTrigger`; `FCarriedWeaponRecord`,
+  `SaveLoadout` / `RestoreLoadout` on the weapon holder; `UHealthComponent::SetHealth`; `AEncounterTrigger::IsFighting`;
+  the player's `FillCheckpoint` / `ApplyCheckpoint` / `CheckpointMinHealth` and `RestartLevel` → `RequestRestore`;
+  `AProjectBopisGameMode::RestartPlayer` spawns at the checkpoint. Only the player is kept so far: fights, pickups and
+  cutscenes before the checkpoint come back on a reload until step 2.
+- **Step 1 tested (user):** "The checkpoint worked but the intro cinematic played upon loading" (level state wasn't kept
+  yet; skipping the intro alone would also skip its After list, so all of step 2 went in together).
+- **Step 2 ("appy and rebuild", applied by Claude; rebuild clean 11:37, no peers running, DLL newer than the source,
+  bridge answered; read back):** `ICheckpointState` + `UCheckpointSubsystem::RegisterPlaced` on 10 placed-actor
+  classes (cutscene, inspect, encounter trigger, event, door, walk-around, music, ammo and weapon pickups, placed
+  gunmen) and the checkpoint box (replaces step 1's `Taken` set). Spec: *Checkpoints* → *Level state*.
+- **Starting inside a box (user: "I overlapped the checkpoint with an encounter trigger. When the restart happended, I
+  had to leave get out of the box and go back in to spawnt he enemies"):** the respawned player is in the box before it
+  binds its overlap, so no begin-overlap ever reaches it. `AEncounterTrigger::FireIfPlayerInside` and
+  `ACutsceneTrigger::FireIfPlayerInside` (with its fade-in code moved to `FireWhenFadedIn`) look next frame. Music
+  boxes left alone (the checkpoint restores the music). "apply and rebuild", applied by Claude; rebuild clean 11:53,
+  DLL newer than the source, bridge answered; read back.
+- **Step 2 tested (user):** "it works".
+- **Step 3 ("apply and rebuild", applied by Claude; rebuild clean 12:09, 1 peer idle, DLL newer than the source, bridge
+  answered; read back):** a **Checkpoint** tick box on the After list (`FCutsceneAftermath::bCheckpoint`); cutscenes
+  and inspects save as they end (state 2, After list due) and run the list again after the reload.
+  `UCheckpointSubsystem::SaveAtPlayer` / `IsFightOn`. Spec: *Checkpoints* → *After a cutscene or inspect*.
+- **Before a cutscene (user: "add a before cutscene, so on load, you pick up from the cutscene", then "No way around not
+  continueouly saving after each reload?"):** `bCheckpointBefore` on `ACutsceneTrigger`; it saves as it starts (state 3),
+  the reload plays it again from the top as the level fades in, and the replay doesn't save again (`bReplaying`). "apply
+  and rebuild", applied by Claude; rebuild clean 13:11, 1 peer idle, DLL newer than the source, bridge answered; read
+  back. Spec: *Checkpoints* → *Before a cutscene*.
+- **Step 3 and Checkpoint Before tested** (user: "it works, next step").
+- **Step 4, fight cleared ("apply and rebuild", applied by Claude; rebuild clean 16:53, 1 peer idle, DLL newer than the
+  source, bridge answered; read back):** `bCheckpointOnCleared` on `AEncounterTrigger` (off by default); once the room's
+  cleared it waits for the kill cam to end, the player on his feet (`AProjectBopisCharacter::IsSteady`) and no other
+  fight, then saves at the player. Spec: *Checkpoints* → *Fight cleared*.
+- **Step 4 tested** (user: "that works"). **Plan 55 done.** Later: a save file and Continue, with the menu work.
+- **Crosshair showing in cutscenes and walk-arounds** (user: "theres an issue where the crosshair is in the cutscenes and
+  walk around areas"): `UReticleWidget` reset its own render opacity to 1 every tick, undoing the HUD fade (2026-11-23),
+  which sets the same property. It now hides through its root widget instead. "apply and rebuild", applied by Claude;
+  rebuild clean 17:56, no peers, DLL newer than the source, bridge answered. Not yet tested in play.
+
+## 2026-11-25 — Mission 2 layout: the chase, fewer inspects
+- **User:** "De-emphasize the goons trying to destroy evidence. Focus on the chase, for inspects. Just a revelation on what illegal activites these guys are doing is enough."
+- **Layout** (`Tools/LevelGen/layout_linear_restaurant.mjs`): no evidence-destroying beats (no burning, no boxes carried off, no press pulled apart); the burn yard is a plain back yard; the page frames the level as a chase, survivors falling back building to building. Inspects 10 → 6: I1 the informant, I2 smuggled goods (storage), I3 the stash (safe house), I4 the document lab, I5 the passport maker, I6 the way out. Cut: the safe room, the burn drums, the press, the photo room. About 25-42 min (was 26-45). Geometry and fights unchanged.
+- **Docs:** lore (the user's revision noted under Mission 2), spec block, plan 52, GDD + html. Nothing committed.
+- **Then, the chase cutscenes** (user: "not in real gameplay, in short cutscenes done via trigger, ie; you go thru a door and it show the guy running out of the immediate room with some voice lines"): six on door triggers (C1 the recognition cutscene, C2 the kitchen's back door, C3 the roof door, C4 the workshop's back door, C5 the half-court, C6 the knock-through into the print shop), each showing the passport maker running out of the room ahead by the way on, then starting that room's fight. Drawn on the plan with his run, listed in their own table, in the JSON as `chase_cutscenes`. About 25-43 min. His voice lines are the user's.
+
+## 2026-11-25 — Dead cop for Mission 1
+
+- **User:** "Create Dead Cop asset for the first level. Make the CC a Preset so it does not reseed. Pose it as dead, if
+  possible half covered with a tarp". Tarp over the "Legs and hips" (face and shirt show); cap "Not worn". Lore: the
+  murdered patrolman, "The patrolman's body is in the yard" (where is `[UNDECIDED]`), so it's made, not placed.
+- **`BP_DeadCop`** (`/Game/ThirdPerson/Blueprints/CC/`): a copy of `BP_Player_Cutscene` (no gameplay code, no
+  collision). Builds from **`CCMH_Preset_DeadCop`** (copy of the PH preset; its Default Options is one look frozen from
+  `RandomizeLook`, in the PNP uniform), randomizing off: two spawns give the same look. The body holds
+  **`A_DeadCop_Pose`** (one frame, single-node mode); **`SM_DeadCop_Tarp`** (blue AsiaSlum tarp material, 7.8k tris,
+  no collision) rides the mesh. Pose and tarp in `/Game/Characters/CC/DeadCop/`.
+- **How:** `Tools/AssetGen/deadcop_export_ue.py` → `deadcop_bl.py` (Blender) → `deadcop_build_ue.py`. The Lyra death
+  clips end mid-fall (ragdoll takes over), so the pose is the shootdodge landing `anim_Dodge_End_Bwd_Right_P`, laid flat,
+  arms limp, head rolled, centred on the actor and resting on the floor. The tarp is draped onto that same posed body,
+  so pose and tarp match. **Checked in Blender renders and a headless spawn only; not yet seen in the editor.**
+- **User: "the knees are bent".** Legs now laid out straight, a little apart, feet fallen outward; tarp re-draped
+  (9.3k tris, none inside the body). Editor closed for the reimport (peer idle) and reopened; the scripts now update
+  existing assets in place.
+- **User: "his hips are up", then "neck is twisted, please, just make him lie down flat", "find the final frame of the
+  death animation".** No death clip ends lying down (all six stay standing to their last frame). The pose now lies flat:
+  spine and neck straight, back and seat level on the floor, no head roll, pelvis 16 cm. **Reimported** (user: "Yes,
+  close and reopen"; peer idle): editor closed, `deadcop_build_ue.py` run, editor reopened, bridge answers. Not yet
+  looked at in the editor.
+
+## 2026-11-23 — PNP police uniform colours
+
+- **User:** "Do we have a police uniform in the CC assets. I need it to atleast be the same color as PNP police".
+- **What CC has:** one police set in ApparelPack_01, male and female: shirt long (`Police_Shirt_01A`) and short
+  (`01B`) sleeve, `Police_Pants_01` (trousers + duty belt), `Officer_Hat_01` (peaked cap with badge), plus
+  `Combat_Boots_01`. No separate belt, badge or patch items. `DT_Outfits_PH_M` → `Police_Officer` already uses them.
+- **The 2002 uniform:** the PNP general office uniform of 1997–2014: blue-grey short-sleeve shirt, dark navy
+  trousers, navy peaked cap. Sources and colours: spec *NPC characters (CC2)* → *PNP police uniform*.
+- **Made (headless, nothing of CC's changed):** `/Game/Characters/CC/Apparel/Police/` `MI_PNP_Shirt_01`,
+  `MI_PNP_Trousers_M`, `MI_PNP_Trousers_F`, `MI_PNP_Cap_01` (`Tools/AssetGen/police_uniform_ue.py`). The shirt's colour
+  was baked into its texture (no tint reaches it), so the PNP shirt feeds that texture through the tintable Base
+  Color input instead. Renders next to 2000 and 2005 press photos: `Saved/AssetGen/preview/police/compare_pnp_2002.png`
+  (`police_uniform_preview_ue.py`).
+- **Hooked up (user: "Yes, add the rows"; editor closed for it, peers idle):** new rows `PNP_Shirt_01B`,
+  `PNP_Pants_01`, `PNP_Cap_01` in the six `+` apparel tables (male and female), each a copy of CC's police row with one
+  colour option "PNP". CC's own rows are unchanged (checked on re-export). `DT_Outfits_PH_M` → `Police_Officer`:
+  upper `PNP_Shirt_01B` only (was `Police_Shirt_01A`/`01B`, so no long sleeves now), lower `PNP_Pants_01`, head
+  `Officer_Hat_01` ×2 → `PNP_Cap_01` ×2 (aviators, agent glasses and `Cap_01` kept). Script
+  `Tools/AssetGen/police_uniform_rows_ue.py` (dry run by default). A render built from the saved rows matches the
+  instances pixel for pixel (`compare_rows.png`). **Not yet seen on a spawned NPC or in the creator.**
+- **Flagged, not changed (supplied art):** the shirt texture's yellow "POLICE DEPARTMENT" star patches on both
+  sleeves and the cap's eagle-topped badge are American. PNP: its seal patch on the left sleeve, its own badge.
+
+## 2026-11-23 — HUD fades for the kill cam too
+
+- **User:** "actually do the same fade out and in when the kill cam triggers". Applied by Claude ("Apply it yourself").
+  **Editor rebuild clean 10:38 ("run the script"; peers idle), DLL newer than the sources, bridge answered; read
+  back. Not yet tested in play.**
+- `SetHUDShown` is now `UPlayerHUDWidget::SetHiddenFor(EHUDHideReason, bool)`: a bit per reason (`Cutscene`, `KillCam`),
+  back in only once none holds, so a kill cam ending can't bring the HUD back mid-cutscene.
+- `UKillCamComponent`: out in `Start` (after the "no clear place" returns), back in at `BeginBlendOut` (as the view
+  swings back) and in `Finish` (an abrupt stop). Helper `SetHUDHidden`.
+
+## 2026-11-18 — HUD fades for cutscenes
+
+- **User:** "can we fade the ui in and out when the cutscene is playing?" Closes the open item "the HUD stays up during
+  cutscenes" (2026-11-14). Applied by Claude ("Apply it yourself"). **Editor rebuild clean 15:06 ("run the script"; peers idle), DLL newer than the
+  sources, bridge answered; read back. Not yet tested in play.**
+- `UPlayerHUDWidget::SetHUDShown` fades the root panel's children by `RenderOpacity` on Slate's real-time tick
+  (`FadeOutSeconds` 0.3, `FadeInSeconds` 0.6, in `WBP_PlayerHUD`'s Class Defaults). Children holding a `USubtitleWidget`
+  stay up. The character keeps the HUD (`GetHUD()`); `UCutscenePlayerComponent::Play` fades it out, `EndCutscene` back in.
+  New file `UI/PlayerHUDWidget.cpp`.
+- **Watch for:** if `WBP_PlayerHUD` wraps everything in one extra panel, nothing fades (that panel holds the subtitles).
+
+## 2026-11-23 — PIE tearing, kill cam plays all the way, dive landing grunt, walk-around HUD fade
+
+- **Report (user):** "there is screen tearing in the PIE". The log had `r.VSync` 0; the saved settings have V-sync on
+  and a 60 cap, but the editor never applies them at start (only a packaged game does), and PIE plays in its own window.
+- **Done ("apply and rebuild", applied by Claude):** `UBopisGameInstance::ApplyEditorFrameRateSettings` (from `OnStart`,
+  editor only) applies the player's cap and V-sync; `Shutdown` restores the editor's own. Rebuild clean 11:05, DLL newer
+  than the source, bridge answered; read back. Spec: *Player settings* → *PIE*.
+- **Still tore (user).** Inside the editor every window presents by `r.VSyncEditor`, not `r.VSync`; now set too, and
+  restored on `Shutdown`. Rebuilt 11:21 with the kill cam change below, clean, read back.
+- **Kill cam pull-in (same rebuild; user: "I dont like the kill cam cutting off early", "because of camera contact"):**
+  something between the camera and the body now pulls the camera in along its line to the body (a sweep, like the
+  camera boom; never nearer than 80 cm), and the orbit carries on, instead of stopping, swinging back and ending
+  early. `bPullIn`, `PullInMinDistance`, `PullInSpeed` on the kill cam component. Spec: *Kill cam* → *Pull-in*.
+- **Tearing gone (user).** Kill cam "still cuts off, I want the killcam to play all the way".
+- **Kill cam plays all the way (12:01, "apply and rebuild"):** it waits for the body to come to rest (slower than
+  40 cm/s for 0.3 s) before its time can end it; `MaxDuration` 5 → 12 s as a safety cap; the body out of sight no
+  longer ends it (a stopped orbit swings back once, else holds). Still ends it: another enemy alerted. Rebuild clean,
+  DLL newer than the source, bridge answered; read back. Spec: *Kill cam* → *Plays all the way*.
+- **Kill cam works (user).**
+- **Shootdodge landing puff (14:26, "apply and rebuild"; user: "can we add a puff on shootdodge landing?"):**
+  `LandingPuff` per surface on `DA_FootstepEffects` (empty → `Default`'s), `LandingPuffScale`; spawned at the dive
+  landing's thud hit. Rebuild clean (7 peers idle), DLL newer than the source, bridge answered; read back. Spec:
+  *Footsteps* → *Landing puff*.
+- **`NS_LandingPuff` (user: "yes, make the NS_LandingPuff, but scale is off, should be tighter"):** bridge copy of
+  `NS_ImpactDirt` in `/Game/ThirdPerson/FX`, set as `Default`'s `LandingPuff` on `DA_FootstepEffects` (was the user's
+  test `NS_ImpactConcrete`), both saved. Module values can't be scripted, so the reshape (spray emitters off, smoke
+  spread flat and smaller) is a list for the user to set in the Niagara editor. Spec: *Footsteps* → *Landing puff*.
+- **Puff works (user), "needs to be even smaller":** "revert all the settings, just change the scale to 0.25".
+  `LandingPuffScale` 0.25, then "0.05", on `DA_FootstepEffects` (bridge, saved, read back; under the 0.1 `ClampMin`, which only the Details panel enforces); the emitter values stay as set.
+- **Puff dropped (user: "drop the puff altogether, looks bad, we just sell it with a grunt and impact sound"):**
+  `Default`'s `LandingPuff` cleared, `LandingPuffScale` back to 1, `NS_LandingPuff` deleted (no referencers); saved.
+- **Puff C++ out, landing grunt in (20:44, "apply and rebuild"):** the puff code is gone again; `DiveLandingGrunt` /
+  `DiveLandingGruntVolume` on `ABopisCharacterBase` play attached to the mesh on the dive landing. Rebuild clean (7 peers
+  idle), DLL newer than the source, bridge answered; read back. Spec: *Footsteps* → *Dive landing grunt*.
+- **Grunt set (user: "set the grunt on BP_PlayerCharacter for me"):** `DiveLandingGrunt` = `/Game/Audio/Pained_Grunt` on
+  `BP_PlayerCharacter` (bridge: CDO set, compiled, saved); `BP_Player_CC` (the spawned pawn) inherits it, checked.
+- **HUD fades in walk-arounds (21:22, "apply and rebuild"; user: "when on a walking around section, fade out the UI.
+  Fade it in when in combat area"):** `EHUDHideReason::WalkAround` from `BlockCombat` / `UnblockCombat`; the HUD fades
+  in two groups, so the interact prompt, game messages and subtitles stay up. The reticle, ammo and G widgets' own
+  snap to 0 is gone. Rebuild clean (7 peers idle), DLL newer than the source, bridge answered; read back. Plan 54
+  step 7. Spec: *Walk-around sections* → *HUD*.
+- **Open:** the user checks the landing grunt and the HUD fade in play.
+
+## 2026-11-17 — Mouse Aim Sensitivity
+
+- **Report (a tester, mouse):** aiming "feels like it is at 1 when aiming even when sens is reduced". Cause: the mouse
+  had no aim slowdown (the stick has 0.55), so aiming always turned at hip speed.
+- **Done ("apply and run", applied by Claude):** `MouseAimSpeedScale` 0.55 on the player; while aiming the mouse look is
+  × the new **Mouse Aim Sensitivity** setting × 0.55 × the zoom's FOV ratio. `UBopisGameUserSettings` get/set (Config,
+  clamped), `EPlayerSetting::MouseAimSensitivity` on the slider widget, the row in `Tools/MakeMenuTrees.ps1` (tree files
+  regenerated). Editor rebuild clean 22:10, DLL newer than the sources, bridge answered; read back.
+- **Row added (user, saved 2026-11-17 22:40):** `MouseAimSensitivity` in `WBP_OptionsPage` (checked in the asset),
+  so in both menus. **Tested (user, 2026-11-18): "this is ok".**
+
+## 2026-11-16 — Walk-around sections, step 1: the combat block (plan 54)
+
+- **The user's calls:** the gun hidden and empty hands; all combat off (fire, aim, reload, weapon
+  switching and the wheel, Focus, shootdodge, roll, grenade, melee); walk, jump, crouch, shoulder swap,
+  interact and first aid stay; marked by a volume, "but add setting it on start".
+- **Done:** `AProjectBopisCharacter::BlockCombat` / `UnblockCombat` / `IsCombatBlocked` (Blueprint
+  callable, counted so overlapping volumes and cutscenes can't unblock early). The first block ends aim,
+  closes the wheel without picking and stops Focus. Gated: `PullTrigger` (both fire inputs), `DoReload`
+  (and so auto-reload), the weapon slots, `DoSelectWeapon`, the wheel, Focus, shootdodge, the quick action;
+  the roll key only crouches. Applied by Claude ("apply and rebuild"), compiled clean 12:19, read back.
+- **Step 2 (12:40, "apply and rebuild"):** the gun put away while blocked. `UWeaponHolderComponent::SetHolstered`
+  hides the equipped gun (the dual's offhand mesh with it, as a component of the same actor) and cancels its
+  reload; a swap or pickup while holstered stays hidden with no draw; unholstering shows it and plays the
+  draw. `ABopisCharacterBase::StopReloadAnimation` ends the reload montages (main and offhand, never a null
+  stop). `BlockCombat` stops the reload animation and holsters; the last `UnblockCombat` draws. The cutscene's
+  `SetPlayerHidden` keeps a holstered gun hidden. `bIsUnarmed` on the anim instance, for step 3. Compiled
+  clean, read back. Known gap: an unblock during a cutscene would show the gun on the hidden player.
+- **Steps 3-5 (user: "keep going until test play"; applied by Claude):**
+  - **3, empty hands:** no AnimBP change needed. While unarmed the anim instance reports
+    `PistolOneHanded` (the lowered one-handed pistol already walks on Lyra's unarmed clips), and the
+    right-hand grip layer stays off, so both hands are open.
+  - **4, `AWalkAroundVolume`:** one block while the player is inside; a hand check of the box at its
+    BeginPlay catches a player who starts inside; Block At Start; `EndWalkAround()`. The first compile
+    failed (`ComponentwiseAllLessOrEqual` doesn't exist; now `FBox::IsInsideOrOn`).
+  - **5, HUD:** reticle, ammo and the G icon at opacity 0 while blocked.
+  - Steps 3-5 compile-checked on the game target, then the editor rebuilt (13:15, DLL newer than the
+    sources, bridge answered), read back. Spec: *Walk-around sections: no combat*.
+- **Tested (user):** "I placed it, it works but needs more utility."
+- **Step 6 (14:22, "apply and rebuild"):** a cutscene or inspect ends a walk-around. After list →
+  **Walk-Arounds To End**, applied first; the gun is in hand at once, no draw. Compiled clean, read back.
+- **Next:** the user tests a walk-around box over a fight area, ended by a cutscene that sets the fight off.
+
+## 2026-11-16 — 2K texture cap
+
+- **Why:** PIE warned that the texture streaming pool was about 700 MB over budget. The editor plays at Epic
+  (1000 MB pool), and the vehicle packs are almost all 4096² (about 190 MB a car up close).
+- **Done:** new `Config/DefaultDeviceProfiles.ini` with a 2048 cap on the world, character, weapon, vehicle,
+  cinematic and effects groups, for Windows (and so PIE and the Deck) and Linux. The spec's High tier already
+  called for 2K. UI, baked lighting and the sky are left uncapped. No assets changed.
+- **Open:** the user restarts the editor (device profiles load at start), checks that the warning is gone in
+  PIE, and checks that close-ups (faces in cutscenes, guns in hand) still hold up.
+
+## 2026-11-15 — Baked lighting out of git (`*_BuiltData.uasset` ignored)
+
+- **Why:** the LFS cache was back to 240 GB. About 200 GB of it was ~400 copies of
+  `Lvl_01_Slum_BuiltData.uasset` (0.2–1 GB each), all written today and none committed. Each save
+  after a lighting change rewrites the file, and each `git status` or diff check then stores a full
+  new copy. The earlier prune had only been dry-run, and the two `lfs.*` config lines weren't set.
+- **Done:** `*_BuiltData.uasset` added to `.gitignore`. A fresh clone needs Build Lighting once.
+- **User to run:** `git rm --cached` on the 22 tracked BuiltData files and commit, then
+  `git lfs prune --verify-remote` and the two `git config lfs.*` lines.
+
+## 2026-11-15 — Jeepney textures, normal map and paint materials, in the vehicle packs' style
+- **User (relayed from the main session):** "can you generate textures and create new matrials for the jeepney so it looks close to the vehicle pack assets?" Then, here: "also see if you can generate normal maps for it" and "just do your best to make them asset aligned".
+- **Made (new assets, the editor stayed open):** `/Game/ThirdPerson/Vehicles/Jeepney/Textures/`: `T_Jeepney_D`, `T_Jeepney_ORM`, `T_Jeepney_N` (2048 each), `T_Jeepney_PaintMask` (1024). Total **11.3 MB** with mips, about one pack car's 2048 body set.
+  - `Materials/MI_Jeepney_Paint_Stock` (Body) and `MI_Jeepney_Trim` (Metal, Interior, Dark), on `M_VehiclePaint`, so the jeepney recolours like the cars. No colour instances made.
+- **The look:**
+  - **Paint and trim:** stock paint a sun-faded red, a cream window band, stainless rear fenders and rails, a chrome grille and hub caps, maroon vinyl seats, tail lamps red and front markers amber.
+  - **Wear:** grime (AO, road dirt from the ground up and round the wheels), dust on top, sun fade, and edges scuffed or chipped to grey primer.
+  - **Normal map:** baked from the full-detail source onto LOD0 (4.7% of texels with bad hits faded to flat).
+  - **Shared UVs:** all on the GPT export's UV0, so maps from GPT would still fit.
+- **Checked (headless renders, `ue_tex_*.png`):**
+  - Beside the pack's pickup, sedan, SUV and hatchback in their light rig: comparable saturation and grime.
+  - Recoloured silver, beige, navy, white and maroon: clean after two fixes (the mask now covers dirty paint, and chips are all or nothing).
+  - Every LOD at 7, 14 and 28 m.
+- **Fixed on the way:**
+  - **AO:** a Cycles AO bake came out black (the source's stacked panels), so AO is ray-cast instead.
+  - **Normal map:** bad hits near-perpendicular to the surface are faded to flat.
+  - **LOD UVs:** NaN UVs from degenerate triangles.
+  - **LOD order:** the FBX lists LODs in the order they were linked; UE took LOD1 as LOD0 until that was fixed.
+- **Switched over (user closed the editor: "Closed, go ahead"):** `jeepney_textures_ue.py` with `JEEPNEY_TEX_APPLY=1` reimported `SM_Jeepney` in place from `SM_Jeepney_Textured.fbx` (LOD1-3 given UV0 from LOD0).
+  - **Audit afterwards:** LODs 37.5k / 18.8k / 9.5k / 4.5k, 5 sections, Nanite off, 11 boxes (simple as complex, Metal), lightmap UV1 at 128.
+  - **Slots:** Body `MI_Jeepney_Paint_Stock`; Metal, Interior and Dark `MI_Jeepney_Trim`; Glass `MI_Jeepney_Glass`.
+  - **Renders:** re-rendered from the saved mesh and match.
+  - **Still to check:** the jeepney placed in `Lvl_01_Slum` keeps the mesh, but hasn't been looked at in the editor.
+  - **Left unused, kept:** `M_Jeepney`, `MI_Jeepney_Body/Metal/Interior/Dark` and `T_Jeepney_Palette` (the user's call to delete).
+- **Tools:** `Tools/AssetGen/jeepney_textures_bl.py` (`cached` recomposes in ~20 s), `jeepney_textures_ue.py`, `jeepney_textures_preview_ue.py`; README → *Jeepney → Textures*.
+- **Second pass (same day): on `SM_Jeepney` (user closed the editor: "Closed, go ahead"; `JEEPNEY_TEX_APPLY=1`).**
+  - **Audit afterwards:** 6 sections; slots Body `MI_Jeepney_Paint_Stock`, Metal and Dark `MI_Jeepney_Trim`, Interior `MI_Jeepney_Cabin`, Glass `MI_Jeepney_Glass`, Stainless `MI_Jeepney_Stainless`.
+    - LODs, lightmap (UV1 at 128) and the 11 boxes are as before.
+    - Each instance points at its own set's textures.
+    - Re-rendered from the saved mesh.
+  - **Unused now, kept:** the one-map `T_Jeepney_D` / `_ORM` / `_N` / `_PaintMask` and the palette set (`M_Jeepney`, `MI_Jeepney_Body/Metal/Interior/Dark`, `T_Jeepney_Palette`).
+  - **Not yet seen in the editor.**
+  - **User feedback** from the editor: "Textures look bad, are the textures too low res", "the wheels have no detailed threads too", "Its ok if we need to use multiple textures", "theres alot of artifacts on the stainless pipes", "isolate those parts, we will use material mettalic on them".
+  - **Measured:** the one-map version had 0.94 px/cm. The pack bodies have 4.5-5 and their other parts 2-2.9 (they also mirror their halves).
+  - **Now three sets**, laid out by the new `jeepney_uv_bl.py`:
+    - **Body** 2048 at 3.0 px/cm, **Trim** (Metal, Dark) 2048 at 2.6, **Interior** 1024 at 1.7, tyres 3.5.
+    - The right half mirrors the left, the other wheels copy the front left one, and texture space is weighted (undersides and inner walls get less).
+    - Memory **24.7 MB** (was 11.3).
+  - **Pipes:** the stainless pipes have their own `Stainless` slot and the plain `M_Jeepney_Stainless` / `MI_Jeepney_Stainless` (Color, Metallic 1, Roughness 0.3), with no texture.
+    - That's the source's "stain" tubes and every thin chrome or stainless piece: 235 pieces, 9.8 m² (fenders and other panels stay textured).
+    - They have world-scale UVs (1 unit = 1 m) for a tiling material.
+  - **Tread:** it's in the normal map, and now shows in the diffuse too: lighter rubber, and the high-poly's curvature darkens grooves and lightens lugs.
+  - **Also fixed:**
+    - Corrugation-like streaks.
+    - Noisy metal normals and AO (smoothed inside the islands).
+    - A dark oval on the roof: big mirrored triangles spanning two islands smeared another part's texture. Such copies now become originals.
+  - **The interior's instance is `MI_Jeepney_Cabin`.** `MI_Jeepney_Interior` belongs to the palette version.
+- **Third pass: the pickup's wheels.** User: "the wheels are looking bad still, an you actually take the wheel from the pickup, scale it the same size as the jeepney tires and spare, and use that instead?"
+  - **Swap:** `jeepney_wheels_bl.py` puts the VehicleVarietyPack pickup's wheel (tyre, rim, hub; 3.2k triangles; its own UVs on `M_Pickup_Under`) at the four wheels and the spare.
+    - It's scaled to 79 cm across and 26 wide, and the right side's are turned to face out.
+    - The jeepney's own wheels come out of every LOD; LOD1-3 get the wheel cut to 50/25/12%.
+  - **Slot:** a new `Wheels` slot takes `M_Pickup_Under`.
+  - **Result:** LODs 46.4k / 23.3k / 11.7k / 5.7k. Headless renders show the pack's tread, sidewall and five-spoke rim.
+  - **Switched over (user closed the editor):** `SM_Jeepney` now has 7 slots, the last, `Wheels`, on `M_Pickup_Under`. LODs 46.4k / 23.3k / 11.7k / 5.7k; lightmap and 11 boxes as before. Re-rendered from the saved mesh. Not yet seen in the editor.
+  - **Optional:** a Trim re-unwrap would reclaim the old wheels' texture space.
+- **Route text (2026-11-16):** `BP_Jeepney` made (new): `SM_Jeepney` plus `RouteLeft` / `RouteRight` text on the cream window band, blank by default, set per placed jeepney ("Do it on the BP", "just set it in blueprint, not in the material"). Checked with a stand-in text in headless renders. The jeepney in `Lvl_01_Slum` is still a plain static mesh actor (handcrafted level, not swapped). One **Route** field (Text, instance editable, category Jeepney) now fills both sides through the construction script, added through the bridge ("Yes, use the bridge"). It compiled clean, and a headless render with Route set shows it on both sides.
+- **Calls made on the user's behalf:**
+  - The stock colour.
+  - The cream band staying put on a repaint.
+  - Which parts are stainless or chrome.
+  - Maroon seats.
+  - No emissive (lights off in daylight).
+- **Not committed:** the new textures and two instances, the three tools, the README and this log.
+
+## 2026-11-15 — Dual weapons: wider spread, from Max Payne's own ratios
+- **User:** "adjust all the dual weapons to have more spread, use Max Payne internal numbers as basis", "relative to its single weapon spread". Then, offered the choice: "Only ever widen".
+- **Source:** the `BULLETSPREAD` defines in the user's MP1 (`x_data.ras`) and MP2 (`MP2_Init.ras`) installs. Dual ÷ single: MP1 Beretta ×2, Ingram ×1.33; MP2 Beretta ×1.5, Desert Eagle ×10, Ingram ×1.5. The project's 9mm duals were already ×3.75, so the ratios would have narrowed them.
+- **Set (bridge, class defaults, saved):** `BP_DualPistol45` Spread 1.5 → 4.0 (the Deagle's ×10); `BP_DualMachinePistol` Spread 1.7 → 1.8, SustainedSpread 1.8 → 2.25 (×1.5). `BP_DualPistol9mm` unchanged at 1.5. Spec: *Dual spread from Max Payne's ratios*.
+- **Open:** Focus still zeroes all spread (`FocusSpreadMultiplier` 0), so the duals are dead on in Focus and dives. Not tested in play.
+- **Not committed:** `BP_DualPistol45`, `BP_DualMachinePistol`, plus the docs.
+
+## 2026-11-15 — The prone get-up no longer loses the reload
+- **User:** "the 'get up from prone' animation, cancels the reload anim … I need it to resume the reload anim at the current time the reload is at". Then "go and apply and rebuild".
+- **Cause:** the get-up (`DeathSlot`, its own `DeathGroup`) never stopped the reload montage, and the gun's reload kept running: the reload played on hidden under the get-up and often ended before he stood.
+- **Fix (applied by Claude):** the get-up freezes a running reload (the gun's timer and animation, the body's montage and the dual off-hand one) and it carries on from the same point when the get-up ends. `AWeaponBase::PauseReload/ResumeReload`, `ABopisCharacterBase::PauseReload/ResumeReload`, called from `UShootdodgeComponent::RequestGetUp` and `Finish`. Spec: *Combat abilities → shootdodge*, "A reload running into the get-up".
+- Game target compile clean; editor rebuild clean (first try held by a save prompt, re-run after the user saved), DLL 15:49:52 newer than the 15:27 sources, bridge answers. Jeepney session asked both times (Blender only, safe). **Tested by the user: works** ("works now, the reload resumes after getting up").
+- **Not committed:** `WeaponBase.h/.cpp`, `BopisCharacterBase.h/.cpp`, `ShootdodgeComponent.cpp`, plus the docs.
+
+## 2026-11-15 — Jeepney: the Fab model optimised into `SM_Jeepney`
+- **User:** "I need it optimized, there are too many materials and I need to make it a reasonable amount of polygons. Please export to blender, analyse and optimize." Done in a side session started from the main one.
+- **Source:** the FBX Fab downloaded was still in the launcher's VaultCache (`dyip.fbx`), copied to `Saved/AssetGen/import/jeepney_src/`. The Fab import (`/Game/Fab/Pinoy_Jeep_DYIP_`) wasn't touched.
+- **Found:**
+  - **Size:** 24 meshes and 298.6k triangles, with no LODs. The biggest parts: body 43k, rear fenders 39k, seats 34k, wheels 26-28k a pair, underside 27k, a flat ceiling sheet 21.5k, the steering wheel 8.7k.
+  - **Materials:** 72 sections, 58 materials (8 unused), all flat colours on the Interchange Phong material, and no textures.
+  - **Collision and lighting:** a convex hull on every mesh, and lightmap resolution 4.
+  - **Scale:** about 1/2.5 real (modelled in inches): 240 cm long, tyres 32 cm.
+  - **Colours:** they look like 3ds Max placeholders (green body, purple trim, Max's default grey on about half). The Fab thumbnail's stainless and painted art aren't in the files. **Kept as they are; the user's call.**
+  - **Glass:** the windscreen was imported opaque grey.
+- **Made:** `/Game/ThirdPerson/Vehicles/Jeepney/SM_Jeepney`.
+  - **Size:** 601 x 209 x 246 cm at scale 1 (×2.5; tyres 80 cm, roof 207). Front +X, pivot on the ground at the middle.
+  - **LODs:** 37.5k / 18.9k / 9.5k / 4.5k triangles, switching at about 7, 14 and 28 m. Nanite off.
+  - **Five slots, so five draws a pass (was 72):** Body, Metal, Interior, Dark, Glass. They're on `M_Jeepney` (colour from one 64 px palette, 16 KB) and the translucent `M_Jeepney_Glass`.
+  - **Collision:** 11 boxes, simple as complex, Metal. The window band is open; the rear entrance is closed up to the sill.
+  - **Lightmap:** UV1 from Blender, index 1, resolution 128.
+  - **Paint variants are possible** (a Body instance with its own palette). None made.
+- **How:** hidden faces culled by face-ID renders from 542 player viewpoints (28.8k triangles, mostly underside). Then each part cut to a budget, and each LOD cut part by part from full detail.
+  - The wheels are cut material by material, so the rims stay round. Cut whole, they went octagonal at 3-4 m.
+  - A first LOD3 collapsed from the joined LOD0 spiked the panels. Now the far LODs drop small pieces instead.
+- **Checked:**
+  - Blender views before, after culling, and every LOD.
+  - The collision boxes over the body, and the boxes as stored on the mesh (spare-tyre box on UE −Y, the same side as the spare).
+  - Headless UE renders of the Fab parts against ours from the same cameras: shapes and colours match. Each LOD at its switch distance matches the one before.
+  - Line traces: through the window band and under the chassis they pass; the body side, roof, hood and windscreen hit. The collision surface is Metal.
+  - Pixel shader 339 instructions and 4 samplers, against the Fab material's 418 and 10.
+  - Not yet seen in the editor or a level.
+- **Tools:** `Tools/AssetGen/jeepney_inspect_bl.py`, `jeepney_audit_ue.py`, `jeepney_clean_bl.py`, `jeepney_import_ue.py`, `jeepney_preview_ue.py`; README → *Jeepney*.
+- **Calls made on the user's behalf:**
+  - Scale ×2.5, so the tyres are 80 cm.
+  - Slots by purpose, with the 3ds Max grey on the outside counted as Metal.
+  - Glass made translucent (opacity 0.3).
+  - The collision layout.
+  - No bridge calls, and the editor wasn't closed.
+- **Export for maps (later that day):** user: "the model has no normal maps?" (neither the Fab files nor ours have any; all flat colours), then "export the model as an FBX, I will let gpt generate the maps". Written to `Saved/AssetGen/export/jeepney/` by `jeepney_export_bl.py` and `jeepney_clean_bl.py highpoly`. UE and `Saved/AssetGen/import/` are unchanged.
+  - **`SM_Jeepney_LOD0.fbx`:** LOD0 as in UE (37,542 triangles), triangulated here so both sides use the same triangles. It has 5 slots, normals and MikkTSpace tangents, and the colour reference embedded.
+    - **UV0** is a new texture unwrap: 3,312 islands, 4 px apart at 2048, 28% of the square used (0.94 px/cm at 2048). It has no overlaps (0 pixels at 2048) and no flipped faces, and 95% of the surface is within 0.8-1.25 of the average texel density.
+    - **UV1** holds the palette.
+  - **`SM_Jeepney_HighPoly.fbx`:** 277,734 triangles, 24 parts, culled. It's the bake source and lines up with LOD0 exactly.
+  - **Also:** `T_Jeepney_BaseColor_Ref.png`, `T_Jeepney_SlotID.png`, `T_Jeepney_UVLayout.png` (2048), and `README_maps.txt`, the notes for GPT (what to send back: tangent-space normal, DirectX or say which, AO/rough/metal or ORM, no Body paint in a base colour).
+  - **Why the unwrap is custom:** Blender's smart project cut the decimated mesh into 6,700 islands (1.5-25% used), and seams on sharp edges folded.
+    - Box charts are now grown into disc-shaped, nearly flat regions, so a tube unrolls into one strip, then given an angle-based unwrap. Folds are found exactly and split off.
+    - **The ceiling:** the 28% is set by the thin rails and bars (53% of the triangles). Their 4 px margins cost more than they hold.
+  - **The return path isn't built yet.** When maps arrive, this LOD0 replaces `SM_Jeepney`'s LOD0 (UV0 maps, UV1 palette), so `M_Jeepney` reads the palette from UV1 and the lightmap moves to its own channel. LOD1-3 need UV0 transferred from LOD0, or a material without the maps.
+- **Not committed:** `Content/ThirdPerson/Vehicles/Jeepney/` (new), the six tools (`jeepney_export_bl.py` added, `jeepney_clean_bl.py` given `highpoly`), the README and this log. The export lives in `Saved/` (not in git).
+
+---
+
+## 2026-11-15 — VehicleVarietyPack Volume 2: sedan and SUV, with colour variants
+- **User:** "I have created a project beside Bopis called VehicleVarietyPackVolume2. It has additional vehicles, add them to Bopis, except the camper and delivery van. Do the same thing to make the models have color variants."
+- **In:** `SM_Sedan_01a` and `SM_SUV_01a`, with only their materials and textures, at `/Game/VehicleVarietyVol2` (pack paths kept).
+  - The "delivery van" was taken to be the box truck. It, the campervan, the drivable Blueprints, the skeletal meshes and the demo map stay in the side project, which wasn't changed.
+  - Staged in the scratchpad, with the textures cut there (paint sets 2048, the rest 1024): 365 MB → 54 MB of textures, 62 MB installed. So no 4K version reaches Bopis or git.
+- **Colours:** Volume 2 recolours by itself (`M_Master`: diffuse × lerp(Flat, Masked Colour, Colour Mask), with the pack's own masks). There's no new material: 24 child instances change only `Masked Colour`.
+  - Calibrated to Volume 1's palette: Masked Colour = colour ÷ the neutral grey measured under each mask.
+  - Silver is a non-metallic darker grey here. At the palette value it read as a second white; fixed through the bridge, with the user's OK.
+  - On the SUV, body and trim take the same colour. `MI_Sedan_Paint_<Colour>`; `MI_SUV2_Body_` + `MI_SUV2_Trim_Paint_<Colour>`.
+- **LODs:** the pack ships one LOD each (sedan 130k triangles, SUV 66k). They were generated through the bridge (user's OK): sedan 35k/20k/10k, SUV 33k/18k/10k. LOD1 matches LOD0 from 5 m. **Minimum LOD 1 on both: set by the user** (03:41-03:42), read back from the `.uasset` tags with the 4 LODs intact. So the sedan draws at most 35k triangles and the SUV 33k.
+- **Checked:** headless renders of every colour, front and rear (lamps keep their colour), and the LOD crops. Not yet seen in the editor or a level.
+- **Tools:**
+  - New: `vehiclepack2_audit_ue.py`, `vehiclepack2_stage.ps1`, `vehiclepaint2_export_ue.py`, `vehiclepaint2_calib_bl.py`, `vehiclepaint2_import_ue.py`.
+  - Extended: `RunUnreal.ps1 -Project`, `vehiclepack_reduce_ue.py` (`VEHPACK=vol2`), `vehiclepaint_preview_ue.py`, `vehicle_lod_preview_ue.py`.
+  - README → *Vehicle paint, Volume 2*.
+- **Not committed:** `Content/VehicleVarietyVol2`, the 24 new instances, the tools and the docs.
+
+---
+
+## 2026-11-16 — Motorcab: less peeled paint, a leather seat
+- **User** (with an in-game shot of a Green cab): "can you reduce the peeled off paint and the motorcycle seat, it looks shiny instead of leather", then "remove the stain from the seat altogether and reduce the bumpiness".
+- **Peeled paint**, new `repaint()` in `motorcab_textures_bl.py` (`PEEL_*`). On the painted panels, the bare metal, primer and rust showing through take the panel's own paint again (colour and roughness, metallic off). That's the wide pale band round each roof and panel, and the streaks.
+  - What's kept on the body paint: a 6 px band at each panel's edge and a fifth of the patches, in clumps, feathered.
+  - The frame tubes (paint B) are repainted whole: clumps on thin tubes read as candy stripes.
+  - The cab picks its painted panels per UV island (at least 35% paint). The bike's islands touch, so there it's paint within 40 px, and almost nothing peels there.
+  - About 7% of the cab's texels repainted. The sidecar's rusted inner panels and the canopy's bare steel aren't painted panels, so they stay. The Numbered set's numbers are left alone.
+- **Bike seat**, `leather_seat()` (`BIKE_SEAT`, `SEAT_*`):
+  - Every stain painted over from the clean leather around it. The strap across it is one flat black.
+  - Roughness 0.7 (was 0.4), not metallic. Its normal-map bumps at 0.25 of their strength.
+- **Applied:** the 12 textures reimported in place (editor closed, both peers idle, then reopened). Checked in headless renders (`Saved/AssetGen/preview/motorcab/peel_*.png`), not yet in the level.
+  - Body paint A's reference brightness moved 0.1912 → 0.1878. The instances keep 0.1912, so recolours come out about 2% darker; not worth a material rebuild.
+- **Not committed:** `motorcab_textures_bl.py` and the 12 textures.
+
+---
+
+## 2026-11-15 — Motorcab: flowers and logo out, simple collision, lightmap UVs
+- **Texture quality check** (user: "check if its possible to recreate the textures for the tricycle"). Findings:
+  - The Fab source is genuine 4K, lossless, with no JPEG blocking, and our processing copies it exactly. 4096 against the game's 2048 looked the same at 2 m.
+  - What reads as low quality is the authoring. The colour is flat fills with hard-edged grunge, and the normal map carries no detail on the painted panels (91% of the cab flat).
+  - The normal maps are DirectX-style (curl test; a rivet reads convex), but the import flips their green. Reported, **not changed**.
+- **A full retexture was tried, then dropped** (user: "actually drop all of this", "clean it up too"). Its trial files are deleted; nothing of it reached the game.
+- **Flowers and the Substance logo painted out** (user: "the only thing I need you to do is remove the flower from whatever we have already", "and remove the substance logo"):
+  - Flowers: the three left (side, and two on the rear panel) from both cab sets, and the roof one from the Numbered set too.
+  - Logo: the "S in square brackets" on both of the bike's side covers.
+  - Same method as the no-number set: covered from the same panel, in colour, normal and roughness together.
+  - `motorcab_textures_bl.py` → `FLOWERS`, `LOGOS`. The Numbered set keeps "0953 Maasin City". Paint references unchanged, so no material change.
+- **Collision** (user: "Yes, do the collision and lightmap uv"):
+  - 10 boxes and simple as complex (was complex as simple): bike body, the two bike wheels, the sidecar's floor, back, nose, inner side and roof, the sidecar wheel, the canopy.
+  - The sidecar's doorway is left open, so shots through it carry on. The wheels are solid boxes.
+  - New `Tools/AssetGen/motorcab_collision_ue.py`; the import calls it after every mesh import.
+- **Lightmap UVs:** generated from UV0 into UV1 at import, `light_map_coordinate_index` 1, resolution 64.
+  - A reimport over the asset follows the options stored on it, not the task's, so `motorcab_import_ue.py` now sets those first.
+  - Set headless afterwards, the index snaps back to 0: a commandlet has no render data.
+- **Done with the editor closed** (peers idle or waiting, closed with the gentle close, no prompt), then reopened:
+  - 12 textures and the mesh reimported in place, so placed cabs and materials keep their references.
+  - Checked: `vehicles_in_level_ue.py` reports 10 boxes and simple as complex; on reload the index is 1 and import generates lightmap UVs; renders `Saved/AssetGen/preview/motorcab/clean_*.png`.
+- **Next (the user's):** a lighting build of `Lvl_01_Slum`. None of the six vehicles has baked lighting yet.
+- **Not committed:** `motorcab_textures_bl.py`, `motorcab_import_ue.py`, the new `motorcab_collision_ue.py`, the 12 textures and `SM_Motorcab`, the README and this log.
+
+---
+
+## 2026-11-15 — Vehicles in `Lvl_01_Slum`: optimisation check (read-only)
+- **User:** "The cars have been dropped in the map, check for optimization".
+- **What's placed** (map as saved 23:42): a hatchback (Maroon), pickup (White) and SUV (Black), plus two motorcabs, all in S3 within about 10 m of each other, in `Slums/Vehicles`. A third motorcab, `SM_Motorcab` at (-2696, -6031), has no section tag and no folder.
+  - All six are StaticMeshActors, Static, casting shadows, 4 material slots each.
+  - Lit by the stationary `Moon` (30 m dynamic shadow distance) and `SkyLight_Night`.
+- **Fine already:**
+  - The navmesh is cut under all six, and present on every side.
+  - The cars' collision is cheap: 1-9 convex hulls, simple as complex.
+  - Textures were cut on 2026-11-14.
+  - No physics and no ticking.
+- **Found:**
+  - **Lighting not rebuilt:** `Lvl_01_Slum_BuiltData` is byte-for-byte the 20:37 commit's, so the six have no baked lighting yet. Needs a lighting build, after the motorcab fix below.
+  - **LOD0 too heavy:** at 5 m, LOD1 looks the same as LOD0 on every car, and the SUV's LOD2 too. Proposed Minimum LOD: Hatchback 1, Pickup 1, SUV 2. That takes the three cars from 215k to 102k triangles (543k to 270k vertices), drawn three or four times a frame. It's set by hand in the Static Mesh editor; Python can't reach it.
+  - **Motorcab** (`SM_Motorcab`, ours):
+    - Complex-as-simple collision: every trace in the game is simple, so bullets, enemy sight, the camera and footsteps all test its 12.5k triangles, including the invisible parts of the spoke discs.
+    - No lightmap UVs: `motorcab_import_ue.py` turns generation off, so baked lighting uses the texture UVs (coordinate index 0).
+    - One LOD only.
+- **New tools (read-only):** `Tools/AssetGen/vehicles_in_level_ue.py`, `vehicle_lod_preview_ue.py`, `vehicle_lod_sheet.ps1`. Renders in `Saved/AssetGen/preview/vehiclelod/`. README → *Open items* 7.
+- **Who fixes what** (user: "theres a subsession you can pass the motocab's collision and lightmap uvs on. The cars is to be fixed here"):
+  - **Motorcab:** handed to the `motorcab-retex` session ("Tricycle texture quality") with the full brief. Queued; it was mid-turn.
+  - **Cars:** first tried through the bridge (user's OK: "Through the bridge"). Calls made: `list_toolsets`, `describe_toolset` (StaticMeshTools, ObjectTools), and two `get_properties` on `SM_SUV`. `MinLOD` can't be read or set there either. The alternative was offered (LOD switch distances through `set_lod_thresholds`); the user chose "I'll set Minimum LOD by hand" (Hatchback 1, Pickup 1, SUV 2).
+  - **Done (user, 00:20-00:21):** read back from each `.uasset`'s asset-registry tag: Hatchback 1, Pickup 1, SUV 2. No placed car overrides it, so all three use it. The three cars now draw at most 30k + 35k + 37k = 102k triangles (were 215k).
+- **Changed:** only those three meshes' Minimum LOD. The map wasn't touched.
+
+---
+
+## 2026-11-14 — VehicleVarietyPack cut down to size; C: was full
+- **User:** "reduce the pack down to something resonable, will it take more memory and space if we dont reduce it now?"
+- **Answer given:** in the game, not yet (nothing places the cars, and the pack's demo maps aren't on the cook list). On disk, yes. In Git, that's the real reason: the pack was untracked when checked, so shrinking it before the first commit would keep the 4K copies out of LFS. Overtaken: the user committed and pushed the pack at 4K (`f1e0895d8`) during the check, so the 4K copies are in LFS storage anyway. The upside is that the reduction can be undone from git.
+- **Measured** (new `Tools/AssetGen/vehiclepack_audit_ue.py`, read-only): 78 textures, nearly all 4096², about four sets a car, even the glass. About 190 MB of texture memory per car up close, against a 1-2 GB streaming pool. Meshes 50k-106k triangles at LOD0 with 5 LODs each.
+- **C: drive full (0 bytes free)** turned up mid-check, with the editor open. The user cleared space (now 303 GB free). The big safe items found were the Epic launcher's download cache (`C:\ProgramData\Epic\EpicGamesLauncher\VaultCache`, 66.6 GB) and Unreal's shared cache (`%LOCALAPPDATA%\UnrealEngine\Common\DerivedDataCache`, 22.2 GB).
+- **Reduced** (new `vehiclepack_reduce_ue.py`, editor closed, all peers idle): the stored sources were resized in place with Unreal's own resize, so every material, paint instance and mesh keeps its references.
+  - The painted body, its lamps and the truck's box: 2048, the paint masks' size.
+  - Interior, underside and glass: 1024.
+  - 69 textures in all; the demo maps' own were left alone.
+  - Textures 1,129 MB → 123 MB on disk; the pack 1.4 GB → 447 MB. About 125 MB of texture memory for all five cars up close.
+  - Re-audited: every texture is 2048 or 1024 with LOD bias 0. The paint renders look the same as before.
+  - **The 4K originals:** in `f1e0895d8`; `git checkout f1e0895d8 -- Content/VehicleVarietyPack/Textures` (editor closed) restores them. The 4K body PNGs in `Saved/AssetGen/export/vehiclepack/` are what the paint masks were made from: keep them.
+- **Open:** see the RESUME HERE bullet *VehicleVarietyPack*. Docs: `Tools/AssetGen/README.md` → *Vehicle paint* → *Pack size*, *Open items* 7.
+- **Not committed:** the 69 resized textures (modified), `vehiclepack_reduce_ue.py`, the README and this log.
+
+---
+
 ## 2026-11-14 — Cutscene utility: level start, walk-in, locked doors, the cast
 - **User:** "Play cutscene on Level start", "Play cutscene on entering trigger", "Open locked doors after cutscene", "Enable Encounter Trigger only after cutscene plays", "a way to have cutscene end with enemies already in the scene and straight into gameplay. IE the cutscene shows enemies spot you and cut you off". Calls: "real enemy, option per door, keep the pause". Then "apply and build, do it all the way, coordinate with other threads to prevent conflicts".
 - **Built (applied by Claude), plan 53 steps 1-6:**
@@ -28,6 +655,33 @@
   - **Peers:** "Philippines level assets" ran two headless jobs, cleared both ways. Both peers were idle at the rebuild.
 - **Not yet tested in play.** Nothing placed in any level, and no test sequence made. Spec: *Cutscene utility*, with the authoring steps.
 - **Pushed untested (user, 2026-11-14):** the user is committing and pushing all of the above as it stands. The cutscene code is on the remote **without a play test**, so if anything in a later checkout or merge misbehaves around inspects, encounters, doors or the enemy hold, suspect this first.
+
+---
+
+## 2026-11-15 — `SM_Door_01_Solid`: Favela's door without its window
+- **User:** "SM_Door_01 has a window, can you use blender to remove it and just make it flat, then fix the texture so that it fits the door", "make it a copy of the door".
+- New `/Game/ThirdPerson/Doors/SM_Door_01_Solid` + `MI_Door_01_Solid` + `T_Door_01_Solid_BC/N/ORM`; the pack's door untouched. In Blender, the glass, the reveal and the window bead are gone and the opening is filled flat on both faces, mapped onto the texture's window area, which is painted over with door surface on copies of all three textures. Same size and pivot as the original; box collision. Checked with Blender renders of both faces. How it's made: `Tools/AssetGen/README.md` → *Door without a window*.
+- **Swapped in** (user: "Yes, swap them"): the four row-house swing doors that still had Favela's windowed leaf (`ROW_F0_X66p00_60p00`, `ROW_F0_X66p00_66p00`, `ROW_F0_X70p50_60p00`, `ROW_F1_X64p50_72p00` `_SwingDoor0`) now use `SM_Door_01_Solid` on their leaf, set on each door (bridge); each refitted to the same size and place, nav links untouched. Map saved. With H4's two, no row-house door has a window now. Not looked at in the viewport.
+- **Collision** (user: "the enemies and bullets pass through it"): the copy had no collision (the import's box never took). Now one convex hull, the original's envelope (bridge, mesh saved). Pawns passing the leaf is the swing door's design (the leaf ignores pawns; its push zone swings it); bullets now stop. Not re-tested in Play.
+
+---
+
+## 2026-11-15 — `Lvl_01_Slum`: a box truck in the yard, a back gate, GatesPack lane gates
+- **User:** "I need a truck box in that yard, but the gate and awning is too low. So I need a gate on the yard's back wall. I also added gate assets, use those and replace the existing ones you are using"; asked, "I only meant to replace the big gates, not the door like ones"; then "Remove the SUV and fill the position with the Truck".
+- **GatesPack** (the user's): 10 merged gates `SM_GateA..J_Closed` (5.1-7.0 m wide, 2.9-3.6 m tall, convex collision) and their parts. Rendered for a look: `Saved/LevelGen/visual/renders/GatesPack/` (`export_meshes_ue.py` / `render_meshes_blender.py` now take `VISUAL_PACKS` / `VISUAL_INDEX` to do one pack without touching `meshes.json`).
+- **Placed** (bridge, backup `Saved/Backups/Lvl_01_Slum_before_gates_truck_20261115_0034.umap`):
+  - `Truck_S3_Box`: VehicleVarietyPack `SM_Truck_Box` at 1.0 (7.3 × 3.1 × 3.2 m, already real size), navy cab, white box, nose toward the back wall, on the SUV's spot; `Car_S3_SUV` removed. Folder `Slums/Vehicles`, S3.
+  - `Gate_Back`: `SM_GateJ_Closed` ×1.1 (7.0 × 3.45 m, clears the truck) in the yard's back (east) compound wall, x -1790 to -1094. `CompoundWall_YARD_E0` and its two caps now stop at the gate, with `_B` stubs (44 cm) from the gate to the corner.
+  - `Gate_0` (S1, the padlocked lane gate) and `Gate_1` (S3, lane to yard): `SM_GateH_Closed` ×0.875, each filling its 4.5 m opening, 2.8 m tall; Favela's `SM_Metal_Gate_01` leaves and the box posts removed. The four house-front door gates stay.
+- Saved. Not looked at in the viewport. The truck's nose is assumed to be the mesh's +X. **The nav mesh needs Build Paths** (new gate, truck and wall pieces). The generator (`story_ground`) still writes the old lane gates.
+
+---
+
+## 2026-11-14 — `Lvl_01_Slum`: vehicles for the yard's placeholder blocks
+- **User:** "I have some placeholder blocks in S3, they are supposed to be car placeholders ... replace those with the vehicle pack assets, the square ones, replace with the tricycle", "pick correct scale relative to the player".
+- **Scale:** the player's capsule is 192 cm (a ~180 cm man). The VehicleVarietyPack cars come at about 85-90% of real size (the pickup 143 cm tall where an era Hilux is ~175), so they're scaled to real cars: hatchback ×1.12 (4.4 × 2.0 × 1.4 m), pickup ×1.12 (4.8 × 2.1 × 1.6 m), SUV ×1.10 (4.6 × 2.2 × 1.8 m). The motorcab is life-size at 1.0 (2.3 × 1.6 × 1.7 m).
+- **Swapped** (bridge, backup `Saved/Backups/Lvl_01_Slum_before_vehicles_20261114_2335.umap`): `SM_Cube` → `Car_S3_Hatchback` (maroon), `SM_Cube2` (the 2 m tall block) → `Car_S3_SUV` (black), `SM_Cube3` → `Car_S3_Pickup` (white), the square `SM_Cube4` / `SM_Cube11` → `Tricycle_S3_0` (black bike, green cab) / `_1` (blue bike, maroon cab). Each on the block's centre and turn, on the ground, tagged S3, folder `Slums/Vehicles`, the paint instances on their body slots, collision BlockAll. The smaller cubes (`SM_Cube5`-`10`) aren't car-sized and were left. Saved; not looked at in the viewport.
+- **Tricycles at 1.4** (user: "put all tricycles to 1.4, that is the correct scale"; S1's had briefly gone to 1.0 on my suggestion): all three (`SM_Motorcab` in S1, `Tricycle_S3_0`, `Tricycle_S3_1`) at scale 1.4, 3.2 × 2.2 × 2.4 m, on the ground. Saved. The yard's two are wider than the 2.3 m square blocks they replaced. Noted in `Tools/AssetGen/README.md` → *Motorcab*.
 
 ---
 
@@ -3387,19 +4041,64 @@
   - **Then (user: "the double is in there spawned and A-posed"):** the Character Customizer shows its character itself once its clothes and hair have async-loaded (`UnhideCharacter`), which undid the waiting double's hide, and was the half-second pop all along. `AInspectPoint::WatchDouble` hides it again when that happens, then stops (30 s at most). Applied by Claude, "apply and build". The first rebuild stopped at a save prompt (120 s, never forced); the user saved and closed, then it built clean 21:22; DLL 21:22:02 newer than the source; one editor; bridge answers.
   - **Tested (user):** "looks good so far"; the double has his hair ("he HAS hair"). The glance isn't confirmed yet. **Parked** by the user: "park the cutscene bit for now. I actually want to test the level for playability first and foremost".
 
-### ▶ RESUME HERE
+### (old) RESUME HERE
+- **Checkpoints (plan 55, 2026-11-25): step 1 tested ("The checkpoint worked"); step 2 (level state) tested ("it works"); step 3 and Checkpoint Before tested ("it works"); step 4 (Checkpoint On Cleared) tested ("that works"). Plan 55 DONE; not committed.** Later: a save file and Continue with the menu work. Spec: *Checkpoints*.
+- **Dead cop (2026-11-25): `BP_DeadCop` made, not placed, not committed, not yet seen in the editor.** Drop it in
+  `Lvl_01_Slum`'s yard (where is the user's call; it's hand-edited). Check: the clothes and hair load on the posed body,
+  the tarp sits on the legs with nothing poking through, the head and hands rest on the ground. Pose too flat, or a
+  different look? `deadcop_bl.py` (pose, `HEAD_TURN`, tarp sizes) and `DEADCOP_NEW_LOOK=1` on `deadcop_build_ue.py`.
+  Spec: *NPC characters (CC2)* → *Dead cop*.
+- **Session 2026-11-23 (PIE, kill cam, dive landing, walk-around HUD): all built clean; NOT COMMITTED.** The user commits: `BopisGameInstance`, `KillCamComponent`, `BopisCharacterBase`, `FootstepEffectsData`, `PlayerHUDWidget`, `ProjectBopisCharacter`, `AmmoWidget`, `GrenadeWidget`, `ReticleWidget`, `BP_PlayerCharacter`, `DA_FootstepEffects`, the docs; plus the still-uncommitted Mouse Aim Sensitivity and walk-around work, `DefaultDeviceProfiles.ini`, `.gitignore`.
+  - **PIE tearing: fixed** (user: "tearing is gone"). `r.VSyncEditor` follows the player's V-sync in PIE.
+  - **Kill cam plays all the way: works** (user: "kill cam works now").
+  - **Dive landing grunt: not yet heard in play.** `Pained_Grunt` on `BP_PlayerCharacter` (`BP_Player_CC` inherits it). The landing puff was tried and dropped ("looks bad"); don't bring a dive-landing particle back.
+  - **Walk-around HUD fade:** see the walk-around bullet below (step 7).
+- **PNP police uniform (2026-11-23): in the `Police_Officer` outfit; not committed; not yet seen on a spawned NPC.**
+  Instances in `/Game/Characters/CC/Apparel/Police/`, rows `PNP_Shirt_01B` / `PNP_Pants_01` / `PNP_Cap_01` in the `+`
+  apparel tables, `DT_Outfits_PH_M` → `Police_Officer` uses them (short sleeves only).
+  - **Check:** an enemy with the `Police_Officer` outfit in PIE (blue-grey shirt, navy trousers and cap), and the
+    rows in `Lvl_CharacterCreator` (Uniform / Lower Body / Headwear). Commit the 7 tables with the instances.
+  - **Still the user's calls:**
+  - **American insignia** on the shirt texture (yellow star patches) and the cap badge: keep, or make our own
+    texture variants with plain patches (no invented insignia)?
+  - **Trouser stripe:** Philstar (2008) describes light-blue stripes down the trousers; not visible in the photos,
+    and CC's trousers have none (it would need a texture). Wanted?
+  - Spec: *NPC characters (CC2)* → *PNP police uniform*.
+- **Walk-around sections (plan 54, 2026-11-16): the box tested ("it works"); steps 6 and 7 NOT YET TESTED.** Step 7 (2026-11-23): in the box the HUD fades out (bars, item strip, reticle, hit markers) and fades back in when the block ends; the interact prompt, game messages and subtitles stay up; a level start inside a box has it out from the first frame. Step 6: a box over a fight area, a Cutscene Trigger (or Inspect) with the box in After → Walk-Arounds To End and the fight in Triggers To Set Off; after the cutscene the gun should be in hand at once and the fight on, even inside the box. The rest of the original list: the gun goes away and comes back with its draw; fire, aim, reload, the wheel and number keys, Focus, shootdodge, roll (it crouches instead) and G do nothing; walk, jump, crouch, shoulder swap, interact and first aid work; crosshair, ammo and the G icon hide. Also try a level start inside the box, Block At Start, two overlapping boxes, an inspect inside one, a reload or Focus running as you walk in, duals and a long gun. Spec: *Walk-around sections: no combat*.
+- **Texture pool, for the optimization pass (2026-11-16, user: "we will deal with this later on an optimization pass"):** PIE still warns the streaming pool is over budget after the 2K cap (less than the ~700 MB before). First run `ListTextures` in PIE with the warning up and read it from the log. Suspects: mipless or never-stream textures (posters, signs, graffiti), uncapped groups (UI, Skybox), sheer count of 2K sets. Also compare at the editor's Scalability High (2000 MB pool, the real target) versus Epic (1000 MB). Spec: *Quality tiers* → *2K cap applied*.
 - **Cutscene utility (2026-11-14): built 16:49, PUSHED UNTESTED.** The user pushed it before any play test, so treat it as suspect until tested on the other side. Plan 53, spec *Cutscene utility* (its *Authoring* list is the how-to).
   - **First, check nothing broke:** `InspectPoint_1` in `Lvl_01_Slum` still plays as before (now through `UCutscenePlayerComponent`).
   - **Then try:** a Cutscene Trigger (walk-in, and Play At Start); a locked door in its After → Doors To Unlock; an encounter with Start Enabled off in Triggers To Enable; and the cut-off: a spawn Tag matching a sequence binding's tag, with its trigger in Triggers To Set Off.
   - **Open:** the HUD stays up during cutscenes. A played cutscene isn't remembered across a death (checkpoints).
 - **Deck shadow pop-in (2026-11-13): in the Deck Showcase build, not yet seen on the Deck.** High: `r.Shadow.RadiusThreshold` 0.02, `r.Shadow.CSM.TransitionScale` 1.0. If pop-in remains: what pops (far enemies, props, a cascade line) decides the next step (0.01, or the sun's dynamic shadow distance). If the frame rate drops: 0.03. Spec: *Shadow pop-in*.
-- **Motorcab (2026-11-13): nose text done, waiting on the town list.** `/Game/ThirdPerson/Vehicles/Motorcab/SM_Motorcab` has colour variants, the clean set, and per-cab nose text (BodyNumber and Town in *Custom Primitive Data Defaults*). **The town names are the user's to give** (don't invent them): `Tools/AssetGen/motorcab_towns.txt` holds only the placeholder "Maasin City". When they arrive: fill the file, run `motorcab_text_bl.py`, then `motorcab_import_ue.py` with `MOTORCAB_REPLACE_TEXTURES=T_Motorcab_Text` (editor closed). Also open: LODs (`set_lods` refuses headless; set them in the editor or through the bridge, with permission), and a look in the editor or a level. `Tools/AssetGen/README.md` → *Motorcab*.
+- **Motorcab (2026-11-13): nose text done, waiting on the town list.** `/Game/ThirdPerson/Vehicles/Motorcab/SM_Motorcab` has colour variants, the clean set, and per-cab nose text (BodyNumber and Town in *Custom Primitive Data Defaults*). **The town names are the user's to give** (don't invent them): `Tools/AssetGen/motorcab_towns.txt` holds only the placeholder "Maasin City". When they arrive: fill the file, run `motorcab_text_bl.py`, then `motorcab_import_ue.py` with `MOTORCAB_REPLACE_TEXTURES=T_Motorcab_Text` (editor closed). Flowers and the Substance logo painted out, simple collision and lightmap UVs done (2026-11-15). The normal maps' green is flipped wrongly at import (they're DirectX); reported, not changed. Also open: LODs (`set_lods` refuses headless; set them in the editor or through the bridge, with permission), and a look in the editor or a level. `Tools/AssetGen/README.md` → *Motorcab*.
+- **Jeepney (2026-11-15): `SM_Jeepney` made, not committed; not yet seen in the editor.** `/Game/ThirdPerson/Vehicles/Jeepney/`: 37.5k / 18.9k / 9.5k / 4.5k triangles, 5 slots (was 299k, 72 sections, 58 materials), 11 collision boxes, lightmap UV1. Checked in Blender and headless UE renders only.
+  - **The user's calls:**
+    - **Colours:** the source's colours look like 3ds Max placeholders. The Fab thumbnail's stainless and painted art aren't in the files. Keep, repaint (palette), or turn on `Metallic` on `MI_Jeepney_Metal`?
+    - **Fab import:** delete `/Game/Fab/Pinoy_Jeep_DYIP_` (15 MB, untracked) once ours is accepted?
+    - **LOD distances:** tune them in the editor if the switches show.
+  - **Textures (2026-11-15, second pass): on `SM_Jeepney`; not yet seen in the editor.**
+    - Three sets (Body 2048, Trim 2048, Interior 1024; 24.7 MB) on `M_VehiclePaint`, and the pipes on the plain `MI_Jeepney_Stainless`, a tiling metal can go on that slot later.
+    - Look at it in `Lvl_01_Slum`, close up.
+    - Colours: copies of `MI_Jeepney_Paint_Stock`, only when asked.
+    - Unused now, the user's call to delete: the one-map `T_Jeepney_D/ORM/N/PaintMask`, and the palette set (`M_Jeepney`, `MI_Jeepney_Body/Metal/Interior/Dark`, `T_Jeepney_Palette`).
+  - **Maps: with GPT** (may be superseded by the textures above). The FBX for them is in `Saved/AssetGen/export/jeepney/` (`SM_Jeepney_LOD0.fbx` to make them on, `SM_Jeepney_HighPoly.fbx` to bake from, `README_maps.txt`). Keep that exact file: the maps fit its UV0 only, and rerunning `jeepney_clean_bl.py` or `jeepney_export_bl.py` can change UV0. When they come back, build the return path (README → *Jeepney → Export for maps*).
+  - README → *Jeepney*.
+- **VehicleVarietyPack Volume 2 (2026-11-15): sedan and SUV in, done; not committed.** 24 colour instances, generated LODs, Minimum LOD 1 on both (35k / 33k triangles at most). Checked in headless renders only; not yet placed or seen in a level. Box truck and campervan left out on purpose. README → *Vehicle paint, Volume 2*.
+- **VehicleVarietyPack (2026-11-14): textures cut, not yet committed.** The textures are 2048 (body) and 1024 (the rest), and the pack is 447 MB (was 1.4 GB). The 4K versions are in `f1e0895d8` (pushed); the 69 resized textures are uncommitted. Paint variants: 45 `MI_<Body>_Paint_<Colour>` in `/Game/ThirdPerson/Vehicles/VehiclePaint/`, checked in headless renders only, not yet in the editor.
+  - **The user's call:** delete the demo maps (55 MB) and the drivable cars (`Skeletons/` + `Blueprints/`, 176 MB)? The drivable cars go only if the game never has driving.
+  - **In `Lvl_01_Slum` (checked 2026-11-15):**
+    - Cars' Minimum LOD set: Hatchback 1, Pickup 1, SUV 2 (done, uncommitted).
+    - The motorcab's simple collision and lightmap UVs: done (10 boxes; UV1, index 1). See the 2026-11-15 motorcab entry.
+    - Then a lighting build (the user's): none of the six vehicles has baked lighting yet.
+    - The stray untagged `SM_Motorcab` at (-2696, -6031) is the user's call. See the 2026-11-15 entry.
+  - `Tools/AssetGen/README.md` → *Vehicle paint* → *Pack size*.
 - **Weapon wheel near standstill (2026-11-13): built 14:59, not yet tested in play.** The world runs at 0.03 while it's open, the player's own Focus included, and the meter waits. Tune *Weapon Wheel Time Dilation* (UI) on the player. Spec: *Weapon wheel* → *Near standstill*.
 - **Camera against walls (2026-11-13): works** (user: "works"). Shoulder pivot plus the hard hide. If the cut ever bothers the user: a dither fade. An auto shoulder swap is optional. Tune *Camera Hide Distance* (20 cm) on the player. Spec: *Camera* → *Shoulder pivot*, *Body hiding*.
 - **Enemy point blank (2026-11-13): built 12:55, not yet tested in play.** +50% within 3 m after 0.5 s in sight. There's none against a dive or roll or the 2 s linger after, and lying there past the linger gets it. Tune on the enemy Blueprints (*Point Blank Range / Hit Bonus / Sight Delay*). Spec: *Each shot rolls to hit* → *Point blank*.
 - **Post-death soak (2026-11-13): built 01:23, not yet tested in play.** Damage after the killing bullet reaching 100% of max health ragdolls the body from the death animation or riddled. `PostDeathRagdollFraction` (Health|Death). Spec: *Death sequence* → *Post-death soak*.
 - **Bodega crates (2026-11-13): waiting on the user's assets.** No warehouse-sized crates in the packs (the biggest boxes are 70-93 cm; a 120 x 100 cm pallet). Offered pallet-stack Blueprints (pallet + Megapack cartons) or a modelled crate; the user: "ill add industrial assets later actually". Dress the bodega once they're in.
-- **Mission 2 layout (2026-11-13, revised 2026-11-14): waiting on the user.** By day; a two-storey restaurant with a wave encounter on each floor. `Design Document/Linear_Restaurant_Layout.html`. Their calls are its *Open* list (name, the restaurant, arms, the informant, who recognises him, the street before the fight, burning on a clock, the passport maker, the end). About 26-45 min with the back alleys and a safe house; no live civilians. Wave encounters need building (plan 52; share with the arena director, 51).
+- **Mission 2 layout (2026-11-13, revised 2026-11-14 and 2026-11-25): waiting on the user.** By day; a two-storey restaurant with a wave encounter on each floor; a chase, with inspects only for the reveals. `Design Document/Linear_Restaurant_Layout.html`. Their calls are its *Open* list (name, the restaurant, arms, the informant, who recognises him, the street before the fight, the passport maker, the end). About 25-42 min with the back alleys and a safe house; no live civilians. Wave encounters need building (plan 52; share with the arena director, 51).
 - **Impacts lit, per vertex (2026-11-12): accepted** (smoke "ok", blood tuned to 0.35, then "make all tests ok. I'll bring it up again if its broken"). Not traced on the Deck. Too dark: per-pixel lighting (`TLM_VolumetricNonDirectional`) or a little emissive back through `Unlit Brightness`. Deck cost estimated about 0.2 ms, not traced. Spec: *Unlit impact effects* → *Lit again, per vertex*.
 - **Muzzle flash (2026-11-11): tested** (user: "tested, all good"). Our own mesh flash (`UMuzzleFlashComponent`, `M_MuzzleFlash`) on the pistols, revolver and shotguns (round base, `SM_MuzzleFlash`) and the M4 and AK (spiky star, `SM_MuzzleFlash_Star`); the pack keeps the smoke, streaks, sparks and embers. Tune on `MI_MuzzleFlash` / `MI_MuzzleFlash_Star`, sizes in each gun's `FlashSettings`, `SlowMotionMaxStretch` if it hangs in Focus. The sniper stays on its pack flash (user: "leave the sniper"); the grenade launcher is unchanged. Spec: *Muzzle flash mesh*.
 - **Doorway aim (2026-11-11): tested** (user: "tested, all good").

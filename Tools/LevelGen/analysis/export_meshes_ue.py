@@ -12,6 +12,12 @@ import re
 import unreal
 
 PACKS = ("/Game/Megapack", "/Game/AsiaSlum", "/Game/Philippines_Markets")
+# VISUAL_PACKS=/Game/GatesPack (comma-separated) does only those packs and writes visual/meshes_<last folder>.json, leaving
+# meshes.json alone (2026-11-15, for the user's GatesPack); render_meshes_blender.py reads it with VISUAL_INDEX=meshes_<name>.json.
+INDEX_NAME = "meshes.json"
+if os.environ.get("VISUAL_PACKS"):
+    PACKS = tuple(p.strip() for p in os.environ["VISUAL_PACKS"].split(",") if p.strip())
+    INDEX_NAME = "meshes_%s.json" % PACKS[-1].rstrip("/").rsplit("/", 1)[1]
 OUT = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()), "LevelGen", "visual")
 BASE = re.compile(r"(base ?colou?r|albedo|diffuse|^color|^colour|^tex(ture)?$|_bc$|_d$|_albedo$)", re.I)
 NOT_BASE = re.compile(r"(normal|rough|metal|mask|ao$|_n$|_orm$|_rma$|height|emiss|opacity|detail)", re.I)
@@ -99,5 +105,5 @@ for pack in PACKS:
                       "bounds_min": [round(b.min.x, 1), round(b.min.y, 1), round(b.min.z, 1)],
                       "bounds_max": [round(b.max.x, 1), round(b.max.y, 1), round(b.max.z, 1)]})
         unreal.log_warning("[MESH] %s %s" % (path, "ok" if ok else "FAILED"))
-json.dump(index, open(os.path.join(OUT, "meshes.json"), "w"), indent=1)
+json.dump(index, open(os.path.join(OUT, INDEX_NAME), "w"), indent=1)
 unreal.log_warning("[MESH] exported %d, failed %d" % (n_ok, n_fail))

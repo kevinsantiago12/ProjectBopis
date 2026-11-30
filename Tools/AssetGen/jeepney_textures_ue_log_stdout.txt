@@ -1,0 +1,204 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ProjectBopis.uproject" -log="C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Saved\Logs\AutoSDKInfo.txt
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\kevin\AppData\Local\UnrealBuildTool\Trace.uba with size 315b
+[2026.11.15-22.59.18:295][  0]LogInit: Display: Running engine for game: ProjectBopis
+[2026.11.15-22.59.18:295][  0]LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+[2026.11.15-22.59.18:295][  0]LogTrace: Display: Control listening on port 1985
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : platform="Windows"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : config="Development"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : os="Windows 11 (25H2) [10.0.26200.9974] "
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|12th Gen Intel(R) Core(TM) i5-12600K"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : asan="0"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : compacttset="0"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : commandline="" "C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\ProjectBopis.uproject" -run=pythonscript -script="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\jeepney_textures_ue.py" -unattended -nosplash -nop4 -abslog="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\jeepney_textures_ue_log.txt" -nullrhi -NoShaderCompile""
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : loginid="64fa6c7d4316c6cf5db437a7e0c7890c"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : llm="0"
+[2026.11.15-22.59.18:295][  0]LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+[2026.11.15-22.59.18:296][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+[2026.11.15-22.59.18:296][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.11.15-22.59.18:296][  0]LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading VulkanPC ini files took 0.05 seconds
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading IOS ini files took 0.05 seconds
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading Mac ini files took 0.05 seconds
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading Android ini files took 0.05 seconds
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading Unix ini files took 0.06 seconds
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading VisionOS ini files took 0.06 seconds
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading TVOS ini files took 0.06 seconds
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading Windows ini files took 0.06 seconds
+[2026.11.15-22.59.18:296][  0]LogConfig: Display: Loading Linux ini files took 0.07 seconds
+[2026.11.15-22.59.18:296][  0]RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+[2026.11.15-22.59.18:296][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.11.15-22.59.18:296][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.11.15-22.59.18:296][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.11.15-22.59.18:296][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.11.15-22.59.18:296][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.11.15-22.59.18:296][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.11.15-22.59.18:296][  0]LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=422MiB, MaxMemoryAvailable=67371MiB
+[2026.11.15-22.59.18:296][  0]LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.11.15-22.59.18:296][  0]LogHAL: Display: Platform has ~ 32 GB [34137300992 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.11.15-22.59.18:296][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.11.15-22.59.18:296][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.11.15-22.59.18:670][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.11.15-22.59.18:779][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.11.15-22.59.18:779][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.11.15-22.59.18:779][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.11.15-22.59.18:779][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.11.15-22.59.18:779][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.11.15-22.59.18:779][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.11.15-22.59.18:784][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.11.15-22.59.18:784][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.11.15-22.59.18:785][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.11.15-22.59.18:785][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.11.15-22.59.18:785][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.11.15-22.59.18:785][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.11.15-22.59.18:785][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.11.15-22.59.18:785][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.11.15-22.59.18:785][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.11.15-22.59.18:822][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.11.15-22.59.18:845][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.11.15-22.59.18:868][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.11.15-22.59.18:893][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.11.15-22.59.18:895][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.11.15-22.59.18:920][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.11.15-22.59.18:920][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.11.15-22.59.18:920][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.11.15-22.59.18:920][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.11.15-22.59.18:920][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.11.15-22.59.19:049][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.11.15-22.59.19:376][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
+[2026.11.15-22.59.19:377][  0]LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.11.15-22.59.19:583][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.11.15-22.59.19:583][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.15-22.59.19:584][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.15-22.59.19:584][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.11.15-22.59.19:584][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\kevin\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 29412  --child-id Zen_29412_Startup'
+[2026.11.15-22.59.21:782][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.11.15-22.59.21:785][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.11.15-22.59.21:824][  0]LogDerivedDataCache: Display: C:/Users/kevin/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.10ms. RandomReadSpeed=163.11MBs, RandomWriteSpeed=33.67MBs. Assigned SpeedClass 'Local'
+[2026.11.15-22.59.21:841][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.11.15-22.59.22:321][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.11.15-22.59.22:322][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.11.15-22.59.22:407][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.11.15-22.59.22:413][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.11.15-22.59.22:447][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.11.15-22.59.22:448][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.11.15-22.59.22:448][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.11.15-22.59.22:487][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.11.15-22.59.22:487][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.11.15-22.59.22:487][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.11.15-22.59.22:487][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.11.15-22.59.22:746][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.11.15-22.59.22:747][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.11.15-22.59.22:874][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.11.15-22.59.22:877][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 3.439 ms
+[2026.11.15-22.59.23:693][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.11.15-22.59.23:698][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.11.15-22.59.24:848][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.11.15-22.59.24:848][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.11.15-22.59.25:029][  0]LogFabLauncher: Display: FabLauncher (version 0.6.0) active
+[2026.11.15-22.59.25:128][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.11.15-22.59.25:342][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.11.15-22.59.25:343][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.11.15-22.59.25:345][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.11.15-22.59.25:345][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.11.15-22.59.25:831][  0]LogAssetRegistry: Display: Asset registry cache read as 204.3 MiB from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_BF6199834F77FC3557BFA5B7023D2656.bin (memory-mapped=yes)
+[2026.11.15-22.59.25:840][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.498s loading caches from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry.
+[2026.11.15-22.59.26:524][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.11.15-22.59.26:625][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.11.15-22.59.27:512][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.11.15-22.59.27:733][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+[2026.11.15-22.59.27:734][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+[2026.11.15-22.59.27:772][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
+[2026.11.15-22.59.27:988][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
+[2026.11.15-22.59.27:989][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
+[2026.11.15-22.59.27:997][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
+[2026.11.15-22.59.27:998][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
+[2026.11.15-22.59.27:998][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
+[2026.11.15-22.59.27:999][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
+[2026.11.15-22.59.28:001][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
+[2026.11.15-22.59.28:002][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
+[2026.11.15-22.59.28:004][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
+[2026.11.15-22.59.28:006][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
+[2026.11.15-22.59.28:009][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
+[2026.11.15-22.59.28:012][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
+[2026.11.15-22.59.28:014][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
+[2026.11.15-22.59.28:014][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
+[2026.11.15-22.59.28:014][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
+[2026.11.15-22.59.28:014][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
+[2026.11.15-22.59.28:014][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 241.973 ms
+[2026.11.15-22.59.28:016][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.11.15-22.59.28:054][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 37.811 ms (total: 279.784 ms)
+[2026.11.15-22.59.28:054][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.11.15-22.59.28:058][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 4.834 ms (total: 284.619 ms)
+[2026.11.15-22.59.28:060][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... started...
+[2026.11.15-22.59.28:060][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... took 761 us (total: 285.381 ms)
+[2026.11.15-22.59.28:060][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
+[2026.11.15-22.59.28:088][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 28.171 ms (total: 313.552 ms)
+[2026.11.15-22.59.28:089][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\jeepney_textures_ue.py
+[2026.11.15-22.59.28:106][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Body_D exists, kept
+[2026.11.15-22.59.28:107][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Body_ORM exists, kept
+[2026.11.15-22.59.28:108][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Body_N exists, kept
+[2026.11.15-22.59.28:108][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Trim_D exists, kept
+[2026.11.15-22.59.28:109][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Trim_ORM exists, kept
+[2026.11.15-22.59.28:111][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Trim_N exists, kept
+[2026.11.15-22.59.28:112][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Interior_D exists, kept
+[2026.11.15-22.59.28:112][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Interior_ORM exists, kept
+[2026.11.15-22.59.28:113][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Interior_N exists, kept
+[2026.11.15-22.59.28:114][  0]LogPython: Warning: [JEEPNEY] T_Jeepney_Body_PaintMask exists, kept
+[2026.11.15-22.59.34:790][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file loaded ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/SourceControl/UncontrolledChangelists.json
+[2026.11.15-22.59.35:059][  0]LogPython: Warning: [JEEPNEY] textures {'T_Jeepney_Body_D': 2.67, 'T_Jeepney_Body_ORM': 2.67, 'T_Jeepney_Body_N': 5.33, 'T_Jeepney_Trim_D': 2.67, 'T_Jeepney_Trim_ORM': 2.67, 'T_Jeepney_Trim_N': 5.33, 'T_Jeepney_Interior_D': 0.67, 'T_Jeepney_Interior_ORM': 0.67, 'T_Jeepney_Interior_N': 1.33, 'T_Jeepney_Body_PaintMask': 0.67} MB (total 24.68); PaintRef 0.2533
+[2026.11.15-22.59.36:427][  0]LogStaticMesh: Display: SM_Jeepney has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.11.15-22.59.36:431][  0]LogStaticMesh: Display: SM_Jeepney has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.11.15-22.59.36:431][  0]LogStaticMesh: Display: SM_Jeepney has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.11.15-22.59.36:448][  0]FBXImport: Warning: No smoothing group information was found in this FBX scene.  Please make sure to enable the 'Export Smoothing Groups' option in the FBX Exporter plug-in before exporting the file.  Even for tools that don't support smoothing groups, the FBX Exporter will generate appropriate smoothing data at export-time so that correct vertex normals can be inferred while importing. 
+[2026.11.15-22.59.36:449][  0]FBXImport: Warning: SM_Jeepney has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2026.11.15-22.59.36:449][  0]FBXImport: Warning: SM_Jeepney has some nearly zero tangents which can create some issues. (Tolerance of 1E-4) 
+[2026.11.15-22.59.36:449][  0]FBXImport: Warning: SM_Jeepney has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2026.11.15-22.59.37:168][  0]LogPython: Warning: [JEEPNEY] SM_Jeepney reimported: LODs [[46361, 62115], [23280, 38558], [11722, 22501], [5665, 11903]], slots ['Body', 'Metal', 'Interior', 'Dark', 'Glass', 'Stainless', 'Wheels'], lightmap [1, 128], collision {'boxes': 11, 'trace': '<CollisionTraceFlag.CTF_USE_SIMPLE_AS_COMPLEX: 2>'}
+[2026.11.15-22.59.37:169][  0]LogPython: Warning: [JEEPNEY] done, errors 0
+[2026.11.15-22.59.37:169][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.11.15-22.59.37:169][  0]LogInit: Display: 
+[2026.11.15-22.59.37:169][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.11.15-22.59.37:171][  0]LogInit: Display: -----------------------------------
+[2026.11.15-22.59.37:171][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Body_D exists, kept
+[2026.11.15-22.59.37:171][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Body_ORM exists, kept
+[2026.11.15-22.59.37:172][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Body_N exists, kept
+[2026.11.15-22.59.37:172][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Trim_D exists, kept
+[2026.11.15-22.59.37:173][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Trim_ORM exists, kept
+[2026.11.15-22.59.37:173][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Trim_N exists, kept
+[2026.11.15-22.59.37:173][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Interior_D exists, kept
+[2026.11.15-22.59.37:173][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Interior_ORM exists, kept
+[2026.11.15-22.59.37:173][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Interior_N exists, kept
+[2026.11.15-22.59.37:173][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] T_Jeepney_Body_PaintMask exists, kept
+[2026.11.15-22.59.37:174][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] textures {'T_Jeepney_Body_D': 2.67, 'T_Jeepney_Body_ORM': 2.67, 'T_Jeepney_Body_N': 5.33, 'T_Jeepney_Trim_D': 2.67, 'T_Jeepney_Trim_ORM': 2.67, 'T_Jeepney_Trim_N': 5.33, 'T_Jeepney_Interior_D': 0.67, 'T_Jeepney_Interior_ORM': 0.67, 'T_Jeepney_Interior_N': 1.33, 'T_Jeepney_Body_PaintMask': 0.67} MB (total 24.68); PaintRef 0.2533
+[2026.11.15-22.59.37:174][  0]LogInit: Display: FBXImport: Warning: No smoothing group information was found in this FBX scene.  Please make sure to enable the 'Export Smoothing Groups' option in the FBX Exporter plug-in before exporting the file.  Even for tools that don't support smoothing groups, the FBX Exporter will generate appropriate smoothing data at export-time so that correct vertex normals can be inferred while importing. 
+[2026.11.15-22.59.37:174][  0]LogInit: Display: FBXImport: Warning: SM_Jeepney has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option. 
+[2026.11.15-22.59.37:174][  0]LogInit: Display: FBXImport: Warning: SM_Jeepney has some nearly zero tangents which can create some issues. (Tolerance of 1E-4) 
+[2026.11.15-22.59.37:174][  0]LogInit: Display: FBXImport: Warning: SM_Jeepney has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4) 
+[2026.11.15-22.59.37:174][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] SM_Jeepney reimported: LODs [[46361, 62115], [23280, 38558], [11722, 22501], [5665, 11903]], slots ['Body', 'Metal', 'Interior', 'Dark', 'Glass', 'Stainless', 'Wheels'], lightmap [1, 128], collision {'boxes': 11, 'trace': '<CollisionTraceFlag.CTF_USE_SIMPLE_AS_COMPLEX: 2>'}
+[2026.11.15-22.59.37:174][  0]LogInit: Display: LogPython: Warning: [JEEPNEY] done, errors 0
+[2026.11.15-22.59.37:174][  0]LogInit: Display: 
+[2026.11.15-22.59.37:175][  0]LogInit: Display: Success - 0 error(s), 17 warning(s)
+[2026.11.15-22.59.37:175][  0]LogInit: Display: 
+Execution of commandlet took:  9.40 seconds, PeakPhysMemoryMB=2351 MB, PeakVirtMemoryMB=2339 MB
+[2026.11.15-22.59.37:607][  0]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.11.15-22.59.38:208][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.11.15-22.59.38:209][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)

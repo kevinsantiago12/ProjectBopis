@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Gameplay/MusicTrigger.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "Gameplay/MusicSubsystem.h"
 #include "Components/BoxComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -57,9 +58,10 @@ void AMusicTrigger::OnConstruction(const FTransform& Transform)
 void AMusicTrigger::BeginPlay()
 {
 	Super::BeginPlay();
+	UCheckpointSubsystem::RegisterPlaced(this);
 
 	Volume->OnComponentBeginOverlap.AddDynamic(this, &AMusicTrigger::OnVolumeOverlap);
-	if (bPlayAtStart)
+	if (bPlayAtStart && !bTriggered)
 	{
 		Fire();
 	}
@@ -71,6 +73,24 @@ void AMusicTrigger::OnVolumeOverlap(UPrimitiveComponent* OverlappedComponent, AA
 	if (OtherActor && OtherActor == UGameplayStatics::GetPlayerPawn(this, 0))
 	{
 		Fire();
+	}
+}
+
+int32 AMusicTrigger::SaveCheckpointState() const
+{
+	const UMusicSubsystem* Music = GetWorld()->GetSubsystem<UMusicSubsystem>();
+	const bool bPlaying = Track && Music && Music->GetCurrentTrack() == Track;
+	return (bTriggered ? 1 : 0) | (bPlaying ? 2 : 0);
+}
+
+void AMusicTrigger::RestoreCheckpointState(int32 State)
+{
+	bTriggered = (State & 1) != 0;
+	// Its track was the one playing at the checkpoint: back on, faded in.
+	UMusicSubsystem* Music = GetWorld()->GetSubsystem<UMusicSubsystem>();
+	if ((State & 2) != 0 && Music)
+	{
+		Music->PlayMusic(Track, FadeTime, TrackVolume);
 	}
 }
 

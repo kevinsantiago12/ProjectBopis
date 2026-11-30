@@ -1,0 +1,5036 @@
+{
+ "name": "Mission 4: the rooftop chase",
+ "drafted": "2026-11-28",
+ "replaces": "Linear_Apartment_Layout (the same day's first draft)",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "route_m": 554,
+  "minutes": [
+   30,
+   49
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "f": 1,
+   "pts": [
+    [
+     30.4,
+     67.4
+    ],
+    [
+     31,
+     69.6
+    ],
+    [
+     29.6,
+     66.2
+    ],
+    [
+     29.55,
+     64.5
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "f": 1,
+   "pts": [
+    [
+     29.55,
+     64.5
+    ],
+    [
+     29.55,
+     63.25
+    ],
+    [
+     17.55,
+     63.25
+    ],
+    [
+     17.55,
+     67
+    ],
+    [
+     17.55,
+     63.25
+    ],
+    [
+     12,
+     63.2
+    ],
+    [
+     9,
+     63.2
+    ],
+    [
+     9,
+     64.2
+    ],
+    [
+     9,
+     68.4
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "f": 0,
+   "pts": [
+    [
+     9,
+     68.6
+    ],
+    [
+     10.6,
+     69.55
+    ],
+    [
+     12,
+     69.55
+    ],
+    [
+     15,
+     69
+    ],
+    [
+     18,
+     70.6
+    ],
+    [
+     22.6,
+     70.8
+    ],
+    [
+     25,
+     68.4
+    ],
+    [
+     29.6,
+     68.6
+    ],
+    [
+     33,
+     72.4
+    ],
+    [
+     35.4,
+     70
+    ],
+    [
+     36,
+     70
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 0,
+   "pts": [
+    [
+     36,
+     70
+    ],
+    [
+     38,
+     70
+    ],
+    [
+     40,
+     66
+    ],
+    [
+     44,
+     61
+    ],
+    [
+     46,
+     60
+    ],
+    [
+     49,
+     61.6
+    ],
+    [
+     52.5,
+     65
+    ],
+    [
+     52.5,
+     66
+    ],
+    [
+     52,
+     70
+    ],
+    [
+     49,
+     76
+    ],
+    [
+     52,
+     82
+    ],
+    [
+     56,
+     88.6
+    ],
+    [
+     58,
+     88.6
+    ],
+    [
+     60,
+     88
+    ],
+    [
+     61,
+     80
+    ],
+    [
+     65.6,
+     77.6
+    ],
+    [
+     71,
+     75.6
+    ],
+    [
+     76,
+     75.6
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 0,
+   "pts": [
+    [
+     76,
+     75.6
+    ],
+    [
+     80,
+     74
+    ],
+    [
+     85,
+     79
+    ],
+    [
+     88.6,
+     85
+    ],
+    [
+     94,
+     83
+    ],
+    [
+     97,
+     78
+    ],
+    [
+     98.6,
+     68
+    ],
+    [
+     96.6,
+     64.6
+    ],
+    [
+     100,
+     60.6
+    ],
+    [
+     100,
+     56
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "f": 0,
+   "pts": [
+    [
+     100,
+     56
+    ],
+    [
+     100,
+     47
+    ],
+    [
+     102.6,
+     45.4
+    ],
+    [
+     106,
+     40
+    ],
+    [
+     108,
+     39.55
+    ],
+    [
+     112,
+     40
+    ],
+    [
+     118,
+     41.55
+    ],
+    [
+     121,
+     45.6
+    ],
+    [
+     128,
+     47
+    ],
+    [
+     134,
+     41
+    ],
+    [
+     140,
+     38.6
+    ],
+    [
+     146,
+     44
+    ],
+    [
+     148,
+     44
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "f": 0,
+   "pts": [
+    [
+     148,
+     44
+    ],
+    [
+     152,
+     46
+    ],
+    [
+     156,
+     38
+    ],
+    [
+     158.6,
+     30
+    ],
+    [
+     166,
+     22.6
+    ],
+    [
+     172.6,
+     28.6
+    ],
+    [
+     170,
+     36
+    ],
+    [
+     166,
+     44.6
+    ],
+    [
+     170.25,
+     48.6
+    ],
+    [
+     170.25,
+     50
+    ],
+    [
+     170.25,
+     54.2
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "f": 0,
+   "pts": [
+    [
+     170.25,
+     54.2
+    ],
+    [
+     168,
+     58
+    ],
+    [
+     164,
+     63
+    ],
+    [
+     158,
+     67.6
+    ],
+    [
+     158,
+     70
+    ],
+    [
+     157,
+     76
+    ],
+    [
+     161,
+     82
+    ],
+    [
+     156,
+     88.6
+    ],
+    [
+     148,
+     88.6
+    ],
+    [
+     142,
+     86
+    ],
+    [
+     136,
+     80
+    ],
+    [
+     130,
+     72
+    ],
+    [
+     124,
+     76
+    ],
+    [
+     116,
+     80
+    ],
+    [
+     112,
+     81
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 0,
+   "pts": [
+    [
+     112,
+     81
+    ],
+    [
+     108,
+     80
+    ],
+    [
+     104,
+     78
+    ],
+    [
+     100.6,
+     84
+    ],
+    [
+     98,
+     92
+    ],
+    [
+     98,
+     96
+    ]
+   ]
+  },
+  {
+   "sec": 9,
+   "f": 0,
+   "pts": [
+    [
+     98,
+     96
+    ],
+    [
+     98,
+     100
+    ],
+    [
+     100,
+     103
+    ],
+    [
+     104,
+     108
+    ],
+    [
+     112,
+     108
+    ],
+    [
+     116,
+     111.6
+    ],
+    [
+     122,
+     108
+    ],
+    [
+     128,
+     108
+    ],
+    [
+     134,
+     111.6
+    ],
+    [
+     140,
+     107
+    ],
+    [
+     144,
+     104
+    ],
+    [
+     148,
+     108
+    ],
+    [
+     154,
+     110
+    ],
+    [
+     160,
+     106
+    ],
+    [
+     163,
+     112.6
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1 (C1)",
+  "2 (west and up)",
+  "3 (the drop)",
+  "4 (down the roofs, over the plank)",
+  "5 (west to north, up the ladder)",
+  "6 (through a family's room)",
+  "7 (up the ladder, down the fire escape)",
+  "8 (south and back west)",
+  "5 (C2, the drop back in: waves)",
+  "9 (over the footbridge, C3, the end)"
+ ],
+ "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
+ "sheets": {
+  "0": "the roofs",
+  "1": "his building's top floor, +10.5"
+ },
+ "storey_m": 3.5,
+ "sections": [
+  {
+   "id": 1,
+   "name": "His flat",
+   "ground": "+10.5",
+   "kind": "cutscene + fight",
+   "what": "The top floor of his building, a four-storey walk-up: a front room with his table and the papers from the construction site, a bedroom, a kitchen with the CR. It opens on the hit squad already at him (C1). The leader goes out of the front door wounded; the rest stay.",
+   "route_m": 8,
+   "mins": [
+    1,
+    2.5
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The corridor and the stair",
+   "ground": "+10.5 to +14",
+   "kind": "fight",
+   "what": "The top floor's corridor to the west stair, a neighbour's door open on the way. The leader goes up, not down: the squad's van is in the street, so the roof is the only way left to him. Two of them come down the stair at him.",
+   "route_m": 35,
+   "mins": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "id": 3,
+   "name": "His roof",
+   "ground": "+14",
+   "kind": "fight",
+   "what": "His building's flat roof: the stair head, a rooftop room somebody lives in, a water tank on a steel stand, laundry, plastic chairs. The blood goes to the east parapet and over: a 2 m drop onto the tin roofs next door.",
+   "route_m": 31,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The tin roofs",
+   "ground": "+12 to +9",
+   "kind": "fights",
+   "what": "A row of two- and three-storey houses built wall to wall, each roof a different height: corrugated tin, a concrete roof terrace, one roof a storey higher than its neighbours that the squad holds. Down the steps of the roofs to the low one, up on the drums at its end, and over the plank across the eskinita.",
+   "route_m": 78,
+   "mins": [
+    3.5,
+    6
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The water-tank roof",
+   "ground": "+10.5",
+   "kind": "fight, then the wave encounter",
+   "what": "The big flat roof of a three-storey commercial building, the neighbourhood's open ground in the air: the water tank on its stand, a pigeon coop, laundry frames, the tambayan's tarp and bench, rooftop rooms. Crossed once from the west (F6), up the ladder to the roof above; come back to from the east (C2, F13), dropping off the roofs he has gone round by, and left by the footbridge south.",
+   "route_m": 82,
+   "mins": [
+    5,
+    8.5
+   ]
+  },
+  {
+   "id": 6,
+   "name": "The rooftop village",
+   "ground": "+14",
+   "kind": "fights",
+   "what": "A four-storey building whose roof has become a street of its own: rooms of hollow block, plywood and tin built on it, lanes between them, laundry, dishes and aerials. East through it, and through one family's room (I3).",
+   "route_m": 68,
+   "mins": [
+    4.5,
+    8
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The high roof",
+   "ground": "+17.5",
+   "kind": "fight",
+   "what": "The tallest roof on the plan, up a ladder: a billboard frame along its north edge, a cell site's cabinets and mast, aerials, tanks, the stair head. He looks down on everything he's crossed. The blood goes down the steel fire escape at its south edge.",
+   "route_m": 70,
+   "mins": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The east roofs",
+   "ground": "+14 to +12",
+   "kind": "fights",
+   "what": "South and back west: a four-storey roof, a drop to the tin roofs, a plank over the eskinita, and the long tin roof of the block that backs onto the water-tank roof, a storey and a half above it.",
+   "route_m": 96,
+   "mins": [
+    3.5,
+    6.5
+   ]
+  },
+  {
+   "id": 9,
+   "name": "The roofs on the main road",
+   "ground": "+10.5 to +14",
+   "kind": "fights + the end",
+   "what": "Across the footbridge to the row along the main road: down a step, up a ladder, up another to a four-storey roof with a sign frame on its edge over the road. The road is too wide to cross. The leader has nowhere left to go (C3).",
+   "route_m": 86,
+   "mins": [
+    5,
+    9
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 1,
+   "a": [
+    29,
+    64.5
+   ],
+   "b": [
+    30.1,
+    64.5
+   ],
+   "note": "his front door (kicked in)"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 0,
+   "a": [
+    12,
+    69
+   ],
+   "b": [
+    12,
+    70.1
+   ],
+   "note": "the roof door"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 0,
+   "a": [
+    36,
+    68.5
+   ],
+   "b": [
+    36,
+    71.5
+   ],
+   "note": "the drop onto the tin (D1)"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 0,
+   "a": [
+    76,
+    75
+   ],
+   "b": [
+    76,
+    76.2
+   ],
+   "note": "the plank over the eskinita"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 0,
+   "a": [
+    99,
+    56
+   ],
+   "b": [
+    101,
+    56
+   ],
+   "note": "the ladder up (L2)"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 0,
+   "a": [
+    148,
+    43
+   ],
+   "b": [
+    148,
+    45
+   ],
+   "note": "the ladder up (L3)"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 0,
+   "a": [
+    169,
+    50
+   ],
+   "b": [
+    171.5,
+    50
+   ],
+   "note": "the fire escape"
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "f": 0,
+   "a": [
+    112,
+    78
+   ],
+   "b": [
+    112,
+    84
+   ],
+   "note": "the drop back in (D5)"
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "f": 0,
+   "a": [
+    97,
+    98
+   ],
+   "b": [
+    99,
+    98
+   ],
+   "note": "the footbridge (locked until F13)"
+  }
+ ],
+ "streaming": "Rooftops see a long way, so streaming here is about the town round the route more than the route itself. Loaded is the section you're in, every section it borders, and every roof you can see from it: the water-tank roof (5) is seen from the rooftop village (6), the long tin roof (8) and the road roofs (9), so it stays loaded from 5 to the end. The town past the plan (the roofs round it and the towers beyond) is a low-detail backdrop, always loaded.",
+ "areas": [
+  {
+   "id": "XW",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": -10,
+   "y0": 28,
+   "x1": 0,
+   "y1": 118,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "XN1",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 28,
+   "x1": 30,
+   "y1": 52,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "XN2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 30,
+   "y0": 28,
+   "x1": 60,
+   "y1": 52,
+   "h": 17.5,
+   "label": "a five-storey"
+  },
+  {
+   "id": "XN3",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 60,
+   "y0": 28,
+   "x1": 76,
+   "y1": 52,
+   "h": 12,
+   "label": ""
+  },
+  {
+   "id": "XN4",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 70,
+   "y0": 0,
+   "x1": 110,
+   "y1": 24,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "XN5",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 110,
+   "y0": 0,
+   "x1": 146,
+   "y1": 24,
+   "h": 17.5,
+   "label": "a five-storey"
+  },
+  {
+   "id": "XN6",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 146,
+   "y0": 0,
+   "x1": 196,
+   "y1": 14,
+   "h": 14,
+   "label": ""
+  },
+  {
+   "id": "XE",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 182,
+   "y0": 14,
+   "x1": 196,
+   "y1": 118,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "XB0n",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 56,
+   "x1": 36,
+   "y1": 62,
+   "h": 9,
+   "label": ""
+  },
+  {
+   "id": "XB0w",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 62,
+   "x1": 6,
+   "y1": 76,
+   "h": 9,
+   "label": ""
+  },
+  {
+   "id": "XB0s",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 76,
+   "x1": 36,
+   "y1": 100,
+   "h": 9,
+   "label": ""
+  },
+  {
+   "id": "XT3",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 36,
+   "y0": 72,
+   "x1": 46,
+   "y1": 92,
+   "h": 9,
+   "label": ""
+  },
+  {
+   "id": "XS4s",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 36,
+   "y0": 92,
+   "x1": 72,
+   "y1": 100,
+   "h": 9,
+   "label": ""
+  },
+  {
+   "id": "XSw",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 100,
+   "x1": 60,
+   "y1": 118,
+   "h": 9,
+   "label": ""
+  },
+  {
+   "id": "XSz",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 60,
+   "y0": 100,
+   "x1": 94,
+   "y1": 116,
+   "h": 9,
+   "label": ""
+  },
+  {
+   "id": "XSe",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 166,
+   "y0": 100,
+   "x1": 182,
+   "y1": 118,
+   "h": 12,
+   "label": ""
+  },
+  {
+   "id": "XRS",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": -10,
+   "y0": 132,
+   "x1": 196,
+   "y1": 140,
+   "h": 14,
+   "label": "across the main road"
+  },
+  {
+   "id": "XIsa",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 150,
+   "y0": 132,
+   "x1": 172,
+   "y1": 140,
+   "h": 24,
+   "label": "a seven-storey"
+  },
+  {
+   "id": "RD",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": -10,
+   "y0": 118,
+   "x1": 196,
+   "y1": 132,
+   "h": -1,
+   "label": "the main road"
+  },
+  {
+   "id": "E0",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 0,
+   "y0": 52,
+   "x1": 76,
+   "y1": 56,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "Ec",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 70,
+   "y0": 24,
+   "x1": 148,
+   "y1": 28,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "Ek",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 146,
+   "y0": 14,
+   "x1": 196,
+   "y1": 16,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "E1",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 72,
+   "y0": 56,
+   "x1": 76,
+   "y1": 100,
+   "h": -1,
+   "label": "eskinita"
+  },
+  {
+   "id": "E6",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 76,
+   "y0": 96,
+   "x1": 152,
+   "y1": 100,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "E7",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 112,
+   "y0": 56,
+   "x1": 148,
+   "y1": 58,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "E8",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 148,
+   "y0": 50,
+   "x1": 152,
+   "y1": 100,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "E9",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 180,
+   "y0": 16,
+   "x1": 182,
+   "y1": 100,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "E10",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 152,
+   "y0": 50,
+   "x1": 180,
+   "y1": 52,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "E11",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 152,
+   "y0": 96,
+   "x1": 182,
+   "y1": 100,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "E12",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 60,
+   "y0": 116,
+   "x1": 166,
+   "y1": 118,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "COR",
+   "sec": 2,
+   "f": 1,
+   "kind": "room",
+   "x0": 12,
+   "y0": 62,
+   "x1": 36,
+   "y1": 64.5,
+   "h": 10.5,
+   "label": "corridor"
+  },
+  {
+   "id": "SC",
+   "sec": 2,
+   "f": 1,
+   "kind": "room",
+   "x0": 6,
+   "y0": 62,
+   "x1": 12,
+   "y1": 76,
+   "h": 10.5,
+   "label": "west stair"
+  },
+  {
+   "id": "NB",
+   "sec": 2,
+   "f": 1,
+   "kind": "room",
+   "x0": 12,
+   "y0": 64.5,
+   "x1": 24,
+   "y1": 76,
+   "h": 10.5,
+   "label": "a neighbour's"
+  },
+  {
+   "id": "LV",
+   "sec": 1,
+   "f": 1,
+   "kind": "room",
+   "x0": 24,
+   "y0": 64.5,
+   "x1": 36,
+   "y1": 70,
+   "h": 10.5,
+   "label": "front room"
+  },
+  {
+   "id": "BD",
+   "sec": 1,
+   "f": 1,
+   "kind": "room",
+   "x0": 24,
+   "y0": 70,
+   "x1": 30,
+   "y1": 76,
+   "h": 10.5,
+   "label": "bedroom"
+  },
+  {
+   "id": "KT",
+   "sec": 1,
+   "f": 1,
+   "kind": "room",
+   "x0": 30,
+   "y0": 70,
+   "x1": 36,
+   "y1": 76,
+   "h": 10.5,
+   "label": "kitchen · CR"
+  },
+  {
+   "id": "R0",
+   "sec": 3,
+   "f": 0,
+   "kind": "flat",
+   "x0": 6,
+   "y0": 62,
+   "x1": 36,
+   "y1": 76,
+   "h": 14,
+   "label": "his roof"
+  },
+  {
+   "id": "SH",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 6,
+   "y0": 62,
+   "x1": 12,
+   "y1": 72,
+   "h": 14,
+   "label": "stair head"
+  },
+  {
+   "id": "SHh",
+   "sec": 3,
+   "f": 0,
+   "kind": "void",
+   "x0": 7.2,
+   "y0": 64.2,
+   "x1": 10.8,
+   "y1": 68.4,
+   "h": -1,
+   "label": ""
+  },
+  {
+   "id": "T1",
+   "sec": 4,
+   "f": 0,
+   "kind": "tin",
+   "x0": 36,
+   "y0": 56,
+   "x1": 46,
+   "y1": 72,
+   "h": 12,
+   "label": "tin"
+  },
+  {
+   "id": "T2",
+   "sec": 4,
+   "f": 0,
+   "kind": "flat",
+   "x0": 46,
+   "y0": 56,
+   "x1": 58,
+   "y1": 66,
+   "h": 10.5,
+   "label": "terrace"
+  },
+  {
+   "id": "T4",
+   "sec": 4,
+   "f": 0,
+   "kind": "tin",
+   "x0": 58,
+   "y0": 56,
+   "x1": 72,
+   "y1": 70,
+   "h": 12,
+   "label": "tin, theirs"
+  },
+  {
+   "id": "T5",
+   "sec": 4,
+   "f": 0,
+   "kind": "tin",
+   "x0": 46,
+   "y0": 66,
+   "x1": 58,
+   "y1": 92,
+   "h": 9,
+   "label": "tin, the low one"
+  },
+  {
+   "id": "T6",
+   "sec": 4,
+   "f": 0,
+   "kind": "flat",
+   "x0": 58,
+   "y0": 70,
+   "x1": 72,
+   "y1": 92,
+   "h": 10.5,
+   "label": "roof"
+  },
+  {
+   "id": "P1",
+   "sec": 4,
+   "f": 0,
+   "kind": "plank",
+   "x0": 72,
+   "y0": 75,
+   "x1": 76,
+   "y1": 76.2,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "H",
+   "sec": 5,
+   "f": 0,
+   "kind": "flat",
+   "x0": 76,
+   "y0": 56,
+   "x1": 112,
+   "y1": 96,
+   "h": 10.5,
+   "label": "the water-tank roof"
+  },
+  {
+   "id": "FB",
+   "sec": 9,
+   "f": 0,
+   "kind": "plank",
+   "x0": 97,
+   "y0": 96,
+   "x1": 99,
+   "y1": 100,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "C",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 76,
+   "y0": 28,
+   "x1": 148,
+   "y1": 56,
+   "h": 14,
+   "label": ""
+  },
+  {
+   "id": "CR4",
+   "sec": 6,
+   "f": 0,
+   "kind": "room",
+   "x0": 108,
+   "y0": 36,
+   "x1": 118,
+   "y1": 44,
+   "h": 14,
+   "label": "a family's room"
+  },
+  {
+   "id": "K",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 148,
+   "y0": 16,
+   "x1": 180,
+   "y1": 50,
+   "h": 17.5,
+   "label": "the high roof"
+  },
+  {
+   "id": "E1r",
+   "sec": 8,
+   "f": 0,
+   "kind": "flat",
+   "x0": 152,
+   "y0": 52,
+   "x1": 180,
+   "y1": 70,
+   "h": 14,
+   "label": ""
+  },
+  {
+   "id": "E2r",
+   "sec": 8,
+   "f": 0,
+   "kind": "tin",
+   "x0": 152,
+   "y0": 70,
+   "x1": 166,
+   "y1": 96,
+   "h": 12,
+   "label": "tin"
+  },
+  {
+   "id": "E3r",
+   "sec": 8,
+   "f": 0,
+   "kind": "flat",
+   "x0": 166,
+   "y0": 70,
+   "x1": 180,
+   "y1": 96,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "P3",
+   "sec": 8,
+   "f": 0,
+   "kind": "plank",
+   "x0": 148,
+   "y0": 88,
+   "x1": 152,
+   "y1": 89.2,
+   "h": 12,
+   "label": ""
+  },
+  {
+   "id": "D",
+   "sec": 8,
+   "f": 0,
+   "kind": "tin",
+   "x0": 112,
+   "y0": 58,
+   "x1": 148,
+   "y1": 96,
+   "h": 12,
+   "label": "the long tin roof"
+  },
+  {
+   "id": "Sa",
+   "sec": 9,
+   "f": 0,
+   "kind": "flat",
+   "x0": 94,
+   "y0": 100,
+   "x1": 112,
+   "y1": 116,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "Sb",
+   "sec": 9,
+   "f": 0,
+   "kind": "tin",
+   "x0": 112,
+   "y0": 100,
+   "x1": 128,
+   "y1": 116,
+   "h": 9,
+   "label": "tin"
+  },
+  {
+   "id": "Sc",
+   "sec": 9,
+   "f": 0,
+   "kind": "flat",
+   "x0": 128,
+   "y0": 100,
+   "x1": 144,
+   "y1": 116,
+   "h": 10.5,
+   "label": ""
+  },
+  {
+   "id": "Sd",
+   "sec": 9,
+   "f": 0,
+   "kind": "flat",
+   "x0": 144,
+   "y0": 100,
+   "x1": 166,
+   "y1": 116,
+   "h": 14,
+   "label": "the last roof"
+  }
+ ],
+ "openings": [
+  {
+   "f": 1,
+   "a": [
+    29,
+    64.5
+   ],
+   "b": [
+    30.1,
+    64.5
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    26,
+    70
+   ],
+   "b": [
+    27.1,
+    70
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    32,
+    70
+   ],
+   "b": [
+    33.1,
+    70
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    17,
+    64.5
+   ],
+   "b": [
+    18.1,
+    64.5
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    12,
+    62.6
+   ],
+   "b": [
+    12,
+    63.8
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    12,
+    69
+   ],
+   "b": [
+    12,
+    70.1
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    108,
+    39
+   ],
+   "b": [
+    108,
+    40.1
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    118,
+    41
+   ],
+   "b": [
+    118,
+    42.1
+   ],
+   "k": "door1"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 0,
+   "a": [
+    97,
+    96
+   ],
+   "b": [
+    99,
+    96
+   ],
+   "k": "grille",
+   "label": "the footbridge's gate, padlocked"
+  }
+ ],
+ "stairs": [
+  {
+   "f": 1,
+   "r": [
+    7.2,
+    64.2,
+    10.8,
+    68.4
+   ],
+   "up": "S",
+   "h": 10.5,
+   "rise": 3.5,
+   "sec": 2,
+   "label": "up to the roof"
+  },
+  {
+   "f": 0,
+   "r": [
+    169,
+    50,
+    171.5,
+    54.2
+   ],
+   "up": "N",
+   "h": 14,
+   "rise": 3.5,
+   "sec": 8,
+   "label": "fire escape"
+  }
+ ],
+ "ladders": [
+  {
+   "id": "L1",
+   "at": [
+    58,
+    88.6
+   ],
+   "from": 9,
+   "to": 10.5,
+   "sec": 4,
+   "label": "up on the drums"
+  },
+  {
+   "id": "L2",
+   "at": [
+    100,
+    56
+   ],
+   "from": 10.5,
+   "to": 14,
+   "sec": 5,
+   "label": "ladder"
+  },
+  {
+   "id": "L3",
+   "at": [
+    148,
+    44
+   ],
+   "from": 14,
+   "to": 17.5,
+   "sec": 6,
+   "label": "ladder"
+  },
+  {
+   "id": "L4",
+   "at": [
+    128,
+    108
+   ],
+   "from": 9,
+   "to": 10.5,
+   "sec": 9,
+   "label": "ladder"
+  },
+  {
+   "id": "L5",
+   "at": [
+    144,
+    104
+   ],
+   "from": 10.5,
+   "to": 14,
+   "sec": 9,
+   "label": "ladder"
+  }
+ ],
+ "drops": [
+  {
+   "id": "D1",
+   "a": [
+    36,
+    68.5
+   ],
+   "b": [
+    36,
+    71.5
+   ],
+   "from": 14,
+   "to": 12,
+   "sec": 3
+  },
+  {
+   "id": "D2",
+   "a": [
+    46,
+    58
+   ],
+   "b": [
+    46,
+    62
+   ],
+   "from": 12,
+   "to": 10.5,
+   "sec": 4
+  },
+  {
+   "id": "D3",
+   "a": [
+    50,
+    66
+   ],
+   "b": [
+    55,
+    66
+   ],
+   "from": 10.5,
+   "to": 9,
+   "sec": 4
+  },
+  {
+   "id": "D4",
+   "a": [
+    154,
+    70
+   ],
+   "b": [
+    162,
+    70
+   ],
+   "from": 14,
+   "to": 12,
+   "sec": 8
+  },
+  {
+   "id": "D5",
+   "a": [
+    112,
+    78
+   ],
+   "b": [
+    112,
+    84
+   ],
+   "from": 12,
+   "to": 10.5,
+   "sec": 8
+  },
+  {
+   "id": "D6",
+   "a": [
+    112,
+    106
+   ],
+   "b": [
+    112,
+    110
+   ],
+   "from": 10.5,
+   "to": 9,
+   "sec": 9
+  }
+ ],
+ "cover": [
+  {
+   "f": 1,
+   "r": [
+    30.5,
+    67.6,
+    32.5,
+    69.2
+   ],
+   "tall": false,
+   "label": "his table"
+  },
+  {
+   "f": 1,
+   "r": [
+    25,
+    64.9,
+    27.5,
+    65.9
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 1,
+   "r": [
+    34.5,
+    64.7,
+    35.8,
+    66.5
+   ],
+   "tall": true,
+   "label": "cabinet"
+  },
+  {
+   "f": 1,
+   "r": [
+    24.5,
+    72.5,
+    27.5,
+    75.5
+   ],
+   "tall": false,
+   "label": "bed"
+  },
+  {
+   "f": 1,
+   "r": [
+    35.2,
+    74.8,
+    35.9,
+    75.9
+   ],
+   "tall": true,
+   "label": "fridge"
+  },
+  {
+   "f": 1,
+   "r": [
+    30.4,
+    70.4,
+    34,
+    71
+   ],
+   "tall": false,
+   "label": "counter"
+  },
+  {
+   "f": 1,
+   "r": [
+    14,
+    69,
+    16.5,
+    70.5
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    12.2,
+    73.5,
+    13.4,
+    75.8
+   ],
+   "tall": true,
+   "label": "cabinet"
+  },
+  {
+   "f": 1,
+   "r": [
+    21,
+    65,
+    23.5,
+    65.6
+   ],
+   "tall": true,
+   "label": "TV"
+  },
+  {
+   "f": 1,
+   "r": [
+    22,
+    63.9,
+    23.2,
+    64.4
+   ],
+   "tall": false,
+   "label": "shoes"
+  },
+  {
+   "f": 1,
+   "r": [
+    32.5,
+    62.1,
+    34,
+    62.7
+   ],
+   "tall": false,
+   "label": "bike"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    62,
+    36,
+    67.5
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    18,
+    62.6,
+    21.6,
+    66.2
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    14,
+    71.6,
+    22,
+    72
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    23,
+    73.4,
+    31,
+    73.8
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    26.5,
+    69.4,
+    27.5,
+    70.4
+   ],
+   "tall": false,
+   "label": "chair"
+  },
+  {
+   "f": 0,
+   "r": [
+    31,
+    69.5,
+    33,
+    70.5
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    13,
+    64,
+    14,
+    65
+   ],
+   "tall": false,
+   "label": "aerial"
+  },
+  {
+   "f": 0,
+   "r": [
+    33.5,
+    74,
+    35.8,
+    75.8
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    57,
+    42,
+    60
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    62,
+    41,
+    63.2
+   ],
+   "tall": false,
+   "label": "patched tin"
+  },
+  {
+   "f": 0,
+   "r": [
+    42.5,
+    65,
+    45.5,
+    67
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    47,
+    56.4,
+    53,
+    56.8
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    54,
+    60,
+    57.6,
+    63
+   ],
+   "tall": true,
+   "label": "terrace room"
+  },
+  {
+   "f": 0,
+   "r": [
+    47,
+    62.5,
+    49.5,
+    63.5
+   ],
+   "tall": false,
+   "label": "plants"
+  },
+  {
+   "f": 0,
+   "r": [
+    61,
+    58,
+    65,
+    61
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    67,
+    63,
+    71.5,
+    67
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    66,
+    62.5,
+    67
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    58.6,
+    62.6,
+    60.4,
+    65.4
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    47,
+    73,
+    50,
+    74
+   ],
+   "tall": false,
+   "label": "tyres"
+  },
+  {
+   "f": 0,
+   "r": [
+    53.5,
+    76,
+    57.6,
+    79.5
+   ],
+   "tall": true,
+   "label": "lean-to"
+  },
+  {
+   "f": 0,
+   "r": [
+    46.4,
+    82,
+    50,
+    82.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    86,
+    54,
+    87.5
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    72,
+    64,
+    75
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    62,
+    82,
+    70,
+    90
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    72.5,
+    71.6,
+    72.9
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    58.4,
+    79,
+    60,
+    80.5
+   ],
+   "tall": false,
+   "label": "plants"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    56,
+    84,
+    63
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    100,
+    58,
+    107,
+    63
+   ],
+   "tall": true,
+   "label": "pigeon coop"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    70,
+    96,
+    76
+   ],
+   "tall": true,
+   "label": "the water tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    57,
+    89,
+    60
+   ],
+   "tall": true,
+   "label": "tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    108.4,
+    59,
+    111.6,
+    62.4
+   ],
+   "tall": true,
+   "label": "tanks"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    68,
+    88,
+    68.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    98,
+    70,
+    106,
+    70.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    79,
+    82,
+    87,
+    82.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    99,
+    86,
+    108,
+    86.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    104,
+    90,
+    112,
+    96
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    76.4,
+    87,
+    78.4,
+    94
+   ],
+   "tall": false,
+   "label": "plants"
+  },
+  {
+   "f": 0,
+   "r": [
+    85,
+    89.4,
+    91,
+    90.4
+   ],
+   "tall": false,
+   "label": "bench"
+  },
+  {
+   "f": 0,
+   "r": [
+    84,
+    93,
+    92,
+    93.4
+   ],
+   "tall": true,
+   "label": "tarp wall"
+  },
+  {
+   "f": 0,
+   "r": [
+    81.5,
+    75.5,
+    83,
+    77
+   ],
+   "tall": false,
+   "label": "chairs"
+  },
+  {
+   "f": 0,
+   "r": [
+    98,
+    76,
+    101.6,
+    79
+   ],
+   "tall": true,
+   "label": "pump shed"
+  },
+  {
+   "f": 0,
+   "r": [
+    101,
+    81,
+    103.4,
+    83
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    74,
+    110,
+    76
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    94,
+    59.6,
+    95,
+    60.6
+   ],
+   "tall": false,
+   "label": "aerial"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    84.6,
+    95,
+    87.4
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    74,
+    87.4,
+    75.4
+   ],
+   "tall": false,
+   "label": "chairs"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    48,
+    96,
+    56
+   ],
+   "tall": true,
+   "label": "rooms"
+  },
+  {
+   "f": 0,
+   "r": [
+    104,
+    50,
+    120,
+    56
+   ],
+   "tall": true,
+   "label": "rooms"
+  },
+  {
+   "f": 0,
+   "r": [
+    126,
+    49,
+    140,
+    56
+   ],
+   "tall": true,
+   "label": "rooms"
+  },
+  {
+   "f": 0,
+   "r": [
+    140,
+    51,
+    148,
+    56
+   ],
+   "tall": true,
+   "label": "room"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    28,
+    92,
+    38
+   ],
+   "tall": true,
+   "label": "rooms"
+  },
+  {
+   "f": 0,
+   "r": [
+    96,
+    28,
+    104,
+    34
+   ],
+   "tall": true,
+   "label": "room"
+  },
+  {
+   "f": 0,
+   "r": [
+    122,
+    28,
+    134,
+    36
+   ],
+   "tall": true,
+   "label": "rooms"
+  },
+  {
+   "f": 0,
+   "r": [
+    140,
+    28,
+    148,
+    36
+   ],
+   "tall": true,
+   "label": "room"
+  },
+  {
+   "f": 0,
+   "r": [
+    98,
+    40,
+    101,
+    43
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    84,
+    44,
+    94,
+    44.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    122,
+    43.6,
+    134,
+    44
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    138,
+    40,
+    141.6,
+    43.6
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    130,
+    38,
+    132,
+    40
+   ],
+   "tall": false,
+   "label": "dish"
+  },
+  {
+   "f": 0,
+   "r": [
+    126,
+    38.4,
+    129,
+    41.4
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    40.5,
+    94,
+    41.5
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    96.6,
+    35,
+    99.4,
+    37.6
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    104,
+    36,
+    105,
+    37
+   ],
+   "tall": false,
+   "label": "aerial"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    39.5,
+    89,
+    40.5
+   ],
+   "tall": false,
+   "label": "bench"
+  },
+  {
+   "f": 0,
+   "r": [
+    113,
+    36.4,
+    117.6,
+    37.8
+   ],
+   "tall": false,
+   "label": "cot"
+  },
+  {
+   "f": 0,
+   "r": [
+    108.4,
+    42.4,
+    110,
+    43.6
+   ],
+   "tall": true,
+   "label": "altar"
+  },
+  {
+   "f": 0,
+   "r": [
+    118,
+    30,
+    121,
+    33
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    136,
+    46.4,
+    139,
+    47.6
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    104,
+    44.4,
+    106,
+    50
+   ],
+   "tall": true,
+   "label": "lean-to"
+  },
+  {
+   "f": 0,
+   "r": [
+    114,
+    46,
+    117,
+    49
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    143,
+    38,
+    145,
+    40
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    150,
+    16,
+    178,
+    17.4
+   ],
+   "tall": true,
+   "label": "billboard frame"
+  },
+  {
+   "f": 0,
+   "r": [
+    160,
+    26,
+    166,
+    30
+   ],
+   "tall": true,
+   "label": "cell site"
+  },
+  {
+   "f": 0,
+   "r": [
+    168,
+    40,
+    176,
+    48
+   ],
+   "tall": true,
+   "label": "stair head"
+  },
+  {
+   "f": 0,
+   "r": [
+    152,
+    40,
+    155,
+    43
+   ],
+   "tall": true,
+   "label": "tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    174,
+    20,
+    177.4,
+    23.4
+   ],
+   "tall": true,
+   "label": "tanks"
+  },
+  {
+   "f": 0,
+   "r": [
+    156.4,
+    34.4,
+    157.4,
+    35.4
+   ],
+   "tall": false,
+   "label": "aerial"
+  },
+  {
+   "f": 0,
+   "r": [
+    153,
+    30,
+    156,
+    33
+   ],
+   "tall": true,
+   "label": "AC plant"
+  },
+  {
+   "f": 0,
+   "r": [
+    170,
+    30,
+    172.4,
+    31.4
+   ],
+   "tall": false,
+   "label": "AC units"
+  },
+  {
+   "f": 0,
+   "r": [
+    152,
+    24,
+    154,
+    26
+   ],
+   "tall": false,
+   "label": "aerial"
+  },
+  {
+   "f": 0,
+   "r": [
+    161,
+    36,
+    164,
+    39
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    176,
+    30,
+    179.6,
+    33
+   ],
+   "tall": true,
+   "label": "room"
+  },
+  {
+   "f": 0,
+   "r": [
+    158,
+    55,
+    161,
+    58
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    170,
+    60,
+    180,
+    70
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    153,
+    62,
+    157,
+    62.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    162,
+    64,
+    164,
+    65.4
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    173.6,
+    56.4,
+    177,
+    59.4
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    152,
+    70,
+    156,
+    86
+   ],
+   "tall": true,
+   "label": "rooftop rooms"
+  },
+  {
+   "f": 0,
+   "r": [
+    152.4,
+    89.8,
+    155.6,
+    96
+   ],
+   "tall": true,
+   "label": "lean-to"
+  },
+  {
+   "f": 0,
+   "r": [
+    160.4,
+    74,
+    165.6,
+    74.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    172,
+    76,
+    176,
+    80
+   ],
+   "tall": true,
+   "label": "tanks"
+  },
+  {
+   "f": 0,
+   "r": [
+    168,
+    87,
+    178,
+    87.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    134,
+    60,
+    146,
+    69.6
+   ],
+   "tall": true,
+   "label": "rooftop rooms"
+  },
+  {
+   "f": 0,
+   "r": [
+    118,
+    84,
+    128,
+    94
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    120,
+    61,
+    123,
+    64
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    126,
+    78,
+    140,
+    78.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    114,
+    70,
+    122,
+    70.4
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    138,
+    84,
+    140,
+    86
+   ],
+   "tall": true,
+   "label": "water drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    130,
+    88,
+    134,
+    89
+   ],
+   "tall": false,
+   "label": "patched tin"
+  },
+  {
+   "f": 0,
+   "r": [
+    142,
+    74,
+    146.6,
+    78
+   ],
+   "tall": true,
+   "label": "lean-to"
+  },
+  {
+   "f": 0,
+   "r": [
+    140,
+    92.6,
+    146,
+    96
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    128.4,
+    82,
+    131,
+    84.6
+   ],
+   "tall": true,
+   "label": "lean-to"
+  },
+  {
+   "f": 0,
+   "r": [
+    132,
+    92.4,
+    136,
+    96
+   ],
+   "tall": true,
+   "label": "lean-to"
+  },
+  {
+   "f": 0,
+   "r": [
+    166.4,
+    82,
+    169,
+    86.6
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    132,
+    80.6,
+    135,
+    83.6
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    136,
+    70.4,
+    139,
+    73.4
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    94,
+    108,
+    100,
+    116
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    106,
+    101,
+    109,
+    104
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    101,
+    105.6,
+    110,
+    106
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    111.6,
+    111,
+    114.6
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    116,
+    103.6,
+    126,
+    104
+   ],
+   "tall": true,
+   "label": "laundry"
+  },
+  {
+   "f": 0,
+   "r": [
+    119,
+    112,
+    121,
+    114
+   ],
+   "tall": false,
+   "label": "patched tin"
+  },
+  {
+   "f": 0,
+   "r": [
+    124,
+    110.6,
+    127,
+    113.6
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    113.4,
+    106.6,
+    115,
+    108.4
+   ],
+   "tall": true,
+   "label": "water drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    110,
+    108.6,
+    111.8,
+    111.4
+   ],
+   "tall": true,
+   "label": "water drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    117,
+    104.4,
+    120,
+    107.4
+   ],
+   "tall": true,
+   "label": "lean-to"
+  },
+  {
+   "f": 0,
+   "r": [
+    132,
+    103,
+    135,
+    106
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    128.4,
+    100,
+    132,
+    103
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    144.2,
+    100,
+    146,
+    102.6
+   ],
+   "tall": true,
+   "label": "water drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    138,
+    110,
+    144,
+    116
+   ],
+   "tall": true,
+   "label": "rooftop room"
+  },
+  {
+   "f": 0,
+   "r": [
+    130,
+    112,
+    131.6,
+    113.6
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    146,
+    115,
+    162,
+    116
+   ],
+   "tall": true,
+   "label": "sign frame"
+  },
+  {
+   "f": 0,
+   "r": [
+    146,
+    100,
+    152,
+    106
+   ],
+   "tall": true,
+   "label": "stair head"
+  },
+  {
+   "f": 0,
+   "r": [
+    156,
+    102,
+    159,
+    105
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    157,
+    108,
+    158,
+    109
+   ],
+   "tall": false,
+   "label": "aerial"
+  },
+  {
+   "f": 0,
+   "r": [
+    150,
+    110,
+    152,
+    111.6
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    152,
+    107,
+    155,
+    110
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    140,
+    108,
+    142.6,
+    110
+   ],
+   "tall": true,
+   "label": "tank on its stand"
+  }
+ ],
+ "roofs": [
+  {
+   "f": 0,
+   "r": [
+    84,
+    88,
+    92,
+    94
+   ],
+   "label": "the tambayan's tarp"
+  }
+ ],
+ "arms": "not set yet: what he keeps at home, then Mission 1's .45 pistols, revolvers and shotguns assumed",
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 1,
+   "room": "His flat",
+   "start": 4,
+   "wave": 0,
+   "max": 4,
+   "trigger": "C1 ends",
+   "f": 1,
+   "foes": [
+    [
+     31.4,
+     66.6
+    ],
+    [
+     33.6,
+     68.6,
+     "c"
+    ],
+    [
+     28.2,
+     63.3
+    ],
+    [
+     22.6,
+     63.2,
+     "c"
+    ]
+   ],
+   "lab": [
+    33,
+    78.2
+   ],
+   "note": "Point-blank: two in the front room with him, two in the corridor outside the kicked-in door. The table and the sofa are low cover, the cabinet and the fridge full."
+  },
+  {
+   "id": "F2",
+   "sec": 2,
+   "room": "The corridor and the stair",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "out of his front door",
+   "f": 1,
+   "foes": [
+    [
+     20,
+     63.4
+    ],
+    [
+     14.5,
+     63.2,
+     "c"
+    ],
+    [
+     16,
+     72
+    ],
+    [
+     9,
+     72.5
+    ],
+    [
+     7.2,
+     74.6,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     9,
+     69.2
+    ]
+   ],
+   "lab": [
+    18,
+    79.4
+   ],
+   "note": "West along the corridor after the blood, one waiting in the neighbour's open flat, two at the stair's foot. Two more come down from the roof door: the way on is up."
+  },
+  {
+   "id": "F3",
+   "sec": 3,
+   "room": "His roof",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "the roof door",
+   "f": 0,
+   "foes": [
+    [
+     16,
+     67.5
+    ],
+    [
+     20.5,
+     74.6,
+     "c"
+    ],
+    [
+     24.5,
+     70.6
+    ],
+    [
+     29.4,
+     75
+    ],
+    [
+     33.6,
+     71.6,
+     "c"
+    ],
+    [
+     40,
+     63
+    ]
+   ],
+   "waveDoors": [
+    [
+     44,
+     58
+    ]
+   ],
+   "lab": [
+    24,
+    79.2
+   ],
+   "note": "The squad's lookouts on his roof, among the laundry and the tank stand; one already over on the tin roof east, a storey lower. Two more come over the tin from the north. The way on is the east parapet and the drop."
+  },
+  {
+   "id": "F4",
+   "sec": 4,
+   "room": "The tin roofs",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "the drop onto the tin",
+   "f": 0,
+   "foes": [
+    [
+     43,
+     62,
+     "c"
+    ],
+    [
+     50,
+     59
+    ],
+    [
+     52.5,
+     64.4,
+     "c"
+    ],
+    [
+     62,
+     62.6
+    ],
+    [
+     66,
+     61.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     41,
+     57.4
+    ]
+   ],
+   "lab": [
+    66,
+    54.8
+   ],
+   "note": "Down the roofs: the tin, the terrace a step below. Two shoot down from the higher tin roof east (theirs): it's a storey and a half above the terrace and can't be climbed, so he fights it from below. Two more come over the tin behind him from the houses north."
+  },
+  {
+   "id": "F5",
+   "sec": 4,
+   "room": "The low roof",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "the drop onto the low roof",
+   "f": 0,
+   "foes": [
+    [
+     50.5,
+     72.6
+    ],
+    [
+     55.6,
+     81.4,
+     "c"
+    ],
+    [
+     48.4,
+     88.6
+    ],
+    [
+     63.4,
+     68.6
+    ],
+    [
+     69.6,
+     68.6
+    ],
+    [
+     66,
+     78,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     61,
+     89
+    ]
+   ],
+   "lab": [
+    52,
+    95.4
+   ],
+   "note": "The lowest roof in the row, with gunmen above on two sides: the high tin roof to the north-east, the concrete roof to the east. Up on the drums at its south end, onto that roof, and over the plank. Two come out of its rooftop room."
+  },
+  {
+   "id": "F6",
+   "sec": 5,
+   "room": "The water-tank roof",
+   "start": 7,
+   "wave": 2,
+   "max": 6,
+   "trigger": "over the plank",
+   "f": 0,
+   "foes": [
+    [
+     80,
+     71.6
+    ],
+    [
+     84.6,
+     78.4,
+     "c"
+    ],
+    [
+     87,
+     86.6
+    ],
+    [
+     98.4,
+     65.6
+    ],
+    [
+     104,
+     74,
+     "c"
+    ],
+    [
+     102.6,
+     82.6
+    ],
+    [
+     108.4,
+     88
+    ]
+   ],
+   "waveDoors": [
+    [
+     100,
+     57
+    ]
+   ],
+   "lab": [
+    94,
+    80.6
+   ],
+   "note": "The first crossing, west to north: the water tank on its stand in the middle, the coop, the laundry frames, the tambayan. The blood goes up the ladder at the north wall to the roof a storey above, and two come down it at him."
+  },
+  {
+   "id": "F7",
+   "sec": 6,
+   "room": "The rooftop village, west",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "the top of the ladder",
+   "f": 0,
+   "foes": [
+    [
+     98.4,
+     45.6
+    ],
+    [
+     92,
+     42.6,
+     "c"
+    ],
+    [
+     84,
+     46.4
+    ],
+    [
+     100,
+     36.4
+    ],
+    [
+     106.4,
+     31,
+     "c"
+    ],
+    [
+     86,
+     41.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     103,
+     34.6
+    ]
+   ],
+   "lab": [
+    94,
+    25.8
+   ],
+   "note": "Up into the lanes between the rooftop rooms: tanks on stands, laundry, a bench. Short lines round corners. Two come out of the north rooms."
+  },
+  {
+   "id": "F8",
+   "sec": 6,
+   "room": "A family's room",
+   "start": 4,
+   "wave": 0,
+   "max": 4,
+   "trigger": "the room's west door",
+   "f": 0,
+   "foes": [
+    [
+     111.4,
+     38.4
+    ],
+    [
+     115.6,
+     42.4,
+     "c"
+    ],
+    [
+     114,
+     39.6
+    ],
+    [
+     116.6,
+     37.4,
+     "c"
+    ]
+   ],
+   "lab": [
+    113,
+    46.2
+   ],
+   "note": "The blood goes in at one door of somebody's home and out of the other. Four inside, point-blank, among the cot, the altar, the family's things. I3 is here."
+  },
+  {
+   "id": "F9",
+   "sec": 6,
+   "room": "The rooftop village, east",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "out of the family's room",
+   "f": 0,
+   "foes": [
+    [
+     124,
+     41.4
+    ],
+    [
+     130,
+     46.6,
+     "c"
+    ],
+    [
+     137,
+     38.6
+    ],
+    [
+     134.6,
+     37.2
+    ],
+    [
+     142.6,
+     46.4,
+     "c"
+    ],
+    [
+     145.6,
+     42
+    ]
+   ],
+   "waveDoors": [
+    [
+     146.6,
+     37
+    ]
+   ],
+   "lab": [
+    128,
+    25.8
+   ],
+   "note": "The east lanes to the high roof's wall. The way up is a ladder he has to climb in the open; one of them shoots down from the high roof's edge once he's on it (F10's)."
+  },
+  {
+   "id": "F10",
+   "sec": 7,
+   "room": "The high roof",
+   "start": 7,
+   "wave": 3,
+   "max": 6,
+   "trigger": "the top of the ladder",
+   "f": 0,
+   "foes": [
+    [
+     152.6,
+     36
+    ],
+    [
+     156.6,
+     29.6,
+     "c"
+    ],
+    [
+     162,
+     22
+    ],
+    [
+     166.4,
+     34
+    ],
+    [
+     172,
+     26.4,
+     "c"
+    ],
+    [
+     177,
+     38
+    ],
+    [
+     158,
+     45.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     167.4,
+     44
+    ]
+   ],
+   "lab": [
+    163,
+    14.8
+   ],
+   "note": "The top of the plan: the billboard frame, the cell site, tanks, aerials, the stair head (three come out of it). He comes up a ladder into it. The blood goes down the fire escape at the south edge."
+  },
+  {
+   "id": "F11",
+   "sec": 8,
+   "room": "The four-storey roof and the tin",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "the foot of the fire escape",
+   "f": 0,
+   "foes": [
+    [
+     160,
+     60.4
+    ],
+    [
+     154.6,
+     65.6,
+     "c"
+    ],
+    [
+     167.6,
+     62.6
+    ],
+    [
+     158.6,
+     79.6
+    ],
+    [
+     162.6,
+     90,
+     "c"
+    ],
+    [
+     173.4,
+     84
+    ]
+   ],
+   "waveDoors": [
+    [
+     169.6,
+     66
+    ]
+   ],
+   "lab": [
+    166,
+    101.8
+   ],
+   "note": "South over the four-storey roof, down to the tin. One shoots up from the lower concrete roof east. Two come out of the rooftop room. The way on is the plank west across the eskinita."
+  },
+  {
+   "id": "F12",
+   "sec": 8,
+   "room": "The long tin roof",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "over the plank",
+   "f": 0,
+   "foes": [
+    [
+     141,
+     71.6
+    ],
+    [
+     134.6,
+     84.4,
+     "c"
+    ],
+    [
+     127,
+     66.6
+    ],
+    [
+     121.4,
+     80
+    ],
+    [
+     116.4,
+     74,
+     "c"
+    ],
+    [
+     144,
+     70
+    ]
+   ],
+   "waveDoors": [
+    [
+     129,
+     92
+    ]
+   ],
+   "lab": [
+    130,
+    54.8
+   ],
+   "note": "West along the tin roof that backs onto the water-tank roof: rooftop rooms, a tank stand, laundry. At its end, the water-tank roof a storey and a half below: the drop back in (C2)."
+  },
+  {
+   "id": "F13",
+   "sec": 5,
+   "room": "The water-tank roof, again",
+   "kind": "waves",
+   "start": 5,
+   "wave": 9,
+   "max": 6,
+   "killTo": 14,
+   "trigger": "C2, dropping in from the east",
+   "f": 0,
+   "waves": [
+    {
+     "n": 5,
+     "from": "on the roof, round the water tank and the coop"
+    },
+    {
+     "n": 5,
+     "from": "over the parapet from the rooftop village above, down the ladder"
+    },
+    {
+     "n": 4,
+     "from": "across the footbridge from the south roofs"
+    }
+   ],
+   "opens": "the footbridge's gate: the last of them came across it, and the blood goes over it",
+   "foes": [
+    [
+     96.4,
+     80.6
+    ],
+    [
+     90,
+     66
+    ],
+    [
+     84,
+     84.6,
+     "c"
+    ],
+    [
+     100.4,
+     75.2
+    ],
+    [
+     104.4,
+     65,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     100,
+     55
+    ],
+    [
+     98,
+     98.6
+    ]
+   ],
+   "lab": [
+    94,
+    88.4
+   ],
+   "note": "The mid room from its other side: he left it by the ladder at the north wall and drops back in at the east. Kill 14, at most 6 up. The footbridge's gate south was padlocked on the first crossing; the third wave comes over it."
+  },
+  {
+   "id": "F14",
+   "sec": 9,
+   "room": "The road roofs, west",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "over the footbridge",
+   "f": 0,
+   "foes": [
+    [
+     103.6,
+     103.6
+    ],
+    [
+     105.6,
+     113.6,
+     "c"
+    ],
+    [
+     110.6,
+     101.4
+    ],
+    [
+     116,
+     110
+    ],
+    [
+     120,
+     106.6,
+     "c"
+    ],
+    [
+     101,
+     113.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     96,
+     104
+    ]
+   ],
+   "lab": [
+    106,
+    120.4
+   ],
+   "note": "The row along the main road: a concrete roof, a step down to tin. Two come out of the rooftop room behind him."
+  },
+  {
+   "id": "F15",
+   "sec": 9,
+   "room": "The road roofs, middle",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "the drop onto the tin",
+   "f": 0,
+   "foes": [
+    [
+     124.6,
+     111.4
+    ],
+    [
+     132.6,
+     108
+    ],
+    [
+     136,
+     112.4,
+     "c"
+    ],
+    [
+     140,
+     106
+    ],
+    [
+     147.6,
+     107.6
+    ],
+    [
+     150.4,
+     113
+    ]
+   ],
+   "waveDoors": [
+    [
+     141,
+     108.6
+    ]
+   ],
+   "lab": [
+    134,
+    120.4
+   ],
+   "note": "Up a ladder onto the next concrete roof, with two above on the last roof, a storey up. Two come out of the rooftop room on the corner."
+  },
+  {
+   "id": "F16",
+   "sec": 9,
+   "room": "The last roof",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "the top of the second ladder",
+   "f": 0,
+   "foes": [
+    [
+     150.4,
+     104
+    ],
+    [
+     155.6,
+     112.4,
+     "c"
+    ],
+    [
+     160.6,
+     106.6
+    ],
+    [
+     162.6,
+     110
+    ],
+    [
+     153.6,
+     101.4,
+     "c"
+    ],
+    [
+     164.4,
+     103
+    ]
+   ],
+   "waveDoors": [
+    [
+     149,
+     106.6
+    ]
+   ],
+   "lab": [
+    156,
+    120.4
+   ],
+   "note": "The last of the squad round the leader: the sign frame over the road, the stair head (two come out of it), a tank stand. The leader is past them, at the corner over the road, with nowhere left to go."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 1,
+   "x": 31.6,
+   "y": 68.6,
+   "sec": 1,
+   "name": "His table",
+   "req": true,
+   "src": "scenario",
+   "what": "The papers from the construction site, which he was trying to make sense of: what they mean, and how to find the missing victims.",
+   "sug": "He gathers them up: they go with him.",
+   "does": ""
+  },
+  {
+   "id": "I2",
+   "f": 1,
+   "x": 16,
+   "y": 67.6,
+   "sec": 2,
+   "name": "The neighbour's flat",
+   "req": false,
+   "src": "scenario",
+   "what": "Residents try to escape or shelter from the gunfight.",
+   "sug": "Dinner left on the table, the TV still on, the CR door locked and somebody breathing behind it.",
+   "does": ""
+  },
+  {
+   "id": "I3",
+   "f": 0,
+   "x": 112.2,
+   "y": 41,
+   "sec": 6,
+   "name": "The family's room",
+   "req": false,
+   "src": "scenario",
+   "what": "The signs of the wounded man's passage.",
+   "sug": "Somebody's home on a roof: the cot, the altar, a dropped magazine, his blood on both door frames.",
+   "does": ""
+  }
+ ],
+ "trail": [
+  [
+   1,
+   29.55,
+   64.8
+  ],
+  [
+   1,
+   25.06,
+   63.21
+  ],
+  [
+   1,
+   18.54,
+   62.96
+  ],
+  [
+   1,
+   14.31,
+   63.33
+  ],
+  [
+   1,
+   9.26,
+   64.16
+  ],
+  [
+   0,
+   10.03,
+   69.19
+  ],
+  [
+   0,
+   16.06,
+   69.35
+  ],
+  [
+   0,
+   22.04,
+   71
+  ],
+  [
+   0,
+   26.52,
+   68.63
+  ],
+  [
+   0,
+   31.74,
+   70.7
+  ],
+  [
+   0,
+   36.34,
+   69.92
+  ],
+  [
+   0,
+   39.56,
+   66.64
+  ],
+  [
+   0,
+   43.53,
+   61.62
+  ],
+  [
+   0,
+   48.88,
+   61.1
+  ],
+  [
+   0,
+   52.23,
+   65.77
+  ],
+  [
+   0,
+   51.28,
+   71.77
+  ],
+  [
+   0,
+   49.68,
+   76.72
+  ],
+  [
+   0,
+   51.86,
+   81.97
+  ],
+  [
+   0,
+   55.27,
+   87.55
+  ],
+  [
+   0,
+   60.3,
+   87.74
+  ],
+  [
+   0,
+   60.52,
+   81.35
+  ],
+  [
+   0,
+   64.92,
+   77.85
+  ],
+  [
+   0,
+   70.71,
+   76.08
+  ],
+  [
+   0,
+   76.13,
+   75.49
+  ],
+  [
+   0,
+   81.55,
+   75.21
+  ],
+  [
+   0,
+   85.78,
+   79.94
+  ],
+  [
+   0,
+   88.38,
+   85.27
+  ],
+  [
+   0,
+   94.2,
+   82.64
+  ],
+  [
+   0,
+   97.31,
+   77.27
+  ],
+  [
+   0,
+   97.74,
+   71.78
+  ],
+  [
+   0,
+   97.46,
+   66.2
+  ],
+  [
+   0,
+   99.68,
+   61.02
+  ],
+  [
+   0,
+   99.72,
+   55.28
+  ],
+  [
+   0,
+   100.06,
+   49.72
+  ],
+  [
+   0,
+   103.09,
+   45.07
+  ],
+  [
+   0,
+   105.83,
+   39.68
+  ],
+  [
+   0,
+   112.1,
+   39.99
+  ],
+  [
+   0,
+   118.07,
+   41.81
+  ],
+  [
+   0,
+   121.5,
+   45.7
+  ],
+  [
+   0,
+   127.74,
+   46.65
+  ],
+  [
+   0,
+   132.23,
+   43.12
+  ],
+  [
+   0,
+   136.67,
+   40.07
+  ],
+  [
+   0,
+   142.09,
+   40.22
+  ],
+  [
+   0,
+   146.86,
+   43.8
+  ],
+  [
+   0,
+   151.79,
+   46.09
+  ],
+  [
+   0,
+   154.84,
+   40.61
+  ],
+  [
+   0,
+   157.21,
+   34.64
+  ],
+  [
+   0,
+   158.89,
+   29.36
+  ],
+  [
+   0,
+   163.5,
+   25.48
+  ],
+  [
+   0,
+   167.95,
+   24.17
+  ],
+  [
+   0,
+   171.89,
+   27.92
+  ],
+  [
+   0,
+   170.88,
+   33.82
+  ],
+  [
+   0,
+   168.69,
+   39.53
+  ],
+  [
+   0,
+   165.79,
+   44.51
+  ],
+  [
+   0,
+   170.34,
+   48.64
+  ],
+  [
+   0,
+   170.11,
+   55
+  ],
+  [
+   0,
+   166.3,
+   59.93
+  ],
+  [
+   0,
+   162.63,
+   63.86
+  ],
+  [
+   0,
+   158.2,
+   67.78
+  ],
+  [
+   0,
+   157.07,
+   74.13
+  ],
+  [
+   0,
+   159.21,
+   79.2
+  ],
+  [
+   0,
+   159.63,
+   83.77
+  ],
+  [
+   0,
+   155.39,
+   88.65
+  ],
+  [
+   0,
+   149.79,
+   88.89
+  ],
+  [
+   0,
+   144.23,
+   86.76
+  ],
+  [
+   0,
+   139.03,
+   83.07
+  ],
+  [
+   0,
+   135.33,
+   79.15
+  ],
+  [
+   0,
+   131.81,
+   74.37
+  ],
+  [
+   0,
+   126.96,
+   73.59
+  ],
+  [
+   0,
+   122.25,
+   76.78
+  ],
+  [
+   0,
+   116.95,
+   79.89
+  ],
+  [
+   0,
+   110.72,
+   80.83
+  ],
+  [
+   0,
+   105.53,
+   78.41
+  ],
+  [
+   0,
+   102,
+   81.85
+  ],
+  [
+   0,
+   99.21,
+   87.65
+  ],
+  [
+   0,
+   98.12,
+   93.03
+  ],
+  [
+   0,
+   98.17,
+   98.83
+  ],
+  [
+   0,
+   100.64,
+   104.33
+  ],
+  [
+   0,
+   105.23,
+   108.24
+  ],
+  [
+   0,
+   111.27,
+   107.79
+  ],
+  [
+   0,
+   115.49,
+   111.23
+  ],
+  [
+   0,
+   121.04,
+   108.92
+  ],
+  [
+   0,
+   126.89,
+   108.12
+  ],
+  [
+   0,
+   131.75,
+   110.14
+  ],
+  [
+   0,
+   137.09,
+   109.29
+  ],
+  [
+   0,
+   141.89,
+   106
+  ],
+  [
+   0,
+   145.94,
+   106.2
+  ],
+  [
+   0,
+   151.47,
+   108.82
+  ],
+  [
+   0,
+   156.81,
+   108.34
+  ],
+  [
+   0,
+   160.52,
+   108.06
+  ]
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 1,
+   "x": 30.4,
+   "y": 66.4,
+   "sec": 1,
+   "at": "the level's start",
+   "src": "scenario",
+   "shows": "The hit squad comes for him at home. The struggle in the front room: he wounds the leader in the leg and the torso, and the leader gets out of the door while his men keep up the attack. How they get in is yours. F1 starts as it ends.",
+   "path": []
+  },
+  {
+   "id": "C2",
+   "f": 0,
+   "x": 113.4,
+   "y": 81,
+   "sec": 8,
+   "at": "the edge above the water-tank roof, F12 done",
+   "src": "suggestion",
+   "shows": "From the edge he sees the water-tank roof he crossed filling up again: the squad's last men coming over the parapet from the rooftop village and across the footbridge from the road. The reason it's a wave fight. F13 starts as it ends, when he drops.",
+   "path": [
+    [
+     98,
+     112
+    ],
+    [
+     98,
+     100
+    ],
+    [
+     98,
+     94
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "f": 0,
+   "x": 163,
+   "y": 112.6,
+   "sec": 9,
+   "at": "the corner of the last roof, F16 done",
+   "src": "scenario",
+   "shows": "He corners the leader at the edge over the main road and demands to know why they want him dead and where the victims were taken. The leader gives up the pier warehouse. Then he's shot by an unseen woman: the lead catches sight of the sniper, Isa, on the roof across the road, and she's gone. Sirens, late. The level ends on it.",
+   "path": []
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 1,
+   "x": 29,
+   "y": 67.6,
+   "sec": 1,
+   "at": "level start (after C1)"
+  },
+  {
+   "id": "CP2",
+   "f": 1,
+   "x": 29.6,
+   "y": 63.4,
+   "sec": 2,
+   "at": "out of the flat, F1 done"
+  },
+  {
+   "id": "CP3",
+   "f": 0,
+   "x": 13.2,
+   "y": 69.6,
+   "sec": 3,
+   "at": "out of the roof door, F2 done"
+  },
+  {
+   "id": "CP4",
+   "f": 0,
+   "x": 38.4,
+   "y": 69.4,
+   "sec": 4,
+   "at": "after the drop, F3 done"
+  },
+  {
+   "id": "CP5",
+   "f": 0,
+   "x": 52.6,
+   "y": 68.2,
+   "sec": 4,
+   "at": "the low roof, F4 done"
+  },
+  {
+   "id": "CP6",
+   "f": 0,
+   "x": 73.4,
+   "y": 75.6,
+   "sec": 4,
+   "at": "the plank, F5 done"
+  },
+  {
+   "id": "CP7",
+   "f": 0,
+   "x": 100,
+   "y": 53.6,
+   "sec": 6,
+   "at": "the top of the ladder, F6 done"
+  },
+  {
+   "id": "CP8",
+   "f": 0,
+   "x": 106.6,
+   "y": 39.6,
+   "sec": 6,
+   "at": "the family's door, F7 done"
+  },
+  {
+   "id": "CP9",
+   "f": 0,
+   "x": 119.6,
+   "y": 41.6,
+   "sec": 6,
+   "at": "out of the family's room, F8 done"
+  },
+  {
+   "id": "CP10",
+   "f": 0,
+   "x": 146.6,
+   "y": 45.4,
+   "sec": 6,
+   "at": "the foot of the ladder, F9 done"
+  },
+  {
+   "id": "CP11",
+   "f": 0,
+   "x": 170.2,
+   "y": 48.6,
+   "sec": 7,
+   "at": "the fire escape, F10 done"
+  },
+  {
+   "id": "CP12",
+   "f": 0,
+   "x": 150,
+   "y": 88.6,
+   "sec": 8,
+   "at": "the plank west, F11 done"
+  },
+  {
+   "id": "CP13",
+   "f": 0,
+   "x": 114.6,
+   "y": 82.6,
+   "sec": 8,
+   "at": "F12 done, before C2 (Checkpoint Before)"
+  },
+  {
+   "id": "CP14",
+   "f": 0,
+   "x": 98,
+   "y": 101.4,
+   "sec": 9,
+   "at": "over the footbridge, F13 done"
+  },
+  {
+   "id": "CP15",
+   "f": 0,
+   "x": 113.6,
+   "y": 108,
+   "sec": 9,
+   "at": "the drop onto the tin, F14 done"
+  },
+  {
+   "id": "CP16",
+   "f": 0,
+   "x": 146,
+   "y": 104.6,
+   "sec": 9,
+   "at": "the top of the second ladder, F15 done"
+  },
+  {
+   "id": "CP17",
+   "f": 0,
+   "x": 160.4,
+   "y": 108.4,
+   "sec": 9,
+   "at": "F16 done, before C3 (Checkpoint Before)"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 1,
+   "x": 35.4,
+   "y": 72.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 34.6,
+   "y": 64.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 56.6,
+   "y": 90.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 110.6,
+   "y": 64.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 116.4,
+   "y": 38,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 154,
+   "y": 47.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 178.6,
+   "y": 54,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 114.6,
+   "y": 92.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 78,
+   "y": 65,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 126,
+   "y": 114.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 164.6,
+   "y": 101.4,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": {
+  "f": 1,
+  "x": 30.4,
+  "y": 67.4
+ },
+ "sightlines_measured": {
+  "1": {
+   "same": {
+    "len": 11.5,
+    "sheet": 1,
+    "from_h": 10.5,
+    "a": [
+     24.5,
+     65.5
+    ],
+    "b": [
+     35.55,
+     68.67
+    ]
+   }
+  },
+  "2": {
+   "same": {
+    "len": 23.25,
+    "sheet": 1,
+    "from_h": 10.5,
+    "a": [
+     35.5,
+     63.5
+    ],
+    "b": [
+     12.25,
+     63.5
+    ]
+   }
+  },
+  "3": {
+   "same": {
+    "len": 29.75,
+    "sheet": 0,
+    "from_h": 14,
+    "a": [
+     35.5,
+     70.5
+    ],
+    "b": [
+     6.2,
+     75.67
+    ]
+   }
+  },
+  "4": {
+   "same": {
+    "len": 36.5,
+    "sheet": 0,
+    "from_h": 12,
+    "a": [
+     71.5,
+     69.5
+    ],
+    "b": [
+     36.08,
+     60.67
+    ]
+   },
+   "down": {
+    "len": 39.75,
+    "sheet": 0,
+    "from_h": 12,
+    "a": [
+     36.5,
+     60.5
+    ],
+    "b": [
+     60.97,
+     91.82
+    ]
+   }
+  },
+  "5": {
+   "same": {
+    "len": 39.5,
+    "sheet": 0,
+    "from_h": 10.5,
+    "a": [
+     96.5,
+     56.5
+    ],
+    "b": [
+     97.88,
+     95.98
+    ]
+   }
+  },
+  "6": {
+   "same": {
+    "len": 41.5,
+    "sheet": 0,
+    "from_h": 14,
+    "a": [
+     106.5,
+     44.5
+    ],
+    "b": [
+     147.9,
+     47.39
+    ]
+   }
+  },
+  "7": {
+   "same": {
+    "len": 36.5,
+    "sheet": 0,
+    "from_h": 17.5,
+    "a": [
+     155.5,
+     49.5
+    ],
+    "b": [
+     179.92,
+     22.38
+    ]
+   }
+  },
+  "8": {
+   "same": {
+    "len": 39.75,
+    "sheet": 0,
+    "from_h": 12,
+    "a": [
+     127.5,
+     58.5
+    ],
+    "b": [
+     112.61,
+     95.36
+    ]
+   },
+   "down": {
+    "len": 51.5,
+    "sheet": 0,
+    "from_h": 12,
+    "a": [
+     128.5,
+     86.5
+    ],
+    "b": [
+     179.87,
+     90.09
+    ]
+   }
+  },
+  "9": {
+   "same": {
+    "len": 37.5,
+    "sheet": 0,
+    "from_h": 10.5,
+    "a": [
+     137.5,
+     114.5
+    ],
+    "b": [
+     100.02,
+     115.81
+    ]
+   },
+   "down": {
+    "len": 35.25,
+    "sheet": 0,
+    "from_h": 14,
+    "a": [
+     145.5,
+     104.5
+    ],
+    "b": [
+     111.3,
+     113.03
+    ]
+   }
+  }
+ }
+}

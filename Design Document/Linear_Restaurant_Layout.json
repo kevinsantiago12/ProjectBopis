@@ -14,8 +14,8 @@
   ],
   "route_m": 552,
   "minutes": [
-   26,
-   45
+   25,
+   43
   ]
  },
  "route": [
@@ -650,7 +650,7 @@
    "route_m": 91,
    "mins": [
     5.5,
-    9
+    9.5
    ]
   },
   {
@@ -670,7 +670,7 @@
    "name": "Storage",
    "ground": "0",
    "kind": "fight",
-   "what": "A storage hall of stacked boxes, a loading room and an office. They're carrying boxes out as he comes in. The stair up is in the far corner.",
+   "what": "A storage hall of stacked boxes, a loading room and an office: the smuggling side of the ring. The stair up is in the far corner.",
    "route_m": 29,
    "mins": [
     1.5,
@@ -686,19 +686,19 @@
    "route_m": 71,
    "mins": [
     2.5,
-    5
+    4.5
    ]
   },
   {
    "id": 6,
-   "name": "Workshop + burn yard",
+   "name": "Workshop + back yard",
    "ground": "0",
    "kind": "fights",
-   "what": "A workshop off the lane, then a small yard where they're burning papers in drums (made smaller 2026-11-14, for the restaurant). A side gate at its west end lets out into the back alleys.",
+   "what": "A workshop off the lane, then a small yard behind it (made smaller 2026-11-14, for the restaurant). A side gate at its west end lets out into the back alleys.",
    "route_m": 20,
    "mins": [
     1.5,
-    4
+    3
    ]
   },
   {
@@ -730,11 +730,11 @@
    "name": "Print shop",
    "ground": "0 / +3.5",
    "kind": "fights + the turn",
-   "what": "A print shop with its shutters down, presses half pulled apart. Upstairs, the document lab, the photo room and the passport maker's office. Out by the side stair to the next street.",
+   "what": "A print shop with its shutters down, the presses behind. Upstairs, the document lab, the photo room and the passport maker's office. Out by the side stair to the next street.",
    "route_m": 111,
    "mins": [
-    4,
-    8.5
+    3.5,
+    7.5
    ]
   }
  ],
@@ -835,7 +835,7 @@
     24
    ],
    "door": true,
-   "note": "a side gate at the burn yard's west end"
+   "note": "a side gate at the back yard's west end"
   },
   {
    "from": 7,
@@ -1229,7 +1229,7 @@
    "y0": 22.5,
    "x1": 63,
    "y1": 27,
-   "label": "burn yard"
+   "label": "back yard"
   },
   {
    "id": "AL1",
@@ -2006,7 +2006,7 @@
     6
    ],
    "k": "gate",
-   "label": "side gate to the next street (I10)"
+   "label": "side gate to the next street (I6)"
   }
  ],
  "stairs": [
@@ -2575,7 +2575,7 @@
     26.4
    ],
    "tall": false,
-   "label": "burn drum"
+   "label": "drums"
   },
   {
    "f": 0,
@@ -2586,7 +2586,7 @@
     24.2
    ],
    "tall": false,
-   "label": "burn drum"
+   "label": "drums"
   },
   {
    "f": 0,
@@ -3340,7 +3340,7 @@
    "start": 5,
    "wave": 1,
    "max": 5,
-   "trigger": "the side door: they're carrying boxes out",
+   "trigger": "the side door",
    "f": 0,
    "foes": [
     [
@@ -3561,7 +3561,7 @@
   {
    "id": "F11",
    "sec": 6,
-   "room": "Burn yard",
+   "room": "Back yard",
    "start": 3,
    "wave": 1,
    "max": 3,
@@ -3592,7 +3592,7 @@
     55.4,
     21.6
    ],
-   "note": "A small yard (made smaller on 2026-11-14, for the restaurant). They're feeding papers into drums as he comes out. One more comes in through the side gate from the alleys, the way on."
+   "note": "A small yard behind the workshop (made smaller on 2026-11-14, for the restaurant). They fall back to its side gate; one more comes in through it from the alleys, the way on."
   },
   {
    "id": "F12",
@@ -3852,7 +3852,7 @@
     54,
     22.6
    ],
-   "note": "In through the shop front, shutters down. Behind it the presses are half pulled apart, one in the paper store."
+   "note": "In through the shop front, shutters down. Behind it the presses, one in the paper store."
   },
   {
    "id": "F19",
@@ -3929,32 +3929,6 @@
   },
   {
    "id": "I3",
-   "f": 1,
-   "x": 58.4,
-   "y": 40.6,
-   "sec": 5,
-   "name": "Safe room",
-   "req": false,
-   "src": "scenario",
-   "what": "A temporary safe room.",
-   "sug": "Mattresses, a bag packed to run, a cash box left open.",
-   "does": ""
-  },
-  {
-   "id": "I4",
-   "f": 0,
-   "x": 52.4,
-   "y": 25.4,
-   "sec": 6,
-   "name": "The burn drums",
-   "req": false,
-   "src": "scenario",
-   "what": "Papers being burned to cover their tracks.",
-   "sug": "Half-burnt sheets of passport-page print and photo strips in the ash.",
-   "does": ""
-  },
-  {
-   "id": "I5",
    "f": 0,
    "x": 45,
    "y": 17.6,
@@ -3967,20 +3941,7 @@
    "does": ""
   },
   {
-   "id": "I6",
-   "f": 0,
-   "x": 56.6,
-   "y": 15.2,
-   "sec": 9,
-   "name": "A press pulled apart",
-   "req": false,
-   "src": "scenario",
-   "what": "Equipment pulled apart in a rush.",
-   "sug": "",
-   "does": ""
-  },
-  {
-   "id": "I7",
+   "id": "I4",
    "f": 1,
    "x": 55,
    "y": 15.2,
@@ -3993,20 +3954,7 @@
    "does": "Saves CP16 and unbars his office."
   },
   {
-   "id": "I8",
-   "f": 1,
-   "x": 62.8,
-   "y": 12.4,
-   "sec": 9,
-   "name": "Passport photos",
-   "req": false,
-   "src": "scenario",
-   "what": "Passport photos.",
-   "sug": "A backdrop sheet and a camera on a stand, the photos cut and sorted into envelopes.",
-   "does": ""
-  },
-  {
-   "id": "I9",
+   "id": "I5",
    "f": 1,
    "x": 62.6,
    "y": 17.2,
@@ -4019,7 +3967,7 @@
    "does": "Saves CP17; the way out."
   },
   {
-   "id": "I10",
+   "id": "I6",
    "f": 0,
    "x": 68.2,
    "y": 7,
@@ -4030,6 +3978,162 @@
    "what": "",
    "sug": "Down the side stair and out through the side gate to the next street, leaving the block with the address.",
    "does": "Ends the level (ALevelExitTrigger::Fire)."
+  }
+ ],
+ "chase_cutscenes": [
+  {
+   "id": "C1",
+   "f": 0,
+   "x": 37.5,
+   "y": 64.6,
+   "sec": 2,
+   "at": "a few steps into the dining room (the recognition cutscene)",
+   "shows": "He's at a corner table. When they recognise the lead he bolts through the videoke bar and up its stair, and they lock the grille behind him. F1 starts as it ends.",
+   "path": [
+    [
+     42.6,
+     63.4
+    ],
+    [
+     36,
+     59.6
+    ],
+    [
+     30,
+     58.6
+    ],
+    [
+     24.6,
+     60.6
+    ],
+    [
+     22.5,
+     63.4
+    ],
+    [
+     22.5,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "f": 0,
+   "x": 43.1,
+   "y": 48.4,
+   "sec": 3,
+   "at": "the kitchen's back door, out into the service lane",
+   "shows": "Across the courtyard he ducks into the storage hall's side door. F4 starts as it ends.",
+   "path": [
+    [
+     51.6,
+     49.2
+    ],
+    [
+     54.6,
+     46.4
+    ],
+    [
+     57,
+     43.9
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "f": 1,
+   "x": 63.1,
+   "y": 38.2,
+   "sec": 5,
+   "at": "the safe room's door, out onto the workshop roof",
+   "shows": "He's at the far side of the roof, scrambling across the plank into the flats' window. F7 starts as it ends.",
+   "path": [
+    [
+     59.6,
+     31.6
+    ],
+    [
+     57,
+     32.25
+    ],
+    [
+     54,
+     32.25
+    ],
+    [
+     52.2,
+     31.6
+    ]
+   ]
+  },
+  {
+   "id": "C4",
+   "f": 0,
+   "x": 59.6,
+   "y": 26.4,
+   "sec": 6,
+   "at": "the workshop's back door, out into the back yard",
+   "shows": "He's slipping out of the yard's side gate into the alleys. F11 starts as it ends.",
+   "path": [
+    [
+     53.6,
+     23.6
+    ],
+    [
+     49.6,
+     23.25
+    ],
+    [
+     46.4,
+     23.25
+    ]
+   ]
+  },
+  {
+   "id": "C5",
+   "f": 0,
+   "x": 12.75,
+   "y": 23.6,
+   "sec": 7,
+   "at": "the mouth of the half-court",
+   "shows": "Past the men in the half-court, he's running east down the alley toward the safe house. F14 starts as it ends.",
+   "path": [
+    [
+     16.4,
+     16
+    ],
+    [
+     19.5,
+     13.4
+    ],
+    [
+     27,
+     13.4
+    ]
+   ]
+  },
+  {
+   "id": "C6",
+   "f": 0,
+   "x": 49,
+   "y": 8.2,
+   "sec": 9,
+   "at": "through the knocked-out wall into the print shop",
+   "shows": "He's going up the stair at the far end of the shop front, to his office. F18 starts as it ends; he's cornered there at the end (I5).",
+   "path": [
+    [
+     56.4,
+     9.8
+    ],
+    [
+     58.5,
+     7.9
+    ],
+    [
+     62,
+     7.9
+    ]
+   ]
   }
  ],
  "checkpoints": [
@@ -4159,7 +4263,7 @@
    "x": 57,
    "y": 19.6,
    "sec": 9,
-   "at": "the lab inspected (I7)"
+   "at": "the lab inspected (I4)"
   },
   {
    "id": "CP17",

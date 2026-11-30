@@ -246,6 +246,8 @@ $rowSlot = @((Pad 0 0 0 10), "HorizontalAlignment=HAlign_Fill")
 $optionsPage = Panel "VerticalBox" "OptionsList" "VerticalBoxSlot" @(
   @{ name = "MouseSensitivity"; cls = $sliderClass; slot = $rowSlot
      block = (SettingSlider "MouseSensitivity" "Mouse Sensitivity" "MouseSensitivity") },
+  @{ name = "MouseAimSensitivity"; cls = $sliderClass; slot = $rowSlot
+     block = (SettingSlider "MouseAimSensitivity" "Mouse Aim Sensitivity" "MouseAimSensitivity") },
   @{ name = "ControllerSensitivity"; cls = $sliderClass; slot = $rowSlot
      block = (SettingSlider "ControllerSensitivity" "Controller Sensitivity" "ControllerSensitivity") },
   @{ name = "FrameRateLimit"; cls = $choiceClass; slot = $rowSlot

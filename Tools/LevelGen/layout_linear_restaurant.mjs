@@ -8,6 +8,9 @@
 // Revised 2026-11-14 (user: "make it day, actually make a revision on the layout, make the restaurant bit more prominent. Expand the
 // restaurant's area, 2 floors even, make waves for each of them if appropriate. I would shrink the burnyard part in place of restaurant"):
 // daytime; the restaurant is two storeys with a videoke bar, a function hall and a wave encounter on each floor; the burn yard is smaller.
+// Revised 2026-11-25 (user: "De-emphasize the goons trying to destroy evidence. Focus on the chase, for inspects. Just a revelation on
+// what illegal activites these guys are doing is enough"): no burning, no boxes carried off, no press pulled apart; the burn yard is a
+// plain back yard; the inspects are the four the route needs plus two short reveals (smuggled goods, the stash).
 // The lead is "he" here: no name in the build (user, 2026-11-13: "ignore the Navarro name, To be decided").
 // Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is what gets built.
 // Loops (Claude-Rules §8, 2026-11-12): the courtyard is the mid room, met twice from different entrances (west, then north).
@@ -33,13 +36,13 @@ const SECTIONS = [
     what: "The covered service lane behind the kitchen, a small courtyard where the lanes meet, and a chained lane north. Crossed twice: west to east first, then from the north, out of the flats.",
     label: [31, 44.8] },
   { id: 4, name: "Storage", ground: "0", kind: "fight",
-    what: "A storage hall of stacked boxes, a loading room and an office. They're carrying boxes out as he comes in. The stair up is in the far corner.",
+    what: "A storage hall of stacked boxes, a loading room and an office: the smuggling side of the ring. The stair up is in the far corner.",
     label: [60, 57.4] },
   { id: 5, name: "Upstairs + the roof", ground: "+3.5, then 0", kind: "fights",
     what: "Safe rooms above the storage hall, out onto the workshop's flat roof, a plank across the lane into the next building's upper floor, then down its stair and out its front door into the courtyard again.",
     label: [73, 28.4] },
-  { id: 6, name: "Workshop + burn yard", ground: "0", kind: "fights",
-    what: "A workshop off the lane, then a small yard where they're burning papers in drums (made smaller 2026-11-14, for the restaurant). A side gate at its west end lets out into the back alleys.",
+  { id: 6, name: "Workshop + back yard", ground: "0", kind: "fights",
+    what: "A workshop off the lane, then a small yard behind it (made smaller 2026-11-14, for the restaurant). A side gate at its west end lets out into the back alleys.",
     label: [73, 24.6] },
   { id: 7, name: "The back alleys", ground: "0", kind: "fights · loop 2",
     what: "Alleys as the arena's: 4.5 m between houses, bending every 15 m or so, posts, tanks and parked bikes in them. They ring a block of houses, through a half-court where they make a stand, and come back round to the first alley's corner from the north, where the safe house's side door is.",
@@ -48,7 +51,7 @@ const SECTIONS = [
     what: "Two storeys of stash and safe rooms: the front room and stash room, up the stair, round the floor, down the back stair into the back room, which they've knocked through into the print shop's front.",
     label: [31, 4.4] },
   { id: 9, name: "Print shop", ground: "0 / +3.5", kind: "fights + the turn",
-    what: "A print shop with its shutters down, presses half pulled apart. Upstairs, the document lab, the photo room and the passport maker's office. Out by the side stair to the next street.",
+    what: "A print shop with its shutters down, the presses behind. Upstairs, the document lab, the photo room and the passport maker's office. Out by the side stair to the next street.",
     label: [50, 4.4] },
 ];
 
@@ -92,9 +95,9 @@ const AREAS = [
   A("SW2", 5, 1, "void", 48.6, 33.6, 53.4, 35.4, ""),
   A("AG1", 5, 0, "room", 42, 33, 54, 39, "front room"),
   A("AG2", 5, 0, "room", 42, 27, 54, 33, "back room"),
-  // 6 Workshop (one storey: its roof is section 5's) and the burn yard
+  // 6 Workshop (one storey: its roof is section 5's) and the back yard
   A("WS", 6, 0, "room", 57, 27, 72, 39, "workshop"),
-  A("BC", 6, 0, "open", 48, 22.5, 63, 27, "burn yard"),   // 15 x 4.5 (was 24 x 6 until 2026-11-14)
+  A("BC", 6, 0, "open", 48, 22.5, 63, 27, "back yard"),   // 15 x 4.5 (was 24 x 6 until 2026-11-14)
   // 7 The back alleys: 4.5 m wide as the arena's (user, 2026-11-13: "add more backalleys, somilar to what we have in the arena",
   // "except linear", "linear or looping"). A ring round a block of houses, every leg 15 m or less.
   A("AL1", 7, 0, "open", 33, 21, 48, 25.5, "alley"),
@@ -142,7 +145,7 @@ const OPENINGS = [
   O(0, 49.5, 39, 51.75, 39, "door"),        // flats' front room -> courtyard (5|3)
   O(0, 43.5, 33, 45.75, 33, "door"),        // front room -> back room
   O(0, 57, 33, 57, 35.25, "door"),          // the lane -> workshop (3|6)
-  O(0, 58.5, 27, 60.75, 27, "door"),        // workshop -> burn yard
+  O(0, 58.5, 27, 60.75, 27, "door"),        // workshop -> back yard
   O(0, 33, 14, 33, 16.25, "door"),          // the alleys -> the safe house's side door (7|8)
   O(0, 42, 14.25, 42, 16.5, "door"),        // front room -> stash room
   O(0, 48, 6.5, 48, 8.75, "knock"),         // the safe house's back room -> the print shop's front, knocked through (8|9)
@@ -170,11 +173,11 @@ const OPENINGS = [
 // Closed barriers between open areas (block movement and sight)
 const BARRIERS = [
   { f: 0, a: [54, 39], b: [57, 39], k: "gate", label: "chained gate (F9's wave opens it)" },
-  { f: 0, a: [54, 27], b: [57, 27], k: "wall", label: "" },     // the lane's end: a wall, not into the burn yard
-  { f: 0, a: [48, 24], b: [48, 27], k: "wall", label: "" },     // burn yard | the alleys: a wall, the side gate at its north end (6|7)
+  { f: 0, a: [54, 27], b: [57, 27], k: "wall", label: "" },     // the lane's end: a wall, not into the back yard
+  { f: 0, a: [48, 24], b: [48, 27], k: "wall", label: "" },     // back yard | the alleys: a wall, the side gate at its north end (6|7)
   { f: 0, a: [21.3, 63.2], b: [23.7, 63.2], k: "gate", label: "stair grille (F1's last wave opens it)" },
   { f: 0, a: [28.5, 21], b: [33, 21], k: "gate", label: "chained gate (F15's wave opens it)" },
-  { f: 0, a: [66, 6], b: [70.5, 6], k: "gate", label: "side gate to the next street (I10)" },
+  { f: 0, a: [66, 6], b: [70.5, 6], k: "gate", label: "side gate to the next street (I6)" },
 ];
 // Stairs: r on base floor f, up = direction you face going up. The kit's 36 degrees: about 4.8 m of run for 3.5 m.
 const STAIRS = [
@@ -235,12 +238,12 @@ const COVER = [
   C(1, 61.5, 34.5, 63, 36, true, "tank"),
   C(1, 69.4, 35.4, 71.2, 37, false, "drums"),
   C(1, 43, 35.4, 45.4, 36.6, false, "sofa"),
-  // workshop + burn yard
+  // workshop + back yard
   C(0, 59, 29.4, 63, 30.6, false, "workbench"),
   C(0, 66, 33.5, 70, 34.7, false, "workbench"),
   C(0, 68.5, 36, 70.5, 38, true, "crates"),
-  C(0, 50.6, 25.2, 51.8, 26.4, false, "burn drum"),
-  C(0, 60.2, 23, 61.4, 24.2, false, "burn drum"),
+  C(0, 50.6, 25.2, 51.8, 26.4, false, "drums"),
+  C(0, 60.2, 23, 61.4, 24.2, false, "drums"),
   C(0, 55.4, 22.8, 57.4, 24, false, "crates"),
   // the back alleys
   C(0, 36, 22.8, 39.5, 25.5, true, "owner-type jeep"),   // south side: a line through the side gate stops on it
@@ -302,7 +305,7 @@ const FIGHTS = [
   { id: "F4", sec: 3, room: "Service lane + courtyard", start: 4, wave: 2, max: 4, trigger: "the kitchen's back door", f: 0,
     foes: [[46.2, 48, "c"], [50.4, 47.4], [53.6, 41.6], [55.8, 46.4, "c"]], waveDoors: [[57, 43.9]], lab: [52.4, 50.2],
     note: "Out of the kitchen into a 3 m lane under a lean-to roof, then the courtyard where the lanes meet. The wave comes out of the storage side door, the way on." },
-  { id: "F5", sec: 4, room: "Storage hall", start: 5, wave: 1, max: 5, trigger: "the side door: they're carrying boxes out", f: 0,
+  { id: "F5", sec: 4, room: "Storage hall", start: 5, wave: 1, max: 5, trigger: "the side door", f: 0,
     foes: [[60.6, 44], [64.6, 41.4, "c"], [68.2, 44.2], [69.2, 47, "c"], [70.6, 40.2, "", 1]], waveDoors: [[59.6, 48]], lab: [64.6, 47.2],
     note: "Stacks of boxes break the hall into short lanes. One holds the head of the stair in the far corner; one comes in from the loading room." },
   { id: "F6", sec: 5, room: "Rooms over the hall", start: 3, wave: 0, max: 3, trigger: "the top of the stair", f: 1,
@@ -320,9 +323,9 @@ const FIGHTS = [
   { id: "F10", sec: 6, room: "Lane + workshop", start: 4, wave: 0, max: 4, trigger: "through the lane gate", f: 0,
     foes: [[55.5, 29.4, "c"], [60.6, 33.8], [64, 36.8, "c"], [69.8, 31.2]], lab: [64.5, 40.8],
     note: "One at the lane's dead end, three in the workshop among the benches. The plank you crossed is over your head." },
-  { id: "F11", sec: 6, room: "Burn yard", start: 3, wave: 1, max: 3, trigger: "the workshop's back door", f: 0,
+  { id: "F11", sec: 6, room: "Back yard", start: 3, wave: 1, max: 3, trigger: "the workshop's back door", f: 0,
     foes: [[52.6, 23.8], [57.8, 25.6, "c"], [61.8, 25.4]], waveDoors: [[48.4, 23.25]], lab: [55.4, 21.6],
-    note: "A small yard (made smaller on 2026-11-14, for the restaurant). They're feeding papers into drums as he comes out. One more comes in through the side gate from the alleys, the way on." },
+    note: "A small yard behind the workshop (made smaller on 2026-11-14, for the restaurant). They fall back to its side gate; one more comes in through it from the alleys, the way on." },
   { id: "F12", sec: 7, room: "The first alley", start: 3, wave: 0, max: 3, trigger: "the side gate", f: 0,
     foes: [[42.6, 21.8, "c"], [30.2, 30.6], [32, 36.2, "c"]], lab: [40.5, 27.4],
     note: "Out of the gate, an owner-type jeep parked across half the alley, then the turn south. The chained gate north of the corner stays shut: that's where you'll come back to." },
@@ -343,7 +346,7 @@ const FIGHTS = [
     note: "Round the floor: the landing room, the safe room, the bunk room. Down the wooden back stair into the back room, knocked through into the print shop." },
   { id: "F18", sec: 9, room: "Print shop", start: 6, wave: 0, max: 5, trigger: "through the knocked-out wall", f: 0,
     foes: [[56, 10.2], [53.6, 13.4, "c"], [58.6, 19.8], [62.6, 18.8], [49.6, 19.4, "c"], [57.6, 15.6]], lab: [54, 22.6],
-    note: "In through the shop front, shutters down. Behind it the presses are half pulled apart, one in the paper store." },
+    note: "In through the shop front, shutters down. Behind it the presses, one in the paper store." },
   { id: "F19", sec: 9, room: "Document lab (+3.5)", start: 5, wave: 1, max: 5, trigger: "the top of the stair", f: 1,
     foes: [[49.8, 12.4, "c"], [53.8, 18.2], [57.8, 15, "c"], [58.6, 19.8], [55.6, 11.6]], waveDoors: [[60, 13.1]], lab: [54, 22.4],
     note: "The last fight, in the room the case is about. The wave comes out of the photo room. The office door stays barred until the lab is clear." },
@@ -354,23 +357,40 @@ const INSPECTS = [
     src: "scenario", what: "A teenage street informant confirms the passport maker is inside the restaurant right now. He's paid a few hundred pesos and jokes that he's too cheap.", sug: "", does: "Saves CP2 by the restaurant's front." },
   { id: "I2", f: 0, x: 61.6, y: 52.8, sec: 4, name: "Storage", req: false,
     src: "scenario", what: "Rooms used for storage: the smuggling side of the ring.", sug: "Cartons of cigarettes and boxed appliances with no duty stamps, and a ledger of deliveries by date.", does: "" },
-  { id: "I3", f: 1, x: 58.4, y: 40.6, sec: 5, name: "Safe room", req: false,
-    src: "scenario", what: "A temporary safe room.", sug: "Mattresses, a bag packed to run, a cash box left open.", does: "" },
-  { id: "I4", f: 0, x: 52.4, y: 25.4, sec: 6, name: "The burn drums", req: false,
-    src: "scenario", what: "Papers being burned to cover their tracks.", sug: "Half-burnt sheets of passport-page print and photo strips in the ash.", does: "" },
-  { id: "I5", f: 0, x: 45, y: 17.6, sec: 8, name: "Stash room", req: false,
+  { id: "I3", f: 0, x: 45, y: 17.6, sec: 8, name: "Stash room", req: false,
     src: "scenario", what: "A stash room.", sug: "Rice sacks with bundles of cash inside, and a carton of blank passport booklets.", does: "" },
-  { id: "I6", f: 0, x: 56.6, y: 15.2, sec: 9, name: "A press pulled apart", req: false,
-    src: "scenario", what: "Equipment pulled apart in a rush.", sug: "", does: "" },
-  { id: "I7", f: 1, x: 55, y: 15.2, sec: 9, name: "The document lab", req: true,
+  { id: "I4", f: 1, x: 55, y: 15.2, sec: 9, name: "The document lab", req: true,
     src: "scenario", what: "Printers, fake seals, blank papers, passport photos and incomplete identity documents, matching the ones from Mission 1: the passports were made here.", sug: "", does: "Saves CP16 and unbars his office." },
-  { id: "I8", f: 1, x: 62.8, y: 12.4, sec: 9, name: "Passport photos", req: false,
-    src: "scenario", what: "Passport photos.", sug: "A backdrop sheet and a camera on a stand, the photos cut and sorted into envelopes.", does: "" },
-  { id: "I9", f: 1, x: 62.6, y: 17.2, sec: 9, name: "The passport maker", req: true,
+  { id: "I5", f: 1, x: 62.6, y: 17.2, sec: 9, name: "The passport maker", req: true,
     src: "scenario", what: "Cornered, he says he's only a forger and smuggler. Threatened with the trafficking case, he breaks: a big batch, no questions, through intermediaries. He gives the address he delivered to: an active construction site.", sug: "", does: "Saves CP17; the way out." },
-  { id: "I10", f: 0, x: 68.2, y: 7, sec: 9, name: "The way out", req: true,
+  { id: "I6", f: 0, x: 68.2, y: 7, sec: 9, name: "The way out", req: true,
     src: "suggestion", what: "", sug: "Down the side stair and out through the side gate to the next street, leaving the block with the address.", does: "Ends the level (ALevelExitTrigger::Fire)." },
 ];
+// The chase cutscenes (user, 2026-11-25: "not in real gameplay, in short cutscenes done via trigger, ie; you go thru a door and it show the guy
+// running out of the immediate room with some voice lines"). Each fires once as he crosses a door (x, y: the trigger), shows the passport
+// maker running out of the room ahead along path, with voice lines (the user's to write), then hands back; play resumes where it left.
+// Every one shows him leaving by the way the route goes on, so each explains the next door.
+const CHASE = [
+  { id: "C1", f: 0, x: 37.5, y: 64.6, sec: 2, at: "a few steps into the dining room (the recognition cutscene)",
+    shows: "He's at a corner table. When they recognise the lead he bolts through the videoke bar and up its stair, and they lock the grille behind him. F1 starts as it ends.",
+    path: [[42.6, 63.4], [36, 59.6], [30, 58.6], [24.6, 60.6], [22.5, 63.4], [22.5, 60]] },
+  { id: "C2", f: 0, x: 43.1, y: 48.4, sec: 3, at: "the kitchen's back door, out into the service lane",
+    shows: "Across the courtyard he ducks into the storage hall's side door. F4 starts as it ends.",
+    path: [[51.6, 49.2], [54.6, 46.4], [57, 43.9]] },
+  { id: "C3", f: 1, x: 63.1, y: 38.2, sec: 5, at: "the safe room's door, out onto the workshop roof",
+    shows: "He's at the far side of the roof, scrambling across the plank into the flats' window. F7 starts as it ends.",
+    path: [[59.6, 31.6], [57, 32.25], [54, 32.25], [52.2, 31.6]] },
+  { id: "C4", f: 0, x: 59.6, y: 26.4, sec: 6, at: "the workshop's back door, out into the back yard",
+    shows: "He's slipping out of the yard's side gate into the alleys. F11 starts as it ends.",
+    path: [[53.6, 23.6], [49.6, 23.25], [46.4, 23.25]] },
+  { id: "C5", f: 0, x: 12.75, y: 23.6, sec: 7, at: "the mouth of the half-court",
+    shows: "Past the men in the half-court, he's running east down the alley toward the safe house. F14 starts as it ends.",
+    path: [[16.4, 16], [19.5, 13.4], [27, 13.4]] },
+  { id: "C6", f: 0, x: 49, y: 8.2, sec: 9, at: "through the knocked-out wall into the print shop",
+    shows: "He's going up the stair at the far end of the shop front, to his office. F18 starts as it ends; he's cornered there at the end (I5).",
+    path: [[56.4, 9.8], [58.5, 7.9], [62, 7.9]] },
+];
+const CHASE_S = [5, 10];   // a short cutscene each, for the time model
 const CHECKPOINTS = [
   { id: "CP1", f: 0, x: 3, y: 69.75, sec: 1, at: "level start" },
   { id: "CP2", f: 0, x: 36.4, y: 67.4, sec: 1, at: "the informant done: the restaurant's front" },
@@ -387,7 +407,7 @@ const CHECKPOINTS = [
   { id: "CP13", f: 0, x: 13.6, y: 23.4, sec: 7, at: "the mouth of the half-court" },
   { id: "CP14", f: 0, x: 34.6, y: 15.2, sec: 8, at: "inside the safe house's side door" },
   { id: "CP15", f: 1, x: 64.6, y: 9.6, sec: 9, at: "the top of the print shop's stair" },
-  { id: "CP16", f: 1, x: 57, y: 19.6, sec: 9, at: "the lab inspected (I7)" },
+  { id: "CP16", f: 1, x: 57, y: 19.6, sec: 9, at: "the lab inspected (I4)" },
   { id: "CP17", f: 1, x: 64.4, y: 16.4, sec: 9, at: "after the passport maker: the way out" },
 ];
 // First aid only, as in Mission 1 (an assumption: the arms and pickups for this level are open). Rough guides.
@@ -410,7 +430,7 @@ const CONNECTORS = [
   { from: 4, to: 5, a: [70.2, 41.25], b: [72, 41.25], door: false, note: "the stair up (a stairwell, not a door)" },
   { from: 5, to: 3, a: [49.5, 39], b: [51.75, 39], door: true, note: "the flats' front door, back into the courtyard" },
   { from: 3, to: 6, a: [57, 33], b: [57, 35.25], door: true, note: "the workshop's side door, off the chained lane" },
-  { from: 6, to: 7, a: [48, 22.5], b: [48, 24], door: true, note: "a side gate at the burn yard's west end" },
+  { from: 6, to: 7, a: [48, 22.5], b: [48, 24], door: true, note: "a side gate at the back yard's west end" },
   { from: 7, to: 8, a: [33, 14], b: [33, 16.25], door: true, note: "the safe house's side door" },
   { from: 8, to: 9, a: [48, 6.5], b: [48, 8.75], door: false, note: "a wall knocked through into the print shop's front" },
 ];
@@ -448,8 +468,9 @@ for (const S of SECTIONS) {
   const len = ROUTE.filter(L => L.sec === S.id).reduce((n, L) => n + pathLen(L.pts), 0);
   const foes = FIGHTS.filter(F => F.sec === S.id).reduce((n, F) => n + F.start + F.wave, 0);
   const insp = INSPECTS.filter(i => i.sec === S.id).length;
+  const cuts = CHASE.filter(c => c.sec === S.id).length;
   S.route_m = Math.round(len);
-  S.secs = [0, 1].map(k => len / WALK_MS + foes * GUN_S[k] + insp * INSP_S[k]);
+  S.secs = [0, 1].map(k => len / WALK_MS + foes * GUN_S[k] + insp * INSP_S[k] + cuts * CHASE_S[k]);
   S.mins = S.secs.map((v, k) => half(v / 60, k === 1));
 }
 const secsAll = SECTIONS.reduce((m, S) => [m[0] + S.secs[0], m[1] + S.secs[1]], [0, 0]);
@@ -571,6 +592,7 @@ function plan(f, vb, opt = {}) {
   s += `<defs><pattern id="g1${opt.id}" width="1.5" height="1.5" patternUnits="userSpaceOnUse"><path d="M1.5 0V1.5H0" class="g1" fill="none"/></pattern>`
     + `<pattern id="g5${opt.id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="url(#g1${opt.id})"/><path d="M6 0V6H0" class="g5" fill="none"/></pattern>`
     + `<pattern id="hatch${opt.id}" width=".7" height=".7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2=".7" class="hl"/></pattern>`
+    + `<marker id="ch${opt.id}" viewBox="0 0 4 4" refX="3" refY="2" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L4 2L0 4z" class="chh"/></marker>`
     + `<pattern id="roof${opt.id}" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="1.2" class="rl"/></pattern></defs>`;
   s += `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="url(#g5${opt.id})"/>`;
   if (f === 0) for (const [x0, y0, x1, y1] of MASS) s += `<rect x="${r2(x0)}" y="${r2(y0)}" width="${r2(x1 - x0)}" height="${r2(y1 - y0)}" class="blk"/>`;
@@ -617,6 +639,10 @@ function plan(f, vb, opt = {}) {
     if (F.f === f) for (const w of F.waveDoors || []) { s += `<circle cx="${w[0]}" cy="${w[1]}" r="${fs(0.8)}" class="spawn"/>`; any = true; }
     if (any && (F.f === f)) s += `<text x="${F.lab[0]}" y="${F.lab[1]}" class="t-w" text-anchor="middle" style="font-size:${fs(0.82)}px">${F.id} · ${F.start}${F.wave ? "+" + F.wave : ""}</text>`;
     else if (any) { const e = F.foes.find(e => (e[3] ?? F.f) === f); s += `<text x="${r2(e[0] + 0.75 * t)}" y="${r2(e[1] + 1.25 * t)}" class="t-w" style="font-size:${fs(0.62)}px">${F.id}</text>`; }
+  }
+  for (const c of CHASE.filter(c => c.f === f)) {
+    s += `<path d="${c.path.map((q, k) => (k ? "L" : "M") + q[0] + " " + q[1]).join("")}" class="chase" marker-end="url(#ch${opt.id})"/>`;
+    s += `<g transform="translate(${c.x} ${c.y})"><rect x="${fs(-0.6)}" y="${fs(-0.6)}" width="${fs(1.2)}" height="${fs(1.2)}" rx="${fs(0.2)}" class="cut"/><path d="M${fs(-0.22)} ${fs(-0.34)}L${fs(0.32)} 0L${fs(-0.22)} ${fs(0.34)}z" class="cutp"/><text x="${fs(0.95)}" y="${fs(1.35)}" class="t-c" style="font-size:${fs(0.66)}px">${c.id}</text></g>`;
   }
   for (const i of INSPECTS.filter(i => i.f === f)) s += `<g transform="translate(${i.x} ${i.y})"><circle r="${fs(0.62)}" class="insp${i.req ? " req" : ""}"/><line x1="${fs(0.44)}" y1="${fs(0.44)}" x2="${fs(0.95)}" y2="${fs(0.95)}" class="insp-h"/><text x="${fs(1.15)}" y="${fs(-0.5)}" class="t-i" style="font-size:${fs(0.72)}px">${i.id}</text></g>`;
   for (const c of CHECKPOINTS.filter(c => c.f === f)) s += `<g transform="translate(${c.x} ${c.y})"><path d="M0 ${fs(0.7)}V${fs(-0.85)}l${fs(1)} ${fs(0.35)}l${fs(-1)} ${fs(0.35)}" class="cp"/><text x="${fs(-0.3)}" y="${fs(1.55)}" class="t-cp" text-anchor="middle" style="font-size:${fs(0.6)}px">${c.id}</text></g>`;
@@ -665,10 +691,10 @@ const loopSvg = (() => {
   g += arr(41.4, 31.2, 47.6, 31.2) + box(48, 28, 15, "4 storage", "F5 · stair up");
   g += arr(55.5, 27.6, 55.5, 20.8) + box(44, 14, 26, "5 upstairs · roof · plank", "F6 · F7 · F8");
   g += arr(43.6, 17.4, 35, 27.6);
-  g += arr(21, 27.6, 12, 20.8) + box(1, 14, 20, "6 workshop", "F10 · F11 burn yard");
+  g += arr(21, 27.6, 12, 20.8) + box(1, 14, 20, "6 workshop", "F10 · F11 back yard");
   g += arr(9, 13.6, 9, 7.8) + box(1, 1, 21, "7 back alleys", "F12–F15 · a ring", "end");
   g += arr(22.4, 4.2, 25.6, 4.2) + box(26, 1, 17, "8 safe house", "F16 · F17");
-  g += arr(43.4, 4.2, 46.6, 4.2) + box(47, 1, 30, "9 print shop", "F18 · F19 · I7 · I9 · out", "fl");
+  g += arr(43.4, 4.2, 46.6, 4.2) + box(47, 1, 30, "9 print shop", "F18 · F19 · I4 · I5 · out", "fl");
   g += `<text x="74" y="30" class="t-sbs">filled = met twice</text><text x="74" y="32.2" class="t-sbs">gates chained the first time:</text><text x="74" y="34.4" class="t-sbs">F9's and F15's waves open them</text>`;
   return g + "</svg>";
 })();
@@ -679,6 +705,7 @@ const sectionRows = SECTIONS.map(S => {
   return `<tr><td>${S.id}</td><td><b>${esc(S.name)}</b><br><span class="small">${esc(S.what)}</span></td><td>${esc(S.ground)}</td><td class="nw">${S.mins[0]}–${S.mins[1]}</td><td class="nw">${S.route_m}</td><td>${ids(FIGHTS)}</td><td>${ids(CHECKPOINTS)}</td><td>${outs.length ? outs.map(o => esc(o.note)).join("<br>") : "the side gate (I9)"}</td><td>${sightRow(S.id)}</td></tr>`;
 }).join("");
 const fightRows = FIGHTS.map(F => `<tr><td>${F.id}</td><td>${F.sec} · ${esc(F.room)}${F.id === "F9" ? ' <span class="tag back">the loop</span>' : ""}${F.kind === "waves" ? ' <span class="tag">waves</span>' : ""}</td><td>${F.kind === "waves" ? `kill ${F.killTo}: ${F.waves.map(w => w.n).join(" + ")} (${F.max} at once)<br><span class="small">${F.waves.map((w, k) => `${k + 1}: ${esc(w.from)}`).join("<br>")}<br>opens ${esc(F.opens)}</span>` : `${F.start}${F.wave ? ` + ${F.wave} (${F.max} at once)` : ""}`}${F.foes.some(e => e[2] === "c") ? `<br><span class="small">${F.foes.filter(e => e[2] === "c").length} crouched</span>` : ""}</td><td>${esc(F.trigger)}</td><td class="small">${esc(F.note)}</td></tr>`).join("");
+const chaseRows = CHASE.map(c => `<tr><td>${c.id}</td><td>${c.sec}</td><td>${esc(c.at)}</td><td class="small">${esc(c.shows)}</td></tr>`).join("");
 const inspRows = INSPECTS.map(i => `<tr><td>${i.id}</td><td>${i.sec}</td><td><b>${esc(i.name)}</b>${i.req ? ' <span class="tag">needed</span>' : ""}</td><td class="small">${i.what ? esc(i.what) + (i.src === "scenario" ? ' <span class="src">scenario</span>' : "") : ""}${i.sug ? `${i.what ? "<br>" : ""}<i>${esc(i.sug)}</i> <span class="src sug">suggestion</span>` : ""}</td><td class="small">${esc(i.does) || "—"}</td></tr>`).join("");
 
 const json = {
@@ -690,7 +717,7 @@ const json = {
   floors: { "0": "ground", "1": "+3.5" }, storey_m: 3.5,
   sections: SECTIONS.map(({ label, secs, ...S }) => S), connectors: CONNECTORS, streaming: STREAM_NOTE,
   areas: AREAS, openings: OPENINGS, barriers: BARRIERS, stairs: STAIRS, landings: LANDINGS, cover: COVER, roofs: ROOFS,
-  arms: ARMS, mass_auto: MASS.map(r => r.map(r2)), fights: FIGHTS, inspects: INSPECTS, checkpoints: CHECKPOINTS, pickups: PICKUPS,
+  arms: ARMS, mass_auto: MASS.map(r => r.map(r2)), fights: FIGHTS, inspects: INSPECTS, chase_cutscenes: CHASE, checkpoints: CHECKPOINTS, pickups: PICKUPS,
   civilians: CIVILIANS, start: START,
   sightlines_measured: Object.fromEntries(Object.entries(SIGHT).map(([s, v]) => [s, { len: r2(v.len), floor: v.f, a: v.a.map(r2), b: v.b.map(r2) }])),
 };
@@ -709,6 +736,8 @@ const legend = `<div class="legend">
   <span><svg viewBox="-1 -1 2 2"><circle r=".8" class="spawn"/></svg>Wave door</span>
   <span><svg viewBox="-1.2 -1.2 2.6 2.6"><circle r=".62" class="insp req"/><line x1=".44" y1=".44" x2=".95" y2=".95" class="insp-h"/></svg>Inspect (filled = needed)</span>
   <span><svg viewBox="-1 -1 2.4 2"><path d="M0 .7V-.85l1 .35l-1 .35" class="cp"/></svg>Checkpoint</span>
+  <span><svg viewBox="-1 -1 2 2"><rect x="-.6" y="-.6" width="1.2" height="1.2" rx=".2" class="cut"/><path d="M-.22 -.34L.32 0L-.22 .34z" class="cutp"/></svg>Chase cutscene trigger</span>
+  <span><svg viewBox="0 0 3.2 1.4"><path d="M0 .7H3.2" class="chase"/></svg>The passport maker's run (in the cutscene)</span>
   <span><svg viewBox="-1 -1 2 2"><rect x="-.42" y="-.42" width=".84" height=".84" class="pick" transform="rotate(45)"/></svg>Pickup</span>
   <span><svg viewBox="0 0 3.2 1.4"><path d="M0 .7H3.2" class="conn"/></svg>Section border</span>
   <span><svg viewBox="0 0 2 1.4"><rect width="2" height="1.4" class="stair"/><path d="M.67 0V1.4M1.33 0V1.4" class="tread"/></svg>Stair (arrow points up)</span>
@@ -808,6 +837,8 @@ code { font: 500 .9em var(--mono); }
 .insp { fill: var(--sheet); stroke: var(--insp); stroke-width: .2; } .insp.req { fill: var(--insp); } .insp-h { stroke: var(--insp); stroke-width: .25; stroke-linecap: round; }
 .cp { fill: var(--cp); stroke: var(--cp); stroke-width: .14; stroke-linejoin: round; }
 .conn { stroke: var(--trig); stroke-width: .5; stroke-dasharray: .5 .3; } .connb { fill: var(--trig); } .t-conn { font-family: var(--mono); font-weight: 600; fill: var(--sheet); }
+.chase { fill: none; stroke: var(--foe); stroke-width: .16; stroke-dasharray: .35 .3; } .chh { fill: var(--foe); }
+.cut { fill: var(--trig); } .cutp { fill: var(--sheet); } .t-c { font-family: var(--mono); font-weight: 600; fill: var(--trig); }
 .sight { fill: none; stroke: var(--accent); stroke-width: .24; stroke-dasharray: .9 .5; stroke-linecap: round; }
 .route { fill: none; stroke: var(--trig); stroke-width: .5; stroke-linecap: round; }
 .stack { width: 100%; height: auto; display: block; }
@@ -826,9 +857,9 @@ code { font: 500 .9em var(--mono); }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">ProjectBopis · level layout · linear story level · mission 2 · the restaurant block · day · draft 2026-11-13 · lengthened the same day: the back alleys and the safe house · revised 2026-11-14: a two-storey restaurant, a smaller burn yard</div>
+    <div class="eyebrow">ProjectBopis · level layout · linear story level · mission 2 · the restaurant block · day · draft 2026-11-13 · lengthened the same day: the back alleys and the safe house · revised 2026-11-14: a two-storey restaurant, a smaller yard · 2026-11-25: the chase, fewer inspects</div>
     <h1>Restaurant Linear Layout</h1>
-    <p class="lede">Mission 2, laid out from your scenario as <b>${SECTIONS.length} streamed sections</b>, by day: a street where the informant gives up the passport maker, the restaurant where he's recognised, then the block behind it. That's <b>storage, safe rooms, a workshop, a safe house and a print shop, stitched together by back lanes and alleys</b> rather than hallways. <b>Two loops.</b> The courtyard where the lanes meet is crossed west to east, then met again from the north after the roofs and the flats (F9). <b>The back alleys</b>, 4.5 m between houses as the arena's, ring a block and come back round to their first corner from the north (F15). <b>The restaurant is the centrepiece:</b> the biggest building on the street, two storeys, with a wave encounter on each floor. A cutscene gets the customers out; kill 11 in the dining room and videoke bar and the bar's stair opens; kill 10 in the function hall upstairs and the staff rooms open, down their back stair to the kitchen (F3) and out the back. <b>No civilians in play.</b> <b>The longest sightline in any fight space is ${fightMax.toFixed(1)} m</b>, and the street's is ${streetLen.toFixed(1)} m (both measured with a 1.2 m-wide line). Story beats are <b>inspects</b>: the informant, the document lab, the passport maker. <b>Gunmen and pickups are rough guides; the layout is what gets built.</b></p>
+    <p class="lede">Mission 2, laid out from your scenario as <b>${SECTIONS.length} streamed sections</b>, by day: a street where the informant gives up the passport maker, the restaurant where he's recognised, then the block behind it. That's <b>storage, safe rooms, a workshop, a safe house and a print shop, stitched together by back lanes and alleys</b> rather than hallways. <b>Two loops.</b> The courtyard where the lanes meet is crossed west to east, then met again from the north after the roofs and the flats (F9). <b>The back alleys</b>, 4.5 m between houses as the arena's, ring a block and come back round to their first corner from the north (F15). <b>The restaurant is the centrepiece:</b> the biggest building on the street, two storeys, with a wave encounter on each floor. A cutscene gets the customers out; kill 11 in the dining room and videoke bar and the bar's stair opens; kill 10 in the function hall upstairs and the staff rooms open, down their back stair to the kitchen (F3) and out the back. <b>No civilians in play.</b> <b>The longest sightline in any fight space is ${fightMax.toFixed(1)} m</b>, and the street's is ${streetLen.toFixed(1)} m (both measured with a 1.2 m-wide line). <b>It plays as a chase:</b> they fall back building to building, and he keeps after them to the man who made the passports. The man himself is only seen in <b>${CHASE.length} short cutscenes</b> on door triggers, running out of the room ahead. Story beats are <b>inspects</b>, kept few and short: the informant, the document lab and the passport maker on the route, and two quick looks at what else the ring runs (smuggled goods, the stash). Nobody stops to destroy evidence. <b>Gunmen and pickups are rough guides; the layout is what gets built.</b></p>
     <div class="stats">
       <div><b>${mins[0]}–${mins[1]} min</b><span>estimated, first play</span></div>
       <div><b>${routeAll} m</b><span>walked</span></div>
@@ -858,8 +889,8 @@ code { font: 500 .9em var(--mono); }
         <p class="note"><b>The restaurant, two floors, two waves.</b> Downstairs the dining room and the videoke bar are one fight space through a doorway (F1): four at the tables and the bar, four in at the front off the street, three down the bar's stair. That last wave unlocks the grille at the stair's foot, and the stair is the way on. Upstairs, through the family's rooms into a function hall over the dining room (F2): four waiting, three onto the balcony from the street, three out of the staff rooms, whose door is then the way on. Their back stair comes down in the dry store, and the kitchen is a plain room fight (F3). The kitchen door from the dining room is barricaded from their side.</p>
         <p class="note"><b>Section 5 goes over the lane and back down.</b> Up the storage hall's stair into rooms they hold (F6), round the floor and out of the safe room onto the workshop's flat roof (F7). A plank crosses the 3 m lane to a knocked-out window in the flats next door (F8), and their stair comes down by the front door. The lane you'll walk next is under the plank.</p>
         <p class="note"><b>Loop 1, the courtyard:</b> the first time, it's ahead of you as you come out of a roofed lane. The second time you come out of a front door on its north side, they're waiting in the lane you came in by, and the wave comes from the chained gate and the kitchen.</p>
-        <p class="note"><b>Loop 2, the back alleys:</b> out of the burn yard's side gate, west along the first alley, south, west under a lean-to, north into a half-court where they make a stand (F14), then east to the safe house's side door. That's the first alley's corner again, seen from the north through a chained gate. Their wave opens it from the side you came in by (F15). Both loops follow your rule of 2026-11-12: back to a place from another entrance, for a new fight.</p>
-        <p class="note"><b>The safe house and the print shop:</b> the safe house goes up its front stair, round the floor, and down a wooden back stair into a back room they've knocked through into the print shop's front, with shelving right inside the hole. The presses behind the shut shop front are being pulled apart (F18); upstairs is the document lab (F19, I7). The office door is barred until the lab is clear, and the passport maker is in there (I9). His office opens onto a steel side stair down to a lane and a gate onto the next street: the way out (I10).</p>
+        <p class="note"><b>Loop 2, the back alleys:</b> out of the back yard's side gate, west along the first alley, south, west under a lean-to, north into a half-court where they make a stand (F14), then east to the safe house's side door. That's the first alley's corner again, seen from the north through a chained gate. Their wave opens it from the side you came in by (F15). Both loops follow your rule of 2026-11-12: back to a place from another entrance, for a new fight.</p>
+        <p class="note"><b>The safe house and the print shop:</b> the safe house goes up its front stair, round the floor, and down a wooden back stair into a back room they've knocked through into the print shop's front, with shelving right inside the hole. The presses are behind the shut shop front (F18); upstairs is the document lab (F19, I4). The office door is barred until the lab is clear, and the passport maker is in there (I5). His office opens onto a steel side stair down to a lane and a gate onto the next street: the way out (I6).</p>
       </div>
     </div>
   </div>
@@ -877,6 +908,12 @@ code { font: 500 .9em var(--mono); }
     <div class="sheet-head"><h2>Fights</h2><span class="meta">${totalFoes} gunmen · never more than 6 in a room fight · F1 and F2 wave encounters · arms ${ARMS}</span></div>
     <div class="pad tw"><table><tr><th>#</th><th>Where</th><th>Gunmen</th><th>Starts on</th><th>Notes</th></tr>${fightRows}</table>
     <p class="note"><b>Rough guides (your call, 2026-11-12):</b> where the gunmen stand, how many and the pickups are starting points. The rooms, doors, stairs, the plank and the lanes are what gets built. <b>Arms are not set for this level:</b> the plan assumes Mission 1's (.45 pistols, revolvers, shotguns, nothing placed, first aid the only pickup).</p></div>
+  </div>
+
+  <div class="sheet">
+    <div class="sheet-head"><h2>The chase · short cutscenes</h2><span class="meta">on a trigger as you go through a door · a few seconds each · voice lines yours to write</span></div>
+    <div class="pad tw"><table><tr><th>#</th><th>Sec</th><th>Fires at</th><th>Shows</th></tr>${chaseRows}</table>
+    <p class="note"><b>Not in gameplay (your call, 2026-11-25):</b> the passport maker is only ever seen in these. Each fires once as you cross its door, shows him running out of the room ahead with a line or two, and hands back where you were. Every one has him leave by the way the route goes on, so it points at the next door, and each ends by starting that room's fight. The recognition cutscene is C1: it shows him bolting up the bar's stair, which is why the grille is locked. The last (C6) has him going up to the office where he's cornered (I5). A checkpoint after each fits your checkpoint rule ("checkpoint after cutscenes").</p></div>
   </div>
 
   <div class="sheet">
@@ -905,19 +942,20 @@ code { font: 500 .9em var(--mono); }
         <li><b>A talk inspect:</b> the informant is a person, not an object, and money changes hands.</li>
         <li><b>The recognition cutscene</b> (yours, 2026-11-13): he's recognised and the customers and staff are got out in the cutscene. No live civilians, so F1 starts on its end.</li>
         <li><b>Wave encounters</b> (yours, 2026-11-13): waves from set doors, a cap on how many are up at once, and a kill count that fires an event. F1's opens the bar's stair grille, F2's the staff-room door: in both the last wave comes through the door it opens. Mission 1's fights have a single top-up wave; this is the general version.</li>
-        <li><b>Gunmen busy with something:</b> carrying boxes (F5), burning papers (F11), pulling a press apart (F18), until they see him.</li>
-        <li><b>Gates opened by the enemy</b> (F9's and F15's waves unchain them), and <b>a door unbarred by an event</b> (his office, after I7).</li>
+        <li><b>Gunmen who fall back:</b> survivors of a fight break for the next building rather than dying in place, so it reads as a chase. The fights' wave doors are on the way on.</li>
+        <li><b>Gates opened by the enemy</b> (F9's and F15's waves unchain them), and <b>a door unbarred by an event</b> (his office, after I4).</li>
         <li><b>Graph streaming:</b> a section that borders four others (the courtyard), and the roof's building loading with the section above it.</li>
-        <li><b>A non-hostile NPC</b> for the passport maker, cornered: the interrogation is a mini cutscene (I9).</li>
+        <li><b>Cutscenes on a trigger</b> (yours, 2026-11-25): a door or volume that plays a short Level Sequence once, with voice lines, then hands back and starts the room's fight. The inspects' cutscene double and skip carry over.</li>
+        <li><b>A non-hostile NPC</b> for the passport maker, cornered: the interrogation is a mini cutscene (I5).</li>
       </ul>
       <h3 style="margin-top:12px">Layout calls I made</h3>
       <ul>
         <li>F1: 4 at the tables and bar, 4 in at the front, 3 down the bar's stair; kill 11. F2: 4 waiting, 3 off the balcony, 3 out of the staff rooms; kill 10. At most 5 up in each.</li>
-        <li>The restaurant took the burn yard's time: the yard is 15 × 4.5 m now and a 4-man fight.</li>
+        <li>The restaurant took the back yard's time: the yard is 15 × 4.5 m now and a 4-man fight.</li>
         <li>The courtyard is the first loop's mid room; the back alleys' first corner is the second's.</li>
         <li>Both loops' ways on are chained gates their wave opens, so the order holds without locking anything behind you.</li>
         <li>The alleys are one section: a ring, every leg 15 m or less, the half-court the widest place.</li>
-        <li>The burn yard's side gate is in a wall, with an owner-type jeep just inside: no line from the yard down the first alley.</li>
+        <li>The back yard's side gate is in a wall, with an owner-type jeep just inside: no line from the yard down the first alley.</li>
         <li>The safe house's back room is knocked through into the print shop: the "improvised connection between properties", with the plank.</li>
         <li>The print shop's shop front faces the far street, shut: the business is a front on both sides of the block.</li>
         <li>His office is barred until the lab is clear, so the interrogation comes after the last fight.</li>
@@ -927,16 +965,15 @@ code { font: 500 .9em var(--mono); }
     <section class="owned">
       <h2>Open — yours to call</h2>
       <ul>
-        <li>The level's name (a story level, so no <code>_Arena</code>). <code>Lvl_02_Restaurant</code> would follow <code>Lvl_01_Slum</code>.</li>
+        <li><b>Settled:</b> the level is <code>Lvl_02_Restaurant</code> (your call, 2026-11-29: "for all the levels Name them Lvl_01_LevelName").</li>
         <li>What kind of restaurant (a carinderia, a panciteria, something bigger), and who owns it.</li>
         <li>Arms for this level, and whether anything is placed.</li>
         <li>Where the informant is met, and whether he's seen again.</li>
         <li>Who recognises him in the dining room.</li>
         <li>The street before the fight: empty (as now, no live civilians), or ambient people the cutscene clears too?</li>
-        <li>Is the evidence burning on a clock (lost if you're slow), or set dressing?</li>
-        <li>The passport maker: does he try to run or fight first, or is he simply cornered?</li>
+        <li>The passport maker's voice lines in C1–C6, and what he says when cornered.</li>
         <li>The end: walk out by the side gate (my suggestion), or end on the interrogation.</li>
-        <li>What I2, I3, I4 and I5 show (my suggestions are marked).</li>
+        <li>What I2 and I3 show (my suggestions are marked).</li>
         <li>The lead's name (to be decided: none in the build).</li>
       </ul>
     </section>

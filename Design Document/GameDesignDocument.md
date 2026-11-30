@@ -413,8 +413,11 @@ is a whole block of storerooms, flats, a workshop and a print shop, joined
 not by hallways but by back lanes, side gates and a plank laid across an
 alley between rooftops. The fight goes building to building through those
 lanes, round and back into the same courtyard from another side, as the
-gang moves across the block to meet him and tries to burn and carry off the
-evidence ahead of him. Past the yard where they burn the papers, a run of
+gang falls back building to building and moves across the block to meet him.
+It's a chase: he keeps catching sight of the passport maker bolting out of
+the room ahead, always one door away. And along the way the place gives up
+what the ring runs:
+smuggled goods, cash, blank passports. Past a yard behind the workshop, a run of
 narrow back alleys winds round a block of houses, through a little
 basketball court where they make a stand, and comes back to where it
 started, at the door of the gang's safe house. Its back room has been
@@ -427,6 +430,206 @@ Threatened with the trafficking charge, he breaks. He never met the people
 the passports were for and never asked; the order came through middlemen.
 All he can give is where he delivered the last batch: a construction site.
 Whoever is behind this has money, logistics and reach.
+### The third case: the construction site
+
+The forger's address leads to a big construction site on the edge of the
+city, at night: an unfinished concrete tower behind a sheet-metal fence, with stacks of
+rebar and hollow blocks, scaffolding, and work lights on stands. It looks
+legitimate until he starts asking about the delivery, and the men in the yard
+turn out not to be site security.
+
+The first fight breaks out among the materials in the yard and spills into
+the bare ground floor. From there it goes up. The tower is the whole level:
+they shoot down from the floors above, from the scaffolding and across an
+open shaft in the middle of the building, and he follows them up a concrete
+stair that stops halfway, over a plank walkway across the drop, up a wooden
+stair the workers knocked together, out along the scaffolding and up its
+ladder, until he's on the open top of the frame with the city all round him.
+On the way the site gives up its other use: packages that aren't building
+supplies, trucks logged in late at night, a room somebody has turned into a
+meeting place.
+
+The site office is in the one finished corner of the building. In the
+foreman's office are the papers for the forged passports, delivered here and
+moved on; notes that keep mentioning "2 loads"; a voicemail that gives
+nothing but a time; and, spread on the desks and pinned to the walls,
+blueprints of buildings belonging to the politician they call The Despot,
+with entrances, guard posts and service routes marked. Then the rest of them
+come for the office. He fights his way back down by the other side of the
+building, caught between floors on the stairs, down a scaffold tower and a
+material ramp, and out through the yard as more of them arrive by van.
+
+He thinks he's found who's behind it all. He's wrong: the plans were being
+studied by The Despot's rival, The Criminal, and the site is only somewhere
+to meet. But for now every piece seems to point at The Despot.
+
+### The fourth case: over the roofs
+
+He goes home with the papers, and they come for him there. The hit squad is
+already at him when the level opens. In the struggle he wounds their leader,
+who gets out of the door while the rest keep shooting.
+
+His building is only where it starts. The leader doesn't run down to the
+street, where their van is waiting: he runs up, and from the roof on it's a
+chase over the rooftops of the neighbourhood, at night, wet after rain. Tin
+roofs and concrete ones are built wall to wall, each a different height,
+with rooms people have built on top of their houses, laundry, water tanks on
+steel stands, aerials and pigeon coops, planks laid across the alleys,
+ladders and a fire escape. Every step down onto a lower roof is one he can't
+take back. He follows the wounded man by his blood across a big open roof
+round the neighbourhood's water tank, up through a street of rooftop homes
+and through one family's room, onto the tallest roof around, and back to the
+water-tank roof from the other side as the rest of the squad closes in. It
+ends on the last roof over the main road, too wide to jump, where the leader
+has nowhere left to go.
+
+Cornered, he gives up where the trafficking victims are: a pier warehouse.
+Then a shot from somewhere out of sight kills him. For a moment the lead
+glimpses the shooter, a woman, and then she's gone. To him she looks like an
+assassin sent to silence a witness. His home is wrecked, the police are late,
+and he has the place the voicemail never named.
+
+### The fifth case: the pier
+
+The leader's last words send him to a pier warehouse. He calls for backup on
+the radio, and the detective who answers is one he trusts, an honest cop in
+nobody's pocket. But waiting could mean the rest of the captives are moved,
+so he goes in alone.
+
+Through the dockside sheds, across a yard of stacked containers and through
+the warehouse the traffickers run, he finds out on the quay what "2 loads"
+meant: two containers of people, and only one still there. He opens it, and
+the people inside walk out to his backup. He doesn't take them. There's
+another warehouse.
+
+The way to it is back over the yard he fought through, on top of the
+containers, and down over the wall into the yard of the local boss whose
+name has followed him all through the first act. On the boss's warehouse
+floor his men keep coming for three or four minutes, until the boss comes
+down to settle it himself. When it's over and he walks to the body, a can
+rolls across the floor. He fires his last two bullets at it. The woman from
+the roof is behind him. He pulls the trigger on an empty gun; she winks,
+knocks him out, and leaves him alive. One load saved, one gone, and the
+trail turns toward The Despot.
+
+### The sixth case: The Despot's building
+
+The second act opens somewhere Act I never went: The Despot's headquarters,
+all glass, marble and money. He goes to ask why the politician's blueprints
+were sitting with trafficking papers. The Despot waves it away: he owns half
+the city, and a detective with a set of plans is no threat to him. It's
+exactly how a guilty man would act, and he isn't the right one.
+
+Then the building is attacked, hard, by men nobody can yet put a name to.
+The fight runs from the top floor down, a different stair each time: across
+the campaign floor's desks and posters, through glass meeting rooms where
+everyone can see everyone, a function hall, the gallery over the lobby, the
+kitchens, and the lobby itself as the attackers' main force comes in off the
+street. In the car park below, The Despot is pinned in his car, and he keeps
+them off it. He does it because it's his job, not because he believes him.
+
+The police arrive fast and in force this time, and the chief takes over
+everything: the scene, the evidence, the story. The attack becomes a reason
+to go after The Despot's enemies, and the lead is told to keep his theories
+to himself. He walks away with one thing the chief didn't take, a lead on
+the attackers that points at a drug operation.
+
+### The seventh case: the drug den
+
+The lead from the headquarters takes him to a drug operation hidden in an
+ordinary neighbourhood. He isn't there for the drugs: he wants the people
+who attacked The Despot, and whether they're tied to the trafficking. It
+starts as nothing much, an alley off the street and a row of houses knocked
+together inside, and the guards try to run him off. It turns into a running
+fight: through the houses downstairs and up, out over the yard behind them,
+into a warehouse of hanging plastic and racked stock, where the men stop
+being street thugs and start acting like soldiers.
+
+Their reinforcements come through the yard gate in vans. In the office over
+the garage he finds what he came for: the books tie the place to the money
+behind the headquarters attack, and the stock to the network behind the
+trafficking. For the first time the two are connected. There's one more
+thing, half a reference to a planned job at a luxury hotel and casino, where
+The Despot is due at a fundraiser.
+
+The chief is delighted with the find, since it's useful against The Despot's
+rival. The lead is less sure what the chief is for.
+
+### The eighth case: the luxury hotel and casino
+
+The reference from the drug den takes him to a luxury hotel and casino,
+where The Despot is at a political fundraiser. He comes to stop another
+attack before it reaches the people there, and he's too late: armed men are
+already inside, and it turns into a gunfight through a building full of
+guests and staff.
+
+He goes looking for The Despot through the hotel: the lobby and the gallery
+round it, the ballroom where the fundraiser was, the kitchens, the floor of
+guest rooms and the suite he was meant to be in. Every place is empty of
+him. The trail runs through the back of house into the casino next door,
+where the hotel's enclosed rooms give way to a big, open floor of tables and
+machines, and the casino's own security can't hold it.
+
+He finds The Despot in the VIP room over the casino floor and gets him out,
+the second time he has saved a man he has no reason to trust. On one of the
+attackers is a plan of the hotel, the same drawing as a sheet of the
+blueprints from the construction site. The blueprints may never have been
+The Despot's at all.
+
+
+### The ninth case: the fish port
+
+The boat out of the city leaves from a working fish port before dawn, and
+the feud follows The Despot there. He fights through the ice plant, the
+auction hall and the cold storage to get the people in his care to the boat,
+and on the way he learns the truth: the blueprints were the attackers', and
+the man behind the trafficking and the attacks is The Criminal. At the boat
+he is overpowered, his gun is used to kill one of The Despot's people, and
+he is taken.
+
+### The tenth case: the escape
+
+Held to be killed, he breaks free and runs back through the same port,
+through the parts he never saw and the rooms he knew from new sides, picking
+up what weapons he can. At the end of the breakwater The Criminal is
+waiting. He is shot twice and goes into the harbour. Cut to black: the end
+of the second act.
+
+### The eleventh case: the palengke
+
+He wakes a day later, wanted for murder. A message brings him to a public
+market, where Isa tells him the truth: she is a police officer, undercover,
+and she pulled him out of the water. Armed men find them, and the two fight
+together for the first time, round the market's stalls, lanes and passages,
+and away in her car.
+
+### The twelfth case: the gun workshops
+
+Alone, while Isa looks for the victims, he goes into the compound that arms
+The Criminal's men. He fights through its workshops to the man who runs his
+gunmen, defeats him, takes what he needs from the armoury and wrecks the
+rest. Isa calls: she has found the ship.
+
+### The thirteenth case: the ship
+
+With Isa covering him from across the basin, he fights through the docks to
+the ship meant to carry the victims overseas, then alone down through its
+decks to the hold where they are kept. He frees them, and Isa takes them to
+safety.
+
+### The fourteenth case: the estate
+
+At his hideout a man in a clean suit offers him his old life back if he
+removes The Criminal. He refuses the offer and goes anyway, alone, through
+the grounds of The Criminal's estate, his last stronghold, to the doors of
+the house.
+
+### The fifteenth case: the house
+
+Inside, Isa's rifle comes back to help him, then she breaks away to hold off
+the men behind. He finds The Criminal cornered in his own great hall. When
+it is over, he kills him. At dawn, on a hill over the city, Isa chooses to
+stay underground, and he watches the sun come up.
 
 ### Open
 
@@ -669,3 +872,34 @@ a shooting range.
 - 2026-11-13 — A second case: the restaurant that fronts the forgers, a
   block of buildings joined by back lanes and a ring of back alleys, and the
   first fight that comes in waves. The lead's name is not final.
+- 2026-11-23 — In the quiet stretches between fights the gun is put away
+  and the screen clears, leaving only what you need to talk and look around;
+  it all comes back when the shooting starts. The last kill of a fight is
+  now watched until the body is down. A dive lands with a grunt and the
+  thud of a body hitting the ground.
+- 2026-11-25 — A third case: a construction site, fought up through an
+  unfinished concrete tower and back down the other side, where the trail
+  seems to point at a powerful politician.
+- 2026-11-28 — The campaign is now three acts and fifteen missions. A fourth
+  case: a hit squad at the lead's home, the wounded leader chased over the
+  neighbourhood's rooftops to the last roof over the main road, and a woman
+  who silences him.
+- 2026-11-28 — A fifth case closes the first act: the pier warehouses, one container of
+  people saved and one gone, and the woman again, who could have killed him
+  and didn't.
+- 2026-11-28 — A sixth case opens the second act: The Despot's headquarters,
+  fought from the top floor down after an attack on the building, and The
+  Despot saved by the man who suspected him.
+- 2026-11-29 — A seventh case: the drug den, fought from an alley and a row of
+  knocked-together houses into a warehouse and up to its office, where the
+  attacks on The Despot and the trafficking are first tied together.
+- 2026-11-29 — An eighth case: the luxury hotel and casino, fought from the lobby through
+  the function rooms, the guest floor and the back of house to the casino
+  floor, where The Despot is saved a second time and the blueprints start to
+  mean something else.
+- 2026-11-29 — Level names for all fifteen missions, and the last seven cases: the fish
+  port and the escape from it, the palengke, the gun workshops, the ship, and
+  the two halves of the assault on The Criminal's estate, ending at dawn.
+- 2026-11-29 — First shells of Missions 2 to 15 in the engine: the rooms of each
+  level, in materials that suit them, ready to walk.
+

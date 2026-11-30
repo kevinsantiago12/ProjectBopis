@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Gameplay/CheckpointState.h"
 #include "EncounterEvent.generated.h"
 
 class AEnemyBase;
@@ -121,11 +122,15 @@ struct FEncounterEventStep
  *  if it played out, EventsOnInterrupted if the player broke it up.
  */
 UCLASS()
-class PROJECTBOPIS_API AEncounterEvent : public AActor
+class PROJECTBOPIS_API AEncounterEvent : public AActor, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: 1 once finished.
+	virtual int32 SaveCheckpointState() const override { return bDone ? 1 : 0; }
+	virtual void RestoreCheckpointState(int32 State) override { bDone = State != 0; }
+
 	AEncounterEvent();
 
 	virtual void OnConstruction(const FTransform& Transform) override;

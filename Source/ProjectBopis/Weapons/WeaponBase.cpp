@@ -129,6 +129,7 @@ bool AWeaponBase::Reload(float Speed)
 	}
 
 	bIsReloading = true;
+	bReloadPaused = false;
 	bReloadStartedEmpty = CurrentAmmoInMagazine == 0;
 	ReloadSpeed = FMath::Max(Speed, 0.01f);
 	ReloadCycleStart = 0.0f;
@@ -213,6 +214,7 @@ void AWeaponBase::CancelReload()
 
 	GetWorldTimerManager().ClearTimer(ReloadTimerHandle);
 	bIsReloading = false;
+	bReloadPaused = false;
 	SetMagazineHidden(WeaponMesh, false);
 	SetMagazineHidden(OffhandMesh, false);
 	ShowReloadMaterials(false);
@@ -304,7 +306,7 @@ void AWeaponBase::SetReloadSpeed(float Speed)
 	const float Remaining = FMath::Max(Timers.GetTimerRemaining(ReloadTimerHandle) * ReloadSpeed / Speed, 0.001f);
 	ReloadCycleStart = GetReloadProgress();
 	ReloadSpeed = Speed;
-	if (ReloadAnimation)
+	if (ReloadAnimation && !bReloadPaused)
 	{
 		WeaponMesh->SetPlayRate(Speed);
 	}
@@ -315,6 +317,44 @@ void AWeaponBase::SetReloadSpeed(float Speed)
 	else
 	{
 		Timers.SetTimer(ReloadTimerHandle, this, &AWeaponBase::FinishReload, Remaining, false);
+	}
+
+	// SetTimer starts it running; a frozen reload stays frozen.
+	if (bReloadPaused)
+	{
+		Timers.PauseTimer(ReloadTimerHandle);
+	}
+}
+
+void AWeaponBase::PauseReload()
+{
+	if (!bIsReloading || bReloadPaused)
+	{
+		return;
+	}
+	bReloadPaused = true;
+	GetWorldTimerManager().PauseTimer(ReloadTimerHandle);
+	if (ReloadAnimation)
+	{
+		WeaponMesh->SetPlayRate(0.0f);
+	}
+}
+
+void AWeaponBase::ResumeReload()
+{
+	if (!bReloadPaused)
+	{
+		return;
+	}
+	bReloadPaused = false;
+	if (!bIsReloading)
+	{
+		return;
+	}
+	GetWorldTimerManager().UnPauseTimer(ReloadTimerHandle);
+	if (ReloadAnimation)
+	{
+		WeaponMesh->SetPlayRate(ReloadSpeed);
 	}
 }
 

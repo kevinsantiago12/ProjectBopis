@@ -271,6 +271,8 @@ list, not just chat.
   there is lining, and its box stops about 1 cm above the road. The pours stay low enough for that.
 - **Level names (2026-11-07):** arena levels end in `_Arena` ("this naming convention is what we will use to split Story vs Arena
   levels"). `Lvl_BackAlleys` is now `Lvl_BackAlleys_Arena`. A new arena level gets the suffix from the start.
+- **Story level names (2026-11-29):** "for all the levels Name them Lvl_01_LevelName". Story levels are `Lvl_NN_Name` (the
+  mission number, two digits): `Lvl_01_Slum` to `Lvl_15_EstateFinale`, listed in the spec (*Level names*).
 - **No exits in arenas (2026-11-07):** "I dont want an exit trigger at all, the resets will be handled by the menu screen when
   it comes." No exit actor goes into an arena level. **Until the menu exists (2026-11-07):** a cleared arena restarts itself
   through its director ("Restart, no exit actor"), switched off once the menu screen handles resets.

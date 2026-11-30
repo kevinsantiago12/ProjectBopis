@@ -31,6 +31,9 @@ protected:
 	    editor's "Play From Here" still comes first. */
 	virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
 
+	/** Back from a death at a checkpoint: the player spawns there, before any PlayerStart. */
+	virtual void RestartPlayer(AController* NewPlayer) override;
+
 	/** Most bodies left lying around at once. Older ones are removed as new ones fall. */
 	UPROPERTY(EditAnywhere, Category = "Corpses", meta = (ClampMin = "0"))
 	int32 MaxCorpses = 5;

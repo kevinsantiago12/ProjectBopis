@@ -1,4 +1,5 @@
 #include "Gameplay/CutsceneTrigger.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "Gameplay/CutscenePlayerComponent.h"
 #include "Gameplay/LevelStartSubsystem.h"
 #include "ProjectBopisCharacter.h"
@@ -71,6 +72,12 @@ void ACutsceneTrigger::BeginPlay()
 {
 	Super::BeginPlay();
 
+	// Played before the checkpoint: not again. What its After list did comes back with those actors.
+	if (!UCheckpointSubsystem::RegisterPlaced(this) || bPlayed)
+	{
+		return;
+	}
+
 	CutscenePlayer->OnFinished.AddUObject(this, &ACutsceneTrigger::HandleCutsceneFinished);
 	if (Cutscene && !DoubleClass.IsNull())
 	{
@@ -79,20 +86,37 @@ void ACutsceneTrigger::BeginPlay()
 
 	if (bPlayAtStart)
 	{
-		// Behind the level start's black screen: plays as it fades in. Already faded (or no black
-		// screen at all): next frame, once the player's surely in.
-		ULevelStartSubsystem* LevelStart = GetWorld()->GetSubsystem<ULevelStartSubsystem>();
-		if (LevelStart && !LevelStart->HasFadeInStarted())
-		{
-			LevelStart->OnFadeIn.AddUObject(this, &ACutsceneTrigger::Fire);
-		}
-		else
-		{
-			GetWorldTimerManager().SetTimerForNextTick(this, &ACutsceneTrigger::Fire);
-		}
+		FireWhenFadedIn();
 		return;
 	}
 	Volume->OnComponentBeginOverlap.AddDynamic(this, &ACutsceneTrigger::OnVolumeOverlap);
+
+	// A player who starts inside it was in before it listened. Look next frame.
+	GetWorldTimerManager().SetTimerForNextTick(this, &ACutsceneTrigger::FireIfPlayerInside);
+}
+
+void ACutsceneTrigger::FireWhenFadedIn()
+{
+	// Behind the level start's black screen: plays as it fades in. Already faded (or no black
+	// screen at all): next frame, once the player's surely in.
+	ULevelStartSubsystem* LevelStart = GetWorld()->GetSubsystem<ULevelStartSubsystem>();
+	if (LevelStart && !LevelStart->HasFadeInStarted())
+	{
+		LevelStart->OnFadeIn.AddUObject(this, &ACutsceneTrigger::Fire);
+	}
+	else
+	{
+		GetWorldTimerManager().SetTimerForNextTick(this, &ACutsceneTrigger::Fire);
+	}
+}
+
+void ACutsceneTrigger::FireIfPlayerInside()
+{
+	APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (!bPlayed && Player && Volume->IsOverlappingActor(Player))
+	{
+		FireWhenFadedIn();
+	}
 }
 
 void ACutsceneTrigger::OnVolumeOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
@@ -111,6 +135,13 @@ void ACutsceneTrigger::Fire()
 	{
 		return;
 	}
+	if (bCheckpointBefore && !bReplaying)
+	{
+		bBeforeDue = true;
+		UCheckpointSubsystem::SaveAtPlayer(this);
+		bBeforeDue = false;
+	}
+	bReplaying = false;
 	bPlayed = true;
 
 	// Without a double of him in it, he stays where he is. The fights it sets off after lend it
@@ -121,7 +152,38 @@ void ACutsceneTrigger::Fire()
 	}
 }
 
+void ACutsceneTrigger::RestoreCheckpointState(int32 State)
+{
+	bPlayed = State == 1 || State == 2;
+	// Saved as it ended: no cutscene this time, but its After list runs again, once everyone's begun play.
+	if (State == 2)
+	{
+		GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this]()
+		{
+			RunAfter(Cast<AProjectBopisCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)));
+		}));
+	}
+	// Saved as it started: it plays again, from the top, as the level fades in. The checkpoint
+	// held is this one, so it isn't saved again.
+	else if (State == 3)
+	{
+		bReplaying = true;
+		FireWhenFadedIn();
+	}
+}
+
 void ACutsceneTrigger::HandleCutsceneFinished(AProjectBopisCharacter* Player)
+{
+	if (After.bCheckpoint)
+	{
+		bAfterDue = true;
+		UCheckpointSubsystem::SaveAtPlayer(this);
+		bAfterDue = false;
+	}
+	RunAfter(Player);
+}
+
+void ACutsceneTrigger::RunAfter(AProjectBopisCharacter* Player)
 {
 	After.Apply();
 	OnCutsceneFinished(Player);

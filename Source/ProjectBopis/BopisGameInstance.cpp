@@ -1,4 +1,5 @@
 #include "BopisGameInstance.h"
+#include "BopisGameUserSettings.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Engine/Engine.h"
 #include "HAL/IConsoleManager.h"
@@ -15,6 +16,48 @@ void UBopisGameInstance::OnStart()
 	// Not from Init: there the engine isn't initialized yet, and ApplySettings silently skips
 	// the quality levels (UGameUserSettings::ApplyNonResolutionSettings).
 	ApplyDeckOverrides();
+	ApplyEditorFrameRateSettings();
+}
+
+void UBopisGameInstance::ApplyEditorFrameRateSettings()
+{
+	UBopisGameUserSettings* Settings = UBopisGameUserSettings::Get();
+	if (!GIsEditor || !GEngine || !Settings)
+	{
+		return;
+	}
+	const IConsoleVariable* VSync = IConsoleManager::Get().FindConsoleVariable(TEXT("r.VSync"));
+	IConsoleVariable* VSyncEditor = IConsoleManager::Get().FindConsoleVariable(TEXT("r.VSyncEditor"));
+	EditorMaxFPS = GEngine->GetMaxFPS();
+	EditorVSync = VSync ? VSync->GetInt() : 0;
+	EditorVSyncEditor = VSyncEditor ? VSyncEditor->GetInt() : 0;
+	bAppliedEditorFrameRate = true;
+	Settings->ApplyFrameRateSettings();
+
+	// Inside the editor every window, PIE's own too, presents by r.VSyncEditor, not r.VSync.
+	if (VSyncEditor)
+	{
+		VSyncEditor->Set(Settings->IsVSyncEnabled() ? 1 : 0, ECVF_SetByCode);
+	}
+}
+
+void UBopisGameInstance::Shutdown()
+{
+	// Back to the editor's own: the cap would otherwise hold the editor at 60 after the session.
+	// Same priority as ApplyFrameRateSettings's, so the Options page can still set it next time.
+	if (bAppliedEditorFrameRate && GEngine)
+	{
+		GEngine->SetMaxFPS(EditorMaxFPS);
+		if (IConsoleVariable* VSync = IConsoleManager::Get().FindConsoleVariable(TEXT("r.VSync")))
+		{
+			VSync->Set(EditorVSync, ECVF_SetByGameSetting);
+		}
+		if (IConsoleVariable* VSyncEditor = IConsoleManager::Get().FindConsoleVariable(TEXT("r.VSyncEditor")))
+		{
+			VSyncEditor->Set(EditorVSyncEditor, ECVF_SetByCode);
+		}
+	}
+	Super::Shutdown();
 }
 
 void UBopisGameInstance::ApplyFirstRunGraphics()

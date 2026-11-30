@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Gameplay/CheckpointState.h"
 #include "MusicTrigger.generated.h"
 
 class UBoxComponent;
@@ -17,11 +18,15 @@ class USoundBase;
  *  where the mood turns.
  */
 UCLASS()
-class PROJECTBOPIS_API AMusicTrigger : public AActor
+class PROJECTBOPIS_API AMusicTrigger : public AActor, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: 1 triggered, 2 its track is the one playing.
+	virtual int32 SaveCheckpointState() const override;
+	virtual void RestoreCheckpointState(int32 State) override;
+
 	AMusicTrigger();
 
 	virtual void OnConstruction(const FTransform& Transform) override;

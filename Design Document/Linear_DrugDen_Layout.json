@@ -1,0 +1,3525 @@
+{
+ "name": "Mission 7: The drug den",
+ "drafted": "2026-11-29",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "route_m": 340,
+  "minutes": [
+   30,
+   51
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "f": 0,
+   "pts": [
+    [
+     26,
+     55.6
+    ],
+    [
+     14,
+     55.2
+    ],
+    [
+     8.4,
+     52
+    ],
+    [
+     8.4,
+     44
+    ],
+    [
+     8.2,
+     40
+    ],
+    [
+     7.8,
+     36
+    ],
+    [
+     9.4,
+     33.6
+    ],
+    [
+     10,
+     33.6
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "f": 0,
+   "pts": [
+    [
+     10,
+     33.6
+    ],
+    [
+     13,
+     34
+    ],
+    [
+     14.5,
+     38
+    ],
+    [
+     14.5,
+     42
+    ],
+    [
+     18.6,
+     46.6
+    ],
+    [
+     22,
+     46.6
+    ],
+    [
+     25.6,
+     46.6
+    ],
+    [
+     28.6,
+     43
+    ],
+    [
+     28.6,
+     37
+    ],
+    [
+     32.2,
+     35.6
+    ],
+    [
+     32.2,
+     30
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "f": 1,
+   "pts": [
+    [
+     32.2,
+     29.4
+    ],
+    [
+     27,
+     29.4
+    ],
+    [
+     22,
+     30.6
+    ],
+    [
+     18,
+     31
+    ],
+    [
+     14,
+     35.4
+    ],
+    [
+     14.6,
+     38.6
+    ],
+    [
+     14.6,
+     42
+    ],
+    [
+     15.6,
+     47
+    ],
+    [
+     19,
+     48.6
+    ],
+    [
+     22,
+     48.6
+    ],
+    [
+     26,
+     48.6
+    ],
+    [
+     30,
+     45
+    ],
+    [
+     33,
+     44.6
+    ],
+    [
+     35.5,
+     44.6
+    ],
+    [
+     35.5,
+     41
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 0,
+   "pts": [
+    [
+     35.5,
+     41
+    ],
+    [
+     35.5,
+     36.4
+    ],
+    [
+     37,
+     35
+    ],
+    [
+     43,
+     38
+    ],
+    [
+     48.6,
+     43
+    ],
+    [
+     53.6,
+     44.6
+    ],
+    [
+     54,
+     44.6
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 0,
+   "pts": [
+    [
+     54,
+     44.6
+    ],
+    [
+     58,
+     43.4
+    ],
+    [
+     61,
+     46.7
+    ],
+    [
+     63,
+     46.7
+    ],
+    [
+     66,
+     44
+    ],
+    [
+     70,
+     41.7
+    ],
+    [
+     72,
+     41.7
+    ],
+    [
+     73,
+     40
+    ],
+    [
+     73.4,
+     32
+    ],
+    [
+     75,
+     30.4
+    ],
+    [
+     75,
+     30
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "f": 0,
+   "pts": [
+    [
+     75,
+     30
+    ],
+    [
+     75.4,
+     26.4
+    ],
+    [
+     76,
+     20
+    ],
+    [
+     76,
+     11
+    ],
+    [
+     70,
+     10.6
+    ],
+    [
+     60,
+     10.6
+    ],
+    [
+     56.6,
+     11.6
+    ],
+    [
+     55.6,
+     14.6
+    ],
+    [
+     54,
+     14.6
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "f": 0,
+   "pts": [
+    [
+     54,
+     14.6
+    ],
+    [
+     50,
+     16
+    ],
+    [
+     46,
+     17
+    ],
+    [
+     42,
+     19.4
+    ],
+    [
+     42,
+     22
+    ],
+    [
+     42,
+     25
+    ],
+    [
+     44,
+     33
+    ],
+    [
+     41,
+     42
+    ],
+    [
+     46,
+     44
+    ],
+    [
+     50.6,
+     34
+    ],
+    [
+     52.6,
+     26
+    ],
+    [
+     52.6,
+     23.4
+    ],
+    [
+     46,
+     23.4
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "f": 1,
+   "pts": [
+    [
+     46,
+     23.4
+    ],
+    [
+     44,
+     23.4
+    ],
+    [
+     44,
+     22
+    ],
+    [
+     44,
+     19
+    ],
+    [
+     45,
+     17.6
+    ],
+    [
+     47,
+     17.6
+    ],
+    [
+     49.6,
+     15.6
+    ],
+    [
+     49.6,
+     13
+    ],
+    [
+     47,
+     11
+    ],
+    [
+     44,
+     11
+    ],
+    [
+     40.4,
+     12.2
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1 (C1: the lookouts, the den's door)",
+  "2 (front room, kitchen, bunk room, back room, the stair up)",
+  "3 (the same houses the other way round, the balcony)",
+  "4 (from the balcony, then across it)",
+  "5 (bay to bay through the sheeting)",
+  "6 (up the far aisle, back along the north wall)",
+  "7 (the garage, C2, the yard from the north)",
+  "8 (the office, I3, I4, C3)"
+ ],
+ "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
+ "sheets": {
+  "0": "ground",
+  "1": "upstairs, +3.5"
+ },
+ "storey_m": 3.5,
+ "sections": [
+  {
+   "id": 1,
+   "name": "The eskinita",
+   "ground": "ground",
+   "kind": "cutscene + fight",
+   "what": "Off the street into a dead-end eskinita between houses: a tricycle, drums, a bench, washing overhead. The den's door is halfway up it. He asks for whoever's in charge; the lookouts tell him to go, then draw (C1).",
+   "route_m": 38,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The den, downstairs",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "Four knocked-together houses, nothing outside to say what they are: the front room (sofas, mattresses, a TV), the kitchen through a knocked-out wall, the bunk room, the back room with the stair up.",
+   "route_m": 45,
+   "mins": [
+    3.5,
+    6
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The den, upstairs",
+   "ground": "upstairs",
+   "kind": "fights",
+   "what": "The same four houses upstairs, the other way round: the lookouts' room, the bedrooms behind plywood, the back rooms, the front room onto a balcony over the yard, and its outside stair down.",
+   "route_m": 57,
+   "mins": [
+    4,
+    7.5
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The yard",
+   "ground": "ground",
+   "kind": "fight (twice)",
+   "what": "A walled yard behind the houses: a van, a pickup, a water tank on a stand, drums, a table under a tarp, a gate onto the street. Crossed west to east to the warehouse's side door (F6). The level's mid room: he's back in it from the north in S7.",
+   "route_m": 27,
+   "mins": [
+    2.5,
+    4.5
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The processing hall",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "The warehouse's south half: fluorescent tubes, work tables, drums, and bays of hanging plastic sheeting that hide a man but don't stop a bullet. The men here are different: better armed, calmer.",
+   "route_m": 34,
+   "mins": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Storage",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "The warehouse's north half: racks in aisles, bagged and boxed stock, drums, a forklift, pallets (I2). Up the far aisle and back along the north wall to the garage.",
+   "route_m": 43,
+   "mins": [
+    4.5,
+    8.5
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The garage, the yard again",
+   "ground": "ground",
+   "kind": "fight + wave encounter",
+   "what": "The loading garage under the office: vans, crates, a workbench. Out through its shutter into the yard from the north (C2), for their reinforcements off the street (F12, waves). Then the office stair.",
+   "route_m": 70,
+   "mins": [
+    5.5,
+    9.5
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The office",
+   "ground": "upstairs",
+   "kind": "fights + the end",
+   "what": "Over the garage, up an outside stair: the outer office, the radio room, the counting room (I3), the manager's office (I4). The books, the reference to the hotel; the police (C3).",
+   "route_m": 26,
+   "mins": [
+    3,
+    6.5
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 0,
+   "a": [
+    10,
+    33
+   ],
+   "b": [
+    10,
+    34.2
+   ],
+   "note": "the den's door"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 0,
+   "a": [
+    31,
+    30
+   ],
+   "b": [
+    33.4,
+    30
+   ],
+   "note": "the stair up"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 1,
+   "a": [
+    34.4,
+    41
+   ],
+   "b": [
+    36.6,
+    41
+   ],
+   "note": "the balcony's outside stair down"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 0,
+   "a": [
+    54,
+    44
+   ],
+   "b": [
+    54,
+    45.2
+   ],
+   "note": "the warehouse's side door"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 0,
+   "a": [
+    74,
+    30
+   ],
+   "b": [
+    76.4,
+    30
+   ],
+   "note": "the double door to storage"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 0,
+   "a": [
+    54,
+    14
+   ],
+   "b": [
+    54,
+    15.2
+   ],
+   "note": "the door to the garage"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 0,
+   "a": [
+    46,
+    22.2
+   ],
+   "b": [
+    46,
+    24.6
+   ],
+   "note": "the office's outside stair up"
+  }
+ ],
+ "streaming": "One compound, small enough to keep the den (2, 3) and the yard (4) loaded together, then the yard, the warehouse (5, 6) and the garage and office (7, 8). The yard stays loaded from 3 to 8: it's seen from the balcony and come back to from the garage. The houses round it and the street are a low-detail backdrop.",
+ "areas": [
+  {
+   "id": "Hw",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 14,
+   "x1": 5.5,
+   "y1": 52,
+   "h": 7,
+   "label": "houses"
+  },
+  {
+   "id": "Hn",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 2,
+   "x1": 34,
+   "y1": 14,
+   "h": 7,
+   "label": "houses"
+  },
+  {
+   "id": "Hn2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 5.5,
+   "y0": 14,
+   "x1": 34,
+   "y1": 28,
+   "h": 7,
+   "label": "houses"
+  },
+  {
+   "id": "Hn3",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 34,
+   "y0": 2,
+   "x1": 84,
+   "y1": 8,
+   "h": 8.5,
+   "label": "houses"
+  },
+  {
+   "id": "He",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 80,
+   "y0": 8,
+   "x1": 84,
+   "y1": 52,
+   "h": 8.5,
+   "label": "houses"
+  },
+  {
+   "id": "Hs",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 57,
+   "x1": 84,
+   "y1": 62,
+   "h": 7,
+   "label": "houses"
+  },
+  {
+   "id": "Hse",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 62,
+   "y0": 52,
+   "x1": 84,
+   "y1": 57,
+   "h": 7,
+   "label": "houses"
+  },
+  {
+   "id": "STR",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": 52,
+   "x1": 30,
+   "y1": 57,
+   "h": 0,
+   "label": "the street"
+  },
+  {
+   "id": "STRe",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 30,
+   "y0": 52,
+   "x1": 62,
+   "y1": 57,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "ESK",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 5.5,
+   "y0": 20,
+   "x1": 10,
+   "y1": 52,
+   "h": 0,
+   "label": "eskinita"
+  },
+  {
+   "id": "NW0",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 10,
+   "y0": 28,
+   "x1": 22,
+   "y1": 40,
+   "h": 0,
+   "label": "front room"
+  },
+  {
+   "id": "SW0",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 10,
+   "y0": 40,
+   "x1": 22,
+   "y1": 52,
+   "h": 0,
+   "label": "kitchen"
+  },
+  {
+   "id": "SE0",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 22,
+   "y0": 40,
+   "x1": 34,
+   "y1": 52,
+   "h": 0,
+   "label": "bunk room"
+  },
+  {
+   "id": "NE0",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 22,
+   "y0": 28,
+   "x1": 34,
+   "y1": 40,
+   "h": 0,
+   "label": "back room"
+  },
+  {
+   "id": "YARD",
+   "sec": 4,
+   "f": 0,
+   "kind": "flat",
+   "x0": 34,
+   "y0": 22,
+   "x1": 54,
+   "y1": 52,
+   "h": 0,
+   "label": "the yard"
+  },
+  {
+   "id": "HALL",
+   "sec": 5,
+   "f": 0,
+   "kind": "room",
+   "x0": 54,
+   "y0": 30,
+   "x1": 80,
+   "y1": 52,
+   "h": 0,
+   "label": "processing hall"
+  },
+  {
+   "id": "STO",
+   "sec": 6,
+   "f": 0,
+   "kind": "room",
+   "x0": 54,
+   "y0": 8,
+   "x1": 80,
+   "y1": 30,
+   "h": 0,
+   "label": "storage"
+  },
+  {
+   "id": "GAR",
+   "sec": 7,
+   "f": 0,
+   "kind": "room",
+   "x0": 34,
+   "y0": 8,
+   "x1": 54,
+   "y1": 22,
+   "h": 0,
+   "label": "garage"
+  },
+  {
+   "id": "NE1",
+   "sec": 3,
+   "f": 1,
+   "kind": "room",
+   "x0": 22,
+   "y0": 28,
+   "x1": 34,
+   "y1": 40,
+   "h": 3.5,
+   "label": "lookouts"
+  },
+  {
+   "id": "NW1",
+   "sec": 3,
+   "f": 1,
+   "kind": "room",
+   "x0": 10,
+   "y0": 28,
+   "x1": 22,
+   "y1": 40,
+   "h": 3.5,
+   "label": "bedrooms"
+  },
+  {
+   "id": "SW1",
+   "sec": 3,
+   "f": 1,
+   "kind": "room",
+   "x0": 10,
+   "y0": 40,
+   "x1": 22,
+   "y1": 52,
+   "h": 3.5,
+   "label": "back rooms"
+  },
+  {
+   "id": "SE1",
+   "sec": 3,
+   "f": 1,
+   "kind": "room",
+   "x0": 22,
+   "y0": 40,
+   "x1": 34,
+   "y1": 52,
+   "h": 3.5,
+   "label": "front room"
+  },
+  {
+   "id": "BAL1",
+   "sec": 3,
+   "f": 1,
+   "kind": "flat",
+   "x0": 34,
+   "y0": 41,
+   "x1": 37,
+   "y1": 51,
+   "h": 3.5,
+   "label": "balcony"
+  },
+  {
+   "id": "hUP",
+   "sec": 3,
+   "f": 1,
+   "kind": "void",
+   "x0": 31,
+   "y0": 30,
+   "x1": 33.4,
+   "y1": 35.2,
+   "h": 3.5,
+   "label": ""
+  },
+  {
+   "id": "LND1",
+   "sec": 8,
+   "f": 1,
+   "kind": "flat",
+   "x0": 42.5,
+   "y0": 22,
+   "x1": 46.4,
+   "y1": 25,
+   "h": 3.5,
+   "label": "landing"
+  },
+  {
+   "id": "OUT1",
+   "sec": 8,
+   "f": 1,
+   "kind": "room",
+   "x0": 34,
+   "y0": 14,
+   "x1": 46,
+   "y1": 22,
+   "h": 3.5,
+   "label": "outer office"
+  },
+  {
+   "id": "RAD1",
+   "sec": 8,
+   "f": 1,
+   "kind": "room",
+   "x0": 46,
+   "y0": 14,
+   "x1": 54,
+   "y1": 22,
+   "h": 3.5,
+   "label": "radio room"
+  },
+  {
+   "id": "CNT1",
+   "sec": 8,
+   "f": 1,
+   "kind": "room",
+   "x0": 44,
+   "y0": 8,
+   "x1": 54,
+   "y1": 14,
+   "h": 3.5,
+   "label": "counting room"
+  },
+  {
+   "id": "MGR1",
+   "sec": 8,
+   "f": 1,
+   "kind": "room",
+   "x0": 34,
+   "y0": 8,
+   "x1": 44,
+   "y1": 14,
+   "h": 3.5,
+   "label": "manager"
+  }
+ ],
+ "openings": [
+  {
+   "f": 0,
+   "a": [
+    10,
+    33
+   ],
+   "b": [
+    10,
+    34.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    13,
+    40
+   ],
+   "b": [
+    16,
+    40
+   ],
+   "k": "knocked"
+  },
+  {
+   "f": 0,
+   "a": [
+    22,
+    46
+   ],
+   "b": [
+    22,
+    47.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    28,
+    40
+   ],
+   "b": [
+    29.2,
+    40
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    54,
+    44
+   ],
+   "b": [
+    54,
+    45.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    74,
+    30
+   ],
+   "b": [
+    76.4,
+    30
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    54,
+    14
+   ],
+   "b": [
+    54,
+    15.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    40,
+    22
+   ],
+   "b": [
+    44,
+    22
+   ],
+   "k": "shutter"
+  },
+  {
+   "f": 1,
+   "a": [
+    22,
+    30
+   ],
+   "b": [
+    22,
+    31.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    14,
+    40
+   ],
+   "b": [
+    15.2,
+    40
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    22,
+    48
+   ],
+   "b": [
+    22,
+    49.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    34,
+    44
+   ],
+   "b": [
+    34,
+    45.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    43.4,
+    22
+   ],
+   "b": [
+    44.6,
+    22
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    46,
+    17
+   ],
+   "b": [
+    46,
+    18.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    49,
+    14
+   ],
+   "b": [
+    50.2,
+    14
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    44,
+    10.4
+   ],
+   "b": [
+    44,
+    11.6
+   ],
+   "k": "door1"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 0,
+   "a": [
+    5.5,
+    20
+   ],
+   "b": [
+    10,
+    20
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    34,
+    52
+   ],
+   "b": [
+    40,
+    52
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    46,
+    52
+   ],
+   "b": [
+    54,
+    52
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    40,
+    52
+   ],
+   "b": [
+    46,
+    52
+   ],
+   "k": "gate",
+   "label": "yard gate"
+  },
+  {
+   "f": 0,
+   "a": [
+    40,
+    22
+   ],
+   "b": [
+    44,
+    22
+   ],
+   "k": "shutter",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    52.15,
+    22.2
+   ],
+   "b": [
+    52.15,
+    24.6
+   ],
+   "k": "grille",
+   "label": "locked"
+  },
+  {
+   "f": 0,
+   "a": [
+    62,
+    30.25
+   ],
+   "b": [
+    62,
+    36
+   ],
+   "k": "plastic"
+  },
+  {
+   "f": 0,
+   "a": [
+    62,
+    37.4
+   ],
+   "b": [
+    62,
+    45.8
+   ],
+   "k": "plastic"
+  },
+  {
+   "f": 0,
+   "a": [
+    62,
+    47.6
+   ],
+   "b": [
+    62,
+    51.75
+   ],
+   "k": "plastic"
+  },
+  {
+   "f": 0,
+   "a": [
+    71,
+    30.25
+   ],
+   "b": [
+    71,
+    33
+   ],
+   "k": "plastic"
+  },
+  {
+   "f": 0,
+   "a": [
+    71,
+    34.4
+   ],
+   "b": [
+    71,
+    40.8
+   ],
+   "k": "plastic"
+  },
+  {
+   "f": 0,
+   "a": [
+    71,
+    42.6
+   ],
+   "b": [
+    71,
+    51.75
+   ],
+   "k": "plastic"
+  },
+  {
+   "f": 0,
+   "a": [
+    62,
+    41
+   ],
+   "b": [
+    66,
+    41
+   ],
+   "k": "plastic"
+  },
+  {
+   "f": 0,
+   "a": [
+    71,
+    46
+   ],
+   "b": [
+    76,
+    46
+   ],
+   "k": "plastic"
+  }
+ ],
+ "stairs": [
+  {
+   "f": 0,
+   "r": [
+    31,
+    30,
+    33.4,
+    35.2
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 3.5,
+   "sec": 2,
+   "label": "the den's stair, up",
+   "dir": "up"
+  },
+  {
+   "f": 0,
+   "r": [
+    34.4,
+    36.4,
+    36.6,
+    41
+   ],
+   "up": "S",
+   "h": 0,
+   "rise": 3.5,
+   "sec": 4,
+   "label": "the balcony's outside stair, down",
+   "dir": "down"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    22.2,
+    52,
+    24.6
+   ],
+   "up": "W",
+   "h": 0,
+   "rise": 3.5,
+   "sec": 7,
+   "label": "the office's outside stair, up",
+   "dir": "up"
+  }
+ ],
+ "cover": [
+  {
+   "f": 0,
+   "r": [
+    22,
+    52.6,
+    27.6,
+    54.6
+   ],
+   "tall": true,
+   "label": "jeepney, parked"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    52.6,
+    61.8,
+    55
+   ],
+   "tall": true,
+   "label": "truck, parked"
+  },
+  {
+   "f": 0,
+   "r": [
+    13,
+    55.4,
+    16,
+    56.8
+   ],
+   "tall": false,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    28,
+    55.2,
+    29.6,
+    56.9
+   ],
+   "tall": true,
+   "label": "tricycle, parked"
+  },
+  {
+   "f": 0,
+   "r": [
+    54,
+    55.4,
+    55.6,
+    56.9
+   ],
+   "tall": true,
+   "label": "a cart"
+  },
+  {
+   "f": 0,
+   "r": [
+    5.7,
+    44,
+    7.2,
+    46.6
+   ],
+   "tall": true,
+   "label": "tricycle"
+  },
+  {
+   "f": 0,
+   "r": [
+    5.6,
+    37,
+    7,
+    38.4
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    8.6,
+    30,
+    9.8,
+    32.4
+   ],
+   "tall": false,
+   "label": "bench"
+  },
+  {
+   "f": 0,
+   "r": [
+    5.7,
+    24,
+    7.2,
+    26
+   ],
+   "tall": false,
+   "label": "motorbike"
+  },
+  {
+   "f": 0,
+   "r": [
+    8.4,
+    21,
+    9.8,
+    22.4
+   ],
+   "tall": true,
+   "label": "water drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    8.6,
+    47.4,
+    9.8,
+    48.6
+   ],
+   "tall": false,
+   "label": "stool, crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    28.25,
+    16.4,
+    35
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 0,
+   "r": [
+    11,
+    36.5,
+    12.4,
+    39.5
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 0,
+   "r": [
+    17,
+    30,
+    21,
+    32
+   ],
+   "tall": false,
+   "label": "mattresses"
+  },
+  {
+   "f": 0,
+   "r": [
+    20.6,
+    34,
+    21.75,
+    36
+   ],
+   "tall": true,
+   "label": "cabinet, TV"
+  },
+  {
+   "f": 0,
+   "r": [
+    13.4,
+    30,
+    15,
+    31.4
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    10.25,
+    47,
+    14,
+    48.4
+   ],
+   "tall": false,
+   "label": "counter"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    43,
+    18,
+    44.6
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    20.6,
+    48,
+    21.75,
+    51.75
+   ],
+   "tall": true,
+   "label": "fridge"
+  },
+  {
+   "f": 0,
+   "r": [
+    11,
+    41,
+    12.4,
+    42.4
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    23,
+    41,
+    24.6,
+    44
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    30,
+    43.6,
+    33.75,
+    45.2
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    49.6,
+    30,
+    51.75
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    30.4,
+    48,
+    32.4,
+    49.4
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    23,
+    29,
+    25,
+    31
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    33.6,
+    26.4,
+    39.75
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 0,
+   "r": [
+    23.5,
+    36,
+    25,
+    38
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    28,
+    30,
+    30,
+    31.4
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    23,
+    36,
+    27,
+    38
+   ],
+   "tall": false,
+   "label": "mattresses"
+  },
+  {
+   "f": 1,
+   "r": [
+    28,
+    32,
+    28.4,
+    39.75
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 1,
+   "r": [
+    30,
+    37,
+    32,
+    38.6
+   ],
+   "tall": false,
+   "label": "chairs"
+  },
+  {
+   "f": 1,
+   "r": [
+    16,
+    28.25,
+    16.4,
+    32
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 1,
+   "r": [
+    10.25,
+    36,
+    13,
+    36.4
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 1,
+   "r": [
+    10.5,
+    29,
+    13.5,
+    31
+   ],
+   "tall": false,
+   "label": "mattresses"
+  },
+  {
+   "f": 1,
+   "r": [
+    18.6,
+    36.4,
+    21.75,
+    39
+   ],
+   "tall": false,
+   "label": "beds"
+  },
+  {
+   "f": 1,
+   "r": [
+    10.25,
+    48,
+    11.4,
+    51.75
+   ],
+   "tall": true,
+   "label": "wardrobe"
+  },
+  {
+   "f": 1,
+   "r": [
+    16.6,
+    40.25,
+    17,
+    45
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 1,
+   "r": [
+    11.6,
+    43,
+    13.4,
+    44.4
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    18,
+    50,
+    21.75,
+    51.6
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 1,
+   "r": [
+    23,
+    41,
+    24.4,
+    43
+   ],
+   "tall": true,
+   "label": "cabinet, TV"
+  },
+  {
+   "f": 1,
+   "r": [
+    26,
+    41,
+    30,
+    42.4
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 1,
+   "r": [
+    24.6,
+    45,
+    26.6,
+    46.4
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    31,
+    49,
+    33.75,
+    51.75
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 1,
+   "r": [
+    36,
+    49,
+    37,
+    51
+   ],
+   "tall": false,
+   "label": "pots"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    27,
+    40.2,
+    32
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": 0,
+   "r": [
+    47,
+    27,
+    49.2,
+    32.4
+   ],
+   "tall": true,
+   "label": "pickup"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    46,
+    53,
+    49
+   ],
+   "tall": true,
+   "label": "water tank on a stand"
+  },
+  {
+   "f": 0,
+   "r": [
+    44,
+    34,
+    46,
+    35.4
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    44,
+    42.4,
+    45.4
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    39.6,
+    50,
+    41
+   ],
+   "tall": false,
+   "label": "table under a tarp"
+  },
+  {
+   "f": 0,
+   "r": [
+    44,
+    48,
+    46,
+    50
+   ],
+   "tall": false,
+   "label": "motorbikes"
+  },
+  {
+   "f": 0,
+   "r": [
+    36.4,
+    46,
+    38,
+    49
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    51.4,
+    35,
+    53.75,
+    37
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    34,
+    60,
+    35.4
+   ],
+   "tall": false,
+   "label": "work table"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    39,
+    60,
+    40.4
+   ],
+   "tall": false,
+   "label": "work table"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    34,
+    69,
+    35.4
+   ],
+   "tall": false,
+   "label": "work table"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    38,
+    69,
+    39.4
+   ],
+   "tall": false,
+   "label": "work table"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    49,
+    69,
+    50.4
+   ],
+   "tall": false,
+   "label": "work table"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    49.6,
+    58,
+    51.6
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    77,
+    47.4,
+    79.75,
+    51.75
+   ],
+   "tall": true,
+   "label": "shelves, packing"
+  },
+  {
+   "f": 0,
+   "r": [
+    73,
+    48,
+    75.6,
+    50
+   ],
+   "tall": false,
+   "label": "generator"
+  },
+  {
+   "f": 0,
+   "r": [
+    74,
+    36,
+    77,
+    38
+   ],
+   "tall": true,
+   "label": "sacks, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    44.6,
+    57.4,
+    46.4
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    77.6,
+    33,
+    79.75,
+    35
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    58,
+    12.4,
+    59.2,
+    25
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    12.4,
+    65.2,
+    25
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    12.4,
+    71.2,
+    25
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    66.4,
+    26,
+    68.4,
+    28.6
+   ],
+   "tall": true,
+   "label": "forklift"
+  },
+  {
+   "f": 0,
+   "r": [
+    72,
+    27,
+    74,
+    28.4
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    26.6,
+    63,
+    28
+   ],
+   "tall": false,
+   "label": "sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    77,
+    17,
+    79.6,
+    18.4
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    77.4,
+    22,
+    79.75,
+    25
+   ],
+   "tall": true,
+   "label": "boxes, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    55,
+    24,
+    57,
+    26
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    8.25,
+    69,
+    9.4
+   ],
+   "tall": false,
+   "label": "boxes"
+  },
+  {
+   "f": 0,
+   "r": [
+    37,
+    10,
+    39.2,
+    15
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": 0,
+   "r": [
+    42,
+    9,
+    44.2,
+    14
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": 0,
+   "r": [
+    48,
+    8.25,
+    52,
+    10.6
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    36,
+    19,
+    40,
+    20.4
+   ],
+   "tall": false,
+   "label": "workbench"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    18,
+    52,
+    20
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    47,
+    13,
+    49,
+    15
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 1,
+   "r": [
+    36,
+    16,
+    40,
+    17.4
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 1,
+   "r": [
+    36,
+    19,
+    39,
+    20.4
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    34.25,
+    15,
+    35.2,
+    18
+   ],
+   "tall": true,
+   "label": "filing"
+  },
+  {
+   "f": 1,
+   "r": [
+    40.6,
+    14.25,
+    43.6,
+    15.6
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 1,
+   "r": [
+    51,
+    15,
+    53.75,
+    16.4
+   ],
+   "tall": false,
+   "label": "radio table"
+  },
+  {
+   "f": 1,
+   "r": [
+    53,
+    18,
+    53.75,
+    21.75
+   ],
+   "tall": true,
+   "label": "lockers"
+  },
+  {
+   "f": 1,
+   "r": [
+    47,
+    20,
+    50,
+    21.6
+   ],
+   "tall": false,
+   "label": "cot"
+  },
+  {
+   "f": 1,
+   "r": [
+    46,
+    9,
+    50,
+    10.4
+   ],
+   "tall": false,
+   "label": "counting tables"
+  },
+  {
+   "f": 1,
+   "r": [
+    52.4,
+    8.25,
+    53.75,
+    10
+   ],
+   "tall": true,
+   "label": "safe"
+  },
+  {
+   "f": 1,
+   "r": [
+    51,
+    12,
+    53.6,
+    13.6
+   ],
+   "tall": false,
+   "label": "boxes"
+  },
+  {
+   "f": 1,
+   "r": [
+    37,
+    10,
+    40,
+    11.4
+   ],
+   "tall": false,
+   "label": "his desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    34.25,
+    8.25,
+    36,
+    9.2
+   ],
+   "tall": true,
+   "label": "cabinets"
+  },
+  {
+   "f": 1,
+   "r": [
+    41,
+    12.4,
+    43.6,
+    13.75
+   ],
+   "tall": false,
+   "label": "sofa"
+  }
+ ],
+ "arms": "not set yet: Mission 1's .45 pistols, revolvers and shotguns for the den's guards; the professional men from S5 on better armed (rifles likely)",
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 1,
+   "room": "The eskinita",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "C1 ends",
+   "f": 0,
+   "foes": [
+    [
+     7.6,
+     40
+    ],
+    [
+     9,
+     35.4,
+     "c"
+    ],
+    [
+     6.6,
+     28
+    ],
+    [
+     8,
+     22.6
+    ],
+    [
+     7.4,
+     48.6,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     11.2,
+     33.6
+    ]
+   ],
+   "lab": [
+    2.7,
+    44
+   ],
+   "note": "Lookouts and the den's guards in a 4.5 m alley: the tricycle and the water drums the only full cover. Two more out of the den's door."
+  },
+  {
+   "id": "F2",
+   "sec": 2,
+   "room": "The front room",
+   "start": 4,
+   "wave": 3,
+   "max": 5,
+   "trigger": "in the den's door",
+   "f": 0,
+   "foes": [
+    [
+     13,
+     32.6
+    ],
+    [
+     18,
+     33,
+     "c"
+    ],
+    [
+     15,
+     37
+    ],
+    [
+     20,
+     38.6,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     14.5,
+     41.4
+    ]
+   ],
+   "lab": [
+    16,
+    26.2
+   ],
+   "note": "Sofas, mattresses, a plywood wall: point-blank. Three come through the knocked-out wall from the kitchen."
+  },
+  {
+   "id": "F3",
+   "sec": 2,
+   "room": "The kitchen, the bunk room",
+   "start": 6,
+   "wave": 4,
+   "max": 5,
+   "trigger": "through the knocked-out wall",
+   "f": 0,
+   "foes": [
+    [
+     12.4,
+     45
+    ],
+    [
+     19,
+     42,
+     "c"
+    ],
+    [
+     25.4,
+     46.4
+    ],
+    [
+     28,
+     47,
+     "c"
+    ],
+    [
+     32,
+     47
+    ],
+    [
+     31.6,
+     42.2
+    ]
+   ],
+   "waveDoors": [
+    [
+     28.6,
+     38.8
+    ]
+   ],
+   "lab": [
+    22,
+    54.2
+   ],
+   "note": "Room to room through doorways, the bunks full height. Four come through the back room at him."
+  },
+  {
+   "id": "F4",
+   "sec": 3,
+   "room": "The lookouts, the bedrooms",
+   "start": 6,
+   "wave": 3,
+   "max": 5,
+   "trigger": "top of the stair",
+   "f": 1,
+   "foes": [
+    [
+     25,
+     30,
+     "c"
+    ],
+    [
+     24,
+     34
+    ],
+    [
+     19,
+     30.6
+    ],
+    [
+     13,
+     33
+    ],
+    [
+     18.6,
+     35,
+     "c"
+    ],
+    [
+     12,
+     38.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     14.6,
+     41.4
+    ]
+   ],
+   "lab": [
+    16,
+    26.2
+   ],
+   "note": "Over the rooms he just cleared, the other way round. Plywood walls a shot goes through. Three up from the back rooms."
+  },
+  {
+   "id": "F5",
+   "sec": 3,
+   "room": "The back rooms, the front room",
+   "start": 6,
+   "wave": 3,
+   "max": 5,
+   "trigger": "into the back rooms",
+   "f": 1,
+   "foes": [
+    [
+     12.4,
+     46
+    ],
+    [
+     15,
+     50,
+     "c"
+    ],
+    [
+     20,
+     44
+    ],
+    [
+     26.4,
+     44
+    ],
+    [
+     30,
+     47,
+     "c"
+    ],
+    [
+     32,
+     43
+    ]
+   ],
+   "waveDoors": [
+    [
+     35.5,
+     46
+    ]
+   ],
+   "lab": [
+    22,
+    54.2
+   ],
+   "note": "Three come up the outside stair from the yard onto the balcony. From the balcony the yard is in sight: the first look at what the place is."
+  },
+  {
+   "id": "F6",
+   "sec": 4,
+   "room": "The yard",
+   "start": 7,
+   "wave": 5,
+   "max": 6,
+   "trigger": "on the balcony",
+   "f": 0,
+   "foes": [
+    [
+     40,
+     38
+    ],
+    [
+     43,
+     30,
+     "c"
+    ],
+    [
+     48,
+     36
+    ],
+    [
+     51,
+     42
+    ],
+    [
+     45,
+     46.4,
+     "c"
+    ],
+    [
+     39,
+     50
+    ],
+    [
+     51,
+     26
+    ]
+   ],
+   "waveDoors": [
+    [
+     53,
+     44.6
+    ]
+   ],
+   "lab": [
+    44,
+    59.4
+   ],
+   "note": "Started from the balcony, 3.5 m up, then down the outside stair into it. Five come out of the warehouse's side door, his way on."
+  },
+  {
+   "id": "F7",
+   "sec": 5,
+   "room": "The hall, the west bay",
+   "start": 6,
+   "wave": 4,
+   "max": 6,
+   "trigger": "in the side door",
+   "f": 0,
+   "foes": [
+    [
+     56.4,
+     37,
+     "c"
+    ],
+    [
+     59,
+     42
+    ],
+    [
+     60.4,
+     32
+    ],
+    [
+     58.4,
+     47.6
+    ],
+    [
+     60,
+     50.6,
+     "c"
+    ],
+    [
+     64.6,
+     36.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     66.5,
+     32
+    ]
+   ],
+   "lab": [
+    58,
+    54.2
+   ],
+   "note": "The first of the professional men: better armed, they don't shout. The sheeting hides them until they move; shots go through it both ways."
+  },
+  {
+   "id": "F8",
+   "sec": 5,
+   "room": "The hall, the east bays",
+   "start": 6,
+   "wave": 4,
+   "max": 6,
+   "trigger": "through the first sheets",
+   "f": 0,
+   "foes": [
+    [
+     66,
+     46
+    ],
+    [
+     69.6,
+     36.6,
+     "c"
+    ],
+    [
+     73,
+     44
+    ],
+    [
+     78,
+     41,
+     "c"
+    ],
+    [
+     76,
+     34
+    ],
+    [
+     72.6,
+     50.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     75,
+     28.8
+    ]
+   ],
+   "lab": [
+    72,
+    54.2
+   ],
+   "note": "Bay to bay through the slits. Four come out of storage."
+  },
+  {
+   "id": "F9",
+   "sec": 6,
+   "room": "Storage, the south end",
+   "start": 7,
+   "wave": 4,
+   "max": 6,
+   "trigger": "into storage",
+   "f": 0,
+   "foes": [
+    [
+     72,
+     26.4
+    ],
+    [
+     68,
+     22,
+     "c"
+    ],
+    [
+     61.6,
+     25.4,
+     "c"
+    ],
+    [
+     76.6,
+     21
+    ],
+    [
+     73.4,
+     16
+    ],
+    [
+     67,
+     15
+    ],
+    [
+     62,
+     20
+    ]
+   ],
+   "waveDoors": [
+    [
+     56,
+     14.6
+    ]
+   ],
+   "lab": [
+    62,
+    32
+   ],
+   "note": "Racks in aisles: a man in the next aisle is out of sight until the gap. Four come in from the garage."
+  },
+  {
+   "id": "F10",
+   "sec": 6,
+   "room": "Storage, the north aisle",
+   "start": 6,
+   "wave": 4,
+   "max": 6,
+   "trigger": "the far aisle",
+   "f": 0,
+   "foes": [
+    [
+     76,
+     12,
+     "c"
+    ],
+    [
+     68,
+     10.4,
+     "c"
+    ],
+    [
+     61,
+     11
+    ],
+    [
+     56,
+     20
+    ],
+    [
+     62.4,
+     16
+    ],
+    [
+     67.6,
+     18.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     52.6,
+     14.6
+    ]
+   ],
+   "lab": [
+    74,
+    6
+   ],
+   "note": "Along the north wall to the garage door: the long aisle, the racks' ends to duck behind."
+  },
+  {
+   "id": "F11",
+   "sec": 7,
+   "room": "The garage",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "the garage door",
+   "f": 0,
+   "foes": [
+    [
+     48,
+     12.4,
+     "c"
+    ],
+    [
+     44,
+     17
+    ],
+    [
+     40,
+     17.4,
+     "c"
+    ],
+    [
+     36,
+     12.4
+    ],
+    [
+     46,
+     20.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     42,
+     23.4
+    ]
+   ],
+   "lab": [
+    36,
+    6
+   ],
+   "note": "Vans and crates, close. Two in from the yard under the shutter."
+  },
+  {
+   "id": "F12",
+   "sec": 7,
+   "room": "The yard, again",
+   "kind": "waves",
+   "start": 5,
+   "wave": 13,
+   "max": 6,
+   "killTo": 18,
+   "trigger": "C2",
+   "f": 0,
+   "waves": [
+    {
+     "n": 5,
+     "from": "in the yard, round the van, the pickup and the tank"
+    },
+    {
+     "n": 7,
+     "from": "in through the street gate: two vans ram it"
+    },
+    {
+     "n": 6,
+     "from": "down the office stair: the grille's left open behind them"
+    }
+   ],
+   "opens": "the office stair, its grille open",
+   "foes": [
+    [
+     40,
+     36,
+     "c"
+    ],
+    [
+     46,
+     30.4
+    ],
+    [
+     50,
+     38.6
+    ],
+    [
+     38.6,
+     43
+    ],
+    [
+     47,
+     46.6,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     43,
+     51
+    ],
+    [
+     49.4,
+     23.4
+    ]
+   ],
+   "lab": [
+    44,
+    59.4
+   ],
+   "note": "The yard he crossed from the balcony, now from the north, out of the shutter, with the gate in front of him. Their reinforcements off the street. Kill 18, at most 6 up."
+  },
+  {
+   "id": "F13",
+   "sec": 8,
+   "room": "The office",
+   "start": 6,
+   "wave": 4,
+   "max": 5,
+   "trigger": "up the stair",
+   "f": 1,
+   "foes": [
+    [
+     38,
+     18.4,
+     "c"
+    ],
+    [
+     42,
+     20.6
+    ],
+    [
+     36,
+     21
+    ],
+    [
+     51,
+     19,
+     "c"
+    ],
+    [
+     48,
+     16.4
+    ],
+    [
+     49,
+     11.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     44.6,
+     11
+    ]
+   ],
+   "lab": [
+    48,
+    26.2
+   ],
+   "note": "The outer office and the radio room. Four come out of the manager's office through the counting room."
+  },
+  {
+   "id": "F14",
+   "sec": 8,
+   "room": "The manager's office",
+   "start": 3,
+   "wave": 0,
+   "max": 3,
+   "trigger": "the counting room",
+   "f": 1,
+   "foes": [
+    [
+     38,
+     12.6,
+     "c"
+    ],
+    [
+     42,
+     9.4
+    ],
+    [
+     35.6,
+     11.6
+    ]
+   ],
+   "lab": [
+    38,
+    6
+   ],
+   "note": "Whoever's in charge and two of his men. Who runs the den is yours: a boss, a capture, or an empty chair."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 1,
+   "x": 24.6,
+   "y": 37.4,
+   "sec": 3,
+   "name": "The rifles",
+   "req": false,
+   "src": "suggestion",
+   "what": "",
+   "sug": "Rifles in a bag under a mattress: the kind the attackers carried at the headquarters.",
+   "does": ""
+  },
+  {
+   "id": "I2",
+   "f": 0,
+   "x": 76.4,
+   "y": 19.6,
+   "sec": 6,
+   "name": "The supply",
+   "req": false,
+   "src": "scenario",
+   "what": "Indications that the drug business overlaps with the network that supplied Act I's trafficking.",
+   "sug": "Crates with the same marks or the same shipping papers as the pier's.",
+   "does": ""
+  },
+  {
+   "id": "I3",
+   "f": 1,
+   "x": 48,
+   "y": 11.6,
+   "sec": 8,
+   "name": "The books",
+   "req": true,
+   "src": "scenario",
+   "what": "Evidence that the management helped finance or support the violence around the headquarters attack.",
+   "sug": "A ledger: payments out, dated round the attack.",
+   "does": ""
+  },
+  {
+   "id": "I4",
+   "f": 1,
+   "x": 38.6,
+   "y": 11.8,
+   "sec": 8,
+   "name": "The hotel",
+   "req": true,
+   "src": "scenario",
+   "what": "A reference to a planned operation at a luxury hotel and casino: incomplete.",
+   "sug": "A floor plan or a note with a date on the manager's desk.",
+   "does": "C3 fires after it"
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 0,
+   "x": 8,
+   "y": 50.4,
+   "sec": 1,
+   "at": "the level's start",
+   "src": "scenario",
+   "shows": "He walks into the eskinita looking for the people responsible. The lookouts and guards try to drive him off; it turns into a fight. The people in the front room are gone out the back before the first shot. F1 starts as it ends.",
+   "path": [
+    [
+     14,
+     55.2
+    ],
+    [
+     8,
+     51
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "f": 0,
+   "x": 42,
+   "y": 23.6,
+   "sec": 7,
+   "at": "out of the garage's shutter",
+   "src": "suggestion",
+   "shows": "Two vans ram the yard gate; men in better clothes with rifles get out and spread like soldiers. F12 starts as it ends.",
+   "path": [
+    [
+     43,
+     56
+    ],
+    [
+     43,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "f": 1,
+   "x": 37.6,
+   "y": 12.8,
+   "sec": 8,
+   "at": "after I4",
+   "src": "scenario",
+   "shows": "The reference to the hotel and casino: he remembers The Despot is due at a fundraiser there. Another attack is coming. The police chief is unusually keen on what he's found, and wants it in his crackdown. The level ends.",
+   "path": [
+    [
+     44,
+     11
+    ],
+    [
+     44,
+     20
+    ]
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 0,
+   "x": 12.4,
+   "y": 54.4,
+   "sec": 1,
+   "at": "level start (after C1)"
+  },
+  {
+   "id": "CP2",
+   "f": 0,
+   "x": 11.4,
+   "y": 34.8,
+   "sec": 2,
+   "at": "the den's door, F1 done"
+  },
+  {
+   "id": "CP3",
+   "f": 0,
+   "x": 14.6,
+   "y": 43,
+   "sec": 2,
+   "at": "the kitchen, F2 done"
+  },
+  {
+   "id": "CP4",
+   "f": 1,
+   "x": 31,
+   "y": 29.4,
+   "sec": 3,
+   "at": "top of the stair, F3 done"
+  },
+  {
+   "id": "CP5",
+   "f": 1,
+   "x": 14.6,
+   "y": 42,
+   "sec": 3,
+   "at": "the back rooms, F4 done"
+  },
+  {
+   "id": "CP6",
+   "f": 0,
+   "x": 36.6,
+   "y": 35,
+   "sec": 4,
+   "at": "foot of the balcony stair, F5 done"
+  },
+  {
+   "id": "CP7",
+   "f": 0,
+   "x": 55.4,
+   "y": 43.2,
+   "sec": 5,
+   "at": "in the side door, F6 done"
+  },
+  {
+   "id": "CP8",
+   "f": 0,
+   "x": 63.4,
+   "y": 47.6,
+   "sec": 5,
+   "at": "through the first sheets, F7 done"
+  },
+  {
+   "id": "CP9",
+   "f": 0,
+   "x": 75.2,
+   "y": 28.6,
+   "sec": 6,
+   "at": "into storage, F8 done"
+  },
+  {
+   "id": "CP10",
+   "f": 0,
+   "x": 76.6,
+   "y": 13,
+   "sec": 6,
+   "at": "the far aisle, F9 done"
+  },
+  {
+   "id": "CP11",
+   "f": 0,
+   "x": 52.6,
+   "y": 16,
+   "sec": 7,
+   "at": "the garage, F10 done"
+  },
+  {
+   "id": "CP12",
+   "f": 0,
+   "x": 42,
+   "y": 20.8,
+   "sec": 7,
+   "at": "the shutter, F11 done, before C2 (Checkpoint Before)"
+  },
+  {
+   "id": "CP13",
+   "f": 1,
+   "x": 44.6,
+   "y": 24,
+   "sec": 8,
+   "at": "the office landing, F12 done"
+  },
+  {
+   "id": "CP14",
+   "f": 1,
+   "x": 49.6,
+   "y": 12.6,
+   "sec": 8,
+   "at": "the counting room, F13 done"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 0,
+   "x": 6.4,
+   "y": 21.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 12,
+   "y": 50.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 32.6,
+   "y": 38.4,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 11.6,
+   "y": 33,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 32.6,
+   "y": 46.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 36,
+   "y": 24,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 55.6,
+   "y": 31.4,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 78.6,
+   "y": 44,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 56,
+   "y": 10,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 35.4,
+   "y": 9.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 53,
+   "y": 50.6,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 52.6,
+   "y": 20.4,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": {
+  "f": 0,
+  "x": 26,
+  "y": 55.6
+ },
+ "sightlines_measured": {
+  "1": {
+   "same": {
+    "len": 36.5,
+    "sheet": 0,
+    "a": [
+     6.5,
+     20.5
+    ],
+    "b": [
+     9.05,
+     56.91
+    ]
+   }
+  },
+  "2": {
+   "same": {
+    "len": 24.5,
+    "sheet": 0,
+    "a": [
+     19.5,
+     28.5
+    ],
+    "b": [
+     11.12,
+     51.52
+    ]
+   }
+  },
+  "3": {
+   "same": {
+    "len": 15,
+    "sheet": 1,
+    "a": [
+     14.5,
+     36.5
+    ],
+    "b": [
+     15.02,
+     51.49
+    ]
+   }
+  },
+  "4": {
+   "same": {
+    "len": 31,
+    "sheet": 0,
+    "a": [
+     49.5,
+     51.5
+    ],
+    "b": [
+     39.92,
+     22.02
+    ]
+   }
+  },
+  "5": {
+   "same": {
+    "len": 21.75,
+    "sheet": 0,
+    "a": [
+     55.5,
+     30.5
+    ],
+    "b": [
+     60.76,
+     51.6
+    ]
+   }
+  },
+  "6": {
+   "same": {
+    "len": 25.25,
+    "sheet": 0,
+    "a": [
+     54.5,
+     9.5
+    ],
+    "b": [
+     79.69,
+     11.26
+    ]
+   }
+  },
+  "7": {
+   "same": {
+    "len": 20.75,
+    "sheet": 0,
+    "a": [
+     53.5,
+     10.5
+    ],
+    "b": [
+     34.54,
+     18.94
+    ]
+   }
+  },
+  "8": {
+   "same": {
+    "len": 14,
+    "sheet": 1,
+    "a": [
+     49.5,
+     17.5
+    ],
+    "b": [
+     35.51,
+     17.99
+    ]
+   }
+  }
+ }
+}

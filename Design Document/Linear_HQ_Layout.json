@@ -1,0 +1,4878 @@
+{
+ "name": "Mission 6: The Despot's headquarters",
+ "drafted": "2026-11-28",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "route_m": 456,
+  "minutes": [
+   30,
+   50
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "f": 4,
+   "pts": [
+    [
+     26,
+     44
+    ],
+    [
+     29,
+     42
+    ],
+    [
+     32,
+     36
+    ],
+    [
+     34,
+     34.6
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "f": 4,
+   "pts": [
+    [
+     34,
+     34.6
+    ],
+    [
+     37,
+     37
+    ],
+    [
+     41,
+     43.4
+    ],
+    [
+     46,
+     44
+    ],
+    [
+     48,
+     36.6
+    ],
+    [
+     50,
+     34
+    ],
+    [
+     54.6,
+     32.6
+    ],
+    [
+     54.6,
+     31
+    ],
+    [
+     54.6,
+     28.6
+    ],
+    [
+     62,
+     28.6
+    ],
+    [
+     64.6,
+     28
+    ],
+    [
+     67.2,
+     26.6
+    ],
+    [
+     67.2,
+     21
+    ],
+    [
+     64.5,
+     21
+    ],
+    [
+     64.5,
+     22
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "f": 3,
+   "pts": [
+    [
+     64.5,
+     22
+    ],
+    [
+     64.5,
+     26.2
+    ],
+    [
+     64.6,
+     28
+    ],
+    [
+     60,
+     29.6
+    ],
+    [
+     52,
+     33
+    ],
+    [
+     46,
+     39
+    ],
+    [
+     52,
+     44
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     36,
+     44
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     23.6,
+     29.6
+    ],
+    [
+     23.6,
+     28
+    ],
+    [
+     26.2,
+     26.6
+    ],
+    [
+     26.2,
+     21
+    ],
+    [
+     23.5,
+     21
+    ],
+    [
+     23.5,
+     22
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 2,
+   "pts": [
+    [
+     23.5,
+     22
+    ],
+    [
+     23.5,
+     26.2
+    ],
+    [
+     23.6,
+     28
+    ],
+    [
+     24.6,
+     29.6
+    ],
+    [
+     24.6,
+     31
+    ],
+    [
+     26,
+     35
+    ],
+    [
+     24.6,
+     40
+    ],
+    [
+     26,
+     44
+    ],
+    [
+     34,
+     47
+    ],
+    [
+     40,
+     43
+    ],
+    [
+     44.6,
+     40
+    ],
+    [
+     44,
+     33
+    ],
+    [
+     44,
+     29.6
+    ],
+    [
+     44,
+     28
+    ],
+    [
+     46.8,
+     26.6
+    ],
+    [
+     46.8,
+     21
+    ],
+    [
+     43.5,
+     21
+    ],
+    [
+     43.5,
+     22
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 1,
+   "pts": [
+    [
+     43.5,
+     22
+    ],
+    [
+     43.5,
+     26.2
+    ],
+    [
+     44,
+     28
+    ],
+    [
+     44,
+     29.6
+    ],
+    [
+     50,
+     33.4
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     58,
+     46
+    ],
+    [
+     60,
+     44.6
+    ],
+    [
+     64,
+     42
+    ],
+    [
+     64,
+     33
+    ],
+    [
+     63.6,
+     31
+    ],
+    [
+     64,
+     29.6
+    ],
+    [
+     64.6,
+     28
+    ],
+    [
+     67.2,
+     26.6
+    ],
+    [
+     67.2,
+     21
+    ],
+    [
+     64.5,
+     21
+    ],
+    [
+     64.5,
+     22
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "f": 0,
+   "pts": [
+    [
+     64.5,
+     22
+    ],
+    [
+     64.5,
+     26.2
+    ],
+    [
+     64.6,
+     28
+    ],
+    [
+     63,
+     29.6
+    ],
+    [
+     62.6,
+     31
+    ],
+    [
+     64,
+     36
+    ],
+    [
+     62.6,
+     42
+    ],
+    [
+     60,
+     46.6
+    ],
+    [
+     56,
+     46.6
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "f": 0,
+   "pts": [
+    [
+     56,
+     46.6
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     44,
+     38
+    ],
+    [
+     38,
+     46
+    ],
+    [
+     34,
+     44.6
+    ],
+    [
+     32,
+     44.6
+    ],
+    [
+     26,
+     45
+    ],
+    [
+     26.6,
+     40
+    ],
+    [
+     26.6,
+     31
+    ],
+    [
+     24,
+     29.6
+    ],
+    [
+     23.6,
+     28
+    ],
+    [
+     26.2,
+     26.6
+    ],
+    [
+     26.2,
+     21
+    ],
+    [
+     23.5,
+     21
+    ],
+    [
+     23.5,
+     22
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "f": -1,
+   "pts": [
+    [
+     23.5,
+     22
+    ],
+    [
+     23.5,
+     26.2
+    ],
+    [
+     23.6,
+     28
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     28,
+     38
+    ],
+    [
+     36,
+     39.4
+    ],
+    [
+     41,
+     40
+    ],
+    [
+     43,
+     42.4
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     58,
+     38.4
+    ],
+    [
+     64,
+     42
+    ],
+    [
+     66.4,
+     44
+    ],
+    [
+     67.6,
+     44.6
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1 (C1: the meeting, the attack)",
+  "2 (east, the service stair)",
+  "3 (east to west, the fire stair)",
+  "4 (the meeting rooms, the hall, the main stair)",
+  "5 (round the atrium, the service stair)",
+  "6 (the kitchen, the canteen)",
+  "7 (the lobby from below, the fire stair)",
+  "8 (C2, his car, I3, C3)"
+ ],
+ "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
+ "building": [
+  20,
+  20,
+  68,
+  50
+ ],
+ "sheets": {
+  "0": "ground",
+  "1": "floor 1, +3.8",
+  "2": "floor 2, +7.6",
+  "3": "floor 3, +11.4",
+  "4": "floor 4, +15.2",
+  "-1": "the car park, -3.8"
+ },
+ "storey_m": 3.8,
+ "sections": [
+  {
+   "id": 1,
+   "name": "His office",
+   "ground": "floor 4",
+   "kind": "cutscene + fight",
+   "what": "The Despot's office on the executive floor: his desk, a wall of framed developments and a scale model of one (I1). The meeting, the blueprints, the denial; the attack starts (C1). The Despot's guards take him out by his private lift; his office fills with them.",
+   "route_m": 13,
+   "mins": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The executive floor",
+   "ground": "floor 4",
+   "kind": "fight",
+   "what": "Reception, the lounge, the glass boardroom, the assistants' room. They're coming up the main stair, so the way down is the service stair at the east end.",
+   "route_m": 59,
+   "mins": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The campaign floor",
+   "ground": "floor 3",
+   "kind": "fights",
+   "what": "Open plan, the campaign's: desks in clusters, poster boards and partitions, a phone bank, boxes of leaflets, the print room. East to west across it to the fire stair.",
+   "route_m": 87,
+   "mins": [
+    4.5,
+    7.5
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The conference floor",
+   "ground": "floor 2",
+   "kind": "fights",
+   "what": "Glass meeting rooms off the corridor, the function hall (a stage, round tables, a bar), the press room, the pantry. Through two meeting rooms, the hall and the foyer to the main stair, clear now.",
+   "route_m": 69,
+   "mins": [
+    4,
+    7.5
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The gallery",
+   "ground": "floor 1",
+   "kind": "fights",
+   "what": "Offices round the lobby's atrium: the gallery runs along three sides of it, over the lobby. He fights across the atrium and down into it before he's on the ground. Through the east offices to the service stair.",
+   "route_m": 68,
+   "mins": [
+    3.5,
+    6
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Back of house",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "The service stair comes down behind the staff door: the canteen kitchen and the canteen.",
+   "route_m": 30,
+   "mins": [
+    2,
+    3.5
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The lobby",
+   "ground": "ground",
+   "kind": "wave encounter + fight",
+   "what": "Double height under the atrium: marble, the reception desk, turnstiles, a sculpture, the glass front and its revolving doors onto the street. Come into from the canteen side, under the gallery he crossed (F10, waves). Then the security office (I2) and the mail room to the fire stair down.",
+   "route_m": 68,
+   "mins": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The car park",
+   "ground": "-3.8",
+   "kind": "fight + defence + the end",
+   "what": "Under the building and past it: columns, parked cars in rows, the lift lobby, the ramp up to the street. The Despot pinned in his car at the foot of the ramp (C2): keep them off it (F13). Then the police, the chief, the end (C3).",
+   "route_m": 62,
+   "mins": [
+    6,
+    10.5
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 4,
+   "a": [
+    34,
+    34
+   ],
+   "b": [
+    34,
+    35.2
+   ],
+   "note": "his office door"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 4,
+   "a": [
+    64,
+    28
+   ],
+   "b": [
+    65.2,
+    28
+   ],
+   "note": "the service stair down"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 3,
+   "a": [
+    23,
+    28
+   ],
+   "b": [
+    24.2,
+    28
+   ],
+   "note": "the fire stair down"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 2,
+   "a": [
+    43.4,
+    28
+   ],
+   "b": [
+    44.6,
+    28
+   ],
+   "note": "the main stair down"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 1,
+   "a": [
+    64,
+    28
+   ],
+   "b": [
+    65.2,
+    28
+   ],
+   "note": "the service stair down"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 0,
+   "a": [
+    56,
+    46
+   ],
+   "b": [
+    56,
+    47.2
+   ],
+   "note": "the canteen door into the lobby"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 0,
+   "a": [
+    23,
+    28
+   ],
+   "b": [
+    24.2,
+    28
+   ],
+   "note": "the fire stair down"
+  }
+ ],
+ "streaming": "A building, so floors stream as sections: the floor he's on and the next one down. The lobby (7) is open to the gallery (5) through the atrium, so both are loaded from 5 to 7. The street outside the glass front and the city's towers are a low-detail backdrop.",
+ "areas": [
+  {
+   "id": "CW4",
+   "sec": 2,
+   "f": 4,
+   "kind": "room",
+   "x0": 20,
+   "y0": 20,
+   "x1": 27,
+   "y1": 28,
+   "h": 15.2,
+   "label": "fire stair"
+  },
+  {
+   "id": "CM4",
+   "sec": 2,
+   "f": 4,
+   "kind": "room",
+   "x0": 40,
+   "y0": 20,
+   "x1": 48,
+   "y1": 28,
+   "h": 15.2,
+   "label": "main stair"
+  },
+  {
+   "id": "CE4",
+   "sec": 2,
+   "f": 4,
+   "kind": "room",
+   "x0": 61,
+   "y0": 20,
+   "x1": 68,
+   "y1": 28,
+   "h": 15.2,
+   "label": "service stair"
+  },
+  {
+   "id": "COR4",
+   "sec": 2,
+   "f": 4,
+   "kind": "flat",
+   "x0": 20,
+   "y0": 28,
+   "x1": 68,
+   "y1": 31,
+   "h": 15.2,
+   "label": ""
+  },
+  {
+   "id": "OFF4",
+   "sec": 1,
+   "f": 4,
+   "kind": "room",
+   "x0": 20,
+   "y0": 31,
+   "x1": 34,
+   "y1": 50,
+   "h": 15.2,
+   "label": "his office"
+  },
+  {
+   "id": "REC4",
+   "sec": 2,
+   "f": 4,
+   "kind": "flat",
+   "x0": 34,
+   "y0": 31,
+   "x1": 48,
+   "y1": 40,
+   "h": 15.2,
+   "label": "reception"
+  },
+  {
+   "id": "LNG4",
+   "sec": 2,
+   "f": 4,
+   "kind": "flat",
+   "x0": 34,
+   "y0": 40,
+   "x1": 48,
+   "y1": 50,
+   "h": 15.2,
+   "label": "lounge"
+  },
+  {
+   "id": "BRD4",
+   "sec": 2,
+   "f": 4,
+   "kind": "room",
+   "x0": 48,
+   "y0": 31,
+   "x1": 61,
+   "y1": 50,
+   "h": 15.2,
+   "label": "boardroom",
+   "glass": true
+  },
+  {
+   "id": "SEC4",
+   "sec": 2,
+   "f": 4,
+   "kind": "room",
+   "x0": 61,
+   "y0": 31,
+   "x1": 68,
+   "y1": 50,
+   "h": 15.2,
+   "label": "assistants"
+  },
+  {
+   "id": "h462.6",
+   "sec": 2,
+   "f": 4,
+   "kind": "void",
+   "x0": 62.6,
+   "y0": 22,
+   "x1": 66.4,
+   "y1": 26.2,
+   "h": 15.2,
+   "label": ""
+  },
+  {
+   "id": "CW3",
+   "sec": 3,
+   "f": 3,
+   "kind": "room",
+   "x0": 20,
+   "y0": 20,
+   "x1": 27,
+   "y1": 28,
+   "h": 11.4,
+   "label": "fire stair"
+  },
+  {
+   "id": "CM3",
+   "sec": 3,
+   "f": 3,
+   "kind": "room",
+   "x0": 40,
+   "y0": 20,
+   "x1": 48,
+   "y1": 28,
+   "h": 11.4,
+   "label": "main stair"
+  },
+  {
+   "id": "CE3",
+   "sec": 3,
+   "f": 3,
+   "kind": "room",
+   "x0": 61,
+   "y0": 20,
+   "x1": 68,
+   "y1": 28,
+   "h": 11.4,
+   "label": "service stair"
+  },
+  {
+   "id": "OP3",
+   "sec": 3,
+   "f": 3,
+   "kind": "flat",
+   "x0": 20,
+   "y0": 28,
+   "x1": 61,
+   "y1": 50,
+   "h": 11.4,
+   "label": "the campaign floor"
+  },
+  {
+   "id": "CE3c",
+   "sec": 3,
+   "f": 3,
+   "kind": "flat",
+   "x0": 61,
+   "y0": 28,
+   "x1": 68,
+   "y1": 31,
+   "h": 11.4,
+   "label": ""
+  },
+  {
+   "id": "PR3",
+   "sec": 3,
+   "f": 3,
+   "kind": "room",
+   "x0": 61,
+   "y0": 31,
+   "x1": 68,
+   "y1": 50,
+   "h": 11.4,
+   "label": "print room"
+  },
+  {
+   "id": "h321.6",
+   "sec": 3,
+   "f": 3,
+   "kind": "void",
+   "x0": 21.6,
+   "y0": 22,
+   "x1": 25.4,
+   "y1": 26.2,
+   "h": 11.4,
+   "label": ""
+  },
+  {
+   "id": "CW2",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 20,
+   "y0": 20,
+   "x1": 27,
+   "y1": 28,
+   "h": 7.6,
+   "label": "fire stair"
+  },
+  {
+   "id": "CM2",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 40,
+   "y0": 20,
+   "x1": 48,
+   "y1": 28,
+   "h": 7.6,
+   "label": "main stair"
+  },
+  {
+   "id": "CE2",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 61,
+   "y0": 20,
+   "x1": 68,
+   "y1": 28,
+   "h": 7.6,
+   "label": "service stair"
+  },
+  {
+   "id": "COR2",
+   "sec": 4,
+   "f": 2,
+   "kind": "flat",
+   "x0": 20,
+   "y0": 28,
+   "x1": 68,
+   "y1": 31,
+   "h": 7.6,
+   "label": ""
+  },
+  {
+   "id": "MR1",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 20,
+   "y0": 31,
+   "x1": 30,
+   "y1": 40,
+   "h": 7.6,
+   "label": "meeting",
+   "glass": true
+  },
+  {
+   "id": "MR2",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 30,
+   "y0": 31,
+   "x1": 40,
+   "y1": 40,
+   "h": 7.6,
+   "label": "meeting",
+   "glass": true
+  },
+  {
+   "id": "FOY2",
+   "sec": 4,
+   "f": 2,
+   "kind": "flat",
+   "x0": 40,
+   "y0": 31,
+   "x1": 48,
+   "y1": 40,
+   "h": 7.6,
+   "label": "foyer"
+  },
+  {
+   "id": "MR3",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 48,
+   "y0": 31,
+   "x1": 58,
+   "y1": 40,
+   "h": 7.6,
+   "label": "meeting",
+   "glass": true
+  },
+  {
+   "id": "PAN2",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 58,
+   "y0": 31,
+   "x1": 68,
+   "y1": 40,
+   "h": 7.6,
+   "label": "pantry"
+  },
+  {
+   "id": "HALL2",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 20,
+   "y0": 40,
+   "x1": 48,
+   "y1": 50,
+   "h": 7.6,
+   "label": "function hall"
+  },
+  {
+   "id": "PRS2",
+   "sec": 4,
+   "f": 2,
+   "kind": "room",
+   "x0": 48,
+   "y0": 40,
+   "x1": 68,
+   "y1": 50,
+   "h": 7.6,
+   "label": "press room"
+  },
+  {
+   "id": "h241.6",
+   "sec": 4,
+   "f": 2,
+   "kind": "void",
+   "x0": 41.6,
+   "y0": 22,
+   "x1": 45.4,
+   "y1": 26.2,
+   "h": 7.6,
+   "label": ""
+  },
+  {
+   "id": "CW1",
+   "sec": 5,
+   "f": 1,
+   "kind": "room",
+   "x0": 20,
+   "y0": 20,
+   "x1": 27,
+   "y1": 28,
+   "h": 3.8,
+   "label": "fire stair"
+  },
+  {
+   "id": "CM1",
+   "sec": 5,
+   "f": 1,
+   "kind": "room",
+   "x0": 40,
+   "y0": 20,
+   "x1": 48,
+   "y1": 28,
+   "h": 3.8,
+   "label": "main stair"
+  },
+  {
+   "id": "CE1",
+   "sec": 5,
+   "f": 1,
+   "kind": "room",
+   "x0": 61,
+   "y0": 20,
+   "x1": 68,
+   "y1": 28,
+   "h": 3.8,
+   "label": "service stair"
+  },
+  {
+   "id": "COR1",
+   "sec": 5,
+   "f": 1,
+   "kind": "flat",
+   "x0": 20,
+   "y0": 28,
+   "x1": 68,
+   "y1": 31,
+   "h": 3.8,
+   "label": ""
+  },
+  {
+   "id": "OW1",
+   "sec": 5,
+   "f": 1,
+   "kind": "room",
+   "x0": 20,
+   "y0": 31,
+   "x1": 28,
+   "y1": 50,
+   "h": 3.8,
+   "label": "offices"
+  },
+  {
+   "id": "GN1",
+   "sec": 5,
+   "f": 1,
+   "kind": "flat",
+   "x0": 28,
+   "y0": 31,
+   "x1": 60,
+   "y1": 36,
+   "h": 3.8,
+   "label": "gallery"
+  },
+  {
+   "id": "GW1",
+   "sec": 5,
+   "f": 1,
+   "kind": "flat",
+   "x0": 28,
+   "y0": 36,
+   "x1": 32,
+   "y1": 50,
+   "h": 3.8,
+   "label": ""
+  },
+  {
+   "id": "GE1",
+   "sec": 5,
+   "f": 1,
+   "kind": "flat",
+   "x0": 56,
+   "y0": 36,
+   "x1": 60,
+   "y1": 50,
+   "h": 3.8,
+   "label": ""
+  },
+  {
+   "id": "ATR1",
+   "sec": 5,
+   "f": 1,
+   "kind": "void",
+   "x0": 32,
+   "y0": 36,
+   "x1": 56,
+   "y1": 50,
+   "h": 3.8,
+   "label": "the atrium"
+  },
+  {
+   "id": "OE1",
+   "sec": 5,
+   "f": 1,
+   "kind": "room",
+   "x0": 60,
+   "y0": 31,
+   "x1": 68,
+   "y1": 50,
+   "h": 3.8,
+   "label": "offices"
+  },
+  {
+   "id": "h162.6",
+   "sec": 5,
+   "f": 1,
+   "kind": "void",
+   "x0": 62.6,
+   "y0": 22,
+   "x1": 66.4,
+   "y1": 26.2,
+   "h": 3.8,
+   "label": ""
+  },
+  {
+   "id": "STR0",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 16,
+   "y0": 50,
+   "x1": 72,
+   "y1": 60,
+   "h": 0,
+   "label": "the street"
+  },
+  {
+   "id": "CW0",
+   "sec": 7,
+   "f": 0,
+   "kind": "room",
+   "x0": 20,
+   "y0": 20,
+   "x1": 27,
+   "y1": 28,
+   "h": 0,
+   "label": "fire stair"
+  },
+  {
+   "id": "CM0",
+   "sec": 7,
+   "f": 0,
+   "kind": "room",
+   "x0": 40,
+   "y0": 20,
+   "x1": 48,
+   "y1": 28,
+   "h": 0,
+   "label": "main stair"
+  },
+  {
+   "id": "CE0",
+   "sec": 6,
+   "f": 0,
+   "kind": "room",
+   "x0": 61,
+   "y0": 20,
+   "x1": 68,
+   "y1": 28,
+   "h": 0,
+   "label": "service stair"
+  },
+  {
+   "id": "CORw0",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 20,
+   "y0": 28,
+   "x1": 32,
+   "y1": 31,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "CORe0",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 56,
+   "y0": 28,
+   "x1": 68,
+   "y1": 31,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "LOB0",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 32,
+   "y0": 28,
+   "x1": 56,
+   "y1": 50,
+   "h": 0,
+   "label": "the lobby"
+  },
+  {
+   "id": "KIT0",
+   "sec": 6,
+   "f": 0,
+   "kind": "room",
+   "x0": 56,
+   "y0": 31,
+   "x1": 68,
+   "y1": 42,
+   "h": 0,
+   "label": "kitchen"
+  },
+  {
+   "id": "CAN0",
+   "sec": 6,
+   "f": 0,
+   "kind": "room",
+   "x0": 56,
+   "y0": 42,
+   "x1": 68,
+   "y1": 50,
+   "h": 0,
+   "label": "canteen"
+  },
+  {
+   "id": "MAIL0",
+   "sec": 7,
+   "f": 0,
+   "kind": "room",
+   "x0": 20,
+   "y0": 31,
+   "x1": 32,
+   "y1": 40,
+   "h": 0,
+   "label": "mail room"
+  },
+  {
+   "id": "SEC0",
+   "sec": 7,
+   "f": 0,
+   "kind": "room",
+   "x0": 20,
+   "y0": 40,
+   "x1": 32,
+   "y1": 50,
+   "h": 0,
+   "label": "security office"
+  },
+  {
+   "id": "h021.6",
+   "sec": 7,
+   "f": 0,
+   "kind": "void",
+   "x0": 21.6,
+   "y0": 22,
+   "x1": 25.4,
+   "y1": 26.2,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "CP",
+   "sec": 8,
+   "f": -1,
+   "kind": "flat",
+   "x0": 12,
+   "y0": 16,
+   "x1": 76,
+   "y1": 54,
+   "h": -3.8,
+   "label": "the car park"
+  },
+  {
+   "id": "RAMP",
+   "sec": 8,
+   "f": -1,
+   "kind": "flat",
+   "x0": 76,
+   "y0": 30,
+   "x1": 84,
+   "y1": 40,
+   "h": -3.8,
+   "label": "ramp up"
+  },
+  {
+   "id": "CW-1",
+   "sec": 8,
+   "f": -1,
+   "kind": "room",
+   "x0": 20,
+   "y0": 20,
+   "x1": 27,
+   "y1": 28,
+   "h": -3.8,
+   "label": "fire stair"
+  },
+  {
+   "id": "CM-1",
+   "sec": 8,
+   "f": -1,
+   "kind": "room",
+   "x0": 40,
+   "y0": 20,
+   "x1": 48,
+   "y1": 28,
+   "h": -3.8,
+   "label": "lift lobby"
+  },
+  {
+   "id": "CE-1",
+   "sec": 8,
+   "f": -1,
+   "kind": "room",
+   "x0": 61,
+   "y0": 20,
+   "x1": 68,
+   "y1": 28,
+   "h": -3.8,
+   "label": "service stair"
+  }
+ ],
+ "openings": [
+  {
+   "f": 4,
+   "a": [
+    23,
+    28
+   ],
+   "b": [
+    24.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 4,
+   "a": [
+    43.4,
+    28
+   ],
+   "b": [
+    44.6,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 4,
+   "a": [
+    64,
+    28
+   ],
+   "b": [
+    65.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 3,
+   "a": [
+    23,
+    28
+   ],
+   "b": [
+    24.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 3,
+   "a": [
+    43.4,
+    28
+   ],
+   "b": [
+    44.6,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 3,
+   "a": [
+    64,
+    28
+   ],
+   "b": [
+    65.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    23,
+    28
+   ],
+   "b": [
+    24.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    43.4,
+    28
+   ],
+   "b": [
+    44.6,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    64,
+    28
+   ],
+   "b": [
+    65.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    23,
+    28
+   ],
+   "b": [
+    24.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    43.4,
+    28
+   ],
+   "b": [
+    44.6,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    64,
+    28
+   ],
+   "b": [
+    65.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    23,
+    28
+   ],
+   "b": [
+    24.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    43.4,
+    28
+   ],
+   "b": [
+    44.6,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    64,
+    28
+   ],
+   "b": [
+    65.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": -1,
+   "a": [
+    23,
+    28
+   ],
+   "b": [
+    24.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": -1,
+   "a": [
+    43.4,
+    28
+   ],
+   "b": [
+    44.6,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": -1,
+   "a": [
+    64,
+    28
+   ],
+   "b": [
+    65.2,
+    28
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 4,
+   "a": [
+    34,
+    34
+   ],
+   "b": [
+    34,
+    35.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 4,
+   "a": [
+    27,
+    31
+   ],
+   "b": [
+    28.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 4,
+   "a": [
+    48,
+    36
+   ],
+   "b": [
+    48,
+    37.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 4,
+   "a": [
+    54,
+    31
+   ],
+   "b": [
+    55.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 4,
+   "a": [
+    63,
+    31
+   ],
+   "b": [
+    64.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 3,
+   "a": [
+    63,
+    31
+   ],
+   "b": [
+    64.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    24,
+    31
+   ],
+   "b": [
+    25.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    24,
+    40
+   ],
+   "b": [
+    25.2,
+    40
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    30,
+    35
+   ],
+   "b": [
+    30,
+    36.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    34,
+    31
+   ],
+   "b": [
+    35.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    44,
+    40
+   ],
+   "b": [
+    45.2,
+    40
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    52,
+    31
+   ],
+   "b": [
+    53.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    62,
+    31
+   ],
+   "b": [
+    63.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    48,
+    45
+   ],
+   "b": [
+    48,
+    46.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    28,
+    40
+   ],
+   "b": [
+    28,
+    41.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    60,
+    44
+   ],
+   "b": [
+    60,
+    45.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    63,
+    31
+   ],
+   "b": [
+    64.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    62,
+    31
+   ],
+   "b": [
+    63.2,
+    31
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    62,
+    42
+   ],
+   "b": [
+    63.2,
+    42
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    56,
+    46
+   ],
+   "b": [
+    56,
+    47.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    32,
+    44
+   ],
+   "b": [
+    32,
+    45.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    26,
+    40
+   ],
+   "b": [
+    27.2,
+    40
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    26,
+    31
+   ],
+   "b": [
+    27.2,
+    31
+   ],
+   "k": "door1"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 4,
+   "a": [
+    43.4,
+    28
+   ],
+   "b": [
+    44.6,
+    28
+   ],
+   "k": "gate",
+   "label": "main stair: they're on it"
+  },
+  {
+   "f": 0,
+   "a": [
+    56,
+    28
+   ],
+   "b": [
+    56,
+    31
+   ],
+   "k": "gate",
+   "label": "staff door"
+  },
+  {
+   "f": 0,
+   "a": [
+    32,
+    50
+   ],
+   "b": [
+    40,
+    50
+   ],
+   "k": "glass",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    48,
+    50
+   ],
+   "b": [
+    56,
+    50
+   ],
+   "k": "glass",
+   "label": "glass front"
+  },
+  {
+   "f": 1,
+   "a": [
+    32,
+    36
+   ],
+   "b": [
+    56,
+    36
+   ],
+   "k": "glass",
+   "label": ""
+  },
+  {
+   "f": 1,
+   "a": [
+    32,
+    36
+   ],
+   "b": [
+    32,
+    50
+   ],
+   "k": "glass",
+   "label": ""
+  },
+  {
+   "f": 1,
+   "a": [
+    56,
+    36
+   ],
+   "b": [
+    56,
+    50
+   ],
+   "k": "glass",
+   "label": ""
+  }
+ ],
+ "stairs": [
+  {
+   "f": 3,
+   "r": [
+    62.6,
+    22,
+    66.4,
+    26.2
+   ],
+   "up": "N",
+   "h": 11.4,
+   "rise": 3.8,
+   "sec": 3,
+   "label": "service stair"
+  },
+  {
+   "f": 2,
+   "r": [
+    21.6,
+    22,
+    25.4,
+    26.2
+   ],
+   "up": "N",
+   "h": 7.6,
+   "rise": 3.8,
+   "sec": 4,
+   "label": "fire stair"
+  },
+  {
+   "f": 1,
+   "r": [
+    41.6,
+    22,
+    45.4,
+    26.2
+   ],
+   "up": "N",
+   "h": 3.8,
+   "rise": 3.8,
+   "sec": 5,
+   "label": "main stair"
+  },
+  {
+   "f": 0,
+   "r": [
+    62.6,
+    22,
+    66.4,
+    26.2
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 3.8,
+   "sec": 6,
+   "label": "service stair"
+  },
+  {
+   "f": -1,
+   "r": [
+    21.6,
+    22,
+    25.4,
+    26.2
+   ],
+   "up": "N",
+   "h": -3.8,
+   "rise": 3.8,
+   "sec": 8,
+   "label": "fire stair"
+  }
+ ],
+ "cover": [
+  {
+   "f": 4,
+   "r": [
+    24,
+    40,
+    28,
+    41.6
+   ],
+   "tall": false,
+   "label": "his desk"
+  },
+  {
+   "f": 4,
+   "r": [
+    20.2,
+    34,
+    21,
+    46
+   ],
+   "tall": true,
+   "label": "bookcase"
+  },
+  {
+   "f": 4,
+   "r": [
+    30,
+    46,
+    33,
+    47.4
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 4,
+   "r": [
+    24,
+    34,
+    28,
+    37
+   ],
+   "tall": false,
+   "label": "the model"
+  },
+  {
+   "f": 4,
+   "r": [
+    33,
+    31.4,
+    33.8,
+    32.2
+   ],
+   "tall": true,
+   "label": "flag"
+  },
+  {
+   "f": 4,
+   "r": [
+    38,
+    33,
+    44,
+    34.4
+   ],
+   "tall": false,
+   "label": "reception desk"
+  },
+  {
+   "f": 4,
+   "r": [
+    35,
+    38,
+    36.2,
+    39.2
+   ],
+   "tall": true,
+   "label": "planter"
+  },
+  {
+   "f": 4,
+   "r": [
+    46.6,
+    32,
+    47.8,
+    33.2
+   ],
+   "tall": true,
+   "label": "planter"
+  },
+  {
+   "f": 4,
+   "r": [
+    36,
+    44,
+    40,
+    45.4
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 4,
+   "r": [
+    42,
+    46,
+    46,
+    47.4
+   ],
+   "tall": false,
+   "label": "sofa"
+  },
+  {
+   "f": 4,
+   "r": [
+    36,
+    41.4,
+    39,
+    42.4
+   ],
+   "tall": true,
+   "label": "aquarium"
+  },
+  {
+   "f": 4,
+   "r": [
+    51,
+    37,
+    58,
+    44
+   ],
+   "tall": false,
+   "label": "boardroom table"
+  },
+  {
+   "f": 4,
+   "r": [
+    62,
+    34,
+    64,
+    35.4
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 4,
+   "r": [
+    65,
+    40,
+    67,
+    41.4
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 4,
+   "r": [
+    67.2,
+    44,
+    67.8,
+    48
+   ],
+   "tall": true,
+   "label": "filing"
+  },
+  {
+   "f": 4,
+   "r": [
+    44,
+    48.6,
+    47.6,
+    49.8
+   ],
+   "tall": true,
+   "label": "display case"
+  },
+  {
+   "f": 3,
+   "r": [
+    38,
+    38,
+    38.6,
+    42.6
+   ],
+   "tall": true,
+   "label": "poster board"
+  },
+  {
+   "f": 3,
+   "r": [
+    44,
+    31.6,
+    44.6,
+    37.6
+   ],
+   "tall": true,
+   "label": "poster board"
+  },
+  {
+   "f": 3,
+   "r": [
+    45.6,
+    40.6,
+    46.2,
+    44
+   ],
+   "tall": true,
+   "label": "poster board"
+  },
+  {
+   "f": 3,
+   "r": [
+    52.4,
+    37,
+    53,
+    42.6
+   ],
+   "tall": true,
+   "label": "poster board"
+  },
+  {
+   "f": 3,
+   "r": [
+    28,
+    39.4,
+    28.6,
+    46
+   ],
+   "tall": true,
+   "label": "poster board"
+  },
+  {
+   "f": 3,
+   "r": [
+    32,
+    45,
+    32.6,
+    49.6
+   ],
+   "tall": true,
+   "label": "partition"
+  },
+  {
+   "f": 3,
+   "r": [
+    56,
+    32.6,
+    56.6,
+    37
+   ],
+   "tall": true,
+   "label": "partition"
+  },
+  {
+   "f": 3,
+   "r": [
+    20.2,
+    40,
+    21,
+    48
+   ],
+   "tall": true,
+   "label": "filing"
+  },
+  {
+   "f": 3,
+   "r": [
+    48.6,
+    47.4,
+    51.6,
+    49.8
+   ],
+   "tall": true,
+   "label": "leaflet boxes"
+  },
+  {
+   "f": 3,
+   "r": [
+    23,
+    36,
+    27,
+    37.4
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 3,
+   "r": [
+    31,
+    33,
+    35,
+    34.4
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 3,
+   "r": [
+    40,
+    44.6,
+    44,
+    46
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 3,
+   "r": [
+    47,
+    31.6,
+    51,
+    33
+   ],
+   "tall": false,
+   "label": "phone bank"
+  },
+  {
+   "f": 3,
+   "r": [
+    55,
+    45,
+    59,
+    46.4
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 3,
+   "r": [
+    24,
+    47.4,
+    28,
+    48.8
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 3,
+   "r": [
+    46,
+    40,
+    49,
+    41.4
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 3,
+   "r": [
+    63,
+    36,
+    67,
+    38
+   ],
+   "tall": true,
+   "label": "printers"
+  },
+  {
+   "f": 3,
+   "r": [
+    62,
+    44,
+    66,
+    45.4
+   ],
+   "tall": false,
+   "label": "guillotine"
+  },
+  {
+   "f": 3,
+   "r": [
+    31.7,
+    35.7,
+    32.3,
+    36.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 3,
+   "r": [
+    31.7,
+    43.7,
+    32.3,
+    44.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 3,
+   "r": [
+    39.7,
+    35.7,
+    40.3,
+    36.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 3,
+   "r": [
+    39.7,
+    43.7,
+    40.3,
+    44.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 3,
+   "r": [
+    47.7,
+    35.7,
+    48.3,
+    36.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 3,
+   "r": [
+    47.7,
+    43.7,
+    48.3,
+    44.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 3,
+   "r": [
+    55.7,
+    35.7,
+    56.3,
+    36.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 3,
+   "r": [
+    55.7,
+    43.7,
+    56.3,
+    44.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 2,
+   "r": [
+    21,
+    33.6,
+    23.4,
+    38
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 2,
+   "r": [
+    32,
+    33,
+    38,
+    37
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 2,
+   "r": [
+    50,
+    33,
+    56,
+    37
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 2,
+   "r": [
+    20.2,
+    41,
+    21,
+    49
+   ],
+   "tall": true,
+   "label": "stage backdrop"
+  },
+  {
+   "f": 2,
+   "r": [
+    21,
+    41,
+    25,
+    49.6
+   ],
+   "tall": false,
+   "label": "stage"
+  },
+  {
+   "f": 2,
+   "r": [
+    30,
+    41.4,
+    30.6,
+    44
+   ],
+   "tall": true,
+   "label": "banner"
+  },
+  {
+   "f": 2,
+   "r": [
+    36,
+    48,
+    39,
+    49.6
+   ],
+   "tall": true,
+   "label": "stacked chairs"
+  },
+  {
+   "f": 2,
+   "r": [
+    44,
+    47,
+    47.6,
+    48.4
+   ],
+   "tall": false,
+   "label": "bar"
+  },
+  {
+   "f": 2,
+   "r": [
+    28,
+    46,
+    30,
+    48
+   ],
+   "tall": false,
+   "label": "round table"
+  },
+  {
+   "f": 2,
+   "r": [
+    33,
+    42.4,
+    35,
+    44.4
+   ],
+   "tall": false,
+   "label": "round table"
+  },
+  {
+   "f": 2,
+   "r": [
+    40.6,
+    46,
+    42.6,
+    48
+   ],
+   "tall": false,
+   "label": "round table"
+  },
+  {
+   "f": 2,
+   "r": [
+    40.6,
+    32,
+    41.8,
+    33.2
+   ],
+   "tall": true,
+   "label": "planter"
+  },
+  {
+   "f": 2,
+   "r": [
+    46.2,
+    38.4,
+    47.4,
+    39.6
+   ],
+   "tall": true,
+   "label": "planter"
+  },
+  {
+   "f": 2,
+   "r": [
+    52,
+    42,
+    54,
+    49
+   ],
+   "tall": false,
+   "label": "chairs"
+  },
+  {
+   "f": 2,
+   "r": [
+    64,
+    41,
+    67.8,
+    42.2
+   ],
+   "tall": false,
+   "label": "podium"
+  },
+  {
+   "f": 2,
+   "r": [
+    58.2,
+    36,
+    67.8,
+    37.4
+   ],
+   "tall": false,
+   "label": "counter"
+  },
+  {
+   "f": 2,
+   "r": [
+    66,
+    32,
+    67.8,
+    35
+   ],
+   "tall": true,
+   "label": "fridge"
+  },
+  {
+   "f": 2,
+   "r": [
+    60,
+    46,
+    66,
+    47.4
+   ],
+   "tall": false,
+   "label": "chairs"
+  },
+  {
+   "f": 2,
+   "r": [
+    50,
+    44,
+    51.2,
+    47.6
+   ],
+   "tall": true,
+   "label": "cameras and lights"
+  },
+  {
+   "f": 1,
+   "r": [
+    22,
+    34,
+    26,
+    35.4
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 1,
+   "r": [
+    22,
+    44,
+    26,
+    45.4
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 1,
+   "r": [
+    20.2,
+    38,
+    21,
+    42
+   ],
+   "tall": true,
+   "label": "filing"
+  },
+  {
+   "f": 1,
+   "r": [
+    62,
+    36,
+    62.6,
+    40
+   ],
+   "tall": true,
+   "label": "partition"
+  },
+  {
+   "f": 1,
+   "r": [
+    64.6,
+    46,
+    67,
+    47.4
+   ],
+   "tall": false,
+   "label": "desks"
+  },
+  {
+   "f": 1,
+   "r": [
+    66,
+    34,
+    67.8,
+    37
+   ],
+   "tall": true,
+   "label": "filing"
+  },
+  {
+   "f": 1,
+   "r": [
+    36,
+    32,
+    38,
+    33.4
+   ],
+   "tall": false,
+   "label": "planter"
+  },
+  {
+   "f": 1,
+   "r": [
+    50,
+    32,
+    52,
+    33.4
+   ],
+   "tall": false,
+   "label": "planter"
+  },
+  {
+   "f": 1,
+   "r": [
+    28.6,
+    44,
+    30,
+    46
+   ],
+   "tall": true,
+   "label": "planter, tall"
+  },
+  {
+   "f": 1,
+   "r": [
+    58.6,
+    39,
+    59.8,
+    41
+   ],
+   "tall": true,
+   "label": "planter, tall"
+  },
+  {
+   "f": 1,
+   "r": [
+    31.4,
+    35.4,
+    32,
+    36
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 1,
+   "r": [
+    56,
+    35.4,
+    56.6,
+    36
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 1,
+   "r": [
+    44,
+    31.2,
+    45,
+    33
+   ],
+   "tall": true,
+   "label": "sculpture's top"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    34,
+    46,
+    35.6
+   ],
+   "tall": false,
+   "label": "reception desk"
+  },
+  {
+   "f": 0,
+   "r": [
+    36,
+    38,
+    48,
+    38.6
+   ],
+   "tall": false,
+   "label": "turnstiles"
+  },
+  {
+   "f": 0,
+   "r": [
+    33,
+    46,
+    34.6,
+    47.6
+   ],
+   "tall": true,
+   "label": "planter"
+  },
+  {
+   "f": 0,
+   "r": [
+    53.4,
+    47.8,
+    55,
+    49.4
+   ],
+   "tall": true,
+   "label": "planter"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    44,
+    44,
+    45.4
+   ],
+   "tall": false,
+   "label": "seating"
+  },
+  {
+   "f": 0,
+   "r": [
+    43,
+    41,
+    45,
+    43
+   ],
+   "tall": true,
+   "label": "sculpture"
+  },
+  {
+   "f": 0,
+   "r": [
+    35.7,
+    39.7,
+    36.3,
+    40.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    51.7,
+    39.7,
+    52.3,
+    40.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    58,
+    34,
+    61,
+    35.4
+   ],
+   "tall": false,
+   "label": "counter"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    38,
+    67,
+    39.4
+   ],
+   "tall": false,
+   "label": "counter"
+  },
+  {
+   "f": 0,
+   "r": [
+    67,
+    32,
+    67.8,
+    36
+   ],
+   "tall": true,
+   "label": "fridges"
+  },
+  {
+   "f": 0,
+   "r": [
+    58,
+    46,
+    60,
+    48
+   ],
+   "tall": false,
+   "label": "tables"
+  },
+  {
+   "f": 0,
+   "r": [
+    63,
+    45,
+    65,
+    47
+   ],
+   "tall": false,
+   "label": "tables"
+  },
+  {
+   "f": 0,
+   "r": [
+    20.2,
+    42,
+    21,
+    48
+   ],
+   "tall": true,
+   "label": "monitors"
+  },
+  {
+   "f": 0,
+   "r": [
+    24,
+    47,
+    28,
+    48.4
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 0,
+   "r": [
+    21,
+    32,
+    22,
+    38
+   ],
+   "tall": true,
+   "label": "shelves"
+  },
+  {
+   "f": 0,
+   "r": [
+    27,
+    34,
+    30,
+    35.4
+   ],
+   "tall": false,
+   "label": "sorting table"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    30,
+    53,
+    31.4
+   ],
+   "tall": false,
+   "label": "bench"
+  },
+  {
+   "f": -1,
+   "r": [
+    23.7,
+    32.7,
+    24.3,
+    33.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    23.7,
+    40.7,
+    24.3,
+    41.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    23.7,
+    48.7,
+    24.3,
+    49.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    31.7,
+    32.7,
+    32.3,
+    33.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    31.7,
+    40.7,
+    32.3,
+    41.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    31.7,
+    48.7,
+    32.3,
+    49.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    39.7,
+    32.7,
+    40.3,
+    33.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    39.7,
+    40.7,
+    40.3,
+    41.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    39.7,
+    48.7,
+    40.3,
+    49.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    47.7,
+    32.7,
+    48.3,
+    33.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    47.7,
+    40.7,
+    48.3,
+    41.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    47.7,
+    48.7,
+    48.3,
+    49.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    55.7,
+    32.7,
+    56.3,
+    33.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    55.7,
+    40.7,
+    56.3,
+    41.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    55.7,
+    48.7,
+    56.3,
+    49.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    63.7,
+    32.7,
+    64.3,
+    33.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    63.7,
+    40.7,
+    64.3,
+    41.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    63.7,
+    48.7,
+    64.3,
+    49.3
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": -1,
+   "r": [
+    13,
+    31.4,
+    15,
+    36
+   ],
+   "tall": true,
+   "label": "SUV"
+  },
+  {
+   "f": -1,
+   "r": [
+    16,
+    31.4,
+    18,
+    36
+   ],
+   "tall": false,
+   "label": "sedan"
+  },
+  {
+   "f": -1,
+   "r": [
+    33.4,
+    31.4,
+    35.4,
+    36
+   ],
+   "tall": true,
+   "label": "SUV"
+  },
+  {
+   "f": -1,
+   "r": [
+    40,
+    31.4,
+    42,
+    36
+   ],
+   "tall": true,
+   "label": "SUV"
+  },
+  {
+   "f": -1,
+   "r": [
+    50,
+    31.4,
+    52,
+    36
+   ],
+   "tall": true,
+   "label": "SUV"
+  },
+  {
+   "f": -1,
+   "r": [
+    53,
+    31.4,
+    55,
+    36
+   ],
+   "tall": false,
+   "label": "sedan"
+  },
+  {
+   "f": -1,
+   "r": [
+    58.6,
+    31.4,
+    60.6,
+    36
+   ],
+   "tall": true,
+   "label": "SUV"
+  },
+  {
+   "f": -1,
+   "r": [
+    13,
+    44,
+    15,
+    48.6
+   ],
+   "tall": false,
+   "label": "sedan"
+  },
+  {
+   "f": -1,
+   "r": [
+    16,
+    44,
+    18,
+    48.6
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": -1,
+   "r": [
+    19,
+    44,
+    21,
+    48.6
+   ],
+   "tall": false,
+   "label": "sedan"
+  },
+  {
+   "f": -1,
+   "r": [
+    34,
+    44,
+    36,
+    48.6
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": -1,
+   "r": [
+    37,
+    44,
+    39,
+    48.6
+   ],
+   "tall": false,
+   "label": "sedan"
+  },
+  {
+   "f": -1,
+   "r": [
+    41.4,
+    44,
+    43.4,
+    48.6
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": -1,
+   "r": [
+    58.6,
+    44,
+    60.6,
+    48.6
+   ],
+   "tall": false,
+   "label": "sedan"
+  },
+  {
+   "f": -1,
+   "r": [
+    61.6,
+    44,
+    63.6,
+    48.6
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": -1,
+   "r": [
+    14,
+    50.4,
+    16,
+    54
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": -1,
+   "r": [
+    22,
+    50.4,
+    24,
+    54
+   ],
+   "tall": false,
+   "label": "sedan"
+  },
+  {
+   "f": -1,
+   "r": [
+    38,
+    50.4,
+    40,
+    54
+   ],
+   "tall": false,
+   "label": "sedan"
+  },
+  {
+   "f": -1,
+   "r": [
+    46.6,
+    50.4,
+    48.6,
+    54
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": -1,
+   "r": [
+    54,
+    50.4,
+    56,
+    54
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": -1,
+   "r": [
+    26,
+    42,
+    28,
+    44
+   ],
+   "tall": true,
+   "label": "motorbikes"
+  },
+  {
+   "f": -1,
+   "r": [
+    46.4,
+    44,
+    48.4,
+    45.6
+   ],
+   "tall": true,
+   "label": "motorbikes"
+  },
+  {
+   "f": -1,
+   "r": [
+    28.6,
+    35.4,
+    30.6,
+    37.4
+   ],
+   "tall": true,
+   "label": "a car left at an angle"
+  },
+  {
+   "f": -1,
+   "r": [
+    66.4,
+    36.4,
+    68.4,
+    38.6
+   ],
+   "tall": true,
+   "label": "hose cabinet"
+  },
+  {
+   "f": -1,
+   "r": [
+    60,
+    42.8,
+    62.6,
+    44.4
+   ],
+   "tall": true,
+   "label": "motorbikes"
+  },
+  {
+   "f": -1,
+   "r": [
+    30,
+    16,
+    36,
+    19.6
+   ],
+   "tall": true,
+   "label": "storage cages"
+  },
+  {
+   "f": -1,
+   "r": [
+    52,
+    16,
+    58,
+    19.6
+   ],
+   "tall": true,
+   "label": "storage cages"
+  },
+  {
+   "f": -1,
+   "r": [
+    69,
+    38,
+    71.4,
+    43
+   ],
+   "tall": true,
+   "label": "his car"
+  },
+  {
+   "f": -1,
+   "r": [
+    72,
+    44,
+    74,
+    48.6
+   ],
+   "tall": false,
+   "label": "his guards' car"
+  },
+  {
+   "f": -1,
+   "r": [
+    12,
+    16,
+    20,
+    24
+   ],
+   "tall": true,
+   "label": "plant room"
+  },
+  {
+   "f": -1,
+   "r": [
+    66,
+    50,
+    74,
+    54
+   ],
+   "tall": true,
+   "label": "plant room"
+  },
+  {
+   "f": -1,
+   "r": [
+    30,
+    28.4,
+    34.6,
+    30.4
+   ],
+   "tall": true,
+   "label": "a car left in the aisle"
+  },
+  {
+   "f": -1,
+   "r": [
+    52,
+    29,
+    56.6,
+    31
+   ],
+   "tall": true,
+   "label": "a van left in the aisle"
+  },
+  {
+   "f": -1,
+   "r": [
+    73.4,
+    35,
+    76,
+    37.6
+   ],
+   "tall": true,
+   "label": "ticket booth"
+  },
+  {
+   "f": -1,
+   "r": [
+    44,
+    37.4,
+    48.6,
+    40.4
+   ],
+   "tall": true,
+   "label": "a van left in the aisle"
+  },
+  {
+   "f": -1,
+   "r": [
+    28,
+    51,
+    34,
+    53.6
+   ],
+   "tall": false,
+   "label": "kerb stops"
+  },
+  {
+   "f": 4,
+   "r": [
+    34,
+    28,
+    34.4,
+    29.9
+   ],
+   "tall": true,
+   "label": "fire door, propped"
+  },
+  {
+   "f": 4,
+   "r": [
+    55,
+    29.1,
+    55.4,
+    31
+   ],
+   "tall": true,
+   "label": "fire door, propped"
+  },
+  {
+   "f": 3,
+   "r": [
+    34,
+    28,
+    34.4,
+    29.9
+   ],
+   "tall": true,
+   "label": "fire door, propped"
+  },
+  {
+   "f": 3,
+   "r": [
+    55,
+    29.1,
+    55.4,
+    31
+   ],
+   "tall": true,
+   "label": "fire door, propped"
+  },
+  {
+   "f": 2,
+   "r": [
+    34,
+    28,
+    34.4,
+    29.9
+   ],
+   "tall": true,
+   "label": "fire door, propped"
+  },
+  {
+   "f": 2,
+   "r": [
+    55,
+    29.1,
+    55.4,
+    31
+   ],
+   "tall": true,
+   "label": "fire door, propped"
+  },
+  {
+   "f": 1,
+   "r": [
+    34,
+    28,
+    34.4,
+    29.9
+   ],
+   "tall": true,
+   "label": "fire door, propped"
+  },
+  {
+   "f": 1,
+   "r": [
+    55,
+    29.1,
+    55.4,
+    31
+   ],
+   "tall": true,
+   "label": "fire door, propped"
+  }
+ ],
+ "arms": "not set yet: Mission 1's .45 pistols, revolvers and shotguns assumed; the attackers are heavily armed (the scenario), so rifles are likely",
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 1,
+   "room": "His office",
+   "start": 4,
+   "wave": 3,
+   "max": 4,
+   "trigger": "C1 ends",
+   "f": 4,
+   "foes": [
+    [
+     30,
+     38
+    ],
+    [
+     32.4,
+     44,
+     "c"
+    ],
+    [
+     22.6,
+     48
+    ],
+    [
+     26,
+     32.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     27.6,
+     30
+    ]
+   ],
+   "lab": [
+    27,
+    52
+   ],
+   "note": "Point-blank in an office full of money: the desk and the sofa low, the bookcase full. Two more in at the corridor door."
+  },
+  {
+   "id": "F2",
+   "sec": 2,
+   "room": "The executive floor",
+   "start": 6,
+   "wave": 4,
+   "max": 6,
+   "trigger": "out of his office",
+   "f": 4,
+   "foes": [
+    [
+     40,
+     36.4
+    ],
+    [
+     45,
+     32.6,
+     "c"
+    ],
+    [
+     38,
+     47
+    ],
+    [
+     46,
+     45,
+     "c"
+    ],
+    [
+     56,
+     46
+    ],
+    [
+     64,
+     44
+    ]
+   ],
+   "waveDoors": [
+    [
+     44,
+     29.4
+    ]
+   ],
+   "lab": [
+    53,
+    52
+   ],
+   "note": "Reception, the lounge, through the glass boardroom: they see him through the glass. Two come up the main stair, which is theirs; the way down is the service stair."
+  },
+  {
+   "id": "F3",
+   "sec": 3,
+   "room": "The campaign floor, east",
+   "start": 7,
+   "wave": 4,
+   "max": 6,
+   "trigger": "off the service stair",
+   "f": 3,
+   "foes": [
+    [
+     54,
+     35
+    ],
+    [
+     58,
+     44,
+     "c"
+    ],
+    [
+     48,
+     43
+    ],
+    [
+     53,
+     47.6
+    ],
+    [
+     42,
+     34.6,
+     "c"
+    ],
+    [
+     56,
+     30
+    ],
+    [
+     60,
+     40,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     64,
+     40
+    ]
+   ],
+   "lab": [
+    52,
+    52
+   ],
+   "note": "Desks, poster boards, columns: an open floor broken up by the campaign's stuff. Four come out of the print room."
+  },
+  {
+   "id": "F4",
+   "sec": 3,
+   "room": "The campaign floor, west",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "past the middle",
+   "f": 3,
+   "foes": [
+    [
+     36,
+     40
+    ],
+    [
+     30,
+     34,
+     "c"
+    ],
+    [
+     24,
+     44
+    ],
+    [
+     34,
+     48,
+     "c"
+    ],
+    [
+     22,
+     39
+    ],
+    [
+     30,
+     30
+    ]
+   ],
+   "waveDoors": [
+    [
+     23.6,
+     26.4
+    ]
+   ],
+   "lab": [
+    30,
+    52
+   ],
+   "note": "The west half to the fire stair. Two come up it at him."
+  },
+  {
+   "id": "F5",
+   "sec": 4,
+   "room": "The meeting rooms",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "off the fire stair",
+   "f": 2,
+   "foes": [
+    [
+     27,
+     34.4
+    ],
+    [
+     35,
+     38.4,
+     "c"
+    ],
+    [
+     37,
+     32.4
+    ],
+    [
+     52,
+     38.4
+    ],
+    [
+     56,
+     29.6,
+     "c"
+    ],
+    [
+     44,
+     34
+    ]
+   ],
+   "waveDoors": [
+    [
+     63,
+     34
+    ]
+   ],
+   "lab": [
+    54,
+    52
+   ],
+   "note": "Glass rooms off the corridor: he sees them and they see him through every wall, but nobody walks through one. Two come out of the pantry."
+  },
+  {
+   "id": "F6",
+   "sec": 4,
+   "room": "The function hall",
+   "start": 7,
+   "wave": 4,
+   "max": 6,
+   "trigger": "into the hall",
+   "f": 2,
+   "foes": [
+    [
+     30,
+     44.6
+    ],
+    [
+     36,
+     42,
+     "c"
+    ],
+    [
+     38,
+     46.4
+    ],
+    [
+     44,
+     44
+    ],
+    [
+     46,
+     49,
+     "c"
+    ],
+    [
+     26,
+     46
+    ],
+    [
+     28,
+     49
+    ]
+   ],
+   "waveDoors": [
+    [
+     52,
+     45.6
+    ]
+   ],
+   "lab": [
+    34,
+    52
+   ],
+   "note": "A stage, round tables, a bar, stacked chairs. Four come out of the press room."
+  },
+  {
+   "id": "F7",
+   "sec": 5,
+   "room": "The gallery",
+   "start": 7,
+   "wave": 4,
+   "max": 6,
+   "trigger": "off the main stair",
+   "f": 1,
+   "foes": [
+    [
+     36,
+     33.6
+    ],
+    [
+     30,
+     40,
+     "c"
+    ],
+    [
+     30,
+     48
+    ],
+    [
+     24,
+     37
+    ],
+    [
+     58,
+     46,
+     "c"
+    ],
+    [
+     46,
+     46,
+     "",
+     0
+    ],
+    [
+     38,
+     42,
+     "",
+     0
+    ]
+   ],
+   "waveDoors": [
+    [
+     24,
+     46
+    ]
+   ],
+   "lab": [
+    44,
+    52
+   ],
+   "note": "Round the atrium: gunmen on the far side of the gallery and two below in the lobby, firing up through the void. Four come out of the west offices behind him."
+  },
+  {
+   "id": "F8",
+   "sec": 5,
+   "room": "The east offices",
+   "start": 5,
+   "wave": 0,
+   "max": 4,
+   "trigger": "the east offices' door",
+   "f": 1,
+   "foes": [
+    [
+     64,
+     37
+    ],
+    [
+     66,
+     44,
+     "c"
+    ],
+    [
+     62.6,
+     48.6
+    ],
+    [
+     65,
+     41.4
+    ],
+    [
+     61.4,
+     34,
+     "c"
+    ]
+   ],
+   "lab": [
+    64,
+    52
+   ],
+   "note": "Desks and filing, close, to the service stair."
+  },
+  {
+   "id": "F9",
+   "sec": 6,
+   "room": "Back of house",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "off the service stair",
+   "f": 0,
+   "foes": [
+    [
+     60,
+     33
+    ],
+    [
+     65,
+     37,
+     "c"
+    ],
+    [
+     59,
+     40
+    ],
+    [
+     61,
+     44
+    ],
+    [
+     64.6,
+     48.6,
+     "c"
+    ],
+    [
+     66,
+     43.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     63,
+     29.6
+    ]
+   ],
+   "lab": [
+    62,
+    57.4
+   ],
+   "note": "The kitchen and the canteen behind the staff door: counters, fridges, tables. Two come down the service stair behind him."
+  },
+  {
+   "id": "F10",
+   "sec": 7,
+   "room": "The lobby",
+   "kind": "waves",
+   "start": 5,
+   "wave": 11,
+   "max": 6,
+   "killTo": 16,
+   "trigger": "out of the canteen",
+   "f": 0,
+   "waves": [
+    {
+     "n": 5,
+     "from": "in the lobby, round the desk, the turnstiles and the sculpture"
+    },
+    {
+     "n": 6,
+     "from": "in through the revolving doors from the street"
+    },
+    {
+     "n": 5,
+     "from": "out of the main stair (they came down it behind him)"
+    }
+   ],
+   "opens": "nothing: it's the way on clearing, toward the security office",
+   "foes": [
+    [
+     46,
+     37
+    ],
+    [
+     40,
+     43,
+     "c"
+    ],
+    [
+     50,
+     41.4
+    ],
+    [
+     36,
+     42
+    ],
+    [
+     52,
+     48,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     44,
+     49
+    ],
+    [
+     44,
+     29.4
+    ]
+   ],
+   "lab": [
+    44,
+    57.4
+   ],
+   "note": "The lobby he looked down into from the gallery, now from the floor and from the other side. Their main force comes in off the street. Kill 16, at most 6 up."
+  },
+  {
+   "id": "F11",
+   "sec": 7,
+   "room": "Security and the mail room",
+   "start": 6,
+   "wave": 0,
+   "max": 5,
+   "trigger": "the security office door",
+   "f": 0,
+   "foes": [
+    [
+     24,
+     45
+    ],
+    [
+     29,
+     48.6,
+     "c"
+    ],
+    [
+     22.6,
+     34
+    ],
+    [
+     28,
+     33,
+     "c"
+    ],
+    [
+     30.6,
+     37.6
+    ],
+    [
+     24,
+     29.6,
+     "c"
+    ]
+   ],
+   "lab": [
+    26,
+    57.4
+   ],
+   "note": "The building's guards are dead here. I2 is the CCTV. Through to the fire stair down."
+  },
+  {
+   "id": "F12",
+   "sec": 8,
+   "room": "The car park",
+   "start": 7,
+   "wave": 5,
+   "max": 6,
+   "trigger": "off the fire stair",
+   "f": -1,
+   "foes": [
+    [
+     32,
+     37.6
+    ],
+    [
+     30,
+     47,
+     "c"
+    ],
+    [
+     42,
+     37
+    ],
+    [
+     46,
+     50,
+     "c"
+    ],
+    [
+     52,
+     40
+    ],
+    [
+     56,
+     51
+    ],
+    [
+     48,
+     30
+    ]
+   ],
+   "waveDoors": [
+    [
+     44,
+     29.4
+    ]
+   ],
+   "lab": [
+    40,
+    57.4
+   ],
+   "note": "Columns and two rows of cars: the vans and SUVs hide a man, the sedans don't. Five come out of the lift lobby."
+  },
+  {
+   "id": "F13",
+   "sec": 8,
+   "room": "His car",
+   "kind": "waves",
+   "protect": "The Despot, in his car at the foot of the ramp",
+   "start": 4,
+   "wave": 10,
+   "max": 6,
+   "killTo": 14,
+   "trigger": "C2",
+   "f": -1,
+   "waves": [
+    {
+     "n": 4,
+     "from": "round the car, from the rows"
+    },
+    {
+     "n": 5,
+     "from": "down the ramp from the street"
+    },
+    {
+     "n": 5,
+     "from": "out of the lift lobby and up the service stair"
+    }
+   ],
+   "opens": "the end: C3 when the last of them is down",
+   "foes": [
+    [
+     74.6,
+     33.6
+    ],
+    [
+     62,
+     34,
+     "c"
+    ],
+    [
+     64,
+     48,
+     "c"
+    ],
+    [
+     58,
+     42
+    ]
+   ],
+   "waveDoors": [
+    [
+     82,
+     35
+    ],
+    [
+     44,
+     29.4
+    ],
+    [
+     64.6,
+     29.4
+    ]
+   ],
+   "lab": [
+    70,
+    57.4
+   ],
+   "note": "The Despot is pinned in his car by the ramp, his last guard down. Keep them off it: if they reach the car, he's dead (how the defence fails is yours). Kill 14, at most 6 up."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 4,
+   "x": 26,
+   "y": 35.6,
+   "sec": 1,
+   "name": "The model",
+   "req": false,
+   "src": "scenario",
+   "what": "He owns or controls numerous properties.",
+   "sug": "A scale model of a development and a wall of framed projects: the buildings from the blueprints are among them.",
+   "does": ""
+  },
+  {
+   "id": "I2",
+   "f": 0,
+   "x": 22.4,
+   "y": 45,
+   "sec": 7,
+   "name": "The CCTV",
+   "req": false,
+   "src": "suggestion",
+   "what": "",
+   "sug": "The attack on the monitors: vans with no plates, men who move like soldiers, not a street gang.",
+   "does": ""
+  },
+  {
+   "id": "I3",
+   "f": -1,
+   "x": 66.4,
+   "y": 44,
+   "sec": 8,
+   "name": "One of them",
+   "req": true,
+   "src": "scenario",
+   "what": "He keeps a separate lead concerning the attackers and a drug operation (the exact piece of evidence isn't fixed).",
+   "sug": "Something on a dead attacker: a packet, an address, a phone.",
+   "does": "C3 fires after it"
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 4,
+   "x": 26.6,
+   "y": 42.6,
+   "sec": 1,
+   "at": "the level's start",
+   "src": "scenario",
+   "shows": "The meeting: he asks why blueprints of The Despot's properties were with trafficking documents. The Despot rejects it: arrogant, dismissive, sure he's beyond scrutiny. Then the attack: gunfire below, the lights, his guards hustle him out by his private lift. F1 starts as it ends.",
+   "path": [
+    [
+     22,
+     42
+    ],
+    [
+     21,
+     30
+    ],
+    [
+     21,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "f": -1,
+   "x": 64.4,
+   "y": 42.4,
+   "sec": 8,
+   "at": "F12 done, by his car",
+   "src": "suggestion",
+   "shows": "His car at the foot of the ramp, his guards dead round it, The Despot inside, and more of them coming. F13 starts as it ends.",
+   "path": [
+    [
+     80,
+     35
+    ],
+    [
+     74,
+     37
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "f": -1,
+   "x": 67.6,
+   "y": 44.6,
+   "sec": 8,
+   "at": "after I3",
+   "src": "scenario",
+   "shows": "The police, fast and in force. The chief takes the scene and the evidence, calls the attack a reason for a wider crackdown on The Despot's opponents, pushes the trafficking case aside and warns him off The Despot. Quietly, his friend the detective agrees to look into the chief. The level ends.",
+   "path": [
+    [
+     84,
+     35
+    ],
+    [
+     74,
+     40
+    ]
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 4,
+   "x": 27.6,
+   "y": 43.4,
+   "sec": 1,
+   "at": "level start (after C1)"
+  },
+  {
+   "id": "CP2",
+   "f": 4,
+   "x": 35.4,
+   "y": 35.6,
+   "sec": 2,
+   "at": "out of his office, F1 done"
+  },
+  {
+   "id": "CP3",
+   "f": 4,
+   "x": 63,
+   "y": 29.6,
+   "sec": 2,
+   "at": "the service stair, F2 done"
+  },
+  {
+   "id": "CP4",
+   "f": 3,
+   "x": 62.4,
+   "y": 29.6,
+   "sec": 3,
+   "at": "the campaign floor"
+  },
+  {
+   "id": "CP5",
+   "f": 3,
+   "x": 40,
+   "y": 47.4,
+   "sec": 3,
+   "at": "the middle, F3 done"
+  },
+  {
+   "id": "CP6",
+   "f": 2,
+   "x": 22.4,
+   "y": 29.6,
+   "sec": 4,
+   "at": "the conference floor, F4 done"
+  },
+  {
+   "id": "CP7",
+   "f": 2,
+   "x": 26.4,
+   "y": 41.6,
+   "sec": 4,
+   "at": "into the hall, F5 done"
+  },
+  {
+   "id": "CP8",
+   "f": 1,
+   "x": 42,
+   "y": 29.6,
+   "sec": 5,
+   "at": "the gallery, F6 done"
+  },
+  {
+   "id": "CP9",
+   "f": 1,
+   "x": 61.4,
+   "y": 43.4,
+   "sec": 5,
+   "at": "the east offices, F7 done"
+  },
+  {
+   "id": "CP10",
+   "f": 0,
+   "x": 61.4,
+   "y": 29.6,
+   "sec": 6,
+   "at": "the ground, F8 done"
+  },
+  {
+   "id": "CP11",
+   "f": 0,
+   "x": 57.6,
+   "y": 47.4,
+   "sec": 7,
+   "at": "into the lobby, F9 done (before F10)"
+  },
+  {
+   "id": "CP12",
+   "f": 0,
+   "x": 33.4,
+   "y": 43.4,
+   "sec": 7,
+   "at": "the security office, F10 done"
+  },
+  {
+   "id": "CP13",
+   "f": -1,
+   "x": 25.4,
+   "y": 30,
+   "sec": 8,
+   "at": "the car park, F11 done"
+  },
+  {
+   "id": "CP14",
+   "f": -1,
+   "x": 62.4,
+   "y": 40.4,
+   "sec": 8,
+   "at": "F12 done, before C2 (Checkpoint Before)"
+  },
+  {
+   "id": "CP15",
+   "f": -1,
+   "x": 65,
+   "y": 46,
+   "sec": 8,
+   "at": "F13 done"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 4,
+   "x": 32.4,
+   "y": 33,
+   "label": "first aid"
+  },
+  {
+   "f": 4,
+   "x": 66,
+   "y": 33,
+   "label": "first aid"
+  },
+  {
+   "f": 3,
+   "x": 58,
+   "y": 48.6,
+   "label": "first aid"
+  },
+  {
+   "f": 3,
+   "x": 22,
+   "y": 30,
+   "label": "first aid"
+  },
+  {
+   "f": 2,
+   "x": 38.4,
+   "y": 33,
+   "label": "first aid"
+  },
+  {
+   "f": 2,
+   "x": 46.6,
+   "y": 42,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 22,
+   "y": 48.6,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 66.6,
+   "y": 33,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 66.6,
+   "y": 48.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 30.6,
+   "y": 48.6,
+   "label": "first aid"
+  },
+  {
+   "f": -1,
+   "x": 14,
+   "y": 28,
+   "label": "first aid"
+  },
+  {
+   "f": -1,
+   "x": 50,
+   "y": 26,
+   "label": "first aid"
+  },
+  {
+   "f": -1,
+   "x": 74.6,
+   "y": 51,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": {
+  "f": 4,
+  "x": 26,
+  "y": 44
+ },
+ "sightlines_measured": {
+  "1": {
+   "same": {
+    "len": 20.25,
+    "sheet": 4,
+    "a": [
+     21.5,
+     32.5
+    ],
+    "b": [
+     32.82,
+     49.29
+    ]
+   }
+  },
+  "2": {
+   "same": {
+    "len": 35.75,
+    "sheet": 4,
+    "a": [
+     34.5,
+     49.5
+    ],
+    "b": [
+     63.42,
+     28.49
+    ]
+   }
+  },
+  "3": {
+   "same": {
+    "len": 37.5,
+    "sheet": 3,
+    "a": [
+     29.5,
+     28.5
+    ],
+    "b": [
+     60.59,
+     49.47
+    ]
+   }
+  },
+  "4": {
+   "same": {
+    "len": 38.25,
+    "sheet": 2,
+    "a": [
+     20.5,
+     29.5
+    ],
+    "b": [
+     57.61,
+     38.75
+    ]
+   }
+  },
+  "5": {
+   "same": {
+    "len": 39.75,
+    "sheet": 1,
+    "a": [
+     28.5,
+     48.5
+    ],
+    "b": [
+     62.92,
+     28.62
+    ]
+   }
+  },
+  "6": {
+   "same": {
+    "len": 14.25,
+    "sheet": 0,
+    "a": [
+     62.5,
+     45.5
+    ],
+    "b": [
+     63,
+     31.26
+    ]
+   }
+  },
+  "7": {
+   "same": {
+    "len": 35.5,
+    "sheet": 0,
+    "a": [
+     20.5,
+     29.5
+    ],
+    "b": [
+     55.91,
+     31.98
+    ]
+   }
+  },
+  "8": {
+   "same": {
+    "len": 45.25,
+    "sheet": -1,
+    "a": [
+     15.5,
+     35.5
+    ],
+    "b": [
+     59.76,
+     44.91
+    ]
+   }
+  }
+ }
+}

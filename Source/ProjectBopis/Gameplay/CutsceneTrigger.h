@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Gameplay/CutscenePlayerComponent.h"
+#include "Gameplay/CheckpointState.h"
 #include "CutsceneTrigger.generated.h"
 
 class UBoxComponent;
@@ -21,11 +22,16 @@ class AProjectBopisCharacter;
  *  enemies hold while it plays.
  */
 UCLASS()
-class PROJECTBOPIS_API ACutsceneTrigger : public AActor
+class PROJECTBOPIS_API ACutsceneTrigger : public AActor, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: 1 once played.
+	// (3: about to play, saved as it started.)
+	virtual int32 SaveCheckpointState() const override { return bBeforeDue ? 3 : bPlayed ? (bAfterDue ? 2 : 1) : 0; }
+	virtual void RestoreCheckpointState(int32 State) override;
+
 	ACutsceneTrigger();
 
 	virtual void OnConstruction(const FTransform& Transform) override;
@@ -43,6 +49,12 @@ protected:
 	UFUNCTION()
 	void OnVolumeOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
 		int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	/** Plays as the level start's black screen fades in, or next frame if it already has. */
+	void FireWhenFadedIn();
+
+	/** The player already in the box when it started listening: plays as if he'd walked in. */
+	void FireIfPlayerInside();
 
 	/** The cutscene is over (or there was none to play) and the player has control again. */
 	UFUNCTION(BlueprintImplementableEvent, Category = "Cutscene")
@@ -77,6 +89,11 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Cutscene")
 	bool bPlayAtStart = false;
 
+	/** Saves a checkpoint as it starts, where the player stands: a death after it comes back to this
+	    cutscene, which plays again from the top as the level fades in. */
+	UPROPERTY(EditAnywhere, Category = "Cutscene")
+	bool bCheckpointBefore = false;
+
 	/** The tag on the cutscene's double of the player. Where it finishes, the player comes back;
 	    without one, he stays where he was. */
 	UPROPERTY(EditAnywhere, Category = "Cutscene")
@@ -96,5 +113,18 @@ private:
 	/** The cutscene is over: After, then OnCutsceneFinished. */
 	void HandleCutsceneFinished(AProjectBopisCharacter* Player);
 
+	/** The After list, then the Blueprint's OnCutsceneFinished: once it ends, or after a reload at its checkpoint. */
+	void RunAfter(AProjectBopisCharacter* Player);
+
 	bool bPlayed = false;
+
+	/** Its After list hasn't run yet: true only while the checkpoint it saves is being taken. */
+	bool bAfterDue = false;
+
+	/** It's about to play: true only while the checkpoint it saves as it starts is being taken. */
+	bool bBeforeDue = false;
+
+	/** This play is the replay after a reload at its own before-save: that checkpoint is the one
+	    already held, so it isn't saved again. */
+	bool bReplaying = false;
 };

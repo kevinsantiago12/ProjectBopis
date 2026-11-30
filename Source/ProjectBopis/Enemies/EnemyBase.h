@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "BopisCharacterBase.h"
+#include "Gameplay/CheckpointState.h"
 #include "EnemyBase.generated.h"
 
 class AWeaponPickup;
@@ -16,11 +17,21 @@ enum class EBarkType : uint8;
  *  instead of input. Behaviour, movement and damage get layered on in later steps.
  */
 UCLASS(abstract)
-class PROJECTBOPIS_API AEnemyBase : public ABopisCharacterBase
+class PROJECTBOPIS_API AEnemyBase : public ABopisCharacterBase, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: 1 once dead (only gunmen placed in the level; ones brought in aren't kept).
+	virtual int32 SaveCheckpointState() const override { return IsDead() ? 1 : 0; }
+	virtual void RestoreCheckpointState(int32 State) override
+	{
+		if (State != 0)
+		{
+			Destroy();
+		}
+	}
+
 
 	AEnemyBase();
 

@@ -1,0 +1,2870 @@
+{
+ "name": "Mission 12: the illegal gun workshops",
+ "level": "Lvl_12_GunWorkshop",
+ "drafted": "2026-11-29",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "route_m": 453,
+  "minutes": [
+   21,
+   37
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "f": 0,
+   "pts": [
+    [
+     3,
+     74
+    ],
+    [
+     5,
+     69
+    ],
+    [
+     12,
+     66
+    ],
+    [
+     12,
+     56
+    ],
+    [
+     12,
+     50
+    ],
+    [
+     9.5,
+     42
+    ],
+    [
+     9.5,
+     40
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "f": 0,
+   "pts": [
+    [
+     9.5,
+     40
+    ],
+    [
+     9.5,
+     38
+    ],
+    [
+     7,
+     35
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     13,
+     28
+    ],
+    [
+     18.5,
+     30
+    ],
+    [
+     18.5,
+     37
+    ],
+    [
+     23,
+     37
+    ],
+    [
+     23,
+     31.5
+    ],
+    [
+     24,
+     31.5
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "f": 0,
+   "pts": [
+    [
+     24,
+     31.5
+    ],
+    [
+     27,
+     31
+    ],
+    [
+     36,
+     30.6
+    ],
+    [
+     43,
+     31
+    ],
+    [
+     46,
+     31
+    ],
+    [
+     46,
+     30
+    ],
+    [
+     46,
+     22
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 1,
+   "pts": [
+    [
+     46,
+     21.6
+    ],
+    [
+     46,
+     18
+    ],
+    [
+     36,
+     16
+    ],
+    [
+     31,
+     14.4
+    ],
+    [
+     35,
+     15.8
+    ],
+    [
+     40,
+     12.4
+    ],
+    [
+     47.6,
+     12
+    ],
+    [
+     48,
+     12
+    ],
+    [
+     62,
+     12
+    ],
+    [
+     62,
+     13.8
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 0,
+   "pts": [
+    [
+     62,
+     14
+    ],
+    [
+     62,
+     22
+    ],
+    [
+     62,
+     23
+    ],
+    [
+     66,
+     26
+    ],
+    [
+     74,
+     27
+    ],
+    [
+     78,
+     20.6
+    ],
+    [
+     84,
+     20.6
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "f": 0,
+   "pts": [
+    [
+     84,
+     20.6
+    ],
+    [
+     88,
+     19
+    ],
+    [
+     93.2,
+     19.5
+    ],
+    [
+     93.2,
+     22
+    ],
+    [
+     93.2,
+     25
+    ],
+    [
+     93,
+     32
+    ],
+    [
+     91.2,
+     33.6
+    ],
+    [
+     91.2,
+     34
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "f": 0,
+   "pts": [
+    [
+     91.2,
+     34
+    ],
+    [
+     91.2,
+     36
+    ],
+    [
+     86,
+     42
+    ],
+    [
+     85.2,
+     44.6
+    ],
+    [
+     84,
+     44.6
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "f": 0,
+   "pts": [
+    [
+     84,
+     44.6
+    ],
+    [
+     80,
+     43
+    ],
+    [
+     75,
+     43
+    ],
+    [
+     70,
+     43
+    ],
+    [
+     64,
+     46
+    ],
+    [
+     63.2,
+     51
+    ],
+    [
+     63.2,
+     52
+    ]
+   ]
+  },
+  {
+   "sec": 9,
+   "f": 0,
+   "pts": [
+    [
+     63.2,
+     52
+    ],
+    [
+     63.2,
+     56
+    ],
+    [
+     76,
+     58.6
+    ],
+    [
+     82,
+     61.2
+    ],
+    [
+     84,
+     61.2
+    ],
+    [
+     85.6,
+     61.2
+    ],
+    [
+     85.6,
+     54
+    ],
+    [
+     91,
+     54
+    ],
+    [
+     91,
+     58
+    ]
+   ]
+  },
+  {
+   "sec": 10,
+   "f": 0,
+   "pts": [
+    [
+     91,
+     58
+    ],
+    [
+     91,
+     54
+    ],
+    [
+     85.6,
+     54
+    ],
+    [
+     85.6,
+     61.2
+    ],
+    [
+     84,
+     61.2
+    ],
+    [
+     76,
+     59
+    ],
+    [
+     60,
+     60.4
+    ],
+    [
+     52,
+     60.4
+    ],
+    [
+     49.5,
+     59.6
+    ],
+    [
+     46,
+     59.6
+    ],
+    [
+     37,
+     60.1
+    ],
+    [
+     34,
+     60.1
+    ],
+    [
+     24,
+     57.6
+    ],
+    [
+     14,
+     57.4
+    ],
+    [
+     12,
+     66
+    ],
+    [
+     5,
+     69
+    ],
+    [
+     5,
+     72.6
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1 (C1, the yard)",
+  "2 (the outer storage)",
+  "3 (the machine shop (waves))",
+  "4 (the offices, the catwalk (I1))",
+  "5 (the metal shop)",
+  "6 (his office (I2), the bunkroom)",
+  "7 (the assembly room)",
+  "8 (the range: the right-hand man, C2)",
+  "9 (the loading yard, the armoury, the gear-up, I3, C3)",
+  "10 (the yards from the east, C4)"
+ ],
+ "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
+ "sheets": {
+  "0": "ground",
+  "1": "the offices and the catwalk, +4.5"
+ },
+ "sections": [
+  {
+   "id": 1,
+   "name": "The yard",
+   "ground": "ground",
+   "kind": "cutscene + fight",
+   "what": "In alone by the compound's side gate (C1): scrap, a truck, a container, a generator.",
+   "route_m": 39,
+   "mins": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The outer storage",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "Long racks of steel stock and crated parts.",
+   "route_m": 75,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The machine shop",
+   "ground": "ground",
+   "kind": "wave encounter",
+   "what": "Rows of lathes and mills under harsh lights, oil and shavings on the floor, the stair to the offices. Waves (F3).",
+   "route_m": 31,
+   "mins": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The offices, the catwalk",
+   "ground": "the offices",
+   "kind": "fight",
+   "what": "The foreman's offices over the shop: desks, files, the order book (I1). The catwalk along the shop's north wall.",
+   "route_m": 53,
+   "mins": [
+    2,
+    3.5
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The metal shop",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "Down the catwalk's stair: the forge, welding bays, grinders, the quench tank.",
+   "route_m": 36,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 6,
+   "name": "The office, the bunkroom",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "The controlled section: the right-hand man's office (I2) and his men's bunkroom.",
+   "route_m": 25,
+   "mins": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The assembly room",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "Benches of unfinished weapons, racks of finished ones.",
+   "route_m": 14,
+   "mins": [
+    1,
+    2.5
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The test range",
+   "ground": "ground",
+   "kind": "boss fight + cutscene",
+   "what": "A shed of baffles, target stands and sandbags. The right-hand man (F8, C2).",
+   "route_m": 27,
+   "mins": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": 9,
+   "name": "The armoury",
+   "ground": "ground",
+   "kind": "fight + cutscene",
+   "what": "Across the loading yard to the armoury: racks of rifles, crates of ammunition. The gear-up; the stock wrecked (I3); Isa calls (C3).",
+   "route_m": 44,
+   "mins": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Out through the yards",
+   "ground": "ground",
+   "kind": "fight + the end",
+   "what": "Back across the loading yard and the yard from the east, to the side gate (C4).",
+   "route_m": 109,
+   "mins": [
+    2.5,
+    4
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 0,
+   "a": [
+    8,
+    40
+   ],
+   "b": [
+    11,
+    40
+   ],
+   "note": "the storage door"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 0,
+   "a": [
+    24,
+    30
+   ],
+   "b": [
+    24,
+    33
+   ],
+   "note": "the machine shop door"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 0,
+   "a": [
+    44,
+    22
+   ],
+   "b": [
+    48,
+    22
+   ],
+   "note": "the stair up to the offices"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 0,
+   "a": [
+    60,
+    14
+   ],
+   "b": [
+    64,
+    14
+   ],
+   "note": "the catwalk's stair down"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 0,
+   "a": [
+    84,
+    20
+   ],
+   "b": [
+    84,
+    21.2
+   ],
+   "note": "his office door"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 0,
+   "a": [
+    90,
+    34
+   ],
+   "b": [
+    92.4,
+    34
+   ],
+   "note": "the bunkroom's door"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 0,
+   "a": [
+    84,
+    44
+   ],
+   "b": [
+    84,
+    45.2
+   ],
+   "note": "the range door"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "f": 0,
+   "a": [
+    62,
+    52
+   ],
+   "b": [
+    64.4,
+    52
+   ],
+   "note": "out to the loading yard"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "f": 0,
+   "a": [
+    84,
+    60
+   ],
+   "b": [
+    84,
+    62.4
+   ],
+   "note": "out of the armoury"
+  }
+ ],
+ "streaming": "A ring through the compound: the yard and the storage (1, 2), the machine shop and the offices over it (3, 4), the metal shop and the controlled section (5 to 7), the range (8), the armoury (9), and back across the yards (10). The yard is loaded for 1 and again for 10.",
+ "areas": [
+  {
+   "id": "LANE",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": 70,
+   "x1": 12,
+   "y1": 76,
+   "h": 0,
+   "label": "side lane"
+  },
+  {
+   "id": "WALLs",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 12,
+   "y0": 70,
+   "x1": 100,
+   "y1": 76,
+   "h": 4,
+   "label": "the compound wall, houses"
+  },
+  {
+   "id": "YARD",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": 40,
+   "x1": 34,
+   "y1": 70,
+   "h": 0,
+   "label": "yard"
+  },
+  {
+   "id": "PASS",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 34,
+   "y0": 56,
+   "x1": 46,
+   "y1": 62,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "SHEDy1",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 34,
+   "y0": 40,
+   "x1": 46,
+   "y1": 56,
+   "h": 4,
+   "label": "scrap shed"
+  },
+  {
+   "id": "SHEDy2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 34,
+   "y0": 62,
+   "x1": 46,
+   "y1": 70,
+   "h": 4,
+   "label": "shed"
+  },
+  {
+   "id": "STO",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 0,
+   "y0": 10,
+   "x1": 24,
+   "y1": 40,
+   "h": 0,
+   "label": "outer storage"
+  },
+  {
+   "id": "MSH",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 24,
+   "y0": 10,
+   "x1": 60,
+   "y1": 40,
+   "h": 0,
+   "label": "machine shop"
+  },
+  {
+   "id": "MET",
+   "sec": 5,
+   "f": 0,
+   "kind": "room",
+   "x0": 60,
+   "y0": 10,
+   "x1": 84,
+   "y1": 34,
+   "h": 0,
+   "label": "metal shop"
+  },
+  {
+   "id": "OFFH",
+   "sec": 6,
+   "f": 0,
+   "kind": "room",
+   "x0": 84,
+   "y0": 10,
+   "x1": 100,
+   "y1": 22,
+   "h": 0,
+   "label": "his office"
+  },
+  {
+   "id": "BUNK",
+   "sec": 6,
+   "f": 0,
+   "kind": "room",
+   "x0": 84,
+   "y0": 22,
+   "x1": 100,
+   "y1": 34,
+   "h": 0,
+   "label": "bunkroom"
+  },
+  {
+   "id": "ASM",
+   "sec": 7,
+   "f": 0,
+   "kind": "room",
+   "x0": 84,
+   "y0": 34,
+   "x1": 100,
+   "y1": 52,
+   "h": 0,
+   "label": "assembly"
+  },
+  {
+   "id": "RANGE",
+   "sec": 8,
+   "f": 0,
+   "kind": "room",
+   "x0": 60,
+   "y0": 34,
+   "x1": 84,
+   "y1": 52,
+   "h": 0,
+   "label": "test range"
+  },
+  {
+   "id": "SHEDm",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 46,
+   "y0": 40,
+   "x1": 60,
+   "y1": 52,
+   "h": 4,
+   "label": "sheds"
+  },
+  {
+   "id": "EYARD",
+   "sec": 9,
+   "f": 0,
+   "kind": "flat",
+   "x0": 46,
+   "y0": 52,
+   "x1": 84,
+   "y1": 70,
+   "h": 0,
+   "label": "loading yard"
+  },
+  {
+   "id": "VAULT",
+   "sec": 9,
+   "f": 0,
+   "kind": "room",
+   "x0": 84,
+   "y0": 52,
+   "x1": 100,
+   "y1": 70,
+   "h": 0,
+   "label": "armoury"
+  },
+  {
+   "id": "OFC1",
+   "sec": 4,
+   "f": 1,
+   "kind": "room",
+   "x0": 24,
+   "y0": 10,
+   "x1": 48,
+   "y1": 22,
+   "h": 4.5,
+   "label": "the foreman's offices"
+  },
+  {
+   "id": "CAT1",
+   "sec": 4,
+   "f": 1,
+   "kind": "flat",
+   "x0": 48,
+   "y0": 10,
+   "x1": 64,
+   "y1": 14,
+   "h": 4.5,
+   "label": "catwalk"
+  },
+  {
+   "id": "MSHv1",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 24,
+   "y0": 22,
+   "x1": 48,
+   "y1": 40,
+   "h": 4.5,
+   "label": "the machine shop below"
+  },
+  {
+   "id": "MSHv2",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 48,
+   "y0": 14,
+   "x1": 60,
+   "y1": 40,
+   "h": 4.5,
+   "label": ""
+  }
+ ],
+ "openings": [
+  {
+   "f": 0,
+   "a": [
+    8,
+    40
+   ],
+   "b": [
+    11,
+    40
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    24,
+    30
+   ],
+   "b": [
+    24,
+    33
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    60,
+    30
+   ],
+   "b": [
+    60,
+    32.4
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    84,
+    20
+   ],
+   "b": [
+    84,
+    21.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    92,
+    22
+   ],
+   "b": [
+    94.4,
+    22
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    90,
+    34
+   ],
+   "b": [
+    92.4,
+    34
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    84,
+    44
+   ],
+   "b": [
+    84,
+    45.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    62,
+    52
+   ],
+   "b": [
+    64.4,
+    52
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    84,
+    60
+   ],
+   "b": [
+    84,
+    62.4
+   ],
+   "k": "double"
+  },
+  {
+   "f": 1,
+   "a": [
+    44,
+    22
+   ],
+   "b": [
+    48,
+    22
+   ],
+   "k": "stair"
+  },
+  {
+   "f": 1,
+   "a": [
+    48,
+    11
+   ],
+   "b": [
+    48,
+    13
+   ],
+   "k": "double"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 1,
+   "a": [
+    48,
+    14
+   ],
+   "b": [
+    60,
+    14
+   ],
+   "k": "fence",
+   "label": "the catwalk's rail"
+  }
+ ],
+ "stairs": [
+  {
+   "f": 0,
+   "r": [
+    44,
+    22,
+    48,
+    30
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 4.5,
+   "sec": 3,
+   "label": "the machine shop's stair, up to the offices",
+   "dir": "up"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    14,
+    64,
+    22
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 4.5,
+   "sec": 4,
+   "label": "the catwalk's stair, down into the metal shop",
+   "dir": "down"
+  }
+ ],
+ "cover": [
+  {
+   "f": 0,
+   "r": [
+    4,
+    58,
+    10,
+    64
+   ],
+   "tall": true,
+   "label": "scrap"
+  },
+  {
+   "f": 0,
+   "r": [
+    24,
+    44,
+    33.75,
+    46.6
+   ],
+   "tall": true,
+   "label": "container"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    52,
+    30,
+    55.6
+   ],
+   "tall": true,
+   "label": "container stack"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    60,
+    25,
+    63
+   ],
+   "tall": false,
+   "label": "oil drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    60,
+    30,
+    64
+   ],
+   "tall": true,
+   "label": "scrap"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    64,
+    20,
+    66
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    56.25,
+    41,
+    58
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    39,
+    60.6,
+    42.6,
+    61.75
+   ],
+   "tall": true,
+   "label": "generator"
+  },
+  {
+   "f": 0,
+   "r": [
+    7,
+    46,
+    10,
+    49
+   ],
+   "tall": true,
+   "label": "pipe rack"
+  },
+  {
+   "f": 0,
+   "r": [
+    18,
+    62,
+    21,
+    64.6
+   ],
+   "tall": true,
+   "label": "scrap"
+  },
+  {
+   "f": 0,
+   "r": [
+    34.25,
+    56.25,
+    36.5,
+    59.6
+   ],
+   "tall": true,
+   "label": "tyres"
+  },
+  {
+   "f": 0,
+   "r": [
+    22.5,
+    63,
+    25,
+    65.4
+   ],
+   "tall": true,
+   "label": "drums, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    2,
+    44,
+    5,
+    46
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    67,
+    32,
+    69.75
+   ],
+   "tall": false,
+   "label": "pipes"
+  },
+  {
+   "f": 0,
+   "r": [
+    3,
+    14,
+    5,
+    28
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    9,
+    18,
+    11,
+    34
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    15,
+    12,
+    17,
+    26
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    20,
+    20,
+    22,
+    36
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    1,
+    32,
+    4,
+    34
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    13,
+    34,
+    16,
+    36
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    28,
+    14,
+    36,
+    16
+   ],
+   "tall": true,
+   "label": "lathes"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    14,
+    58,
+    16
+   ],
+   "tall": true,
+   "label": "mills"
+  },
+  {
+   "f": 0,
+   "r": [
+    32,
+    20,
+    40,
+    22
+   ],
+   "tall": true,
+   "label": "lathes"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    20,
+    58,
+    22
+   ],
+   "tall": true,
+   "label": "mills"
+  },
+  {
+   "f": 0,
+   "r": [
+    28,
+    26,
+    34,
+    28
+   ],
+   "tall": true,
+   "label": "drill presses"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    26,
+    43,
+    28
+   ],
+   "tall": true,
+   "label": "lathes"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    27,
+    56,
+    29
+   ],
+   "tall": true,
+   "label": "mills"
+  },
+  {
+   "f": 0,
+   "r": [
+    30,
+    33,
+    38,
+    35
+   ],
+   "tall": true,
+   "label": "lathes"
+  },
+  {
+   "f": 0,
+   "r": [
+    44,
+    33,
+    52,
+    35
+   ],
+   "tall": true,
+   "label": "grinders"
+  },
+  {
+   "f": 0,
+   "r": [
+    41.4,
+    36.4,
+    42.6,
+    37.6
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    55.4,
+    36.4,
+    56.6,
+    37.6
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    25,
+    36,
+    27,
+    39.75
+   ],
+   "tall": false,
+   "label": "benches"
+  },
+  {
+   "f": 0,
+   "r": [
+    48,
+    37.6,
+    52,
+    39.75
+   ],
+   "tall": false,
+   "label": "swarf bins"
+  },
+  {
+   "f": 1,
+   "r": [
+    24.25,
+    10.25,
+    26,
+    15
+   ],
+   "tall": true,
+   "label": "files"
+  },
+  {
+   "f": 1,
+   "r": [
+    28,
+    16,
+    32,
+    18
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    36,
+    18,
+    40,
+    20
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    42,
+    10.25,
+    44,
+    11.6
+   ],
+   "tall": true,
+   "label": "safe"
+  },
+  {
+   "f": 1,
+   "r": [
+    34,
+    10.25,
+    34.4,
+    15
+   ],
+   "tall": true,
+   "label": "partition"
+  },
+  {
+   "f": 1,
+   "r": [
+    54,
+    10.25,
+    56,
+    11.4
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    12,
+    72,
+    17
+   ],
+   "tall": true,
+   "label": "forge"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    10.25,
+    76.4,
+    16
+   ],
+   "tall": true,
+   "label": "welding screen"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    10.25,
+    80.4,
+    16
+   ],
+   "tall": true,
+   "label": "welding screen"
+  },
+  {
+   "f": 0,
+   "r": [
+    68,
+    30,
+    72,
+    32
+   ],
+   "tall": false,
+   "label": "grinders"
+  },
+  {
+   "f": 0,
+   "r": [
+    74,
+    19,
+    75,
+    20
+   ],
+   "tall": false,
+   "label": "anvil"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    26,
+    83.75,
+    33.75
+   ],
+   "tall": true,
+   "label": "racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    63,
+    29,
+    66,
+    33
+   ],
+   "tall": false,
+   "label": "quench tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    24,
+    72,
+    26
+   ],
+   "tall": false,
+   "label": "anvil"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    14,
+    94,
+    16
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 0,
+   "r": [
+    98,
+    10.25,
+    99.75,
+    16
+   ],
+   "tall": true,
+   "label": "cabinets"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    12,
+    89,
+    14
+   ],
+   "tall": false,
+   "label": "map table"
+  },
+  {
+   "f": 0,
+   "r": [
+    95,
+    17,
+    96.2,
+    21.75
+   ],
+   "tall": true,
+   "label": "screen"
+  },
+  {
+   "f": 0,
+   "r": [
+    85,
+    24,
+    88,
+    30
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    88.6,
+    26,
+    90,
+    32
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    96,
+    24,
+    99.75,
+    28
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    96,
+    30.6,
+    99.75,
+    33.75
+   ],
+   "tall": true,
+   "label": "lockers"
+  },
+  {
+   "f": 0,
+   "r": [
+    87,
+    38,
+    97,
+    39.4
+   ],
+   "tall": false,
+   "label": "benches"
+  },
+  {
+   "f": 0,
+   "r": [
+    87,
+    45,
+    97,
+    46.4
+   ],
+   "tall": false,
+   "label": "benches"
+  },
+  {
+   "f": 0,
+   "r": [
+    98,
+    36,
+    99.75,
+    50
+   ],
+   "tall": true,
+   "label": "racks of finished guns"
+  },
+  {
+   "f": 0,
+   "r": [
+    85,
+    49,
+    88,
+    51.75
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    41,
+    93.2,
+    43.4
+   ],
+   "tall": true,
+   "label": "rack"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    36,
+    67,
+    42
+   ],
+   "tall": true,
+   "label": "baffle"
+  },
+  {
+   "f": 0,
+   "r": [
+    72,
+    44,
+    73,
+    50
+   ],
+   "tall": true,
+   "label": "baffle"
+  },
+  {
+   "f": 0,
+   "r": [
+    78,
+    36,
+    79,
+    42
+   ],
+   "tall": true,
+   "label": "baffle"
+  },
+  {
+   "f": 0,
+   "r": [
+    60.25,
+    36,
+    62,
+    50
+   ],
+   "tall": false,
+   "label": "target stands"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    46,
+    83,
+    50
+   ],
+   "tall": false,
+   "label": "shooting bench"
+  },
+  {
+   "f": 0,
+   "r": [
+    68,
+    48,
+    71,
+    49.4
+   ],
+   "tall": false,
+   "label": "sandbags"
+  },
+  {
+   "f": 0,
+   "r": [
+    74,
+    37,
+    77,
+    38.4
+   ],
+   "tall": false,
+   "label": "sandbags"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    62,
+    74,
+    65.5
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    56,
+    54,
+    58
+   ],
+   "tall": false,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    64,
+    59,
+    69.75
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    78,
+    54,
+    80.5,
+    56
+   ],
+   "tall": false,
+   "label": "forklift"
+  },
+  {
+   "f": 0,
+   "r": [
+    46.25,
+    60,
+    49,
+    68
+   ],
+   "tall": true,
+   "label": "container"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    54,
+    74,
+    57
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    54,
+    55.5,
+    57,
+    59.4
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    87,
+    55,
+    89,
+    67
+   ],
+   "tall": true,
+   "label": "racks of rifles"
+  },
+  {
+   "f": 0,
+   "r": [
+    93,
+    55,
+    95,
+    63
+   ],
+   "tall": true,
+   "label": "racks of rifles"
+  },
+  {
+   "f": 0,
+   "r": [
+    96,
+    64,
+    99.75,
+    69.75
+   ],
+   "tall": false,
+   "label": "ammunition crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    66,
+    92,
+    69.75
+   ],
+   "tall": false,
+   "label": "workbench"
+  }
+ ],
+ "arms": "not set yet: the operation's own guns; his men in the controlled section better armed and organised (armour likely)",
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 1,
+   "room": "The yard",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "C1 ends",
+   "f": 0,
+   "foes": [
+    [
+     20,
+     56
+    ],
+    [
+     28,
+     50.6,
+     "c"
+    ],
+    [
+     32,
+     50
+    ],
+    [
+     17,
+     60.6
+    ],
+    [
+     43.6,
+     60
+    ],
+    [
+     24,
+     67,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     9.5,
+     40.6
+    ]
+   ],
+   "lab": [
+    30,
+    73
+   ],
+   "note": "Scrap, a truck and a container. Two out of the storage, the way in."
+  },
+  {
+   "id": "F2",
+   "sec": 2,
+   "room": "The outer storage",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "the storage door",
+   "f": 0,
+   "foes": [
+    [
+     7,
+     22
+    ],
+    [
+     13,
+     20,
+     "c"
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     23,
+     26
+    ],
+    [
+     2,
+     36
+    ]
+   ],
+   "waveDoors": [
+    [
+     23.4,
+     31.5
+    ]
+   ],
+   "lab": [
+    12,
+    8.4
+   ],
+   "note": "Long racks: lanes four metres apart. Two in from the machine shop."
+  },
+  {
+   "id": "F3",
+   "sec": 3,
+   "room": "The machine shop",
+   "kind": "waves",
+   "start": 6,
+   "wave": 10,
+   "max": 6,
+   "killTo": 16,
+   "trigger": "into the machine shop",
+   "f": 0,
+   "waves": [
+    {
+     "n": 6,
+     "from": "among the machines"
+    },
+    {
+     "n": 5,
+     "from": "in from the metal shop"
+    },
+    {
+     "n": 5,
+     "from": "down the stair from the offices"
+    }
+   ],
+   "opens": "the stair to the offices",
+   "foes": [
+    [
+     30,
+     18
+    ],
+    [
+     46,
+     18
+    ],
+    [
+     56,
+     24
+    ],
+    [
+     36,
+     38,
+     "c"
+    ],
+    [
+     54,
+     32
+    ],
+    [
+     26,
+     22
+    ]
+   ],
+   "waveDoors": [
+    [
+     59.4,
+     31.2
+    ],
+    [
+     46,
+     22.6
+    ]
+   ],
+   "lab": [
+    42,
+    42.6
+   ],
+   "note": "Machines in rows: full height. The opposition gets more organised from here: they use the rows. Kill 16, at most 6 up."
+  },
+  {
+   "id": "F4",
+   "sec": 4,
+   "room": "The offices, the catwalk",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "top of the stair",
+   "f": 1,
+   "foes": [
+    [
+     28,
+     20
+    ],
+    [
+     38,
+     14,
+     "c"
+    ],
+    [
+     33,
+     11
+    ],
+    [
+     56,
+     12
+    ],
+    [
+     60,
+     11.4,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     63,
+     13.6
+    ]
+   ],
+   "lab": [
+    40,
+    7.6
+   ],
+   "note": "Desks and files, then the catwalk. Two up the stair from the metal shop."
+  },
+  {
+   "id": "F5",
+   "sec": 5,
+   "room": "The metal shop",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "foot of the catwalk's stair",
+   "f": 0,
+   "foes": [
+    [
+     70,
+     20
+    ],
+    [
+     78,
+     14,
+     "c"
+    ],
+    [
+     82,
+     24
+    ],
+    [
+     67,
+     32.6
+    ],
+    [
+     74,
+     32
+    ],
+    [
+     64,
+     11
+    ]
+   ],
+   "waveDoors": [
+    [
+     83.4,
+     20.6
+    ]
+   ],
+   "lab": [
+    72,
+    8.4
+   ],
+   "note": "The forge and the welding screens are full height. Two out of his office."
+  },
+  {
+   "id": "F6",
+   "sec": 6,
+   "room": "The office, the bunkroom",
+   "start": 5,
+   "wave": 3,
+   "max": 5,
+   "trigger": "through his office door",
+   "f": 0,
+   "foes": [
+    [
+     96,
+     14
+    ],
+    [
+     88,
+     16,
+     "c"
+    ],
+    [
+     98,
+     20
+    ],
+    [
+     86,
+     31
+    ],
+    [
+     96,
+     29.6,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     93.2,
+     22.6
+    ]
+   ],
+   "lab": [
+    92,
+    8.4
+   ],
+   "note": "His men, better armed than the rest. Three out of the bunkroom."
+  },
+  {
+   "id": "F7",
+   "sec": 7,
+   "room": "The assembly room",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "the bunkroom's door",
+   "f": 0,
+   "foes": [
+    [
+     94,
+     42
+    ],
+    [
+     88,
+     48,
+     "c"
+    ],
+    [
+     96,
+     50
+    ],
+    [
+     90,
+     36.6
+    ],
+    [
+     95,
+     47.6
+    ]
+   ],
+   "waveDoors": [
+    [
+     91.2,
+     34.6
+    ]
+   ],
+   "lab": [
+    92,
+    55
+   ],
+   "note": "Low benches of unfinished guns, a rack of finished ones. Two in behind him."
+  },
+  {
+   "id": "F8",
+   "sec": 8,
+   "room": "The test range",
+   "kind": "boss",
+   "boss": "the right-hand man",
+   "start": 4,
+   "wave": 2,
+   "max": 5,
+   "trigger": "through the range door",
+   "f": 0,
+   "phases": "Not set (the lore leaves his format open). Here: him behind the baffles with his guards, then alone, moving between them.",
+   "extraS": [
+    60,
+    150
+   ],
+   "foes": [
+    [
+     62.6,
+     38
+    ],
+    [
+     70,
+     46,
+     "c"
+    ],
+    [
+     76,
+     40
+    ],
+    [
+     69,
+     37
+    ],
+    [
+     82,
+     38
+    ]
+   ],
+   "waveDoors": [
+    [
+     63.2,
+     51.4
+    ]
+   ],
+   "lab": [
+    72,
+    33
+   ],
+   "note": "Twenty-four by eighteen metres: three baffles, sandbags, target stands. Two of his men in from the loading yard. C2 when he's down."
+  },
+  {
+   "id": "F9",
+   "sec": 9,
+   "room": "The armoury",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "across the loading yard",
+   "f": 0,
+   "foes": [
+    [
+     91,
+     56
+    ],
+    [
+     97,
+     58,
+     "c"
+    ],
+    [
+     86,
+     68
+    ],
+    [
+     92,
+     64
+    ],
+    [
+     98,
+     54
+    ]
+   ],
+   "waveDoors": [
+    [
+     84.6,
+     61.2
+    ]
+   ],
+   "lab": [
+    92,
+    72.4
+   ],
+   "note": "Racks of rifles: full height. The gear-up is here; then the stock (I3). Two in from the yard."
+  },
+  {
+   "id": "F10",
+   "sec": 10,
+   "room": "The yards, going out",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "C3 ends",
+   "f": 0,
+   "foes": [
+    [
+     56,
+     62
+    ],
+    [
+     37.6,
+     61,
+     "c"
+    ],
+    [
+     32,
+     66
+    ],
+    [
+     22,
+     50.6
+    ],
+    [
+     14,
+     58
+    ],
+    [
+     30,
+     68
+    ]
+   ],
+   "waveDoors": [
+    [
+     5,
+     70.6
+    ]
+   ],
+   "lab": [
+    20,
+    73
+   ],
+   "note": "The yard again, from the east this time, the armoury burning behind him. Three in through the side gate."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 1,
+   "x": 30,
+   "y": 15.2,
+   "sec": 4,
+   "name": "The order book",
+   "req": false,
+   "src": "scenario",
+   "what": "The operation supplies The Criminal's armed organisation, tied to his right-hand man.",
+   "sug": "Who they've armed and how many: the men from the headquarters, the hotel, the port. His name signs every page.",
+   "does": ""
+  },
+  {
+   "id": "I2",
+   "f": 0,
+   "x": 92,
+   "y": 17.2,
+   "sec": 6,
+   "name": "His desk",
+   "req": false,
+   "src": "suggestion",
+   "what": "",
+   "sug": "His jacket on the chair, a batch list: he's on the range, testing it.",
+   "does": ""
+  },
+  {
+   "id": "I3",
+   "f": 0,
+   "x": 91,
+   "y": 58.6,
+   "sec": 9,
+   "name": "The stock",
+   "req": true,
+   "src": "scenario",
+   "what": "The remaining weapon stock and the operation are damaged or made unavailable.",
+   "sug": "Set it alight (or wreck it: yours to choose), once he's taken what he needs.",
+   "does": "C3; the way out"
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 0,
+   "x": 5,
+   "y": 73,
+   "sec": 1,
+   "at": "the level's start",
+   "src": "scenario",
+   "shows": "Isa wants to come; he asks her to find the victims instead: no time for both on one place. Over the compound's side gate alone. F1 starts as it ends.",
+   "path": [
+    [
+     2,
+     75.6
+    ],
+    [
+     5,
+     71
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "f": 0,
+   "x": 74,
+   "y": 43,
+   "sec": 8,
+   "at": "the right-hand man down",
+   "src": "scenario",
+   "shows": "He defeats him and takes him out of the operation (alive or not: the scenario leaves it open).",
+   "path": []
+  },
+  {
+   "id": "C3",
+   "f": 0,
+   "x": 91,
+   "y": 60.4,
+   "sec": 9,
+   "at": "the stock alight",
+   "src": "scenario",
+   "shows": "Armed and loaded from the racks, the stock burning. His phone: Isa, with a location: the ship that will carry the victims overseas, guarded by The Criminal's best men. F10 starts as it ends.",
+   "path": []
+  },
+  {
+   "id": "C4",
+   "f": 0,
+   "x": 5,
+   "y": 72.6,
+   "sec": 10,
+   "at": "the side gate",
+   "src": "scenario",
+   "shows": "Out of the gate, the compound burning behind him. The level ends.",
+   "path": [
+    [
+     5,
+     75
+    ],
+    [
+     10,
+     75.6
+    ]
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 0,
+   "x": 8,
+   "y": 72.6,
+   "sec": 1,
+   "at": "level start (after C1)"
+  },
+  {
+   "id": "CP2",
+   "f": 0,
+   "x": 9.5,
+   "y": 38.4,
+   "sec": 2,
+   "at": "the storage door, F1 done"
+  },
+  {
+   "id": "CP3",
+   "f": 0,
+   "x": 22.6,
+   "y": 37,
+   "sec": 2,
+   "at": "the machine shop door, F2 done (Checkpoint Before F3)"
+  },
+  {
+   "id": "CP4",
+   "f": 1,
+   "x": 46,
+   "y": 20.4,
+   "sec": 4,
+   "at": "top of the stair, F3 done"
+  },
+  {
+   "id": "CP5",
+   "f": 0,
+   "x": 62,
+   "y": 23.4,
+   "sec": 5,
+   "at": "foot of the catwalk's stair, F4 done"
+  },
+  {
+   "id": "CP6",
+   "f": 0,
+   "x": 85.6,
+   "y": 20.6,
+   "sec": 6,
+   "at": "his office door, F5 done"
+  },
+  {
+   "id": "CP7",
+   "f": 0,
+   "x": 91.2,
+   "y": 35.6,
+   "sec": 7,
+   "at": "the assembly room, F6 done"
+  },
+  {
+   "id": "CP8",
+   "f": 0,
+   "x": 85.6,
+   "y": 43.4,
+   "sec": 7,
+   "at": "the range door, F7 done (Checkpoint Before F8)"
+  },
+  {
+   "id": "CP9",
+   "f": 0,
+   "x": 63.2,
+   "y": 54,
+   "sec": 9,
+   "at": "the loading yard, F8 done"
+  },
+  {
+   "id": "CP10",
+   "f": 0,
+   "x": 85.6,
+   "y": 58,
+   "sec": 9,
+   "at": "the armoury, F9 done"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 0,
+   "x": 1,
+   "y": 68,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 1,
+   "y": 11,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 25,
+   "y": 11,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 47,
+   "y": 11,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 83,
+   "y": 11,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 99,
+   "y": 21,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 99,
+   "y": 51,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 61,
+   "y": 51,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 90.6,
+   "y": 54,
+   "label": "the gear-up: rifles, a shotgun, armour"
+  },
+  {
+   "f": 0,
+   "x": 98.6,
+   "y": 62,
+   "label": "the gear-up: ammunition"
+  },
+  {
+   "f": 0,
+   "x": 44.6,
+   "y": 57,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": {
+  "f": 0,
+  "x": 3,
+  "y": 74
+ },
+ "sightlines_measured": {
+  "1": {
+   "same": {
+    "len": 37.5,
+    "sheet": 0,
+    "a": [
+     19.5,
+     40.5
+    ],
+    "b": [
+     6.67,
+     75.74
+    ]
+   }
+  },
+  "2": {
+   "same": {
+    "len": 30.25,
+    "sheet": 0,
+    "a": [
+     9.5,
+     10.5
+    ],
+    "b": [
+     17.84,
+     39.58
+    ]
+   }
+  },
+  "3": {
+   "same": {
+    "len": 35.75,
+    "sheet": 0,
+    "a": [
+     24.5,
+     19.5
+    ],
+    "b": [
+     59.19,
+     10.85
+    ]
+   }
+  },
+  "4": {
+   "same": {
+    "len": 29,
+    "sheet": 1,
+    "a": [
+     24.5,
+     20.5
+    ],
+    "b": [
+     51.75,
+     10.58
+    ]
+   }
+  },
+  "5": {
+   "same": {
+    "len": 29,
+    "sheet": 0,
+    "a": [
+     60.5,
+     32.5
+    ],
+    "b": [
+     83.35,
+     14.65
+    ]
+   }
+  },
+  "6": {
+   "same": {
+    "len": 23.75,
+    "sheet": 0,
+    "a": [
+     95.5,
+     10.5
+    ],
+    "b": [
+     90.56,
+     33.73
+    ]
+   }
+  },
+  "7": {
+   "same": {
+    "len": 19,
+    "sheet": 0,
+    "a": [
+     85.5,
+     35.5
+    ],
+    "b": [
+     96.12,
+     51.25
+    ]
+   }
+  },
+  "8": {
+   "same": {
+    "len": 23.25,
+    "sheet": 0,
+    "a": [
+     60.5,
+     42.5
+    ],
+    "b": [
+     83.69,
+     44.12
+    ]
+   }
+  },
+  "9": {
+   "same": {
+    "len": 38,
+    "sheet": 0,
+    "a": [
+     83.5,
+     60.5
+    ],
+    "b": [
+     46.33,
+     52.6
+    ]
+   }
+  }
+ }
+}

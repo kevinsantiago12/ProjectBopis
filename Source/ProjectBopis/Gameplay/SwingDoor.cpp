@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Gameplay/SwingDoor.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -76,10 +77,29 @@ void ASwingDoor::OnConstruction(const FTransform& Transform)
 void ASwingDoor::BeginPlay()
 {
 	Super::BeginPlay();
+	bLockedAtStart = bLocked;
+	UCheckpointSubsystem::RegisterPlaced(this);
 	PushZone->OnComponentBeginOverlap.AddDynamic(this, &ASwingDoor::OnPushZoneEnter);
 	if (bLocked)
 	{
 		ApplyLock();
+	}
+}
+
+void ASwingDoor::RestoreCheckpointState(int32 State)
+{
+	if (State == 0 || !bLocked)
+	{
+		return;
+	}
+	// Unlocked by the checkpoint: as Unlock leaves it, already standing open, and silent.
+	bLocked = false;
+	if (bSwingOpenOnUnlock)
+	{
+		OpenDir = bUnlockOpensTowardPlusY ? 1.0f : -1.0f;
+		Target = Swing = OpenDir * OpenAngle;
+		bHeldOpen = true;
+		ApplySwing();
 	}
 }
 

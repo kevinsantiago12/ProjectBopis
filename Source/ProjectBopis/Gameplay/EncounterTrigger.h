@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Gameplay/KillCamComponent.h"
+#include "Gameplay/CheckpointState.h"
 #include "EncounterTrigger.generated.h"
 
 class UBoxComponent;
@@ -120,11 +121,19 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FEncounterWaveSignature, AEncounter
  *  cleared, and what waits on that goes.
  */
 UCLASS()
-class PROJECTBOPIS_API AEncounterTrigger : public AActor
+class PROJECTBOPIS_API AEncounterTrigger : public AActor, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: 1 cleared, 2 enabled.
+	virtual int32 SaveCheckpointState() const override { return (bCleared ? 1 : 0) | (bEnabled ? 2 : 0); }
+	virtual void RestoreCheckpointState(int32 State) override
+	{
+		bCleared = bTriggered = (State & 1) != 0;
+		bEnabled = (State & 2) != 0;
+	}
+
 	AEncounterTrigger();
 
 	virtual void OnConstruction(const FTransform& Transform) override;
@@ -162,6 +171,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Encounter")
 	bool IsCleared() const { return bCleared; }
 
+	/** Set off and not yet cleared: a fight is on (a checkpoint waits for it). */
+	UFUNCTION(BlueprintPure, Category = "Encounter")
+	bool IsFighting() const { return bTriggered && !bCleared; }
+
 	/** Its enemies still standing, spawns on their way included (not waves still to come). */
 	UFUNCTION(BlueprintPure, Category = "Encounter")
 	int32 GetAliveCount() const;
@@ -195,6 +208,10 @@ protected:
 	UFUNCTION()
 	void OnVolumeOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
 		int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	/** The player already in the box when it started listening (back at a checkpoint inside it):
+	    sets it off as if he'd walked in. */
+	void FireIfPlayerInside();
 
 	UPROPERTY(VisibleAnywhere, Category = "Encounter")
 	TObjectPtr<UBoxComponent> Volume;
@@ -268,6 +285,11 @@ protected:
 	UPROPERTY(EditInstanceOnly, Category = "Encounter|Cleared", meta = (EditCondition = "bOverrideKillCamStyle"))
 	EKillCamStyle KillCamStyle = EKillCamStyle::Orbit;
 
+	/** Saves a checkpoint once the room's cleared, where the player stands: as soon as the kill cam's
+	    over, he's on his feet and no other fight is on. */
+	UPROPERTY(EditInstanceOnly, Category = "Encounter|Cleared")
+	bool bCheckpointOnCleared = false;
+
 	/** Editor only: lines to everything it's linked to (enemies orange, spawn points red — a
 	    wave's pink — ambush points yellow, patrol routes green, the trigger a spawn waits for
 	    cyan, what it sets going once cleared white). */
@@ -314,6 +336,12 @@ private:
 	double NextWaveAt = -1.0;
 
 	FTimerHandle RoomTimer;
+
+	/** Cleared, with Checkpoint On Cleared: saves once the player's steady and no fight is on,
+	    looking again every quarter second till then. */
+	void TryCheckpointOnCleared();
+
+	FTimerHandle CheckpointTimer;
 
 	/** The sleeping enemies, by (WaveIndex, Index): one for each spawn still to come. */
 	TMap<FIntPoint, TWeakObjectPtr<AEnemyBase>> Reserves;

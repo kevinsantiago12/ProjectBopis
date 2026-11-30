@@ -313,6 +313,10 @@ protected:
 	UPROPERTY(Transient, BlueprintReadOnly, Category = "Weapon")
 	bool bIsDualWield = false;
 
+	/** The gun is put away (a walk-around section): empty-handed idle and walk. */
+	UPROPERTY(Transient, BlueprintReadOnly, Category = "Weapon")
+	bool bIsUnarmed = false;
+
 	/** Duals use the spread raised idle, except while aiming (ADS), where the original
 	    narrower pose reads better. The AnimGraph's dual idle switches read this. */
 	UPROPERTY(Transient, BlueprintReadOnly, Category = "Weapon")

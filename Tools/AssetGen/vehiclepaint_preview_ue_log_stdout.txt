@@ -11,300 +11,307 @@ Log file: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Saved\Logs\AutoS
 ##PlatformValidate: VisionOS INVALID <UNKNOWN>
 Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
 Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
-Trace written to file C:\Users\kevin\AppData\Local\UnrealBuildTool\Trace.uba with size 315b
-[2026.11.14-16.35.06:640][  0]LogInit: Display: Running engine for game: ProjectBopis
-[2026.11.14-16.35.06:640][  0]LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
-[2026.11.14-16.35.06:640][  0]LogTrace: Display: Control listening on port 1985
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : platform="Windows"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : config="Development"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : os="Windows 11 (25H2) [10.0.26200.9974] "
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|12th Gen Intel(R) Core(TM) i5-12600K"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : pgoenabled="0"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : ltoenabled="0"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : asan="0"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : mergedmodules="0"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : compacttset="0"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : commandline="" "C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\ProjectBopis.uproject" -run=pythonscript -script="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\vehiclepaint_preview_ue.py" -unattended -nosplash -nop4 -abslog="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\vehiclepaint_preview_ue_log.txt" -AllowCommandletRendering""
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : loginid="64fa6c7d4316c6cf5db437a7e0c7890c"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : llm="0"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : zenstreaming="0"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
-[2026.11.14-16.35.06:641][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
-[2026.11.14-16.35.06:641][  0]LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
-[2026.11.14-16.35.06:641][  0]LogConfig: Display: Loading VulkanPC ini files took 0.05 seconds
-[2026.11.14-16.35.06:642][  0]LogConfig: Display: Loading Android ini files took 0.05 seconds
-[2026.11.14-16.35.06:642][  0]LogConfig: Display: Loading Mac ini files took 0.05 seconds
-[2026.11.14-16.35.06:642][  0]LogConfig: Display: Loading IOS ini files took 0.05 seconds
-[2026.11.14-16.35.06:642][  0]LogConfig: Display: Loading VisionOS ini files took 0.06 seconds
-[2026.11.14-16.35.06:642][  0]LogConfig: Display: Loading Windows ini files took 0.07 seconds
-[2026.11.14-16.35.06:642][  0]LogConfig: Display: Loading Unix ini files took 0.07 seconds
-[2026.11.14-16.35.06:642][  0]LogConfig: Display: Loading TVOS ini files took 0.07 seconds
-[2026.11.14-16.35.06:642][  0]LogConfig: Display: Loading Linux ini files took 0.08 seconds
-[2026.11.14-16.35.06:642][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
-[2026.11.14-16.35.06:642][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
-[2026.11.14-16.35.06:642][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
-[2026.11.14-16.35.06:642][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
-[2026.11.14-16.35.06:643][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
-[2026.11.14-16.35.06:643][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
-[2026.11.14-16.35.06:643][  0]LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=407MiB, MaxMemoryAvailable=64299MiB
-[2026.11.14-16.35.06:643][  0]RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
-[2026.11.14-16.35.06:643][  0]LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
-[2026.11.14-16.35.06:643][  0]LogHAL: Display: Platform has ~ 32 GB [34137300992 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
-[2026.11.14-16.35.06:643][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
-[2026.11.14-16.35.06:643][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
-[2026.11.14-16.35.07:028][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
-[2026.11.14-16.35.07:573][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
-[2026.11.14-16.35.07:577][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary: 
+Trace written to file C:\Users\kevin\AppData\Local\UnrealBuildTool\Trace.uba with size 314b
+[2026.11.15-02.56.25:630][  0]LogInit: Display: Running engine for game: ProjectBopis
+[2026.11.15-02.56.25:631][  0]LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+[2026.11.15-02.56.25:631][  0]LogTrace: Display: Control listening on port 32805
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : platform="Windows"
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : config="Development"
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : os="Windows 11 (25H2) [10.0.26200.9974] "
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|12th Gen Intel(R) Core(TM) i5-12600K"
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+[2026.11.15-02.56.25:631][  0]LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : asan="0"
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : compacttset="0"
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : commandline="" "C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\ProjectBopis.uproject" -run=pythonscript -script="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\vehiclepaint_preview_ue.py" -unattended -nosplash -nop4 -abslog="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\vehiclepaint_preview_ue_log.txt" -AllowCommandletRendering""
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : loginid="64fa6c7d4316c6cf5db437a7e0c7890c"
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : llm="0"
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+[2026.11.15-02.56.25:632][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.11.15-02.56.25:632][  0]LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+[2026.11.15-02.56.25:632][  0]LogConfig: Display: Loading VulkanPC ini files took 0.06 seconds
+[2026.11.15-02.56.25:632][  0]LogConfig: Display: Loading Mac ini files took 0.07 seconds
+[2026.11.15-02.56.25:632][  0]LogConfig: Display: Loading IOS ini files took 0.07 seconds
+[2026.11.15-02.56.25:632][  0]LogConfig: Display: Loading Android ini files took 0.07 seconds
+[2026.11.15-02.56.25:632][  0]LogConfig: Display: Loading Windows ini files took 0.08 seconds
+[2026.11.15-02.56.25:633][  0]LogConfig: Display: Loading VisionOS ini files took 0.08 seconds
+[2026.11.15-02.56.25:633][  0]LogConfig: Display: Loading Unix ini files took 0.08 seconds
+[2026.11.15-02.56.25:633][  0]LogConfig: Display: Loading TVOS ini files took 0.08 seconds
+[2026.11.15-02.56.25:633][  0]LogConfig: Display: Loading Linux ini files took 0.09 seconds
+[2026.11.15-02.56.25:633][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.11.15-02.56.25:633][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.11.15-02.56.25:633][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.11.15-02.56.25:633][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.11.15-02.56.25:633][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.11.15-02.56.25:633][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.11.15-02.56.25:633][  0]RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+[2026.11.15-02.56.25:633][  0]LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=430MiB, MaxMemoryAvailable=64299MiB
+[2026.11.15-02.56.25:633][  0]LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.11.15-02.56.25:633][  0]LogHAL: Display: Platform has ~ 32 GB [34137300992 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.11.15-02.56.25:634][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.11.15-02.56.25:634][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.11.15-02.56.26:049][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.11.15-02.56.26:567][  0]LogD3D12RHI: Display: Creating D3D12 RHI with Max Feature Level SM6
+[2026.11.15-02.56.26:573][  0]LogRHI: Display: Timeout Detection and Recovery (TDR) summary: 
 	- TDR settings OK - Level: Recover, Delay: 2, DdiDelay: 5
-[2026.11.14-16.35.07:768][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
-[2026.11.14-16.35.07:768][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
-[2026.11.14-16.35.07:817][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
-[2026.11.14-16.35.07:817][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
-[2026.11.14-16.35.07:817][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
-[2026.11.14-16.35.07:817][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
-[2026.11.14-16.35.07:817][  0]LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 3080 Ti"
-[2026.11.14-16.35.07:818][  0]LogCsvProfiler: Display: Metadata set : gpudriver="621.01"
-[2026.11.14-16.35.07:823][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
-[2026.11.14-16.35.07:823][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
-[2026.11.14-16.35.07:823][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
-[2026.11.14-16.35.07:823][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
-[2026.11.14-16.35.07:823][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
-[2026.11.14-16.35.07:823][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
-[2026.11.14-16.35.07:824][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
-[2026.11.14-16.35.07:824][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
-[2026.11.14-16.35.07:824][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
-[2026.11.14-16.35.07:857][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
-[2026.11.14-16.35.07:880][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
-[2026.11.14-16.35.07:904][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
-[2026.11.14-16.35.07:928][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
-[2026.11.14-16.35.07:929][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
-[2026.11.14-16.35.07:954][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
-[2026.11.14-16.35.07:954][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
-[2026.11.14-16.35.07:954][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
-[2026.11.14-16.35.07:954][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
-[2026.11.14-16.35.07:954][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
-[2026.11.14-16.35.07:957][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
-[2026.11.14-16.35.08:235][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
-[2026.11.14-16.35.08:236][  0]LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
-[2026.11.14-16.35.08:443][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
-[2026.11.14-16.35.08:443][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
-[2026.11.14-16.35.08:443][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
-[2026.11.14-16.35.08:444][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
-[2026.11.14-16.35.08:444][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\kevin\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 1136  --child-id Zen_1136_Startup'
-[2026.11.14-16.35.11:486][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
-[2026.11.14-16.35.11:487][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
-[2026.11.14-16.35.11:495][  0]LogDerivedDataCache: Display: C:/Users/kevin/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.04ms. RandomReadSpeed=883.73MBs, RandomWriteSpeed=181.05MBs. Assigned SpeedClass 'Local'
-[2026.11.14-16.35.11:497][  0]LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
-[2026.11.14-16.35.11:497][  0]LogShaderCompilers: Display: No distributed shader compiler controller found
-[2026.11.14-16.35.11:497][  0]LogShaderCompilers: Display: Using 13 local workers for shader compilation
-[2026.11.14-16.35.11:505][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
-[2026.11.14-16.35.11:505][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
-[2026.11.14-16.35.12:443][  0]LogEditorDomain: Display: EditorDomain is Disabled
-[2026.11.14-16.35.12:693][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
-[2026.11.14-16.35.12:693][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
-[2026.11.14-16.35.12:732][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
-[2026.11.14-16.35.12:735][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
-[2026.11.14-16.35.12:736][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
-[2026.11.14-16.35.12:736][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
-[2026.11.14-16.35.12:736][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
-[2026.11.14-16.35.12:934][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/DefaultTextMaterialOpaque.DefaultTextMaterialOpaque in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 819f1600fb20ff34c3af2949f1e2d7331fa27c53), compiling. 
-[2026.11.14-16.35.12:978][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
-[2026.11.14-16.35.12:978][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
-[2026.11.14-16.35.12:978][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
-[2026.11.14-16.35.12:978][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
-[2026.11.14-16.35.13:021][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/WidgetVertexColorMaterial.WidgetVertexColorMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: d5a872ca7a57a32753a0f54910765836ba17c31a), compiling. 
-[2026.11.14-16.35.13:046][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/M_VolumeRenderSphereTracePP.M_VolumeRenderSphereTracePP in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 700869f9c64a22902850234348c9c73427be80fd), compiling. 
-[2026.11.14-16.35.13:054][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Camera/CineMat.CineMat in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6459fdabfd1a422ceddce39081a10c22d116353a), compiling. 
-[2026.11.14-16.35.13:085][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/SplineEditorMeshMat.SplineEditorMeshMat in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ad6c38ee4988bfe9b9e1333120c186cea38b39c5), compiling. 
-[2026.11.14-16.35.13:134][  0]LogMaterial: Display: Missing cached shadermap for /HairStrands/Materials/HairDebugMaterial.HairDebugMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 03335300a0f0028e179e1ea867c590717a8be678), compiling. 
-[2026.11.14-16.35.13:155][  0]LogMaterial: Display: Missing cached shadermap for /HairStrands/Materials/HairDefaultMaterial.HairDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b7c5d38e258bf911fd3f4ba95eb76d31d9f76dad), compiling. 
-[2026.11.14-16.35.13:174][  0]LogMaterial: Display: Missing cached shadermap for /HairStrands/Materials/HairCardsDefaultMaterial.HairCardsDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e2ec1508fe924d0cb012a5f92a95a00fafd52149), compiling. 
-[2026.11.14-16.35.13:194][  0]LogMaterial: Display: Missing cached shadermap for /HairStrands/Materials/HairMeshesDefaultMaterial.HairMeshesDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1ed705cfcfb794907919ca52cd59df5ef19123cd), compiling. 
-[2026.11.14-16.35.13:212][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough.Widget3DPassThrough in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6d97b8c33f93d92ca4c8a928dfa499042a115fd4), compiling. 
-[2026.11.14-16.35.13:219][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Translucent.Widget3DPassThrough_Translucent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3b3fe561d742e3e69e9ed8de40b83534ec7dec9e), compiling. 
-[2026.11.14-16.35.13:227][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Opaque.Widget3DPassThrough_Opaque in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7905b7df9ccbb67b4dd2e03be7fe06cb47df90a1), compiling. 
-[2026.11.14-16.35.13:234][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Opaque_OneSided.Widget3DPassThrough_Opaque_OneSided in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e6212e9284a3db989e18207005e914f9378dc115), compiling. 
-[2026.11.14-16.35.13:241][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Masked.Widget3DPassThrough_Masked in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 570fb0cf71672429f1b9e7e889433f1ac06f73a3), compiling. 
-[2026.11.14-16.35.13:250][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Masked_OneSided.Widget3DPassThrough_Masked_OneSided in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9023a80fbfd9e5cd72a90c6f4ff693e099fab1e8), compiling. 
-[2026.11.14-16.35.13:280][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/TransformGizmo/TranslucentTransformGizmoMaterial.TranslucentTransformGizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3d9816997021c8a96de1f3aef5fe1db68b1eab7e), compiling. 
-[2026.11.14-16.35.13:288][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/SnapGrid/SnapGridMaterial.SnapGridMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 32482b6b0baaa058d912e1b75989d643935df2e3), compiling. 
-[2026.11.14-16.35.13:295][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/TransformGizmo/TransformGizmoMaterial.TransformGizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 099b3c966e2574dc8a71ae2c42300462a99b01a4), compiling. 
-[2026.11.14-16.35.13:310][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/M_SimpleUnlitTranslucent.M_SimpleUnlitTranslucent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 26db3697eeb09f459d0c9d804dad63792a080162), compiling. 
-[2026.11.14-16.35.13:359][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
-[2026.11.14-16.35.13:359][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
-[2026.11.14-16.35.13:359][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
-[2026.11.14-16.35.13:360][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
-[2026.11.14-16.35.13:456][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/BaseColor.BaseColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 25216586e0a74cf663cd089de13c0d5947fcd814), compiling. 
-[2026.11.14-16.35.13:463][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/CustomDepth.CustomDepth in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f9dbdbca804f9edeecaa3a4d5022609614407682), compiling. 
-[2026.11.14-16.35.13:475][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/CustomStencil.CustomStencil in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c7a844ec382f225eb6eb90a1443fe1c2563182d9), compiling. 
-[2026.11.14-16.35.13:481][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/FinalImage.FinalImage in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7f1b4430e7aaa1eaebd89a99b27d995aa7f3177f), compiling. 
-[2026.11.14-16.35.13:488][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/LightingModel.LightingModel in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 08a4a09c8a911514e6a8c48f7e68c4b56616df16), compiling. 
-[2026.11.14-16.35.13:497][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/MaterialAO.MaterialAO in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0198d148f80f5924605b54f3137180b113840398), compiling. 
-[2026.11.14-16.35.13:503][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Metallic.Metallic in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8939976172cf016ad9d35cc93e6893ff5f5bf883), compiling. 
-[2026.11.14-16.35.13:510][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Opacity.Opacity in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 84a6ccfa23f38e1a86607b9f073fa0f12c216e6b), compiling. 
-[2026.11.14-16.35.13:516][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Roughness.Roughness in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c5da0d0c13cce6b92ee53fdc250a001b0c5e670f), compiling. 
-[2026.11.14-16.35.13:524][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Anisotropy.Anisotropy in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 411682ff9996fb70991d42152576b5a55b7c2aaf), compiling. 
-[2026.11.14-16.35.13:532][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SceneColor.SceneColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7433ec993eacab6c24c630bf59af4b3938177a6b), compiling. 
-[2026.11.14-16.35.13:538][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SceneDepth.SceneDepth in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2c645eabaa75b03f72a0a382747b6acff0f4a760), compiling. 
-[2026.11.14-16.35.13:543][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SeparateTranslucencyRGB.SeparateTranslucencyRGB in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f4490e5336fc6605d0fa966975d2a918b2446331), compiling. 
-[2026.11.14-16.35.13:551][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SeparateTranslucencyA.SeparateTranslucencyA in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0c4845afca2c326c0b4ae9c7eeae6422a2429d16), compiling. 
-[2026.11.14-16.35.13:557][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Specular.Specular in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fd4aa5d566735a3ffedf416798e95f3c59cf8db4), compiling. 
-[2026.11.14-16.35.13:563][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SubsurfaceColor.SubsurfaceColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9ed77b2f3b6df7dbbd4a93da404ff0da674940ca), compiling. 
-[2026.11.14-16.35.13:570][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/WorldNormal.WorldNormal in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 587ad44b32249ed2e8ef5401e5bd9d7900ed87ae), compiling. 
-[2026.11.14-16.35.13:576][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/WorldTangent.WorldTangent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3ba8df8690ba6fed8eefcc6c287d68e095ba3d4b), compiling. 
-[2026.11.14-16.35.13:584][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/AmbientOcclusion.AmbientOcclusion in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1848d0c71454a005dfa866cf6c31a664e72ec359), compiling. 
-[2026.11.14-16.35.13:591][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 73e79940061ce95d50d7a1d80aa7a83fe7b614ef), compiling. 
-[2026.11.14-16.35.13:597][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SceneDepthWorldUnits.SceneDepthWorldUnits in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cc848d4fa453eb6118b3edf6b90feb96901aa9fb), compiling. 
-[2026.11.14-16.35.13:605][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Velocity.Velocity in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 813017e94d46b0b1d0ca5f938bc4472c03b4a114), compiling. 
-[2026.11.14-16.35.13:611][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/PreTonemapHDRColor.PreTonemapHDRColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5b6cadec8bbb9e76899ecf96acc68b93525ed169), compiling. 
-[2026.11.14-16.35.13:617][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/PostTonemapHDRColor.PostTonemapHDRColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 036a17551777c310e24ad86915a74236e9ffed28), compiling. 
-[2026.11.14-16.35.13:666][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
-[2026.11.14-16.35.13:669][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 2.860 ms
-[2026.11.14-16.35.13:965][  0]LogMaterial: Display: Missing cached shadermap for /ControlRig/Controls/ControlRigXRayMaterial.ControlRigXRayMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0a8aef3099b8c4a630855829173afdc3a6d13838), compiling. 
-[2026.11.14-16.35.14:119][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
-[2026.11.14-16.35.14:122][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
-[2026.11.14-16.35.14:314][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/M_Dataflow_CheckerBoard.M_Dataflow_CheckerBoard in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7915d25a580fec1395276d7a03e44cd86dc572a6), compiling. 
-[2026.11.14-16.35.14:330][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/DataflowSelection.DataflowSelection in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0cf1f0a240fe0ef198972dc0e3c59920ba4c6953), compiling. 
-[2026.11.14-16.35.14:372][  0]LogMaterial: Display: Missing cached shadermap for /Paper2D/DefaultSpriteMaterial.DefaultSpriteMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 103d01aecb7527827e185c031738bd2757e3bd1c), compiling. 
-[2026.11.14-16.35.14:385][  0]LogMaterial: Display: Missing cached shadermap for /Paper2D/OpaqueUnlitSpriteMaterial.OpaqueUnlitSpriteMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a311f2e1c88b7db6ebc699867379b606c153fbf9), compiling. 
-[2026.11.14-16.35.14:533][  0]LogMaterial: Display: Missing cached shadermap for /ControlRig/M_Manip.M_Manip in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8a1f100f1a129f4bde90f3d53e20b516adf00f41), compiling. 
-[2026.11.14-16.35.14:736][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/TransformGizmo/Main.Main in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a921425a0a5b20b55d8fc4fac55c1c844430ec72), compiling. 
-[2026.11.14-16.35.14:742][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/TransformGizmo/Xray.Xray in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cde9766a02221a0962d3bb85c4a0f153d944730d), compiling. 
-[2026.11.14-16.35.14:839][  0]LogMaterial: Display: Missing cached shadermap for /SpeedTreeImporter/SpeedTree9/SpeedTreeMaster.SpeedTreeMaster in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9397e590dd5f681a7ab7a0d7f94b8568c32c5d8d), compiling. 
-[2026.11.14-16.35.14:855][  0]LogMaterial: Display: Missing cached shadermap for /SpeedTreeImporter/SpeedTree9/SpeedTreeBillboardMaster.SpeedTreeBillboardMaster in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9aeefb693227091338abe5f8103d5f98c73ffb96), compiling. 
-[2026.11.14-16.35.15:012][  0]LogMaterial: Display: Missing cached shadermap for /MeshModelingToolsetExp/Materials/PointSetOverlaidComponentMaterial.PointSetOverlaidComponentMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4602d66478173ee2470f2989bd1413bac8163991), compiling. 
-[2026.11.14-16.35.15:024][  0]LogMaterial: Display: Missing cached shadermap for /MeshModelingToolsetExp/Materials/LineSetOverlaidComponentMaterial.LineSetOverlaidComponentMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ec8715f1569bd37e406396040bec4c2eef2bea97), compiling. 
-[2026.11.14-16.35.15:140][  0]LogMaterial: Display: Missing cached shadermap for /Landmass/Landscape/BlueprintBrushes/Materials/Internal/BrushBounds.BrushBounds in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 43c5cdacb5fe7220124e9b0f63da997594310048), compiling. 
-[2026.11.14-16.35.15:155][  0]LogMaterial: Display: Missing cached shadermap for /Landmass/Landscape/BlueprintBrushes/Materials/Sprite/M_BrushSprite_01.M_BrushSprite_01 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 67ddda954a31dbe26e1d2c8a8391750a92856ea4), compiling. 
-[2026.11.14-16.35.15:218][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
-[2026.11.14-16.35.15:219][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
-[2026.11.14-16.35.15:743][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a6438de2b36691bd658c859fb59b41d33f597cee), compiling. 
-[2026.11.14-16.35.15:755][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/DataflowVertexMaterial.DataflowVertexMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 25c53d0e3ad40e939e31cd9253caff9af184c099), compiling. 
-[2026.11.14-16.35.15:770][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/DataflowTwoSidedVertexMaterial.DataflowTwoSidedVertexMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7f5800a32fc6105b777204bcc17567b23e43680d), compiling. 
-[2026.11.14-16.35.15:780][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/DataflowTwoSidedVertexMaterial.SculptMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e145927999adbee37db2b98ad2fb0a822a1aa41d), compiling. 
-[2026.11.14-16.35.15:820][  0]LogFabLauncher: Display: FabLauncher (version 0.6.0) active
-[2026.11.14-16.35.15:948][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/LayerVisMaterial.LayerVisMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1307b28d72459a932e0558c9cb7260bffaa57ddf), compiling. 
-[2026.11.14-16.35.15:955][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_LayerVisMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9ff0e7bd929c6cf59fa5bf065cf8606e4b9fbfca), compiling. 
-[2026.11.14-16.35.15:971][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/SelectBrushMaterial.SelectBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7bd9b7f3aa424f3a63c364ad37c80f677b04b585), compiling. 
-[2026.11.14-16.35.15:980][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_SelectBrushMaterial_Selected_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5416c36a5b14e5ce8c24aff8c345efbe358d04c4), compiling. 
-[2026.11.14-16.35.15:988][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/SelectBrushMaterial_SelectedRegion.SelectBrushMaterial_SelectedRegion in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 97b4cf48f46dc9205533fa7eb3bc2e0274c01f73), compiling. 
-[2026.11.14-16.35.15:995][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_SelectBrushMaterial_SelectedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5f43bb18fa0c25d01853a10381fdde65abb8aaa3), compiling. 
-[2026.11.14-16.35.16:006][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/MaskBrushMaterial.MaskBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a4fcec002669fc0486b1923eefc22ab5815638ec), compiling. 
-[2026.11.14-16.35.16:015][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_MaskBrushMaterial_MaskedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a71da2986409f11c854554811f46940328bc7551), compiling. 
-[2026.11.14-16.35.16:026][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/ColorMaskBrushMaterial.ColorMaskBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 31bbfd5a01ba0d71034ac97fa86ed5c0c6591f4c), compiling. 
-[2026.11.14-16.35.16:032][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_ColorMaskBrushMaterial_MaskedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f26d49dd3a79376f528b7e0f9607b183c742cdf7), compiling. 
-[2026.11.14-16.35.16:041][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/LandscapeDirtyMaterial.LandscapeDirtyMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6ea6a88c4c2f6de8d37cb12ec28989d95969cccd), compiling. 
-[2026.11.14-16.35.16:050][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_LandscapeDirtyMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5c33eb4b284db42e311d5e12a644d4338c8f9a8f), compiling. 
-[2026.11.14-16.35.16:069][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/LandscapeLayerUsageMaterial.LandscapeLayerUsageMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 483f5a85534139779238674775c55a97cd249c48), compiling. 
-[2026.11.14-16.35.16:076][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_LandscapeLayerUsageMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2aa412d2a5a44fe272933dfb81b32cc81f968d99), compiling. 
-[2026.11.14-16.35.16:096][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
-[2026.11.14-16.35.16:108][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/WireframeMaterial.WireframeMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c0c9c28e55bc9113c8a66de372615500098a9545), compiling. Is special engine material.
-[2026.11.14-16.35.16:182][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fe7883809abcbc10af6981e68646fd4e0a2603c0), compiling. Is special engine material.
-[2026.11.14-16.35.16:270][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 45777a15ae596ef4d3f13c98ad7edd370c122305), compiling. Is special engine material.
-[2026.11.14-16.35.16:327][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3f1a4a32dfcc497f4381bd2771a21fd464d8e200), compiling. Is special engine material.
-[2026.11.14-16.35.16:414][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/ShadedLevelColorationLitMaterial.ShadedLevelColorationLitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b9a0d16a5df9384adc57d93d3bb62a724b7a8519), compiling. Is special engine material.
-[2026.11.14-16.35.16:503][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/ShadedLevelColorationUnlitMateri.ShadedLevelColorationUnlitMateri in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 37665e6548abded679117a280acfe9e3fe0ab770), compiling. Is special engine material.
-[2026.11.14-16.35.16:568][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorMaterial.VertexColorMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 30c5d07732a5e2b902433eb4f7c980890cbb7460), compiling. 
-[2026.11.14-16.35.16:583][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_ColorOnly.VertexColorViewMode_ColorOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7ea8c382a6e681dbedb3d53f5ec3954bc3288a4d), compiling. 
-[2026.11.14-16.35.16:595][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_AlphaAsColor.VertexColorViewMode_AlphaAsColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: d7952b96e2f4306879d3aa4a7df9c528ed77e744), compiling. 
-[2026.11.14-16.35.16:603][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_RedOnly.VertexColorViewMode_RedOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 43dc0c048a008d7589f5adc7b45d85cd4069d7ce), compiling. 
-[2026.11.14-16.35.16:612][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_GreenOnly.VertexColorViewMode_GreenOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e44392779d328a0384ec417775ffe86eef6e2393), compiling. 
-[2026.11.14-16.35.16:621][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_BlueOnly.VertexColorViewMode_BlueOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7c38e15c14e385406f42b7a7671fbc232d3bdf78), compiling. 
-[2026.11.14-16.35.16:637][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/TextureColorViewMode.TextureColorViewMode in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 661c4b6f12edca9cc4c091e8a0ca03d0da01594d), compiling. 
-[2026.11.14-16.35.16:648][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/NaniteHiddenSectionMaterial.NaniteHiddenSectionMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7a6bcffe3747f70ccf2695562b876c73d5a8a49a), compiling. 
-[2026.11.14-16.35.16:659][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/RemoveSurfaceMaterial.RemoveSurfaceMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 520bda9788055cb026ccb7f85aa48c91d2ba629a), compiling. 
-[2026.11.14-16.35.16:665][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/DebugMeshMaterial.DebugMeshMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: bfef9714b7de789e9ccdc9aee70e5467d9bdd70b), compiling. 
-[2026.11.14-16.35.16:674][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/EmissiveMeshMaterial.EmissiveMeshMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5704e029527b39866acddfcdd82ef842553a6f22), compiling. 
-[2026.11.14-16.35.16:686][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/M_InvalidLightmapSettings.M_InvalidLightmapSettings in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a4d7cb65cbce47a76f60826af437d46103486f2e), compiling. 
-[2026.11.14-16.35.16:694][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/GizmoMaterial.GizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3c2ee354435e2ae8d62c45aaa19ced40f07e24e4), compiling. 
-[2026.11.14-16.35.16:702][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/PhAT_JointLimitMaterial.PhAT_JointLimitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 008eb0405fcf242aece6f9846f661fe7e19b7c9b), compiling. 
-[2026.11.14-16.35.16:717][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/FlattenMaterial.FlattenMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5131ddde79399e977e7d64987a057957daefea39), compiling. 
-[2026.11.14-16.35.16:733][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.11.dll
-[2026.11.14-16.35.16:740][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/FlattenMaterial_VT.FlattenMaterial_VT in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4c241cbc3be18cc96bec2d77ff4662c5e0668e9b), compiling. 
-[2026.11.14-16.35.16:752][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/FlattenMaterial_WS_Normal_VT.FlattenMaterial_WS_Normal_VT in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 54bed433fd5daa8ed192dac171d17dc27b496b35), compiling. 
-[2026.11.14-16.35.16:764][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.12.dll
-[2026.11.14-16.35.16:769][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.15.dll
-[2026.11.14-16.35.16:977][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
-[2026.11.14-16.35.16:978][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
-[2026.11.14-16.35.16:978][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
-[2026.11.14-16.35.16:978][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
-[2026.11.14-16.35.17:407][  0]LogAssetRegistry: Display: Asset registry cache read as 212.9 MiB from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_560DD43E411A664E42B49DA49D2E9FC8.bin (memory-mapped=yes)
-[2026.11.14-16.35.17:422][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.445s loading caches from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry.
-[2026.11.14-16.35.18:313][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
-[2026.11.14-16.35.18:345][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/DefaultMaterial.DefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2527120d604ccc845888fc87567e47c97aae4e2d), compiling. 
-[2026.11.14-16.35.18:376][  0]LogMaterial: Display: Missing cached shadermap for /MeshModelingToolset/Materials/M_DynamicMeshComponentVtxColor.M_DynamicMeshComponentVtxColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ce37f301c63501b48652f49089a5d1229358b3b9), compiling. 
-[2026.11.14-16.35.18:458][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
-[2026.11.14-16.35.19:043][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
-[2026.11.14-16.35.19:157][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/PhAT_UnselectedMaterial.PhAT_UnselectedMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 048ba462d346c843c0dc54ac803988c1795a28dd), compiling. 
-[2026.11.14-16.35.19:164][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/PhAT_NoCollisionMaterial.PhAT_NoCollisionMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4dc8d68e1e20f924313649c780bff78d1148650c), compiling. 
-[2026.11.14-16.35.19:281][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
-[2026.11.14-16.35.19:282][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
-[2026.11.14-16.35.19:330][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
-[2026.11.14-16.35.19:529][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
-[2026.11.14-16.35.19:531][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
-[2026.11.14-16.35.19:537][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
-[2026.11.14-16.35.19:538][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
-[2026.11.14-16.35.19:538][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
-[2026.11.14-16.35.19:539][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
-[2026.11.14-16.35.19:540][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
-[2026.11.14-16.35.19:542][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
-[2026.11.14-16.35.19:542][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
-[2026.11.14-16.35.19:543][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
-[2026.11.14-16.35.19:546][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
-[2026.11.14-16.35.19:548][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
-[2026.11.14-16.35.19:549][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
-[2026.11.14-16.35.19:550][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
-[2026.11.14-16.35.19:550][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
-[2026.11.14-16.35.19:550][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
-[2026.11.14-16.35.19:550][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 219.819 ms
-[2026.11.14-16.35.19:551][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... started...
-[2026.11.14-16.35.19:551][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... took 299 us (total: 220.119 ms)
-[2026.11.14-16.35.19:551][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
-[2026.11.14-16.35.19:582][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 30.460 ms (total: 250.579 ms)
-[2026.11.14-16.35.19:583][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
-[2026.11.14-16.35.19:587][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 4.138 ms (total: 254.718 ms)
-[2026.11.14-16.35.19:587][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
-[2026.11.14-16.35.19:609][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 22.555 ms (total: 277.273 ms)
-[2026.11.14-16.35.19:610][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\vehiclepaint_preview_ue.py
-[2026.11.14-16.35.20:614][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyPack/Materials/Pickup/M_Pickup_Body.M_Pickup_Body in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5b4012a9c82398e28672aba6230d7241150d9ff1), compiling. 
-[2026.11.14-16.35.20:630][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyPack/Materials/Pickup/M_Pickup_Interior.M_Pickup_Interior in PCD3D_SM6, Default, SM6, Editor (DDC key hash: feb34e2c8558ff23a852327c3f109b32b1a48a7e), compiling. 
-[2026.11.14-16.35.20:647][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyPack/Materials/Pickup/M_Pickup_Under.M_Pickup_Under in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 90a85e3681562dc740e14f130a542bf053ea891a), compiling. 
-[2026.11.14-16.35.20:669][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyPack/Materials/Masters/M_Glass.M_Glass in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e0c2c5b417ed1438ae1ff7a77cac0f023cf9fe54), compiling. 
-[2026.11.14-16.35.20:682][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyPack/Materials/Pickup/Mi_Pickup_Glass.Mi_Pickup_Glass in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 48e31e163405f32475bafbbbd688ae21c49311b0), compiling. 
-[2026.11.14-16.35.20:724][  0]LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/vehiclepaint_preview_ue.py:125: DeprecationWarning: EditorStaticMeshLibrary: Function 'get_number_verts' on 'EditorStaticMeshLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Static Mesh Editor Subsystem
+[2026.11.15-02.56.26:769][  0]LogD3D12RHI: Display: Not using pipeline state disk cache per r.D3D12.PSO.DiskCache=0
+[2026.11.15-02.56.26:769][  0]LogD3D12RHI: Display: Not using driver-optimized pipeline state disk cache per r.D3D12.PSO.DriverOptimizedDiskCache=0
+[2026.11.15-02.56.26:815][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="D3D12"
+[2026.11.15-02.56.26:815][  0]LogCsvProfiler: Display: Metadata set : rhiname="D3D12"
+[2026.11.15-02.56.26:815][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.11.15-02.56.26:815][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.11.15-02.56.26:815][  0]LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 3080 Ti"
+[2026.11.15-02.56.26:815][  0]LogCsvProfiler: Display: Metadata set : gpudriver="621.01"
+[2026.11.15-02.56.26:821][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.11.15-02.56.26:821][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.11.15-02.56.26:821][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.11.15-02.56.26:821][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.11.15-02.56.26:821][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.11.15-02.56.26:822][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.11.15-02.56.26:822][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.11.15-02.56.26:822][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.11.15-02.56.26:822][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.11.15-02.56.26:859][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.11.15-02.56.26:882][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.11.15-02.56.26:908][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.11.15-02.56.26:931][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.11.15-02.56.26:933][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.11.15-02.56.26:959][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.11.15-02.56.26:959][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.11.15-02.56.26:959][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.11.15-02.56.26:959][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.11.15-02.56.26:959][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.11.15-02.56.26:962][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.11.15-02.56.27:263][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
+[2026.11.15-02.56.27:266][  0]LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.11.15-02.56.27:493][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.11.15-02.56.27:494][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.15-02.56.27:495][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.11.15-02.56.27:495][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.11.15-02.56.27:929][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.11.15-02.56.27:932][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.11.15-02.56.27:961][  0]LogDerivedDataCache: Display: C:/Users/kevin/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.11ms. RandomReadSpeed=315.33MBs, RandomWriteSpeed=39.91MBs. Assigned SpeedClass 'Local'
+[2026.11.15-02.56.27:974][  0]LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+[2026.11.15-02.56.27:974][  0]LogShaderCompilers: Display: No distributed shader compiler controller found
+[2026.11.15-02.56.27:974][  0]LogShaderCompilers: Display: Using 13 local workers for shader compilation
+[2026.11.15-02.56.27:983][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+[2026.11.15-02.56.27:983][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.11.15-02.56.31:040][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.11.15-02.56.31:558][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.11.15-02.56.31:558][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.11.15-02.56.31:641][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.11.15-02.56.31:646][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.11.15-02.56.31:648][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.11.15-02.56.31:648][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.11.15-02.56.31:648][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.11.15-02.56.31:954][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.11.15-02.56.31:954][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.11.15-02.56.31:954][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.11.15-02.56.31:955][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.11.15-02.56.32:143][  0]LogMaterial: Display: Missing cached shadermap for /HairStrands/Materials/HairDebugMaterial.HairDebugMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 03335300a0f0028e179e1ea867c590717a8be678), compiling. 
+[2026.11.15-02.56.32:173][  0]LogMaterial: Display: Missing cached shadermap for /HairStrands/Materials/HairDefaultMaterial.HairDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b7c5d38e258bf911fd3f4ba95eb76d31d9f76dad), compiling. 
+[2026.11.15-02.56.32:193][  0]LogMaterial: Display: Missing cached shadermap for /HairStrands/Materials/HairCardsDefaultMaterial.HairCardsDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e2ec1508fe924d0cb012a5f92a95a00fafd52149), compiling. 
+[2026.11.15-02.56.32:222][  0]LogMaterial: Display: Missing cached shadermap for /HairStrands/Materials/HairMeshesDefaultMaterial.HairMeshesDefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1ed705cfcfb794907919ca52cd59df5ef19123cd), compiling. 
+[2026.11.15-02.56.32:244][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough.Widget3DPassThrough in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6d97b8c33f93d92ca4c8a928dfa499042a115fd4), compiling. 
+[2026.11.15-02.56.32:250][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Translucent.Widget3DPassThrough_Translucent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3b3fe561d742e3e69e9ed8de40b83534ec7dec9e), compiling. 
+[2026.11.15-02.56.32:259][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Opaque.Widget3DPassThrough_Opaque in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7905b7df9ccbb67b4dd2e03be7fe06cb47df90a1), compiling. 
+[2026.11.15-02.56.32:267][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Opaque_OneSided.Widget3DPassThrough_Opaque_OneSided in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e6212e9284a3db989e18207005e914f9378dc115), compiling. 
+[2026.11.15-02.56.32:275][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Masked.Widget3DPassThrough_Masked in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 570fb0cf71672429f1b9e7e889433f1ac06f73a3), compiling. 
+[2026.11.15-02.56.32:284][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/Widget3DPassThrough_Masked_OneSided.Widget3DPassThrough_Masked_OneSided in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9023a80fbfd9e5cd72a90c6f4ff693e099fab1e8), compiling. 
+[2026.11.15-02.56.32:324][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/TransformGizmo/TranslucentTransformGizmoMaterial.TranslucentTransformGizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3d9816997021c8a96de1f3aef5fe1db68b1eab7e), compiling. 
+[2026.11.15-02.56.32:333][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/SnapGrid/SnapGridMaterial.SnapGridMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 32482b6b0baaa058d912e1b75989d643935df2e3), compiling. 
+[2026.11.15-02.56.32:340][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/TransformGizmo/TransformGizmoMaterial.TransformGizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 099b3c966e2574dc8a71ae2c42300462a99b01a4), compiling. 
+[2026.11.15-02.56.32:357][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/M_SimpleUnlitTranslucent.M_SimpleUnlitTranslucent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 26db3697eeb09f459d0c9d804dad63792a080162), compiling. 
+[2026.11.15-02.56.32:414][  0]LogShaderCompilers: Display: Compiling shader autogen file: ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+[2026.11.15-02.56.32:415][  0]LogShaderCompilers: Display: Autogen file is unchanged, skipping write.
+[2026.11.15-02.56.32:415][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.11.15-02.56.32:416][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.11.15-02.56.32:504][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/BaseColor.BaseColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 25216586e0a74cf663cd089de13c0d5947fcd814), compiling. 
+[2026.11.15-02.56.32:511][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/CustomDepth.CustomDepth in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f9dbdbca804f9edeecaa3a4d5022609614407682), compiling. 
+[2026.11.15-02.56.32:526][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/CustomStencil.CustomStencil in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c7a844ec382f225eb6eb90a1443fe1c2563182d9), compiling. 
+[2026.11.15-02.56.32:533][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/FinalImage.FinalImage in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7f1b4430e7aaa1eaebd89a99b27d995aa7f3177f), compiling. 
+[2026.11.15-02.56.32:538][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/LightingModel.LightingModel in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 08a4a09c8a911514e6a8c48f7e68c4b56616df16), compiling. 
+[2026.11.15-02.56.32:545][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/MaterialAO.MaterialAO in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0198d148f80f5924605b54f3137180b113840398), compiling. 
+[2026.11.15-02.56.32:551][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Metallic.Metallic in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8939976172cf016ad9d35cc93e6893ff5f5bf883), compiling. 
+[2026.11.15-02.56.32:557][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Opacity.Opacity in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 84a6ccfa23f38e1a86607b9f073fa0f12c216e6b), compiling. 
+[2026.11.15-02.56.32:564][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Roughness.Roughness in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c5da0d0c13cce6b92ee53fdc250a001b0c5e670f), compiling. 
+[2026.11.15-02.56.32:573][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Anisotropy.Anisotropy in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 411682ff9996fb70991d42152576b5a55b7c2aaf), compiling. 
+[2026.11.15-02.56.32:581][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SceneColor.SceneColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7433ec993eacab6c24c630bf59af4b3938177a6b), compiling. 
+[2026.11.15-02.56.32:586][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SceneDepth.SceneDepth in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2c645eabaa75b03f72a0a382747b6acff0f4a760), compiling. 
+[2026.11.15-02.56.32:592][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SeparateTranslucencyRGB.SeparateTranslucencyRGB in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f4490e5336fc6605d0fa966975d2a918b2446331), compiling. 
+[2026.11.15-02.56.32:599][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SeparateTranslucencyA.SeparateTranslucencyA in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0c4845afca2c326c0b4ae9c7eeae6422a2429d16), compiling. 
+[2026.11.15-02.56.32:607][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Specular.Specular in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fd4aa5d566735a3ffedf416798e95f3c59cf8db4), compiling. 
+[2026.11.15-02.56.32:616][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SubsurfaceColor.SubsurfaceColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9ed77b2f3b6df7dbbd4a93da404ff0da674940ca), compiling. 
+[2026.11.15-02.56.32:623][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/WorldNormal.WorldNormal in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 587ad44b32249ed2e8ef5401e5bd9d7900ed87ae), compiling. 
+[2026.11.15-02.56.32:631][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/WorldTangent.WorldTangent in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3ba8df8690ba6fed8eefcc6c287d68e095ba3d4b), compiling. 
+[2026.11.15-02.56.32:641][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/AmbientOcclusion.AmbientOcclusion in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1848d0c71454a005dfa866cf6c31a664e72ec359), compiling. 
+[2026.11.15-02.56.32:649][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/CustomDepthWorldUnits.CustomDepthWorldUnits in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 73e79940061ce95d50d7a1d80aa7a83fe7b614ef), compiling. 
+[2026.11.15-02.56.32:656][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/SceneDepthWorldUnits.SceneDepthWorldUnits in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cc848d4fa453eb6118b3edf6b90feb96901aa9fb), compiling. 
+[2026.11.15-02.56.32:664][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/Velocity.Velocity in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 813017e94d46b0b1d0ca5f938bc4472c03b4a114), compiling. 
+[2026.11.15-02.56.32:671][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/PreTonemapHDRColor.PreTonemapHDRColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5b6cadec8bbb9e76899ecf96acc68b93525ed169), compiling. 
+[2026.11.15-02.56.32:677][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BufferVisualization/PostTonemapHDRColor.PostTonemapHDRColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 036a17551777c310e24ad86915a74236e9ffed28), compiling. 
+[2026.11.15-02.56.32:736][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.11.15-02.56.32:741][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 3.931 ms
+[2026.11.15-02.56.33:253][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/M_Dataflow_CheckerBoard.M_Dataflow_CheckerBoard in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7915d25a580fec1395276d7a03e44cd86dc572a6), compiling. 
+[2026.11.15-02.56.33:274][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/DataflowSelection.DataflowSelection in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0cf1f0a240fe0ef198972dc0e3c59920ba4c6953), compiling. 
+[2026.11.15-02.56.33:445][  0]LogMaterial: Display: Missing cached shadermap for /ControlRig/Controls/ControlRigXRayMaterial.ControlRigXRayMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0a8aef3099b8c4a630855829173afdc3a6d13838), compiling. 
+[2026.11.15-02.56.33:476][  0]LogMaterial: Display: Missing cached shadermap for /ControlRig/M_Manip.M_Manip in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 8a1f100f1a129f4bde90f3d53e20b516adf00f41), compiling. 
+[2026.11.15-02.56.33:604][  0]LogMaterial: Display: Missing cached shadermap for /Paper2D/DefaultSpriteMaterial.DefaultSpriteMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 103d01aecb7527827e185c031738bd2757e3bd1c), compiling. 
+[2026.11.15-02.56.33:618][  0]LogMaterial: Display: Missing cached shadermap for /Paper2D/OpaqueUnlitSpriteMaterial.OpaqueUnlitSpriteMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a311f2e1c88b7db6ebc699867379b606c153fbf9), compiling. 
+[2026.11.15-02.56.33:767][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.11.15-02.56.33:773][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.11.15-02.56.34:080][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/TransformGizmo/Main.Main in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a921425a0a5b20b55d8fc4fac55c1c844430ec72), compiling. 
+[2026.11.15-02.56.34:089][  0]LogMaterial: Display: Missing cached shadermap for /Engine/VREditor/TransformGizmo/Xray.Xray in PCD3D_SM6, Default, SM6, Editor (DDC key hash: cde9766a02221a0962d3bb85c4a0f153d944730d), compiling. 
+[2026.11.15-02.56.34:360][  0]LogMaterial: Display: Missing cached shadermap for /SpeedTreeImporter/SpeedTree9/SpeedTreeMaster.SpeedTreeMaster in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9397e590dd5f681a7ab7a0d7f94b8568c32c5d8d), compiling. 
+[2026.11.15-02.56.34:379][  0]LogMaterial: Display: Missing cached shadermap for /SpeedTreeImporter/SpeedTree9/SpeedTreeBillboardMaster.SpeedTreeBillboardMaster in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9aeefb693227091338abe5f8103d5f98c73ffb96), compiling. 
+[2026.11.15-02.56.34:521][  0]LogMaterial: Display: Missing cached shadermap for /MeshModelingToolsetExp/Materials/PointSetOverlaidComponentMaterial.PointSetOverlaidComponentMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4602d66478173ee2470f2989bd1413bac8163991), compiling. 
+[2026.11.15-02.56.34:535][  0]LogMaterial: Display: Missing cached shadermap for /MeshModelingToolsetExp/Materials/LineSetOverlaidComponentMaterial.LineSetOverlaidComponentMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ec8715f1569bd37e406396040bec4c2eef2bea97), compiling. 
+[2026.11.15-02.56.34:664][  0]LogMaterial: Display: Missing cached shadermap for /Landmass/Landscape/BlueprintBrushes/Materials/Internal/BrushBounds.BrushBounds in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 43c5cdacb5fe7220124e9b0f63da997594310048), compiling. 
+[2026.11.15-02.56.34:682][  0]LogMaterial: Display: Missing cached shadermap for /Landmass/Landscape/BlueprintBrushes/Materials/Sprite/M_BrushSprite_01.M_BrushSprite_01 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 67ddda954a31dbe26e1d2c8a8391750a92856ea4), compiling. 
+[2026.11.15-02.56.35:109][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.11.15-02.56.35:115][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.11.15-02.56.35:281][  0]LogMaterial: Display: Missing cached shadermap for /Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a6438de2b36691bd658c859fb59b41d33f597cee), compiling. 
+[2026.11.15-02.56.35:296][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/DataflowVertexMaterial.DataflowVertexMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 25c53d0e3ad40e939e31cd9253caff9af184c099), compiling. 
+[2026.11.15-02.56.35:313][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/DataflowTwoSidedVertexMaterial.DataflowTwoSidedVertexMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7f5800a32fc6105b777204bcc17567b23e43680d), compiling. 
+[2026.11.15-02.56.35:324][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/Dataflow/DataflowTwoSidedVertexMaterial.SculptMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e145927999adbee37db2b98ad2fb0a822a1aa41d), compiling. 
+[2026.11.15-02.56.35:359][  0]LogFabLauncher: Display: FabLauncher (version 0.6.0) active
+[2026.11.15-02.56.35:472][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/LayerVisMaterial.LayerVisMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 1307b28d72459a932e0558c9cb7260bffaa57ddf), compiling. 
+[2026.11.15-02.56.35:479][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_LayerVisMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 9ff0e7bd929c6cf59fa5bf065cf8606e4b9fbfca), compiling. 
+[2026.11.15-02.56.35:495][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/SelectBrushMaterial.SelectBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7bd9b7f3aa424f3a63c364ad37c80f677b04b585), compiling. 
+[2026.11.15-02.56.35:504][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_SelectBrushMaterial_Selected_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5416c36a5b14e5ce8c24aff8c345efbe358d04c4), compiling. 
+[2026.11.15-02.56.35:514][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/SelectBrushMaterial_SelectedRegion.SelectBrushMaterial_SelectedRegion in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 97b4cf48f46dc9205533fa7eb3bc2e0274c01f73), compiling. 
+[2026.11.15-02.56.35:522][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_SelectBrushMaterial_SelectedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5f43bb18fa0c25d01853a10381fdde65abb8aaa3), compiling. 
+[2026.11.15-02.56.35:537][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/MaskBrushMaterial.MaskBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a4fcec002669fc0486b1923eefc22ab5815638ec), compiling. 
+[2026.11.15-02.56.35:548][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_MaskBrushMaterial_MaskedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a71da2986409f11c854554811f46940328bc7551), compiling. 
+[2026.11.15-02.56.35:557][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/ColorMaskBrushMaterial.ColorMaskBrushMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 31bbfd5a01ba0d71034ac97fa86ed5c0c6591f4c), compiling. 
+[2026.11.15-02.56.35:562][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_ColorMaskBrushMaterial_MaskedRegion_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: f26d49dd3a79376f528b7e0f9607b183c742cdf7), compiling. 
+[2026.11.15-02.56.35:573][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/LandscapeDirtyMaterial.LandscapeDirtyMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 6ea6a88c4c2f6de8d37cb12ec28989d95969cccd), compiling. 
+[2026.11.15-02.56.35:582][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_LandscapeDirtyMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5c33eb4b284db42e311d5e12a644d4338c8f9a8f), compiling. 
+[2026.11.15-02.56.35:604][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorLandscapeResources/LandscapeLayerUsageMaterial.LandscapeLayerUsageMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 483f5a85534139779238674775c55a97cd249c48), compiling. 
+[2026.11.15-02.56.35:612][  0]LogMaterial: Display: Missing cached shadermap for /Engine/Transient.LandscapeMaterialInstanceConstant_LandscapeLayerUsageMaterial_0 in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2aa412d2a5a44fe272933dfb81b32cc81f968d99), compiling. 
+[2026.11.15-02.56.35:628][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.11.15-02.56.35:642][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/WireframeMaterial.WireframeMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c0c9c28e55bc9113c8a66de372615500098a9545), compiling. Is special engine material.
+[2026.11.15-02.56.35:735][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/LevelColorationLitMaterial.LevelColorationLitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: fe7883809abcbc10af6981e68646fd4e0a2603c0), compiling. Is special engine material.
+[2026.11.15-02.56.35:848][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/LevelColorationUnlitMaterial.LevelColorationUnlitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 45777a15ae596ef4d3f13c98ad7edd370c122305), compiling. Is special engine material.
+[2026.11.15-02.56.35:923][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/MAT_LevelColorationLitLightmapUV.MAT_LevelColorationLitLightmapUV in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3f1a4a32dfcc497f4381bd2771a21fd464d8e200), compiling. Is special engine material.
+[2026.11.15-02.56.36:029][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/ShadedLevelColorationLitMaterial.ShadedLevelColorationLitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: b9a0d16a5df9384adc57d93d3bb62a724b7a8519), compiling. Is special engine material.
+[2026.11.15-02.56.36:137][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/ShadedLevelColorationUnlitMateri.ShadedLevelColorationUnlitMateri in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 37665e6548abded679117a280acfe9e3fe0ab770), compiling. Is special engine material.
+[2026.11.15-02.56.36:210][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorMaterial.VertexColorMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 30c5d07732a5e2b902433eb4f7c980890cbb7460), compiling. 
+[2026.11.15-02.56.36:228][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_ColorOnly.VertexColorViewMode_ColorOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7ea8c382a6e681dbedb3d53f5ec3954bc3288a4d), compiling. 
+[2026.11.15-02.56.36:241][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_AlphaAsColor.VertexColorViewMode_AlphaAsColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: d7952b96e2f4306879d3aa4a7df9c528ed77e744), compiling. 
+[2026.11.15-02.56.36:247][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_RedOnly.VertexColorViewMode_RedOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 43dc0c048a008d7589f5adc7b45d85cd4069d7ce), compiling. 
+[2026.11.15-02.56.36:258][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_GreenOnly.VertexColorViewMode_GreenOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: e44392779d328a0384ec417775ffe86eef6e2393), compiling. 
+[2026.11.15-02.56.36:267][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/VertexColorViewMode_BlueOnly.VertexColorViewMode_BlueOnly in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7c38e15c14e385406f42b7a7671fbc232d3bdf78), compiling. 
+[2026.11.15-02.56.36:283][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/TextureColorViewMode.TextureColorViewMode in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 661c4b6f12edca9cc4c091e8a0ca03d0da01594d), compiling. 
+[2026.11.15-02.56.36:292][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/NaniteHiddenSectionMaterial.NaniteHiddenSectionMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 7a6bcffe3747f70ccf2695562b876c73d5a8a49a), compiling. 
+[2026.11.15-02.56.36:302][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/RemoveSurfaceMaterial.RemoveSurfaceMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 520bda9788055cb026ccb7f85aa48c91d2ba629a), compiling. 
+[2026.11.15-02.56.36:308][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineDebugMaterials/DebugMeshMaterial.DebugMeshMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: bfef9714b7de789e9ccdc9aee70e5467d9bdd70b), compiling. 
+[2026.11.15-02.56.36:319][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/EmissiveMeshMaterial.EmissiveMeshMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5704e029527b39866acddfcdd82ef842553a6f22), compiling. 
+[2026.11.15-02.56.36:329][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/M_InvalidLightmapSettings.M_InvalidLightmapSettings in PCD3D_SM6, Default, SM6, Editor (DDC key hash: a4d7cb65cbce47a76f60826af437d46103486f2e), compiling. 
+[2026.11.15-02.56.36:337][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/GizmoMaterial.GizmoMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 3c2ee354435e2ae8d62c45aaa19ced40f07e24e4), compiling. 
+[2026.11.15-02.56.36:346][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/PhAT_JointLimitMaterial.PhAT_JointLimitMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 008eb0405fcf242aece6f9846f661fe7e19b7c9b), compiling. 
+[2026.11.15-02.56.36:367][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/FlattenMaterial.FlattenMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 5131ddde79399e977e7d64987a057957daefea39), compiling. 
+[2026.11.15-02.56.36:386][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.11.dll
+[2026.11.15-02.56.36:394][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/FlattenMaterial_VT.FlattenMaterial_VT in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4c241cbc3be18cc96bec2d77ff4662c5e0668e9b), compiling. 
+[2026.11.15-02.56.36:408][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/FlattenMaterial_WS_Normal_VT.FlattenMaterial_WS_Normal_VT in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 54bed433fd5daa8ed192dac171d17dc27b496b35), compiling. 
+[2026.11.15-02.56.36:422][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.12.dll
+[2026.11.15-02.56.36:428][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.15.dll
+[2026.11.15-02.56.36:632][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.11.15-02.56.36:633][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.11.15-02.56.36:634][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.11.15-02.56.36:634][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.11.15-02.56.37:148][  0]LogAssetRegistry: Display: Asset registry cache read as 204.3 MiB from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_4DF990AB456E6D42C221DE93BD299213.bin (memory-mapped=yes)
+[2026.11.15-02.56.37:159][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.528s loading caches from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry.
+[2026.11.15-02.56.37:934][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.11.15-02.56.37:947][  0]LogMaterial: Display: Missing cached shadermap for /MeshModelingToolset/Materials/M_DynamicMeshComponentVtxColor.M_DynamicMeshComponentVtxColor in PCD3D_SM6, Default, SM6, Editor (DDC key hash: ce37f301c63501b48652f49089a5d1229358b3b9), compiling. 
+[2026.11.15-02.56.37:982][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EngineMaterials/DefaultMaterial.DefaultMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 2527120d604ccc845888fc87567e47c97aae4e2d), compiling. 
+[2026.11.15-02.56.38:113][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.11.15-02.56.38:968][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.11.15-02.56.39:129][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/PhAT_UnselectedMaterial.PhAT_UnselectedMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 048ba462d346c843c0dc54ac803988c1795a28dd), compiling. 
+[2026.11.15-02.56.39:136][  0]LogMaterial: Display: Missing cached shadermap for /Engine/EditorMaterials/PhAT_NoCollisionMaterial.PhAT_NoCollisionMaterial in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 4dc8d68e1e20f924313649c780bff78d1148650c), compiling. 
+[2026.11.15-02.56.39:192][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+[2026.11.15-02.56.39:193][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+[2026.11.15-02.56.39:233][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
+[2026.11.15-02.56.39:457][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
+[2026.11.15-02.56.39:458][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
+[2026.11.15-02.56.39:467][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
+[2026.11.15-02.56.39:468][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
+[2026.11.15-02.56.39:468][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
+[2026.11.15-02.56.39:470][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
+[2026.11.15-02.56.39:472][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
+[2026.11.15-02.56.39:474][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
+[2026.11.15-02.56.39:475][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
+[2026.11.15-02.56.39:476][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
+[2026.11.15-02.56.39:479][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
+[2026.11.15-02.56.39:483][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
+[2026.11.15-02.56.39:485][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
+[2026.11.15-02.56.39:485][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
+[2026.11.15-02.56.39:487][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
+[2026.11.15-02.56.39:487][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
+[2026.11.15-02.56.39:487][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 253.808 ms
+[2026.11.15-02.56.39:487][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... started...
+[2026.11.15-02.56.39:488][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... took 365 us (total: 254.173 ms)
+[2026.11.15-02.56.39:489][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
+[2026.11.15-02.56.39:517][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 28.110 ms (total: 282.284 ms)
+[2026.11.15-02.56.39:518][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.11.15-02.56.39:524][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 7.643 ms (total: 289.927 ms)
+[2026.11.15-02.56.39:524][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.11.15-02.56.39:575][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 50.095 ms (total: 340.022 ms)
+[2026.11.15-02.56.39:575][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\vehiclepaint_preview_ue.py
+[2026.11.15-02.56.40:003][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyVol2/Materials/Master/M_Master.M_Master in PCD3D_SM6, Default, SM6, Editor (DDC key hash: c9445528914c8d8f635cf1501b663de04b96d2c0), compiling. 
+[2026.11.15-02.56.40:404][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyVol2/Materials/Sedan/Mi_Sedan_Chassis_01a.Mi_Sedan_Chassis_01a in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 12417dff1b63a2cd487757108bf06f92cb4223f4), compiling. 
+[2026.11.15-02.56.40:420][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyVol2/Materials/Master/M_Glass.M_Glass in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 926b7cf8861443804c29f9d8f2688142fc888fa8), compiling. 
+[2026.11.15-02.56.40:436][  0]LogMaterial: Display: Missing cached shadermap for /Game/VehicleVarietyVol2/Materials/Sedan/Mi_Sedan_Glass_01a.Mi_Sedan_Glass_01a in PCD3D_SM6, Default, SM6, Editor (DDC key hash: 0c9d1f336e1b6e4c2202b274bed71d24422dc00c), compiling. 
+[2026.11.15-02.56.40:497][  0]LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/vehiclepaint_preview_ue.py:130: DeprecationWarning: EditorStaticMeshLibrary: Function 'get_number_verts' on 'EditorStaticMeshLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Static Mesh Editor Subsystem
   say("%s: %d verts at LOD0, bounds %s to %s" % (mesh_name, unreal.EditorStaticMeshLibrary.get_number_verts(mesh, 0),
 
-[2026.11.14-16.35.20:725][  0]LogPython: Warning: [VEHPAINT] SM_Pickup: 0 verts at LOD0, bounds <Struct 'Vector' (0x0000014680DE7C00) {x: -214.507599, y: -90.526352, z: -0.507172}> to <Struct 'Vector' (0x0000014680DE7C18) {x: 214.507599, y: 100.619034, z: 142.168671}>
-[2026.11.14-16.35.21:306][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:307][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:307][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:307][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:648][  0]LogPython: Warning: [VEHPAINT] ue_Pickup_front.png (8 colours, body slots [0])
-[2026.11.14-16.35.21:649][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:649][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:649][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:649][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:787][  0]LogPython: Warning: [VEHPAINT] ue_Pickup_rear.png (8 colours, body slots [0])
-[2026.11.14-16.35.21:788][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
-[2026.11.14-16.35.21:788][  0]LogInit: Display: 
-[2026.11.14-16.35.21:788][  0]LogInit: Display: Warning/Error Summary (Unique only)
-[2026.11.14-16.35.21:789][  0]LogInit: Display: -----------------------------------
-[2026.11.14-16.35.21:789][  0]LogInit: Display: LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/vehiclepaint_preview_ue.py:125: DeprecationWarning: EditorStaticMeshLibrary: Function 'get_number_verts' on 'EditorStaticMeshLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Static Mesh Editor Subsystem
+[2026.11.15-02.56.40:497][  0]LogPython: Warning: [VEHPAINT] SM_Sedan_01a: 0 verts at LOD0, bounds <Struct 'Vector' (0x000001FAF1BF5040) {x: -257.000679, y: -108.171055, z: -1.623688}> to <Struct 'Vector' (0x000001FAF1BF5058) {x: 235.791862, y: 108.171047, z: 143.454468}>
+[2026.11.15-02.56.40:560][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.40:562][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.40:562][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.40:563][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.40:811][  0]LogPython: Warning: [VEHPAINT] ue_Sedan_front.png (8 colours, body slots [0])
+[2026.11.15-02.56.40:813][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.40:814][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.40:814][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.40:815][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.40:964][  0]LogPython: Warning: [VEHPAINT] ue_Sedan_rear.png (8 colours, body slots [0])
+[2026.11.15-02.56.41:012][  0]LogPython: Warning: [VEHPAINT] SM_SUV_01a: 0 verts at LOD0, bounds <Struct 'Vector' (0x000001FAF1BF3AC0) {x: -255.231117, y: -119.335266, z: -0.608643}> to <Struct 'Vector' (0x000001FAF1BF3AD8) {x: 256.464348, y: 119.335281, z: 175.194153}>
+[2026.11.15-02.56.41:040][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:041][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:041][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:041][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:213][  0]LogPython: Warning: [VEHPAINT] ue_SUV2_front.png (8 colours, body slots [2, 3])
+[2026.11.15-02.56.41:214][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:216][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:216][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:216][  0]Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:376][  0]LogPython: Warning: [VEHPAINT] ue_SUV2_rear.png (8 colours, body slots [2, 3])
+[2026.11.15-02.56.41:377][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.11.15-02.56.41:377][  0]LogInit: Display: 
+[2026.11.15-02.56.41:378][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.11.15-02.56.41:379][  0]LogInit: Display: -----------------------------------
+[2026.11.15-02.56.41:379][  0]LogInit: Display: LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/vehiclepaint_preview_ue.py:130: DeprecationWarning: EditorStaticMeshLibrary: Function 'get_number_verts' on 'EditorStaticMeshLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Static Mesh Editor Subsystem
   say("%s: %d verts at LOD0, bounds %s to %s" % (mesh_name, unreal.EditorStaticMeshLibrary.get_number_verts(mesh, 0),
 
-[2026.11.14-16.35.21:789][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] SM_Pickup: 0 verts at LOD0, bounds <Struct 'Vector' (0x0000014680DE7C00) {x: -214.507599, y: -90.526352, z: -0.507172}> to <Struct 'Vector' (0x0000014680DE7C18) {x: 214.507599, y: 100.619034, z: 142.168671}>
-[2026.11.14-16.35.21:789][  0]LogInit: Display: Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
-[2026.11.14-16.35.21:789][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] ue_Pickup_front.png (8 colours, body slots [0])
-[2026.11.14-16.35.21:789][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] ue_Pickup_rear.png (8 colours, body slots [0])
-[2026.11.14-16.35.21:789][  0]LogInit: Display: 
-[2026.11.14-16.35.21:789][  0]LogInit: Display: Success - 0 error(s), 12 warning(s)
-[2026.11.14-16.35.21:789][  0]LogInit: Display: 
-Execution of commandlet took:  2.46 seconds, PeakPhysMemoryMB=4760 MB, PeakVirtMemoryMB=6107 MB
-[2026.11.14-16.35.22:170][  0]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
-[2026.11.14-16.35.22:762][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
-[2026.11.14-16.35.22:762][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
-[2026.11.14-16.35.23:135][  0]LogShaderCompilers: Display: Exiting ShaderCompilingThread
+[2026.11.15-02.56.41:379][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] SM_Sedan_01a: 0 verts at LOD0, bounds <Struct 'Vector' (0x000001FAF1BF5040) {x: -257.000679, y: -108.171055, z: -1.623688}> to <Struct 'Vector' (0x000001FAF1BF5058) {x: 235.791862, y: 108.171047, z: 143.454468}>
+[2026.11.15-02.56.41:381][  0]LogInit: Display: Blueprint: Warning: CaptureScene: Scene capture with bCaptureEveryFrame enabled was told to update - major inefficiency.
+[2026.11.15-02.56.41:381][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] ue_Sedan_front.png (8 colours, body slots [0])
+[2026.11.15-02.56.41:381][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] ue_Sedan_rear.png (8 colours, body slots [0])
+[2026.11.15-02.56.41:382][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] SM_SUV_01a: 0 verts at LOD0, bounds <Struct 'Vector' (0x000001FAF1BF3AC0) {x: -255.231117, y: -119.335266, z: -0.608643}> to <Struct 'Vector' (0x000001FAF1BF3AD8) {x: 256.464348, y: 119.335281, z: 175.194153}>
+[2026.11.15-02.56.41:382][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] ue_SUV2_front.png (8 colours, body slots [2, 3])
+[2026.11.15-02.56.41:382][  0]LogInit: Display: LogPython: Warning: [VEHPAINT] ue_SUV2_rear.png (8 colours, body slots [2, 3])
+[2026.11.15-02.56.41:382][  0]LogInit: Display: 
+[2026.11.15-02.56.41:382][  0]LogInit: Display: Success - 0 error(s), 23 warning(s)
+[2026.11.15-02.56.41:383][  0]LogInit: Display: 
+Execution of commandlet took:  2.14 seconds, PeakPhysMemoryMB=3641 MB, PeakVirtMemoryMB=4472 MB
+[2026.11.15-02.56.41:898][  0]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.11.15-02.56.42:628][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.11.15-02.56.42:629][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.11.15-02.56.42:915][  0]LogShaderCompilers: Display: Exiting ShaderCompilingThread

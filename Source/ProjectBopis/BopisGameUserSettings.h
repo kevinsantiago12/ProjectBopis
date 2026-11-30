@@ -40,12 +40,20 @@ public:
 	float GetControllerSensitivity() const { return ControllerSensitivity; }
 	void SetControllerSensitivity(float Value);
 
+	/** Multiplies the mouse's look while aiming, on top of the mouse sensitivity; 1 is the game's
+	    own tuning (the player's MouseAimSpeedScale). */
+	float GetMouseAimSensitivity() const { return MouseAimSensitivity; }
+	void SetMouseAimSensitivity(float Value);
+
 private:
 	UPROPERTY(Config)
 	float MouseSensitivity = 1.0f;
 
 	UPROPERTY(Config)
 	float ControllerSensitivity = 1.0f;
+
+	UPROPERTY(Config)
+	float MouseAimSensitivity = 1.0f;
 
 	/** Which one-time updates this saved file has had. 1 (2026-11-13): the 60 fps cap and V-sync,
 	    put on files saved before they were the defaults. */

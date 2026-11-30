@@ -1,0 +1,3059 @@
+{
+ "name": "Mission 11: the palengke / public market",
+ "level": "Lvl_11_Palengke",
+ "drafted": "2026-11-29",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "route_m": 487,
+  "minutes": [
+   19,
+   32
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "f": 0,
+   "pts": [
+    [
+     4,
+     70
+    ],
+    [
+     21,
+     69
+    ],
+    [
+     21,
+     64
+    ],
+    [
+     25,
+     62.6
+    ],
+    [
+     25,
+     60
+    ],
+    [
+     24,
+     60
+    ],
+    [
+     16,
+     60
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "f": 1,
+   "pts": [
+    [
+     15.6,
+     60
+    ],
+    [
+     12,
+     57
+    ],
+    [
+     12,
+     49
+    ],
+    [
+     14.2,
+     47
+    ],
+    [
+     14.2,
+     35
+    ],
+    [
+     13,
+     33
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     30,
+     25.4
+    ],
+    [
+     36,
+     25.8
+    ],
+    [
+     42,
+     27.6
+    ],
+    [
+     48,
+     26
+    ],
+    [
+     50,
+     29.2
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "f": 1,
+   "pts": [
+    [
+     50,
+     29.2
+    ],
+    [
+     56,
+     29.2
+    ],
+    [
+     56,
+     35.4
+    ],
+    [
+     70,
+     37
+    ],
+    [
+     74,
+     38.6
+    ],
+    [
+     76,
+     39.6
+    ],
+    [
+     76,
+     40
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 0,
+   "pts": [
+    [
+     76,
+     40
+    ],
+    [
+     76,
+     48
+    ],
+    [
+     76,
+     49
+    ],
+    [
+     73.6,
+     51.5
+    ],
+    [
+     62.5,
+     51.5
+    ],
+    [
+     62.5,
+     44.5
+    ],
+    [
+     51,
+     44.5
+    ],
+    [
+     51,
+     37.5
+    ],
+    [
+     62.5,
+     37.5
+    ],
+    [
+     62.5,
+     30.5
+    ],
+    [
+     78,
+     30.5
+    ],
+    [
+     78,
+     34.6
+    ],
+    [
+     80,
+     34.6
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 0,
+   "pts": [
+    [
+     80,
+     34.6
+    ],
+    [
+     84,
+     34.6
+    ],
+    [
+     88,
+     31
+    ],
+    [
+     89.2,
+     24
+    ],
+    [
+     89.2,
+     22
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "f": 0,
+   "pts": [
+    [
+     89.2,
+     22
+    ],
+    [
+     89.2,
+     19
+    ],
+    [
+     83,
+     19
+    ],
+    [
+     80,
+     13
+    ],
+    [
+     72,
+     13
+    ],
+    [
+     70,
+     19
+    ],
+    [
+     62,
+     19
+    ],
+    [
+     59,
+     13
+    ],
+    [
+     52,
+     13
+    ],
+    [
+     49,
+     19
+    ],
+    [
+     40,
+     19
+    ],
+    [
+     37,
+     13
+    ],
+    [
+     29,
+     13
+    ],
+    [
+     26,
+     19
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     10,
+     16
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "f": 0,
+   "pts": [
+    [
+     10,
+     16
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     8,
+     28
+    ],
+    [
+     5,
+     29
+    ],
+    [
+     5,
+     38.6
+    ],
+    [
+     5,
+     41.5
+    ],
+    [
+     10,
+     41.5
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "f": 0,
+   "pts": [
+    [
+     10,
+     41.5
+    ],
+    [
+     11.5,
+     41.5
+    ],
+    [
+     11.5,
+     44.5
+    ],
+    [
+     23.5,
+     44.5
+    ],
+    [
+     23.5,
+     51.5
+    ],
+    [
+     38.5,
+     51.5
+    ],
+    [
+     38.5,
+     63
+    ],
+    [
+     39,
+     64
+    ]
+   ]
+  },
+  {
+   "sec": 9,
+   "f": 0,
+   "pts": [
+    [
+     39,
+     64
+    ],
+    [
+     39,
+     67
+    ],
+    [
+     50,
+     69.6
+    ],
+    [
+     58,
+     69.6
+    ],
+    [
+     61.5,
+     71.6
+    ],
+    [
+     70,
+     71.4
+    ],
+    [
+     80,
+     69.2
+    ],
+    [
+     82.6,
+     68.6
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1 (C1, in through the wet section, up its stair)",
+  "2 (the gallery, C2, C3, the carinderias)",
+  "3 (the dry goods upstairs, the back stair down)",
+  "4 (the vegetables)",
+  "5 (the storage rooms)",
+  "6 (the service lane, the van (I1))",
+  "7 (the covered passage)",
+  "8 (the wet section from the west (waves))",
+  "9 (the street, her car, C4)"
+ ],
+ "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
+ "sheets": {
+  "0": "ground",
+  "1": "upper floor, +4.5"
+ },
+ "sections": [
+  {
+   "id": 1,
+   "name": "The street, the market",
+   "ground": "ground",
+   "kind": "cutscene, no fight",
+   "what": "The jeepney stop on the street outside, in through the wet section's front, up its stair (C1).",
+   "route_m": 38,
+   "mins": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The gallery, the carinderias",
+   "ground": "upper floor",
+   "kind": "cutscenes + fight",
+   "what": "The gallery over the wet section, the eateries upstairs: counters, tables, a TV. Isa is waiting (C2). They're found (C3). Together (F1).",
+   "route_m": 71,
+   "mins": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The dry goods upstairs",
+   "ground": "upper floor",
+   "kind": "fight",
+   "what": "Rice sacks stacked high, racks of clothes, the back stair down.",
+   "route_m": 33,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The vegetables, the dry goods",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "The ground floor's dry side: vegetable stalls in staggered rows, baskets, sacks.",
+   "route_m": 89,
+   "mins": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The storage rooms",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "Behind the stalls: rice storage, crates, the ice room.",
+   "route_m": 18,
+   "mins": [
+    1,
+    2.5
+   ]
+  },
+  {
+   "id": 6,
+   "name": "The service lane",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "Behind the market: delivery trucks, the garbage skip, ice blocks, the men's van (I1).",
+   "route_m": 106,
+   "mins": [
+    3.5,
+    6.5
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The covered passage",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "The roofed passage down the market's west side, stalls along it, a chained gate at its south end.",
+   "route_m": 33,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The wet section",
+   "ground": "ground",
+   "kind": "wave encounter",
+   "what": "Fish and meat stalls in staggered rows, wet concrete, tin roofs: the market's heart, from the west side this time. Waves (F8).",
+   "route_m": 51,
+   "mins": [
+    3.5,
+    6.5
+   ]
+  },
+  {
+   "id": 9,
+   "name": "The street, the car",
+   "ground": "ground",
+   "kind": "fight + the end",
+   "what": "Back out the front onto the street: jeepneys, tricycles, the waiting shed. Her car (C4).",
+   "route_m": 48,
+   "mins": [
+    2,
+    3.5
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 0,
+   "a": [
+    16,
+    58
+   ],
+   "b": [
+    16,
+    62
+   ],
+   "note": "the stair up to the gallery"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 1,
+   "a": [
+    50,
+    28
+   ],
+   "b": [
+    50,
+    30.4
+   ],
+   "note": "the double door to the dry goods"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 0,
+   "a": [
+    74,
+    40
+   ],
+   "b": [
+    78,
+    40
+   ],
+   "note": "the back stair down"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 0,
+   "a": [
+    80,
+    34
+   ],
+   "b": [
+    80,
+    35.2
+   ],
+   "note": "the storage door"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 0,
+   "a": [
+    88,
+    22
+   ],
+   "b": [
+    90.4,
+    22
+   ],
+   "note": "out to the lane"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 0,
+   "a": [
+    10,
+    10
+   ],
+   "b": [
+    10,
+    22
+   ],
+   "note": "round into the covered passage"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 0,
+   "a": [
+    10,
+    40
+   ],
+   "b": [
+    10,
+    43
+   ],
+   "note": "the wet section's side door"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "f": 0,
+   "a": [
+    36,
+    64
+   ],
+   "b": [
+    42,
+    64
+   ],
+   "note": "out the front"
+  }
+ ],
+ "streaming": "A ring round the market: up from the street (1, 2), across the upper floor (3), down through the dry side and its storage (4, 5), back along the lane behind (6) and the passage down its west side (7), through the wet section (8) and out onto the street again (9). The wet section is loaded for 1, 2 (seen from the gallery) and 8.",
+ "areas": [
+  {
+   "id": "STREETw",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": 64,
+   "x1": 36,
+   "y1": 76,
+   "h": 0,
+   "label": "the street"
+  },
+  {
+   "id": "STREETe",
+   "sec": 9,
+   "f": 0,
+   "kind": "flat",
+   "x0": 36,
+   "y0": 64,
+   "x1": 100,
+   "y1": 76,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "SHOPSs",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 76,
+   "x1": 100,
+   "y1": 82,
+   "h": 3.5,
+   "label": "shops across the street"
+  },
+  {
+   "id": "WET",
+   "sec": 8,
+   "f": 0,
+   "kind": "room",
+   "x0": 10,
+   "y0": 22,
+   "x1": 50,
+   "y1": 64,
+   "h": 0,
+   "label": "wet section"
+  },
+  {
+   "id": "DRY",
+   "sec": 4,
+   "f": 0,
+   "kind": "room",
+   "x0": 50,
+   "y0": 22,
+   "x1": 80,
+   "y1": 64,
+   "h": 0,
+   "label": "vegetables, dry goods"
+  },
+  {
+   "id": "STO",
+   "sec": 5,
+   "f": 0,
+   "kind": "room",
+   "x0": 80,
+   "y0": 22,
+   "x1": 96,
+   "y1": 40,
+   "h": 0,
+   "label": "storage"
+  },
+  {
+   "id": "STO2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 80,
+   "y0": 40,
+   "x1": 100,
+   "y1": 64,
+   "h": 3.5,
+   "label": "stores"
+  },
+  {
+   "id": "LANE",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 10,
+   "y0": 10,
+   "x1": 96,
+   "y1": 22,
+   "h": 0,
+   "label": "service lane"
+  },
+  {
+   "id": "PASSW",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": 10,
+   "x1": 10,
+   "y1": 64,
+   "h": 0,
+   "label": "covered passage"
+  },
+  {
+   "id": "BACKn",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 0,
+   "y0": 2,
+   "x1": 100,
+   "y1": 10,
+   "h": 3.5,
+   "label": "houses"
+  },
+  {
+   "id": "SHOPSe",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 96,
+   "y0": 10,
+   "x1": 100,
+   "y1": 40,
+   "h": 3.5,
+   "label": "shops"
+  },
+  {
+   "id": "GALw",
+   "sec": 2,
+   "f": 1,
+   "kind": "flat",
+   "x0": 10,
+   "y0": 34,
+   "x1": 16,
+   "y1": 64,
+   "h": 4.5,
+   "label": "gallery"
+  },
+  {
+   "id": "WETv",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 16,
+   "y0": 34,
+   "x1": 50,
+   "y1": 64,
+   "h": 4.5,
+   "label": "the wet section below"
+  },
+  {
+   "id": "CAR1",
+   "sec": 2,
+   "f": 1,
+   "kind": "room",
+   "x0": 10,
+   "y0": 22,
+   "x1": 50,
+   "y1": 34,
+   "h": 4.5,
+   "label": "carinderias"
+  },
+  {
+   "id": "DRY1",
+   "sec": 3,
+   "f": 1,
+   "kind": "room",
+   "x0": 50,
+   "y0": 22,
+   "x1": 80,
+   "y1": 40,
+   "h": 4.5,
+   "label": "dry goods upstairs"
+  }
+ ],
+ "openings": [
+  {
+   "f": 0,
+   "a": [
+    18,
+    64
+   ],
+   "b": [
+    24,
+    64
+   ],
+   "k": "front"
+  },
+  {
+   "f": 0,
+   "a": [
+    36,
+    64
+   ],
+   "b": [
+    42,
+    64
+   ],
+   "k": "front"
+  },
+  {
+   "f": 0,
+   "a": [
+    60,
+    64
+   ],
+   "b": [
+    66,
+    64
+   ],
+   "k": "front"
+  },
+  {
+   "f": 0,
+   "a": [
+    10,
+    40
+   ],
+   "b": [
+    10,
+    43
+   ],
+   "k": "wide"
+  },
+  {
+   "f": 0,
+   "a": [
+    28,
+    22
+   ],
+   "b": [
+    31,
+    22
+   ],
+   "k": "wide"
+  },
+  {
+   "f": 0,
+   "a": [
+    50,
+    30
+   ],
+   "b": [
+    50,
+    33
+   ],
+   "k": "wide"
+  },
+  {
+   "f": 0,
+   "a": [
+    50,
+    52
+   ],
+   "b": [
+    50,
+    55
+   ],
+   "k": "wide"
+  },
+  {
+   "f": 0,
+   "a": [
+    80,
+    34
+   ],
+   "b": [
+    80,
+    35.2
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    88,
+    22
+   ],
+   "b": [
+    90.4,
+    22
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    66,
+    22
+   ],
+   "b": [
+    69,
+    22
+   ],
+   "k": "wide"
+  },
+  {
+   "f": 1,
+   "a": [
+    11,
+    34
+   ],
+   "b": [
+    15,
+    34
+   ],
+   "k": "wide"
+  },
+  {
+   "f": 1,
+   "a": [
+    50,
+    28
+   ],
+   "b": [
+    50,
+    30.4
+   ],
+   "k": "double"
+  },
+  {
+   "f": 1,
+   "a": [
+    74,
+    40
+   ],
+   "b": [
+    78,
+    40
+   ],
+   "k": "stair"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 1,
+   "a": [
+    16,
+    34
+   ],
+   "b": [
+    16,
+    58
+   ],
+   "k": "fence",
+   "label": "the gallery's rail"
+  },
+  {
+   "f": 1,
+   "a": [
+    16,
+    62
+   ],
+   "b": [
+    16,
+    64
+   ],
+   "k": "fence",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    0,
+    50
+   ],
+   "b": [
+    10,
+    50
+   ],
+   "k": "gate",
+   "label": "a gate across the passage, chained"
+  },
+  {
+   "f": 0,
+   "a": [
+    96,
+    10
+   ],
+   "b": [
+    96,
+    22
+   ],
+   "k": "gate",
+   "label": "the lane's gate"
+  }
+ ],
+ "stairs": [
+  {
+   "f": 0,
+   "r": [
+    16,
+    58,
+    24,
+    62
+   ],
+   "up": "W",
+   "h": 0,
+   "rise": 4.5,
+   "sec": 1,
+   "label": "the wet section's stair, up to the gallery",
+   "dir": "up"
+  },
+  {
+   "f": 0,
+   "r": [
+    74,
+    40,
+    78,
+    48
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 4.5,
+   "sec": 3,
+   "label": "the back stair, down to the vegetables",
+   "dir": "down"
+  }
+ ],
+ "cover": [
+  {
+   "f": 0,
+   "r": [
+    13,
+    25,
+    19,
+    29
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    25,
+    28,
+    29
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    31,
+    25,
+    37,
+    29
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    25,
+    46,
+    29
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    13,
+    39,
+    19,
+    43
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    39,
+    28,
+    43
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    31,
+    39,
+    37,
+    43
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    39,
+    46,
+    43
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    13,
+    53,
+    19,
+    57
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    53,
+    28,
+    57
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    31,
+    53,
+    37,
+    57
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    53,
+    46,
+    57
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    32,
+    22,
+    36
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    25,
+    32,
+    31,
+    36
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    32,
+    40,
+    36
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    43,
+    32,
+    49,
+    36
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    46,
+    22,
+    50
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    25,
+    46,
+    31,
+    50
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    46,
+    40,
+    50
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    43,
+    46,
+    49,
+    50
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    10.25,
+    32,
+    13,
+    36
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    10.25,
+    46,
+    13,
+    50
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    25,
+    58,
+    29
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    61,
+    25,
+    67,
+    29
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    25,
+    76,
+    29
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    39,
+    58,
+    43
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    61,
+    39,
+    67,
+    43
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    39,
+    73,
+    43
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    53,
+    58,
+    57
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    61,
+    53,
+    67,
+    57
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    53,
+    76,
+    57
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    55,
+    32,
+    61,
+    36
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    32,
+    70,
+    36
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    55,
+    46,
+    61,
+    50
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    46,
+    70,
+    50
+   ],
+   "tall": true,
+   "label": "vegetable stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    47.6,
+    29.9,
+    48.8,
+    31.1
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    47.6,
+    43.9,
+    48.8,
+    45.1
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    11.2,
+    36.9,
+    12.4,
+    38.1
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    11.2,
+    50.9,
+    12.4,
+    52.1
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    30,
+    58.6,
+    34,
+    60
+   ],
+   "tall": false,
+   "label": "ice chests"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    57.25,
+    28,
+    63.75
+   ],
+   "tall": true,
+   "label": "fish stall"
+  },
+  {
+   "f": 0,
+   "r": [
+    36.4,
+    22.25,
+    37.6,
+    23.5
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    44,
+    59,
+    48,
+    61
+   ],
+   "tall": false,
+   "label": "basins"
+  },
+  {
+   "f": 0,
+   "r": [
+    55.6,
+    29.8,
+    56.8,
+    31
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    76.25,
+    56,
+    78,
+    60
+   ],
+   "tall": true,
+   "label": "sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    78,
+    26,
+    79.75,
+    28
+   ],
+   "tall": true,
+   "label": "baskets, stacked"
+  },
+  {
+   "f": 0,
+   "r": [
+    76.6,
+    51.4,
+    77.8,
+    52.6
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    58.6,
+    70,
+    60
+   ],
+   "tall": false,
+   "label": "baskets"
+  },
+  {
+   "f": 0,
+   "r": [
+    54,
+    59,
+    57,
+    62
+   ],
+   "tall": false,
+   "label": "sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    71,
+    32,
+    73.5
+   ],
+   "tall": true,
+   "label": "jeepney"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    66,
+    48.5,
+    68
+   ],
+   "tall": true,
+   "label": "tricycle"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    70.5,
+    58,
+    73
+   ],
+   "tall": true,
+   "label": "jeepney"
+  },
+  {
+   "f": 0,
+   "r": [
+    62,
+    66.5,
+    68,
+    70
+   ],
+   "tall": true,
+   "label": "jeepney"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    73.5,
+    66,
+    75.75
+   ],
+   "tall": true,
+   "label": "sidewalk stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    64.25,
+    70,
+    66
+   ],
+   "tall": true,
+   "label": "waiting shed"
+  },
+  {
+   "f": 0,
+   "r": [
+    74,
+    70,
+    76,
+    72
+   ],
+   "tall": false,
+   "label": "cart"
+  },
+  {
+   "f": 0,
+   "r": [
+    84,
+    70,
+    89,
+    72
+   ],
+   "tall": true,
+   "label": "her car"
+  },
+  {
+   "f": 0,
+   "r": [
+    8,
+    66,
+    10,
+    68
+   ],
+   "tall": false,
+   "label": "vendor's cart"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    65,
+    95,
+    70
+   ],
+   "tall": true,
+   "label": "tricycles"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    71.8,
+    79,
+    75.75
+   ],
+   "tall": true,
+   "label": "tricycles"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    73,
+    42,
+    75.75
+   ],
+   "tall": false,
+   "label": "benches"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    24,
+    86,
+    30
+   ],
+   "tall": true,
+   "label": "rice sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    91,
+    24,
+    95.75,
+    28
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    37,
+    87,
+    39.75
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    32,
+    95.75,
+    39.75
+   ],
+   "tall": true,
+   "label": "ice room"
+  },
+  {
+   "f": 0,
+   "r": [
+    86.6,
+    31,
+    89,
+    33
+   ],
+   "tall": false,
+   "label": "scale"
+  },
+  {
+   "f": 0,
+   "r": [
+    86,
+    10.25,
+    90,
+    16.5
+   ],
+   "tall": true,
+   "label": "delivery truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    15.5,
+    79,
+    21.75
+   ],
+   "tall": true,
+   "label": "garbage skip"
+  },
+  {
+   "f": 0,
+   "r": [
+    64,
+    10.25,
+    69,
+    16.5
+   ],
+   "tall": true,
+   "label": "delivery truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    54,
+    15.5,
+    57,
+    21.75
+   ],
+   "tall": true,
+   "label": "ice blocks"
+  },
+  {
+   "f": 0,
+   "r": [
+    42,
+    10.25,
+    47,
+    16.5
+   ],
+   "tall": true,
+   "label": "the men's van"
+  },
+  {
+   "f": 0,
+   "r": [
+    31,
+    15.5,
+    34,
+    21.75
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    20,
+    10.25,
+    24,
+    16.5
+   ],
+   "tall": true,
+   "label": "jeepney, broken down"
+  },
+  {
+   "f": 0,
+   "r": [
+    14,
+    20,
+    17,
+    21.75
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    0.25,
+    22,
+    3.6,
+    28
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    6.4,
+    30,
+    9.75,
+    36
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    0.25,
+    40,
+    3.6,
+    46
+   ],
+   "tall": true,
+   "label": "stalls"
+  },
+  {
+   "f": 0,
+   "r": [
+    6.4,
+    46,
+    9.75,
+    49.75
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    6.4,
+    13,
+    9.75,
+    15
+   ],
+   "tall": false,
+   "label": "bins"
+  },
+  {
+   "f": 0,
+   "r": [
+    4.4,
+    18.5,
+    6.4,
+    20
+   ],
+   "tall": true,
+   "label": "water drums"
+  },
+  {
+   "f": 1,
+   "r": [
+    18,
+    22.25,
+    26,
+    24
+   ],
+   "tall": true,
+   "label": "cooking counters"
+  },
+  {
+   "f": 1,
+   "r": [
+    34,
+    22.25,
+    42,
+    24
+   ],
+   "tall": true,
+   "label": "cooking counters"
+  },
+  {
+   "f": 1,
+   "r": [
+    22,
+    27,
+    24,
+    29
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    30,
+    26.6,
+    32,
+    28.6
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    37,
+    28,
+    39,
+    30
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    44,
+    26.6,
+    46,
+    28.6
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    17,
+    30.4,
+    19,
+    32.4
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    28.6,
+    31.6,
+    33.4,
+    33.75
+   ],
+   "tall": true,
+   "label": "counter, TV"
+  },
+  {
+   "f": 1,
+   "r": [
+    46,
+    31,
+    49.75,
+    33.75
+   ],
+   "tall": false,
+   "label": "crates"
+  },
+  {
+   "f": 1,
+   "r": [
+    11.4,
+    23.6,
+    13.6,
+    26
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 1,
+   "r": [
+    10.25,
+    44,
+    12.6,
+    48
+   ],
+   "tall": true,
+   "label": "sacks"
+  },
+  {
+   "f": 1,
+   "r": [
+    13.4,
+    50,
+    15.75,
+    54
+   ],
+   "tall": true,
+   "label": "shelves"
+  },
+  {
+   "f": 1,
+   "r": [
+    21.4,
+    25.4,
+    22.6,
+    26.6
+   ],
+   "tall": true,
+   "label": "fridge"
+  },
+  {
+   "f": 1,
+   "r": [
+    29.4,
+    28.2,
+    30.6,
+    30.8
+   ],
+   "tall": true,
+   "label": "pillar, menu board"
+  },
+  {
+   "f": 1,
+   "r": [
+    39.4,
+    31,
+    40.6,
+    32.2
+   ],
+   "tall": true,
+   "label": "pillar"
+  },
+  {
+   "f": 1,
+   "r": [
+    19.4,
+    31.2,
+    20.6,
+    32.4
+   ],
+   "tall": true,
+   "label": "pillar"
+  },
+  {
+   "f": 1,
+   "r": [
+    33.8,
+    26.6,
+    35,
+    28.4
+   ],
+   "tall": true,
+   "label": "shelf"
+  },
+  {
+   "f": 1,
+   "r": [
+    39.4,
+    24.6,
+    40.6,
+    25.8
+   ],
+   "tall": true,
+   "label": "pillar"
+  },
+  {
+   "f": 1,
+   "r": [
+    58,
+    30,
+    62,
+    34
+   ],
+   "tall": true,
+   "label": "rice sacks"
+  },
+  {
+   "f": 1,
+   "r": [
+    64,
+    22.25,
+    66,
+    28
+   ],
+   "tall": true,
+   "label": "clothes racks"
+  },
+  {
+   "f": 1,
+   "r": [
+    70,
+    30,
+    72,
+    36
+   ],
+   "tall": true,
+   "label": "clothes racks"
+  },
+  {
+   "f": 1,
+   "r": [
+    52,
+    36,
+    55,
+    39.75
+   ],
+   "tall": false,
+   "label": "boxes"
+  },
+  {
+   "f": 1,
+   "r": [
+    75,
+    24,
+    79.75,
+    27
+   ],
+   "tall": true,
+   "label": "rice sacks"
+  },
+  {
+   "f": 1,
+   "r": [
+    66,
+    36.4,
+    69,
+    39.75
+   ],
+   "tall": false,
+   "label": "bales"
+  }
+ ],
+ "arms": "not set yet: The Criminal's men (pistols and SMGs fit a crowded market); Isa armed beside him",
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 2,
+   "room": "The carinderias",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "C3 ends",
+   "f": 1,
+   "foes": [
+    [
+     42,
+     29.4
+    ],
+    [
+     46,
+     25,
+     "c"
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     34,
+     29.6
+    ],
+    [
+     48,
+     29
+    ],
+    [
+     26,
+     31,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     13,
+     34.6
+    ],
+    [
+     49.4,
+     29.2
+    ]
+   ],
+   "lab": [
+    30,
+    37.2
+   ],
+   "note": "Together for the first time: Isa beside him from here to the car. Counters full height, tables low. Up the gallery behind them and in from the dry goods."
+  },
+  {
+   "id": "F2",
+   "sec": 3,
+   "room": "The dry goods upstairs",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "through the double door",
+   "f": 1,
+   "foes": [
+    [
+     60,
+     26
+    ],
+    [
+     68,
+     30,
+     "c"
+    ],
+    [
+     73,
+     26
+    ],
+    [
+     78,
+     34
+    ],
+    [
+     62,
+     38
+    ],
+    [
+     56,
+     24
+    ]
+   ],
+   "waveDoors": [
+    [
+     76,
+     39.4
+    ]
+   ],
+   "lab": [
+    66,
+    42.6
+   ],
+   "note": "Rice sacks stacked high, racks of clothes. Two up the back stair, the way down."
+  },
+  {
+   "id": "F3",
+   "sec": 4,
+   "room": "The vegetables, the dry goods",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "foot of the back stair",
+   "f": 0,
+   "foes": [
+    [
+     59,
+     51.5
+    ],
+    [
+     68,
+     44.5,
+     "c"
+    ],
+    [
+     53,
+     37.5
+    ],
+    [
+     62,
+     30.5
+    ],
+    [
+     74,
+     30.5,
+     "c"
+    ],
+    [
+     72,
+     58
+    ]
+   ],
+   "waveDoors": [
+    [
+     50.6,
+     53.5
+    ],
+    [
+     67.5,
+     22.6
+    ]
+   ],
+   "lab": [
+    64,
+    66.6
+   ],
+   "note": "Staggered rows: a man in the next aisle is out of sight until a cross aisle. In from the wet section and the lane."
+  },
+  {
+   "id": "F4",
+   "sec": 5,
+   "room": "The storage rooms",
+   "start": 4,
+   "wave": 2,
+   "max": 4,
+   "trigger": "the storage door",
+   "f": 0,
+   "foes": [
+    [
+     88.6,
+     36
+    ],
+    [
+     84,
+     33,
+     "c"
+    ],
+    [
+     94,
+     30
+    ],
+    [
+     90,
+     24.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     89.2,
+     22.6
+    ]
+   ],
+   "lab": [
+    88,
+    42.6
+   ],
+   "note": "Sacks, crates and the ice room, close. Two in from the lane."
+  },
+  {
+   "id": "F5",
+   "sec": 6,
+   "room": "The service lane, east",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "out into the lane",
+   "f": 0,
+   "foes": [
+    [
+     80,
+     13
+    ],
+    [
+     70,
+     19,
+     "c"
+    ],
+    [
+     60,
+     15
+    ],
+    [
+     92,
+     17
+    ],
+    [
+     72,
+     11.6
+    ],
+    [
+     58,
+     20.4,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     95.4,
+     16
+    ]
+   ],
+   "lab": [
+    82,
+    6.6
+   ],
+   "note": "Trucks, the skip and the ice blocks staggered along twelve metres of lane. Two over the lane's gate behind them."
+  },
+  {
+   "id": "F6",
+   "sec": 6,
+   "room": "The service lane, west",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "past the ice blocks",
+   "f": 0,
+   "foes": [
+    [
+     36,
+     16
+    ],
+    [
+     26,
+     19.6,
+     "c"
+    ],
+    [
+     18,
+     13
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     28,
+     12
+    ]
+   ],
+   "waveDoors": [
+    [
+     29.5,
+     22.6
+    ]
+   ],
+   "lab": [
+    24,
+    6.6
+   ],
+   "note": "The men's van (I1), the crates, a broken-down jeepney. Two out of the wet section's back door."
+  },
+  {
+   "id": "F7",
+   "sec": 7,
+   "room": "The covered passage",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "round the corner",
+   "f": 0,
+   "foes": [
+    [
+     5,
+     26
+    ],
+    [
+     2,
+     34,
+     "c"
+    ],
+    [
+     8,
+     40
+    ],
+    [
+     4,
+     48
+    ],
+    [
+     7,
+     44
+    ]
+   ],
+   "waveDoors": [
+    [
+     5,
+     50.6
+    ]
+   ],
+   "lab": [
+    -6,
+    42
+   ],
+   "note": "Ten metres wide under a roof, stalls along the walls. Two over the chained gate. The way on is into the wet section."
+  },
+  {
+   "id": "F8",
+   "sec": 8,
+   "room": "The wet section, from the west",
+   "kind": "waves",
+   "start": 6,
+   "wave": 12,
+   "max": 6,
+   "killTo": 18,
+   "trigger": "through the side door",
+   "f": 0,
+   "waves": [
+    {
+     "n": 6,
+     "from": "among the stalls"
+    },
+    {
+     "n": 6,
+     "from": "in from the street through the front"
+    },
+    {
+     "n": 6,
+     "from": "along the gallery above and down its stair"
+    }
+   ],
+   "opens": "the front, to the street",
+   "foes": [
+    [
+     20.5,
+     37.5
+    ],
+    [
+     32.5,
+     44.5,
+     "c"
+    ],
+    [
+     38.5,
+     30.5
+    ],
+    [
+     26.5,
+     51.5
+    ],
+    [
+     44.5,
+     37.5
+    ],
+    [
+     47,
+     55,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     21,
+     63.4
+    ],
+    [
+     39,
+     63.4
+    ],
+    [
+     24.6,
+     60
+    ]
+   ],
+   "lab": [
+    30,
+    67
+   ],
+   "note": "The market's heart, the third time: walked in from the street, looked down on from the gallery, and now fought through from the west. Kill 18, at most 6 up."
+  },
+  {
+   "id": "F9",
+   "sec": 9,
+   "room": "The street",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "out of the front",
+   "f": 0,
+   "foes": [
+    [
+     52,
+     68.6
+    ],
+    [
+     62,
+     70,
+     "c"
+    ],
+    [
+     72,
+     67
+    ],
+    [
+     80,
+     74
+    ],
+    [
+     90,
+     72.6
+    ],
+    [
+     64,
+     72.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     99.4,
+     70
+    ]
+   ],
+   "lab": [
+    62,
+    79.4
+   ],
+   "note": "Jeepneys, tricycles, the waiting shed: to her car at the end. Two more coming up the street."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 0,
+   "x": 44.5,
+   "y": 17.2,
+   "sec": 6,
+   "name": "The men's van",
+   "req": false,
+   "src": "suggestion",
+   "what": "",
+   "sug": "Her photograph on the dashboard, and the market's name: someone sold her out.",
+   "does": ""
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 0,
+   "x": 4,
+   "y": 69,
+   "sec": 1,
+   "at": "the level's start",
+   "src": "scenario",
+   "shows": "Jun-Jun's message (\"She said next time, learn to count your bullets\") brings him to the palengke, in pain, looking over his shoulder. In through the wet section to the stair.",
+   "path": [
+    [
+     0,
+     70
+    ],
+    [
+     6,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "f": 1,
+   "x": 30,
+   "y": 27.6,
+   "sec": 2,
+   "at": "at her table in the carinderias",
+   "src": "scenario",
+   "shows": "Isa. The hitman, the pier, why she left him alive; she pulled him out of the harbour. She's a police officer, undercover, her operation compromised. The two loads, and why she let them go. Neither gives in.",
+   "path": []
+  },
+  {
+   "id": "C3",
+   "f": 1,
+   "x": 36,
+   "y": 30.6,
+   "sec": 2,
+   "at": "after the talk",
+   "src": "scenario",
+   "shows": "Armed men up the stair and through the dry goods: her cover is gone and he's a target too. F1 starts as it ends.",
+   "path": [
+    [
+     13,
+     40
+    ],
+    [
+     13,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "C4",
+   "f": 0,
+   "x": 86.4,
+   "y": 68.4,
+   "sec": 9,
+   "at": "her car",
+   "src": "scenario",
+   "shows": "Away in her car. \"Why did you call on me? Infatuated?\" \"Desperate.\" Both police, both outside the law now. Salcedo's findings by a safe channel (provisional); the lead to the weapons operation. The level ends.",
+   "path": [
+    [
+     89,
+     71
+    ],
+    [
+     99,
+     71
+    ]
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 0,
+   "x": 12,
+   "y": 69,
+   "sec": 1,
+   "at": "level start (after C1)"
+  },
+  {
+   "id": "CP2",
+   "f": 1,
+   "x": 13,
+   "y": 30,
+   "sec": 2,
+   "at": "the carinderias, after C3 (Checkpoint Before F1)"
+  },
+  {
+   "id": "CP3",
+   "f": 1,
+   "x": 52,
+   "y": 29.2,
+   "sec": 3,
+   "at": "the dry goods, F1 done"
+  },
+  {
+   "id": "CP4",
+   "f": 0,
+   "x": 76,
+   "y": 49.6,
+   "sec": 4,
+   "at": "foot of the back stair, F2 done"
+  },
+  {
+   "id": "CP5",
+   "f": 0,
+   "x": 81.6,
+   "y": 34.6,
+   "sec": 5,
+   "at": "the storage door, F3 done"
+  },
+  {
+   "id": "CP6",
+   "f": 0,
+   "x": 89.2,
+   "y": 20.6,
+   "sec": 6,
+   "at": "the lane, F4 done"
+  },
+  {
+   "id": "CP7",
+   "f": 0,
+   "x": 50,
+   "y": 19,
+   "sec": 6,
+   "at": "the lane, F5 done"
+  },
+  {
+   "id": "CP8",
+   "f": 0,
+   "x": 8,
+   "y": 20,
+   "sec": 7,
+   "at": "the passage, F6 done"
+  },
+  {
+   "id": "CP9",
+   "f": 0,
+   "x": 8.6,
+   "y": 41.5,
+   "sec": 8,
+   "at": "the side door, F7 done (Checkpoint Before F8)"
+  },
+  {
+   "id": "CP10",
+   "f": 0,
+   "x": 39,
+   "y": 66.4,
+   "sec": 9,
+   "at": "the front, F8 done"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 1,
+   "x": 11,
+   "y": 33,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 49,
+   "y": 23,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 79,
+   "y": 38.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 79,
+   "y": 49,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 51,
+   "y": 23,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 95,
+   "y": 30.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 94,
+   "y": 21,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 48,
+   "y": 15.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 1,
+   "y": 12,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 11,
+   "y": 44,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 49,
+   "y": 62.6,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": {
+  "f": 0,
+  "x": 4,
+  "y": 70
+ },
+ "sightlines_measured": {
+  "1": {
+   "same": {
+    "len": 36.5,
+    "sheet": 0,
+    "a": [
+     0.5,
+     73.5
+    ],
+    "b": [
+     35.92,
+     64.67
+    ]
+   }
+  },
+  "2": {
+   "same": {
+    "len": 28.5,
+    "sheet": 1,
+    "a": [
+     10.5,
+     31.5
+    ],
+    "b": [
+     38.15,
+     24.61
+    ]
+   }
+  },
+  "3": {
+   "same": {
+    "len": 29.75,
+    "sheet": 1,
+    "a": [
+     79.5,
+     28.5
+    ],
+    "b": [
+     49.77,
+     29.54
+    ]
+   }
+  },
+  "4": {
+   "same": {
+    "len": 38,
+    "sheet": 0,
+    "a": [
+     76.5,
+     22.5
+    ],
+    "b": [
+     79.15,
+     60.41
+    ]
+   }
+  },
+  "5": {
+   "same": {
+    "len": 19,
+    "sheet": 0,
+    "a": [
+     82.5,
+     39.5
+    ],
+    "b": [
+     90.23,
+     22.14
+    ]
+   }
+  },
+  "6": {
+   "same": {
+    "len": 32,
+    "sheet": 0,
+    "a": [
+     41.5,
+     11.5
+    ],
+    "b": [
+     11.07,
+     21.39
+    ]
+   }
+  },
+  "7": {
+   "same": {
+    "len": 31.5,
+    "sheet": 0,
+    "a": [
+     8.5,
+     10.5
+    ],
+    "b": [
+     4.12,
+     41.69
+    ]
+   }
+  },
+  "8": {
+   "same": {
+    "len": 37,
+    "sheet": 0,
+    "a": [
+     12.5,
+     37.5
+    ],
+    "b": [
+     49.5,
+     37.5
+    ]
+   }
+  },
+  "9": {
+   "same": {
+    "len": 33.75,
+    "sheet": 0,
+    "a": [
+     91.5,
+     66.5
+    ],
+    "b": [
+     58.26,
+     72.36
+    ]
+   }
+  }
+ }
+}

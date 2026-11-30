@@ -160,6 +160,18 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Animation")
 	bool IsReloadAnimating() const { return ActiveReloadMontage != nullptr; }
 
+	/** Freezes a running reload where it is: the gun's timer and animation, and the body's
+	    reload montage(s). For a move that takes the whole body for a moment (getting up). */
+	void PauseReload();
+
+	/** Carries a frozen reload on from exactly where it stopped. A montage stopped meanwhile
+	    starts again from there, while the gun is still reloading. */
+	void ResumeReload();
+
+	/** Ends the body's reload montage(s) now, blending out over BlendOutTime. The gun's own reload
+	    is the holder's (a holstered gun cancels it). */
+	void StopReloadAnimation(float BlendOutTime = 0.2f);
+
 	/** Plays the equip montage(s) for a weapon that was just equipped. Called by the holder. */
 	void PlayEquipAnimation(const AWeaponBase* Weapon);
 
@@ -396,6 +408,13 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Footsteps")
 	FName ThudBone = TEXT("pelvis");
 
+	/** A voice on the dive's landing: the impact sells it with the thud. Empty: none. */
+	UPROPERTY(EditDefaultsOnly, Category = "Footsteps")
+	TObjectPtr<USoundBase> DiveLandingGrunt;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Footsteps", meta = (ClampMin = "0.0"))
+	float DiveLandingGruntVolume = 1.0f;
+
 	/** This landing is on the body (the dive), not the feet: Landed leaves the thud to it. */
 	virtual bool LandsOnTheBody() const { return false; }
 
@@ -502,6 +521,15 @@ protected:
 
 	/** The running reload montage's play rate, kept for its Loop restarts. */
 	float ActiveReloadPlayRate = 1.0f;
+
+	/** PauseReload is holding the reload, and where its montages stood. */
+	bool bReloadPaused = false;
+	float PausedReloadPosition = 0.0f;
+	float PausedOffhandReloadPosition = 0.0f;
+
+	/** The dual-wield off-hand reload montage PauseReload froze, if any. */
+	UPROPERTY(Transient)
+	TObjectPtr<UAnimMontage> PausedOffhandReloadMontage;
 
 	/** The equip montage started by the last weapon change, while it plays. */
 	UPROPERTY(Transient)

@@ -1,0 +1,5590 @@
+{
+ "name": "Mission 3: the construction site",
+ "drafted": "2026-11-25",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "route_m": 474,
+  "minutes": [
+   25,
+   43
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "pts": [
+    [
+     3,
+     65.25
+    ],
+    [
+     24,
+     66.8
+    ],
+    [
+     34,
+     66.8
+    ],
+    [
+     42,
+     64
+    ],
+    [
+     42,
+     61.5
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "pts": [
+    [
+     42,
+     61.5
+    ],
+    [
+     44,
+     59.1
+    ],
+    [
+     46.4,
+     59.1
+    ],
+    [
+     44,
+     59.1
+    ],
+    [
+     41,
+     53
+    ],
+    [
+     43.2,
+     49
+    ],
+    [
+     43.2,
+     43
+    ],
+    [
+     36,
+     39.4
+    ],
+    [
+     34.5,
+     36
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "pts": [
+    [
+     34.5,
+     36
+    ],
+    [
+     32,
+     33.4
+    ],
+    [
+     38,
+     33.4
+    ],
+    [
+     42,
+     31.9
+    ],
+    [
+     45,
+     33
+    ],
+    [
+     42,
+     31.9
+    ],
+    [
+     38,
+     29.8
+    ],
+    [
+     35.6,
+     28
+    ],
+    [
+     35.6,
+     27
+    ],
+    [
+     35,
+     23
+    ],
+    [
+     29,
+     19.6
+    ],
+    [
+     23,
+     19.6
+    ],
+    [
+     19.5,
+     18
+    ],
+    [
+     19.5,
+     17.1
+    ],
+    [
+     19.5,
+     12.9
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "pts": [
+    [
+     19.5,
+     12.9
+    ],
+    [
+     21,
+     12.5
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     24,
+     28.4
+    ],
+    [
+     33,
+     28.4
+    ],
+    [
+     36,
+     27
+    ],
+    [
+     36,
+     21
+    ],
+    [
+     30,
+     19.5
+    ],
+    [
+     25.2,
+     19.5
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "pts": [
+    [
+     25.2,
+     19.5
+    ],
+    [
+     24.4,
+     19.5
+    ],
+    [
+     24.4,
+     16
+    ],
+    [
+     33,
+     13
+    ],
+    [
+     33,
+     11.25
+    ],
+    [
+     21.6,
+     11.25
+    ],
+    [
+     21.6,
+     10.8
+    ],
+    [
+     19.5,
+     10.8
+    ],
+    [
+     21,
+     10.8
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "pts": [
+    [
+     21,
+     10.8
+    ],
+    [
+     27,
+     11.25
+    ],
+    [
+     27,
+     13
+    ],
+    [
+     30,
+     20
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     19.5,
+     18
+    ],
+    [
+     19.5,
+     17.1
+    ],
+    [
+     19.5,
+     12.9
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "pts": [
+    [
+     19.5,
+     12.9
+    ],
+    [
+     21,
+     12.5
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     30,
+     23.4
+    ],
+    [
+     42,
+     24
+    ],
+    [
+     48,
+     20
+    ],
+    [
+     51,
+     18
+    ],
+    [
+     51,
+     17.5
+    ],
+    [
+     52.5,
+     17.5
+    ],
+    [
+     52.5,
+     12.9
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "pts": [
+    [
+     52.5,
+     12.9
+    ],
+    [
+     51,
+     12.5
+    ],
+    [
+     51,
+     18
+    ],
+    [
+     51,
+     21
+    ],
+    [
+     46,
+     21
+    ],
+    [
+     45,
+     22.8
+    ],
+    [
+     46,
+     24.6
+    ],
+    [
+     47.6,
+     25.5
+    ],
+    [
+     47.6,
+     27
+    ],
+    [
+     45,
+     29.4
+    ],
+    [
+     49,
+     32.4
+    ],
+    [
+     44.4,
+     33.8
+    ],
+    [
+     47.6,
+     27.5
+    ],
+    [
+     47.6,
+     25.5
+    ],
+    [
+     51,
+     24
+    ],
+    [
+     51,
+     18
+    ],
+    [
+     51,
+     13
+    ],
+    [
+     49.5,
+     12.5
+    ],
+    [
+     49.5,
+     12.9
+    ]
+   ]
+  },
+  {
+   "sec": 9,
+   "pts": [
+    [
+     49.5,
+     12.9
+    ],
+    [
+     49.5,
+     17.1
+    ],
+    [
+     49.5,
+     18
+    ],
+    [
+     49.5,
+     20
+    ],
+    [
+     45,
+     22
+    ],
+    [
+     45,
+     31
+    ],
+    [
+     51,
+     31
+    ],
+    [
+     52,
+     24
+    ],
+    [
+     55.5,
+     23.6
+    ],
+    [
+     55.5,
+     24.6
+    ],
+    [
+     55.5,
+     29.4
+    ],
+    [
+     55.5,
+     30.4
+    ],
+    [
+     54,
+     30.4
+    ],
+    [
+     48,
+     31
+    ],
+    [
+     45,
+     28
+    ],
+    [
+     45,
+     27
+    ],
+    [
+     45,
+     28
+    ],
+    [
+     50,
+     33
+    ],
+    [
+     52.3,
+     35
+    ],
+    [
+     52.3,
+     36
+    ],
+    [
+     52,
+     37.5
+    ],
+    [
+     51,
+     37.5
+    ],
+    [
+     37.5,
+     37.5
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "pts": [
+    [
+     37.5,
+     37.5
+    ],
+    [
+     37,
+     40
+    ],
+    [
+     43.2,
+     43
+    ],
+    [
+     43.2,
+     49
+    ],
+    [
+     41,
+     53
+    ],
+    [
+     42,
+     58
+    ],
+    [
+     42,
+     61.5
+    ]
+   ]
+  },
+  {
+   "sec": 1,
+   "pts": [
+    [
+     42,
+     61.5
+    ],
+    [
+     44.6,
+     63
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1",
+  "2 (north from the gate)",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9 (down the east side)",
+  "2 (again, down the ramp)",
+  "1 (out)"
+ ],
+ "units": "m, x east, y south, from the NW corner",
+ "floors": {
+  "0": "ground",
+  "1": "+3.5",
+  "2": "+7",
+  "3": "+10.5",
+  "4": "+14"
+ },
+ "storey_m": 3.5,
+ "frame": {
+  "rect": [
+   18,
+   12,
+   54,
+   36
+  ],
+  "grid_m": 6,
+  "column_m": 0.5
+ },
+ "sections": [
+  {
+   "id": 1,
+   "name": "The street",
+   "ground": "0",
+   "kind": "walk-around",
+   "what": "A road at the edge of the city along the site's hoarding: corrugated sheets on a timber frame, the gate halfway along. He walks in looking for whoever took the delivery. The end comes back here.",
+   "route_m": 45,
+   "mins": [
+    0.5,
+    1.5
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The yard",
+   "ground": "0",
+   "kind": "wave encounter · loop",
+   "what": "Inside the gate: the guard hut, material storage (rebar, hollow blocks, cement under a shed, sand and gravel), the workers' bunkhouse, a container, a dump truck, a mixer. It looks like any site until they realise what he's asking about (C1). Met twice: north from the gate, then from the ramp at the end.",
+   "route_m": 66,
+   "mins": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The ground floor",
+   "ground": "0",
+   "kind": "fights",
+   "what": "The unfinished ground floor: a lobby with no glass in its front, the equipment store, and a hall of bare concrete and shoring props under the first floor's slab, open to the sky in the middle (the atrium). The west stair goes up from its corner.",
+   "route_m": 55,
+   "mins": [
+    3,
+    5.5
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Floor 1",
+   "ground": "+3.5",
+   "kind": "fight",
+   "what": "Half-built hollow-block walls and stacks of materials. The atrium is a hole in the slab with a plank walkway across it, and they shoot down from floor 2's edge above. The west stair stops here (the next flight isn't poured), so the way up is a timber stair the workers built.",
+   "route_m": 48,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Floor 2 + the scaffold",
+   "ground": "+7",
+   "kind": "fights",
+   "what": "Bare slab under a forest of shoring props holding floor 3's fresh concrete. Out of the slab's north edge onto the scaffold along the facade, west along it, and up a ladder to the next lift.",
+   "route_m": 31,
+   "mins": [
+    2.5,
+    4.5
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Floor 3",
+   "ground": "+10.5",
+   "kind": "fight",
+   "what": "In off the scaffold onto floor 3's west side: rebar, formwork and hollow-block stacks. A plywood wall with a barred door cuts it off from the site office in the east wing, so the way on is up the west stair to the top.",
+   "route_m": 35,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The top deck",
+   "ground": "+14",
+   "kind": "fight",
+   "what": "The open top of the frame, rebar standing out of the column heads, formwork for the next floor, the tower crane's mast. Across it to the east stair's head and down into the office wing.",
+   "route_m": 47,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The site office",
+   "ground": "+10.5",
+   "kind": "fight + a wave encounter",
+   "what": "The east wing of floor 3, finished first and used as the project's office: records, a meeting room somebody has taken over, and the foreman's office, where the paperwork, the blueprints and the voicemail are. Then the rest of them come for the records (C2).",
+   "route_m": 62,
+   "mins": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": 9,
+   "name": "The way down",
+   "ground": "+10.5 to 0",
+   "kind": "fights",
+   "what": "Down the east stair, caught between floors; across floor 2's east side, which the climb never touched; down a scaffold stair tower on the east face to floor 1's workers' quarters; out onto the material ramp down to the yard.",
+   "route_m": 85,
+   "mins": [
+    4,
+    7
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 0,
+   "a": [
+    39,
+    61.5
+   ],
+   "b": [
+    45,
+    61.5
+   ],
+   "door": false,
+   "note": "the site gate (open)"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 0,
+   "a": [
+    31.5,
+    36
+   ],
+   "b": [
+    37.5,
+    36
+   ],
+   "door": false,
+   "note": "the lobby's open front"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 0,
+   "a": [
+    18.6,
+    12.9
+   ],
+   "b": [
+    20.4,
+    12.9
+   ],
+   "door": false,
+   "note": "the west stair (a stairwell, not a door)"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 1,
+   "a": [
+    25.2,
+    18.6
+   ],
+   "b": [
+    25.2,
+    20.4
+   ],
+   "door": false,
+   "note": "the timber stair"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 2,
+   "a": [
+    19.5,
+    10.5
+   ],
+   "b": [
+    21,
+    10.5
+   ],
+   "door": false,
+   "note": "the scaffold ladder"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 3,
+   "a": [
+    18.6,
+    12.9
+   ],
+   "b": [
+    20.4,
+    12.9
+   ],
+   "door": false,
+   "note": "the west stair"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 4,
+   "a": [
+    50.4,
+    18
+   ],
+   "b": [
+    51.6,
+    18
+   ],
+   "door": true,
+   "note": "the east stair head's door"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "f": 3,
+   "a": [
+    50.4,
+    18
+   ],
+   "b": [
+    51.6,
+    18
+   ],
+   "door": true,
+   "note": "back into the east stair"
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "f": 0,
+   "a": [
+    37.5,
+    36.6
+   ],
+   "b": [
+    37.5,
+    38.4
+   ],
+   "door": false,
+   "note": "the ramp's foot, into the yard"
+  }
+ ],
+ "streaming": "One building, stacked: every section but the street and the yard is a floor or part of one, so most borders are stairs. Loaded is the section you're in and every section it borders, plus, inside the frame, the floors straight above and below wherever an opening looks between them (the atrium joins 3, 4 and 5; the scaffold joins 5 and 6). The way down (9) shares floors 1 and 2 with sections 4 and 5, split by plywood hoarding; it's one section because it's one run. A section remembers what's done: the yard is fought twice, and F14 must not bring back F1's dead.",
+ "areas": [
+  {
+   "id": "ST",
+   "sec": 1,
+   "f": 0,
+   "kind": "open",
+   "x0": 0,
+   "y0": 61.5,
+   "x1": 60,
+   "y1": 69,
+   "label": "street"
+  },
+  {
+   "id": "Y1",
+   "sec": 2,
+   "f": 0,
+   "kind": "open",
+   "x0": 9,
+   "y0": 38.4,
+   "x1": 57,
+   "y1": 61.5,
+   "label": "site yard"
+  },
+  {
+   "id": "Y2",
+   "sec": 2,
+   "f": 0,
+   "kind": "open",
+   "x0": 9,
+   "y0": 36,
+   "x1": 37.5,
+   "y1": 38.4,
+   "label": ""
+  },
+  {
+   "id": "GH",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 45,
+   "y0": 57,
+   "x1": 48.75,
+   "y1": 61.5,
+   "label": "guard"
+  },
+  {
+   "id": "GSC0",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 18,
+   "y0": 12,
+   "x1": 24,
+   "y1": 18,
+   "label": "west stair"
+  },
+  {
+   "id": "GEC0",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 48,
+   "y0": 12,
+   "x1": 54,
+   "y1": 18,
+   "label": "east stair"
+  },
+  {
+   "id": "HN",
+   "sec": 3,
+   "f": 0,
+   "kind": "slab",
+   "x0": 24,
+   "y0": 12,
+   "x1": 48,
+   "y1": 21,
+   "label": "ground floor hall · shoring"
+  },
+  {
+   "id": "HW",
+   "sec": 3,
+   "f": 0,
+   "kind": "slab",
+   "x0": 18,
+   "y0": 18,
+   "x1": 24,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "HSW",
+   "sec": 3,
+   "f": 0,
+   "kind": "slab",
+   "x0": 24,
+   "y0": 21,
+   "x1": 30,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "ATR",
+   "sec": 3,
+   "f": 0,
+   "kind": "open",
+   "x0": 30,
+   "y0": 21,
+   "x1": 42,
+   "y1": 27,
+   "label": "atrium (open above)"
+  },
+  {
+   "id": "HSE",
+   "sec": 3,
+   "f": 0,
+   "kind": "slab",
+   "x0": 42,
+   "y0": 21,
+   "x1": 48,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "HE",
+   "sec": 3,
+   "f": 0,
+   "kind": "slab",
+   "x0": 48,
+   "y0": 18,
+   "x1": 54,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "SU",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 18,
+   "y0": 27,
+   "x1": 27,
+   "y1": 36,
+   "label": "shop unit"
+  },
+  {
+   "id": "LOB",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 27,
+   "y0": 27,
+   "x1": 42,
+   "y1": 36,
+   "label": "lobby"
+  },
+  {
+   "id": "EQ",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 42,
+   "y0": 27,
+   "x1": 54,
+   "y1": 36,
+   "label": "equipment store"
+  },
+  {
+   "id": "GSC1",
+   "sec": 4,
+   "f": 1,
+   "kind": "room",
+   "x0": 18,
+   "y0": 12,
+   "x1": 24,
+   "y1": 18,
+   "label": "west stair"
+  },
+  {
+   "id": "H1WA",
+   "sec": 4,
+   "f": 1,
+   "kind": "void",
+   "x0": 18.6,
+   "y0": 12.9,
+   "x1": 20.4,
+   "y1": 17.1,
+   "label": ""
+  },
+  {
+   "id": "T1",
+   "sec": 4,
+   "f": 1,
+   "kind": "slab",
+   "x0": 24,
+   "y0": 12,
+   "x1": 42,
+   "y1": 21,
+   "label": "floor 1"
+  },
+  {
+   "id": "W1",
+   "sec": 4,
+   "f": 1,
+   "kind": "slab",
+   "x0": 18,
+   "y0": 18,
+   "x1": 24,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "SW1",
+   "sec": 4,
+   "f": 1,
+   "kind": "slab",
+   "x0": 24,
+   "y0": 21,
+   "x1": 30,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "S1",
+   "sec": 4,
+   "f": 1,
+   "kind": "slab",
+   "x0": 30,
+   "y0": 27,
+   "x1": 42,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "V1A",
+   "sec": 4,
+   "f": 1,
+   "kind": "void",
+   "x0": 30,
+   "y0": 21,
+   "x1": 35.25,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "WK",
+   "sec": 4,
+   "f": 1,
+   "kind": "open",
+   "x0": 35.25,
+   "y0": 21,
+   "x1": 36.75,
+   "y1": 27,
+   "label": "planks"
+  },
+  {
+   "id": "V1B",
+   "sec": 4,
+   "f": 1,
+   "kind": "void",
+   "x0": 36.75,
+   "y0": 21,
+   "x1": 42,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "GEC1",
+   "sec": 9,
+   "f": 1,
+   "kind": "room",
+   "x0": 48,
+   "y0": 12,
+   "x1": 54,
+   "y1": 18,
+   "label": "east stair"
+  },
+  {
+   "id": "E1",
+   "sec": 9,
+   "f": 1,
+   "kind": "slab",
+   "x0": 42,
+   "y0": 12,
+   "x1": 48,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "E1B",
+   "sec": 9,
+   "f": 1,
+   "kind": "slab",
+   "x0": 48,
+   "y0": 18,
+   "x1": 54,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "QR",
+   "sec": 9,
+   "f": 1,
+   "kind": "room",
+   "x0": 42,
+   "y0": 27,
+   "x1": 54,
+   "y1": 36,
+   "label": "workers' quarters"
+  },
+  {
+   "id": "TP1",
+   "sec": 9,
+   "f": 1,
+   "kind": "open",
+   "x0": 54,
+   "y0": 29.4,
+   "x1": 57,
+   "y1": 31.5,
+   "label": ""
+  },
+  {
+   "id": "LDG",
+   "sec": 9,
+   "f": 1,
+   "kind": "open",
+   "x0": 51,
+   "y0": 36,
+   "x1": 54,
+   "y1": 38.4,
+   "label": ""
+  },
+  {
+   "id": "GSC2",
+   "sec": 5,
+   "f": 2,
+   "kind": "room",
+   "x0": 18,
+   "y0": 12,
+   "x1": 24,
+   "y1": 18,
+   "label": "west stair"
+  },
+  {
+   "id": "T2",
+   "sec": 5,
+   "f": 2,
+   "kind": "slab",
+   "x0": 24,
+   "y0": 12,
+   "x1": 42,
+   "y1": 21,
+   "label": "floor 2 · shoring"
+  },
+  {
+   "id": "H2T",
+   "sec": 5,
+   "f": 2,
+   "kind": "void",
+   "x0": 25.2,
+   "y0": 18.6,
+   "x1": 30,
+   "y1": 20.4,
+   "label": ""
+  },
+  {
+   "id": "W2",
+   "sec": 5,
+   "f": 2,
+   "kind": "slab",
+   "x0": 18,
+   "y0": 18,
+   "x1": 24,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "SW2",
+   "sec": 5,
+   "f": 2,
+   "kind": "slab",
+   "x0": 24,
+   "y0": 21,
+   "x1": 30,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "S2",
+   "sec": 5,
+   "f": 2,
+   "kind": "slab",
+   "x0": 30,
+   "y0": 27,
+   "x1": 42,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "V2",
+   "sec": 5,
+   "f": 2,
+   "kind": "void",
+   "x0": 30,
+   "y0": 21,
+   "x1": 42,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "SC2",
+   "sec": 5,
+   "f": 2,
+   "kind": "open",
+   "x0": 18,
+   "y0": 10.5,
+   "x1": 36,
+   "y1": 12,
+   "label": "scaffold"
+  },
+  {
+   "id": "EC2",
+   "sec": 9,
+   "f": 2,
+   "kind": "room",
+   "x0": 48,
+   "y0": 12,
+   "x1": 54,
+   "y1": 18,
+   "label": "east stair"
+  },
+  {
+   "id": "E2",
+   "sec": 9,
+   "f": 2,
+   "kind": "slab",
+   "x0": 42,
+   "y0": 12,
+   "x1": 48,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "E2B",
+   "sec": 9,
+   "f": 2,
+   "kind": "slab",
+   "x0": 48,
+   "y0": 18,
+   "x1": 54,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "E2C",
+   "sec": 9,
+   "f": 2,
+   "kind": "slab",
+   "x0": 42,
+   "y0": 27,
+   "x1": 54,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "TP2",
+   "sec": 9,
+   "f": 2,
+   "kind": "open",
+   "x0": 54,
+   "y0": 22.5,
+   "x1": 57,
+   "y1": 24.6,
+   "label": ""
+  },
+  {
+   "id": "SC3",
+   "sec": 6,
+   "f": 3,
+   "kind": "open",
+   "x0": 18,
+   "y0": 10.5,
+   "x1": 30,
+   "y1": 12,
+   "label": "scaffold"
+  },
+  {
+   "id": "H3L",
+   "sec": 6,
+   "f": 3,
+   "kind": "void",
+   "x0": 19.5,
+   "y0": 10.5,
+   "x1": 21,
+   "y1": 11.1,
+   "label": ""
+  },
+  {
+   "id": "GSC3",
+   "sec": 6,
+   "f": 3,
+   "kind": "room",
+   "x0": 18,
+   "y0": 12,
+   "x1": 24,
+   "y1": 18,
+   "label": "west stair"
+  },
+  {
+   "id": "T3",
+   "sec": 6,
+   "f": 3,
+   "kind": "slab",
+   "x0": 24,
+   "y0": 12,
+   "x1": 42,
+   "y1": 36,
+   "label": "floor 3"
+  },
+  {
+   "id": "W3",
+   "sec": 6,
+   "f": 3,
+   "kind": "slab",
+   "x0": 18,
+   "y0": 18,
+   "x1": 24,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "EC3",
+   "sec": 8,
+   "f": 3,
+   "kind": "room",
+   "x0": 48,
+   "y0": 12,
+   "x1": 54,
+   "y1": 18,
+   "label": "east stair"
+  },
+  {
+   "id": "H3EA",
+   "sec": 8,
+   "f": 3,
+   "kind": "void",
+   "x0": 48.6,
+   "y0": 12.9,
+   "x1": 50.4,
+   "y1": 17.1,
+   "label": ""
+  },
+  {
+   "id": "MR",
+   "sec": 8,
+   "f": 3,
+   "kind": "room",
+   "x0": 42,
+   "y0": 18,
+   "x1": 48,
+   "y1": 24,
+   "label": "meeting room"
+  },
+  {
+   "id": "RR",
+   "sec": 8,
+   "f": 3,
+   "kind": "room",
+   "x0": 48,
+   "y0": 18,
+   "x1": 54,
+   "y1": 24,
+   "label": "records"
+  },
+  {
+   "id": "CO",
+   "sec": 8,
+   "f": 3,
+   "kind": "room",
+   "x0": 42,
+   "y0": 24,
+   "x1": 54,
+   "y1": 27,
+   "label": ""
+  },
+  {
+   "id": "FO",
+   "sec": 8,
+   "f": 3,
+   "kind": "room",
+   "x0": 42,
+   "y0": 27,
+   "x1": 51,
+   "y1": 36,
+   "label": "foreman's office"
+  },
+  {
+   "id": "PT",
+   "sec": 8,
+   "f": 3,
+   "kind": "room",
+   "x0": 51,
+   "y0": 27,
+   "x1": 54,
+   "y1": 36,
+   "label": "pantry"
+  },
+  {
+   "id": "GSC4",
+   "sec": 7,
+   "f": 4,
+   "kind": "room",
+   "x0": 18,
+   "y0": 12,
+   "x1": 24,
+   "y1": 18,
+   "label": "stair head"
+  },
+  {
+   "id": "H4WA",
+   "sec": 7,
+   "f": 4,
+   "kind": "void",
+   "x0": 18.6,
+   "y0": 12.9,
+   "x1": 20.4,
+   "y1": 17.1,
+   "label": ""
+  },
+  {
+   "id": "D1",
+   "sec": 7,
+   "f": 4,
+   "kind": "open",
+   "x0": 24,
+   "y0": 12,
+   "x1": 48,
+   "y1": 18,
+   "label": "top deck"
+  },
+  {
+   "id": "D2",
+   "sec": 7,
+   "f": 4,
+   "kind": "open",
+   "x0": 18,
+   "y0": 18,
+   "x1": 54,
+   "y1": 36,
+   "label": ""
+  },
+  {
+   "id": "EC4",
+   "sec": 7,
+   "f": 4,
+   "kind": "room",
+   "x0": 48,
+   "y0": 12,
+   "x1": 54,
+   "y1": 18,
+   "label": "stair head"
+  },
+  {
+   "id": "H4EB",
+   "sec": 7,
+   "f": 4,
+   "kind": "void",
+   "x0": 51.6,
+   "y0": 12.9,
+   "x1": 53.4,
+   "y1": 17.1,
+   "label": ""
+  }
+ ],
+ "openings": [
+  {
+   "f": 0,
+   "a": [
+    45,
+    58.5
+   ],
+   "b": [
+    45,
+    59.6
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    31.5,
+    36
+   ],
+   "b": [
+    37.5,
+    36
+   ],
+   "k": "front"
+  },
+  {
+   "f": 0,
+   "a": [
+    42,
+    30.75
+   ],
+   "b": [
+    42,
+    33
+   ],
+   "k": "door"
+  },
+  {
+   "f": 0,
+   "a": [
+    34.5,
+    27
+   ],
+   "b": [
+    36.75,
+    27
+   ],
+   "k": "open"
+  },
+  {
+   "f": 0,
+   "a": [
+    27,
+    31
+   ],
+   "b": [
+    27,
+    33.25
+   ],
+   "k": "door"
+  },
+  {
+   "f": 0,
+   "a": [
+    18.6,
+    18
+   ],
+   "b": [
+    20.4,
+    18
+   ],
+   "k": "open"
+  },
+  {
+   "f": 1,
+   "a": [
+    20.4,
+    18
+   ],
+   "b": [
+    21.6,
+    18
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    43.5,
+    27
+   ],
+   "b": [
+    45.75,
+    27
+   ],
+   "k": "door"
+  },
+  {
+   "f": 1,
+   "a": [
+    54,
+    29.85
+   ],
+   "b": [
+    54,
+    30.95
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 1,
+   "a": [
+    51.75,
+    36
+   ],
+   "b": [
+    52.85,
+    36
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 2,
+   "a": [
+    48.6,
+    18
+   ],
+   "b": [
+    50.4,
+    18
+   ],
+   "k": "open"
+  },
+  {
+   "f": 3,
+   "a": [
+    18.6,
+    18
+   ],
+   "b": [
+    20.4,
+    18
+   ],
+   "k": "open"
+  },
+  {
+   "f": 3,
+   "a": [
+    50.4,
+    18
+   ],
+   "b": [
+    51.6,
+    18
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 3,
+   "a": [
+    48,
+    19.5
+   ],
+   "b": [
+    48,
+    21.75
+   ],
+   "k": "door"
+  },
+  {
+   "f": 3,
+   "a": [
+    49.5,
+    24
+   ],
+   "b": [
+    51.75,
+    24
+   ],
+   "k": "door"
+  },
+  {
+   "f": 3,
+   "a": [
+    43.5,
+    24
+   ],
+   "b": [
+    45.75,
+    24
+   ],
+   "k": "door"
+  },
+  {
+   "f": 3,
+   "a": [
+    46.5,
+    27
+   ],
+   "b": [
+    48.75,
+    27
+   ],
+   "k": "door"
+  },
+  {
+   "f": 3,
+   "a": [
+    52.4,
+    27
+   ],
+   "b": [
+    53.5,
+    27
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 3,
+   "a": [
+    42,
+    30
+   ],
+   "b": [
+    42,
+    32.25
+   ],
+   "k": "door"
+  },
+  {
+   "f": 4,
+   "a": [
+    20.4,
+    18
+   ],
+   "b": [
+    21.6,
+    18
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 4,
+   "a": [
+    50.4,
+    18
+   ],
+   "b": [
+    51.6,
+    18
+   ],
+   "k": "door1"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 0,
+   "a": [
+    9,
+    61.5
+   ],
+   "b": [
+    39,
+    61.5
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    45,
+    61.5
+   ],
+   "b": [
+    57,
+    61.5
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    9,
+    36
+   ],
+   "b": [
+    9,
+    61.5
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    57,
+    38.4
+   ],
+   "b": [
+    57,
+    61.5
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    30,
+    12
+   ],
+   "b": [
+    30,
+    17
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    42,
+    12
+   ],
+   "b": [
+    42,
+    16.5
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 1,
+   "a": [
+    24,
+    27
+   ],
+   "b": [
+    28.5,
+    27
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 1,
+   "a": [
+    42,
+    12
+   ],
+   "b": [
+    42,
+    21
+   ],
+   "k": "wall",
+   "label": "plywood"
+  },
+  {
+   "f": 2,
+   "a": [
+    42,
+    12
+   ],
+   "b": [
+    42,
+    21
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 2,
+   "a": [
+    42,
+    27
+   ],
+   "b": [
+    42,
+    36
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 2,
+   "a": [
+    30,
+    30
+   ],
+   "b": [
+    30,
+    36
+   ],
+   "k": "wall",
+   "label": ""
+  },
+  {
+   "f": 3,
+   "a": [
+    42,
+    30
+   ],
+   "b": [
+    42,
+    32.25
+   ],
+   "k": "gate",
+   "label": "barred (F10's 2nd wave)"
+  },
+  {
+   "f": 3,
+   "a": [
+    33,
+    24
+   ],
+   "b": [
+    38,
+    24
+   ],
+   "k": "wall",
+   "label": ""
+  }
+ ],
+ "stairs": [
+  {
+   "f": 0,
+   "r": [
+    18.6,
+    12.9,
+    20.4,
+    17.1
+   ],
+   "up": "N",
+   "rise": 3.5,
+   "label": "concrete"
+  },
+  {
+   "f": 1,
+   "r": [
+    25.2,
+    18.6,
+    30,
+    20.4
+   ],
+   "up": "W",
+   "rise": 3.5,
+   "label": "timber"
+  },
+  {
+   "f": 2,
+   "r": [
+    19.5,
+    10.5,
+    21,
+    11.1
+   ],
+   "up": "E",
+   "rise": 3.5,
+   "label": "ladder"
+  },
+  {
+   "f": 3,
+   "r": [
+    18.6,
+    12.9,
+    20.4,
+    17.1
+   ],
+   "up": "N",
+   "rise": 3.5,
+   "label": "concrete"
+  },
+  {
+   "f": 3,
+   "r": [
+    51.6,
+    12.9,
+    53.4,
+    17.1
+   ],
+   "up": "S",
+   "rise": 3.5,
+   "label": "concrete"
+  },
+  {
+   "f": 2,
+   "r": [
+    48.6,
+    12.9,
+    50.4,
+    17.1
+   ],
+   "up": "N",
+   "rise": 3.5,
+   "label": "concrete"
+  },
+  {
+   "f": 1,
+   "r": [
+    54.6,
+    24.6,
+    56.4,
+    29.4
+   ],
+   "up": "N",
+   "rise": 3.5,
+   "label": "scaffold tower"
+  },
+  {
+   "f": 0,
+   "r": [
+    37.5,
+    36.6,
+    51,
+    38.4
+   ],
+   "up": "E",
+   "rise": 3.5,
+   "label": "ramp"
+  }
+ ],
+ "landings": [],
+ "cover": [
+  {
+   "f": 0,
+   "r": [
+    6,
+    62.5,
+    10.5,
+    64.7
+   ],
+   "tall": true,
+   "label": "jeepney"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    66.6,
+    26.5,
+    68.6
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    62.4,
+    50.5,
+    64.4
+   ],
+   "tall": true,
+   "label": "his car"
+  },
+  {
+   "f": 0,
+   "r": [
+    27,
+    63.6,
+    31.5,
+    65.8
+   ],
+   "tall": true,
+   "label": "jeepney"
+  },
+  {
+   "f": 0,
+   "r": [
+    14,
+    66.8,
+    18,
+    68.6
+   ],
+   "tall": true,
+   "label": "van"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    66.6,
+    57,
+    68.6
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    38,
+    66.4,
+    42,
+    68.4
+   ],
+   "tall": true,
+   "label": "jeepney"
+  },
+  {
+   "f": 0,
+   "r": [
+    10.5,
+    40.5,
+    21,
+    46.5
+   ],
+   "tall": true,
+   "label": "bunkhouse"
+  },
+  {
+   "f": 0,
+   "r": [
+    25,
+    54,
+    28,
+    57.5
+   ],
+   "tall": true,
+   "label": "cement"
+  },
+  {
+   "f": 0,
+   "r": [
+    30,
+    54,
+    32.5,
+    56
+   ],
+   "tall": true,
+   "label": "cement"
+  },
+  {
+   "f": 0,
+   "r": [
+    36,
+    44.6,
+    42.1,
+    47
+   ],
+   "tall": true,
+   "label": "container"
+  },
+  {
+   "f": 0,
+   "r": [
+    48,
+    47.5,
+    55.5,
+    50
+   ],
+   "tall": true,
+   "label": "dump truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    33.5,
+    39.8,
+    35.5,
+    41.8
+   ],
+   "tall": false,
+   "label": "mixer"
+  },
+  {
+   "f": 0,
+   "r": [
+    23,
+    40.6,
+    31,
+    41.6
+   ],
+   "tall": false,
+   "label": "rebar"
+  },
+  {
+   "f": 0,
+   "r": [
+    43,
+    41,
+    51,
+    42
+   ],
+   "tall": false,
+   "label": "rebar"
+  },
+  {
+   "f": 0,
+   "r": [
+    27,
+    47.5,
+    31.5,
+    50
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 0,
+   "r": [
+    39,
+    52.5,
+    41,
+    54.5
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    54.5,
+    52,
+    56.5
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 0,
+   "r": [
+    12,
+    51,
+    18,
+    57
+   ],
+   "tall": true,
+   "label": "sand"
+  },
+  {
+   "f": 0,
+   "r": [
+    18.5,
+    56,
+    22,
+    59.5
+   ],
+   "tall": false,
+   "label": "gravel"
+  },
+  {
+   "f": 0,
+   "r": [
+    14,
+    37,
+    16,
+    38
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    37,
+    24,
+    40.4
+   ],
+   "tall": true,
+   "label": "water tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    23.5,
+    44.5,
+    26,
+    46.5
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 0,
+   "r": [
+    27.5,
+    41.8,
+    32.5,
+    44.4
+   ],
+   "tall": true,
+   "label": "formwork"
+  },
+  {
+   "f": 0,
+   "r": [
+    33.6,
+    61.7,
+    36,
+    63.4
+   ],
+   "tall": true,
+   "label": "food stall"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    49.8,
+    36.5,
+    52.5
+   ],
+   "tall": true,
+   "label": "portalets"
+  },
+  {
+   "f": 0,
+   "r": [
+    45,
+    52,
+    47,
+    53.4
+   ],
+   "tall": false,
+   "label": "wheelbarrows"
+  },
+  {
+   "f": 0,
+   "r": [
+    43.6,
+    45.4,
+    47,
+    47.4
+   ],
+   "tall": true,
+   "label": "shed"
+  },
+  {
+   "f": 0,
+   "r": [
+    47,
+    38.6,
+    49.4,
+    40.2
+   ],
+   "tall": true,
+   "label": "water tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    44,
+    54.6,
+    46.6,
+    56.6
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 0,
+   "r": [
+    25.5,
+    13.5,
+    28.5,
+    16.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 0,
+   "r": [
+    32.5,
+    13.5,
+    35.5,
+    16.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 0,
+   "r": [
+    43.5,
+    17.5,
+    46.5,
+    20.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 0,
+   "r": [
+    19.5,
+    21,
+    22.5,
+    24
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 0,
+   "r": [
+    44,
+    22.5,
+    47,
+    25.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 0,
+   "r": [
+    37.5,
+    13.5,
+    41,
+    14.7
+   ],
+   "tall": false,
+   "label": "scaffold frames"
+  },
+  {
+   "f": 0,
+   "r": [
+    37,
+    19.8,
+    40,
+    21.4
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 0,
+   "r": [
+    26,
+    22.5,
+    27.5,
+    24
+   ],
+   "tall": false,
+   "label": "mixer"
+  },
+  {
+   "f": 0,
+   "r": [
+    49.5,
+    20.4,
+    52.5,
+    22.2
+   ],
+   "tall": true,
+   "label": "pipe rack"
+  },
+  {
+   "f": 0,
+   "r": [
+    38.5,
+    28.5,
+    40.5,
+    30.5
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    29,
+    31,
+    31,
+    32.5
+   ],
+   "tall": false,
+   "label": "tiles"
+  },
+  {
+   "f": 0,
+   "r": [
+    33,
+    30.6,
+    37.4,
+    32
+   ],
+   "tall": true,
+   "label": "tile pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    33.5,
+    33.5,
+    36,
+    34.7
+   ],
+   "tall": false,
+   "label": "sacks"
+  },
+  {
+   "f": 0,
+   "r": [
+    43,
+    28,
+    48,
+    29
+   ],
+   "tall": true,
+   "label": "shelves"
+  },
+  {
+   "f": 0,
+   "r": [
+    49.5,
+    31,
+    51.5,
+    32.5
+   ],
+   "tall": false,
+   "label": "generator"
+  },
+  {
+   "f": 0,
+   "r": [
+    51,
+    33.5,
+    53.5,
+    35.5
+   ],
+   "tall": true,
+   "label": "crates"
+  },
+  {
+   "f": 0,
+   "r": [
+    44,
+    33,
+    46,
+    34.5
+   ],
+   "tall": false,
+   "label": "cartons"
+  },
+  {
+   "f": 0,
+   "r": [
+    19.5,
+    30,
+    22,
+    31.2
+   ],
+   "tall": false,
+   "label": "tiles"
+  },
+  {
+   "f": 1,
+   "r": [
+    31.5,
+    13.5,
+    34.5,
+    16.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 1,
+   "r": [
+    37.5,
+    14,
+    40,
+    16
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 1,
+   "r": [
+    26,
+    14,
+    29,
+    15
+   ],
+   "tall": false,
+   "label": "rebar"
+  },
+  {
+   "f": 1,
+   "r": [
+    18.2,
+    26.9,
+    22.5,
+    27.1
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    25.5,
+    29,
+    28.5,
+    32
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 1,
+   "r": [
+    32,
+    31,
+    35,
+    32.2
+   ],
+   "tall": false,
+   "label": "tiles"
+  },
+  {
+   "f": 1,
+   "r": [
+    37.5,
+    32,
+    40.5,
+    34
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 1,
+   "r": [
+    21,
+    32,
+    22.5,
+    33.5
+   ],
+   "tall": false,
+   "label": "drum"
+  },
+  {
+   "f": 1,
+   "r": [
+    31.4,
+    29.4,
+    32.8,
+    31
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 1,
+   "r": [
+    25,
+    22.5,
+    28.5,
+    25.6
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 1,
+   "r": [
+    43,
+    22.5,
+    46.5,
+    25.6
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 1,
+   "r": [
+    43.5,
+    14,
+    46.5,
+    17
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 1,
+   "r": [
+    49.5,
+    21,
+    52.5,
+    24
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 1,
+   "r": [
+    43.4,
+    32.5,
+    47.6,
+    34
+   ],
+   "tall": false,
+   "label": "bunks"
+  },
+  {
+   "f": 1,
+   "r": [
+    48.4,
+    28.4,
+    52.6,
+    29.9
+   ],
+   "tall": false,
+   "label": "bunks"
+  },
+  {
+   "f": 1,
+   "r": [
+    50,
+    33,
+    52,
+    35
+   ],
+   "tall": true,
+   "label": "lockers"
+  },
+  {
+   "f": 2,
+   "r": [
+    19.5,
+    22.5,
+    22.5,
+    26
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    25.5,
+    24.5,
+    28.5,
+    28.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    32,
+    29,
+    35.5,
+    32.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    37.5,
+    31.5,
+    41,
+    34.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    31.5,
+    14,
+    35,
+    17
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    37,
+    13.5,
+    40,
+    15.5
+   ],
+   "tall": false,
+   "label": "rebar"
+  },
+  {
+   "f": 2,
+   "r": [
+    26,
+    13.5,
+    29,
+    14.5
+   ],
+   "tall": false,
+   "label": "rebar"
+  },
+  {
+   "f": 2,
+   "r": [
+    19.5,
+    30,
+    22.5,
+    33
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    23,
+    10.6,
+    23.6,
+    11.9
+   ],
+   "tall": false,
+   "label": "brace"
+  },
+  {
+   "f": 2,
+   "r": [
+    29,
+    10.6,
+    29.6,
+    11.9
+   ],
+   "tall": false,
+   "label": "brace"
+  },
+  {
+   "f": 2,
+   "r": [
+    43.5,
+    13.5,
+    46.5,
+    16.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    49.5,
+    20,
+    52.5,
+    23
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    44,
+    29.5,
+    47,
+    32.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    49.5,
+    31,
+    53,
+    33
+   ],
+   "tall": false,
+   "label": "plywood"
+  },
+  {
+   "f": 2,
+   "r": [
+    43,
+    21.6,
+    46,
+    26.4
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 2,
+   "r": [
+    19.5,
+    14,
+    22.5,
+    16
+   ],
+   "tall": true,
+   "label": "formwork"
+  },
+  {
+   "f": 2,
+   "r": [
+    19.6,
+    19.4,
+    22.6,
+    21.4
+   ],
+   "tall": true,
+   "label": "formwork"
+  },
+  {
+   "f": 3,
+   "r": [
+    26,
+    15,
+    29,
+    17
+   ],
+   "tall": true,
+   "label": "formwork"
+  },
+  {
+   "f": 3,
+   "r": [
+    33,
+    13,
+    36,
+    14.5
+   ],
+   "tall": false,
+   "label": "rebar"
+  },
+  {
+   "f": 3,
+   "r": [
+    37,
+    17,
+    40,
+    20
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 3,
+   "r": [
+    27,
+    22,
+    30,
+    25
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 3,
+   "r": [
+    33.5,
+    27.5,
+    37,
+    30.5
+   ],
+   "tall": true,
+   "label": "props"
+  },
+  {
+   "f": 3,
+   "r": [
+    26,
+    30,
+    29.5,
+    33
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 3,
+   "r": [
+    37.5,
+    31,
+    40.5,
+    33
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 3,
+   "r": [
+    20,
+    25,
+    22.5,
+    28
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 3,
+   "r": [
+    19.5,
+    31.5,
+    21.5,
+    33.5
+   ],
+   "tall": false,
+   "label": "cement"
+  },
+  {
+   "f": 3,
+   "r": [
+    24.6,
+    10.6,
+    25.2,
+    11.9
+   ],
+   "tall": false,
+   "label": "brace"
+  },
+  {
+   "f": 3,
+   "r": [
+    43.5,
+    19.8,
+    46.5,
+    22.2
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 3,
+   "r": [
+    52.6,
+    18.6,
+    53.6,
+    23.4
+   ],
+   "tall": true,
+   "label": "shelves"
+  },
+  {
+   "f": 3,
+   "r": [
+    48.6,
+    20.2,
+    50.4,
+    21.6
+   ],
+   "tall": false,
+   "label": "files"
+  },
+  {
+   "f": 3,
+   "r": [
+    43.5,
+    28.5,
+    46.5,
+    30
+   ],
+   "tall": false,
+   "label": "desk"
+  },
+  {
+   "f": 3,
+   "r": [
+    47.5,
+    31.5,
+    50.5,
+    33
+   ],
+   "tall": false,
+   "label": "plan table"
+  },
+  {
+   "f": 3,
+   "r": [
+    42.6,
+    34.2,
+    43.8,
+    35.6
+   ],
+   "tall": true,
+   "label": "cabinet"
+  },
+  {
+   "f": 4,
+   "r": [
+    26,
+    19.2,
+    29.5,
+    21.5
+   ],
+   "tall": true,
+   "label": "formwork"
+  },
+  {
+   "f": 4,
+   "r": [
+    39,
+    14,
+    44,
+    15
+   ],
+   "tall": false,
+   "label": "rebar"
+  },
+  {
+   "f": 4,
+   "r": [
+    41,
+    27,
+    44,
+    30
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 4,
+   "r": [
+    30,
+    31,
+    31.5,
+    32.5
+   ],
+   "tall": false,
+   "label": "bucket"
+  },
+  {
+   "f": 4,
+   "r": [
+    21,
+    29,
+    25,
+    33
+   ],
+   "tall": true,
+   "label": "shed"
+  },
+  {
+   "f": 4,
+   "r": [
+    45.5,
+    19,
+    47.5,
+    22.4
+   ],
+   "tall": true,
+   "label": "tanks"
+  },
+  {
+   "f": 4,
+   "r": [
+    27,
+    33.5,
+    30,
+    34.5
+   ],
+   "tall": false,
+   "label": "rebar"
+  },
+  {
+   "f": 4,
+   "r": [
+    33,
+    15,
+    35,
+    17
+   ],
+   "tall": true,
+   "label": "blocks"
+  },
+  {
+   "f": 4,
+   "r": [
+    48.5,
+    26,
+    51.5,
+    28
+   ],
+   "tall": true,
+   "label": "cement"
+  },
+  {
+   "f": 4,
+   "r": [
+    34.5,
+    22.5,
+    37.5,
+    25.5
+   ],
+   "tall": true,
+   "label": "crane mast"
+  },
+  {
+   "f": 4,
+   "r": [
+    36,
+    32.5,
+    39,
+    35.4
+   ],
+   "tall": true,
+   "label": "plywood"
+  },
+  {
+   "f": 4,
+   "r": [
+    38,
+    25,
+    40.5,
+    27.5
+   ],
+   "tall": true,
+   "label": "formwork"
+  },
+  {
+   "f": 4,
+   "r": [
+    30,
+    21,
+    32.5,
+    23.4
+   ],
+   "tall": true,
+   "label": "formwork"
+  },
+  {
+   "f": 4,
+   "r": [
+    39.5,
+    30.6,
+    41.5,
+    32.4
+   ],
+   "tall": true,
+   "label": "rebar cages"
+  },
+  {
+   "f": 4,
+   "r": [
+    46,
+    33,
+    48.4,
+    35
+   ],
+   "tall": true,
+   "label": "rebar cages"
+  },
+  {
+   "f": 4,
+   "r": [
+    25.5,
+    25.5,
+    28.5,
+    27.5
+   ],
+   "tall": true,
+   "label": "formwork"
+  },
+  {
+   "f": 0,
+   "r": [
+    17.75,
+    23.75,
+    18.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    23.75,
+    23.75,
+    24.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    29.75,
+    11.75,
+    30.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    29.75,
+    17.75,
+    30.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    29.75,
+    23.75,
+    30.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    35.75,
+    11.75,
+    36.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    35.75,
+    17.75,
+    36.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    41.75,
+    11.75,
+    42.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    41.75,
+    17.75,
+    42.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    41.75,
+    23.75,
+    42.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    47.75,
+    23.75,
+    48.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 0,
+   "r": [
+    53.75,
+    23.75,
+    54.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    17.75,
+    23.75,
+    18.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    17.75,
+    29.75,
+    18.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    17.75,
+    35.75,
+    18.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    23.75,
+    23.75,
+    24.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    23.75,
+    29.75,
+    24.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    23.75,
+    35.75,
+    24.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    29.75,
+    11.75,
+    30.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    29.75,
+    17.75,
+    30.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    29.75,
+    23.75,
+    30.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    29.75,
+    29.75,
+    30.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    29.75,
+    35.75,
+    30.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    35.75,
+    11.75,
+    36.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    35.75,
+    17.75,
+    36.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    35.75,
+    29.75,
+    36.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    35.75,
+    35.75,
+    36.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    41.75,
+    11.75,
+    42.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    41.75,
+    17.75,
+    42.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    41.75,
+    23.75,
+    42.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    47.75,
+    23.75,
+    48.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 1,
+   "r": [
+    53.75,
+    23.75,
+    54.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    17.75,
+    23.75,
+    18.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    17.75,
+    29.75,
+    18.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    17.75,
+    35.75,
+    18.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    23.75,
+    23.75,
+    24.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    23.75,
+    29.75,
+    24.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    23.75,
+    35.75,
+    24.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    29.75,
+    11.75,
+    30.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    29.75,
+    17.75,
+    30.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    29.75,
+    23.75,
+    30.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    29.75,
+    29.75,
+    30.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    29.75,
+    35.75,
+    30.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    35.75,
+    11.75,
+    36.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    35.75,
+    17.75,
+    36.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    35.75,
+    29.75,
+    36.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    35.75,
+    35.75,
+    36.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    41.75,
+    11.75,
+    42.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    41.75,
+    17.75,
+    42.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    41.75,
+    23.75,
+    42.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    41.75,
+    29.75,
+    42.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    41.75,
+    35.75,
+    42.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    47.75,
+    23.75,
+    48.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    47.75,
+    29.75,
+    48.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    47.75,
+    35.75,
+    48.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    53.75,
+    23.75,
+    54.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    53.75,
+    29.75,
+    54.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 2,
+   "r": [
+    53.75,
+    35.75,
+    54.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    17.75,
+    23.75,
+    18.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    17.75,
+    29.75,
+    18.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    17.75,
+    35.75,
+    18.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    23.75,
+    23.75,
+    24.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    23.75,
+    29.75,
+    24.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    23.75,
+    35.75,
+    24.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    29.75,
+    11.75,
+    30.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    29.75,
+    17.75,
+    30.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    29.75,
+    23.75,
+    30.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    29.75,
+    29.75,
+    30.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    29.75,
+    35.75,
+    30.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    35.75,
+    11.75,
+    36.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    35.75,
+    17.75,
+    36.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    35.75,
+    29.75,
+    36.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    35.75,
+    35.75,
+    36.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 3,
+   "r": [
+    41.75,
+    11.75,
+    42.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    17.75,
+    23.75,
+    18.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    17.75,
+    29.75,
+    18.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    17.75,
+    35.75,
+    18.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    23.75,
+    23.75,
+    24.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    23.75,
+    29.75,
+    24.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    23.75,
+    35.75,
+    24.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    29.75,
+    11.75,
+    30.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    29.75,
+    17.75,
+    30.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    29.75,
+    23.75,
+    30.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    29.75,
+    29.75,
+    30.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    29.75,
+    35.75,
+    30.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    35.75,
+    11.75,
+    36.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    35.75,
+    17.75,
+    36.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    35.75,
+    29.75,
+    36.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    35.75,
+    35.75,
+    36.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    41.75,
+    11.75,
+    42.25,
+    12.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    41.75,
+    17.75,
+    42.25,
+    18.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    41.75,
+    23.75,
+    42.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    41.75,
+    29.75,
+    42.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    41.75,
+    35.75,
+    42.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    47.75,
+    23.75,
+    48.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    47.75,
+    29.75,
+    48.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    47.75,
+    35.75,
+    48.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    53.75,
+    23.75,
+    54.25,
+    24.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    53.75,
+    29.75,
+    54.25,
+    30.25
+   ],
+   "tall": true,
+   "label": ""
+  },
+  {
+   "f": 4,
+   "r": [
+    53.75,
+    35.75,
+    54.25,
+    36.25
+   ],
+   "tall": true,
+   "label": ""
+  }
+ ],
+ "roofs": [
+  {
+   "f": 0,
+   "r": [
+    24,
+    52.5,
+    34.5,
+    58.5
+   ],
+   "label": "cement shed"
+  }
+ ],
+ "arms": "not set yet: Mission 1's .45 pistols, revolvers and shotguns assumed",
+ "mass_auto": [
+  [
+   10.5,
+   4.5,
+   61.5,
+   12
+  ],
+  [
+   10.5,
+   12,
+   18,
+   28.5
+  ],
+  [
+   54,
+   12,
+   61.5,
+   30.75
+  ],
+  [
+   1.5,
+   28.5,
+   18,
+   36
+  ],
+  [
+   54,
+   30.75,
+   64.5,
+   36
+  ],
+  [
+   37.5,
+   36,
+   64.5,
+   38.25
+  ],
+  [
+   1.5,
+   36,
+   9,
+   54
+  ],
+  [
+   57,
+   38.25,
+   64.5,
+   54
+  ],
+  [
+   -6,
+   54,
+   9,
+   61.5
+  ],
+  [
+   57,
+   54,
+   67.5,
+   61.5
+  ],
+  [
+   -6,
+   61.5,
+   0,
+   69
+  ],
+  [
+   60,
+   61.5,
+   67.5,
+   69
+  ],
+  [
+   -6,
+   69,
+   67.5,
+   76.5
+  ]
+ ],
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 2,
+   "room": "The yard",
+   "kind": "waves",
+   "start": 4,
+   "wave": 6,
+   "max": 5,
+   "killTo": 10,
+   "trigger": "C1, as they realise what he's asking about",
+   "f": 0,
+   "waves": [
+    {
+     "n": 4,
+     "from": "in the yard, at the container, the plywood and the rebar"
+    },
+    {
+     "n": 3,
+     "from": "out of the bunkhouse"
+    },
+    {
+     "n": 3,
+     "from": "out of the lobby's open front"
+    }
+   ],
+   "opens": "nothing: the lobby front is open, and the last wave comes out of it, the way in",
+   "foes": [
+    [
+     30,
+     45.5
+    ],
+    [
+     24,
+     43.6,
+     "c"
+    ],
+    [
+     44.5,
+     44
+    ],
+    [
+     52,
+     46,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     21.6,
+     44
+    ],
+    [
+     34.5,
+     36.8
+    ]
+   ],
+   "lab": [
+    38.6,
+    50.2
+   ],
+   "note": "The first firefight (\"around the lower construction areas\"). A wave encounter in the yard among the materials: the container, the plywood stacks and the dump truck are full cover, the rebar and the mixer low. Kill 10; at most 5 up at once."
+  },
+  {
+   "id": "F2",
+   "sec": 3,
+   "room": "Lobby + equipment store",
+   "start": 5,
+   "wave": 1,
+   "max": 5,
+   "trigger": "the lobby's open front",
+   "f": 0,
+   "foes": [
+    [
+     31,
+     29.6,
+     "c"
+    ],
+    [
+     37,
+     33
+    ],
+    [
+     40.6,
+     31.6
+    ],
+    [
+     45,
+     30.6
+    ],
+    [
+     50,
+     34,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     35.6,
+     27.2
+    ]
+   ],
+   "lab": [
+    34.5,
+    38.6
+   ],
+   "note": "An unfinished lobby, nine columns' worth of bare concrete and stacks of tiles and crates, and the equipment store through its side door. One more comes in from the hall."
+  },
+  {
+   "id": "F3",
+   "sec": 3,
+   "room": "The hall, under the atrium",
+   "start": 6,
+   "wave": 0,
+   "max": 6,
+   "trigger": "the doorway into the hall",
+   "f": 0,
+   "foes": [
+    [
+     34,
+     23
+    ],
+    [
+     27,
+     19.6,
+     "c"
+    ],
+    [
+     44.6,
+     21.4,
+     "c"
+    ],
+    [
+     21,
+     25.4
+    ],
+    [
+     33,
+     20.4,
+     "",
+     1
+    ],
+    [
+     39,
+     27.6,
+     "",
+     1
+    ]
+   ],
+   "lab": [
+    36,
+    18.6
+   ],
+   "note": "Under the shoring props, round the open atrium. Two are up on floor 1's edge, shooting down through it: the first fire from above, and the first sign the building goes up."
+  },
+  {
+   "id": "F4",
+   "sec": 4,
+   "room": "Floor 1, the walkway",
+   "start": 6,
+   "wave": 1,
+   "max": 6,
+   "trigger": "out of the west stair",
+   "f": 1,
+   "foes": [
+    [
+     22,
+     29.6,
+     "c"
+    ],
+    [
+     28,
+     34
+    ],
+    [
+     38,
+     29.6,
+     "c"
+    ],
+    [
+     33,
+     18.6
+    ],
+    [
+     33,
+     20.6,
+     "",
+     2
+    ],
+    [
+     39,
+     27.6,
+     "",
+     2
+    ]
+   ],
+   "waveDoors": [
+    [
+     29.4,
+     19.5
+    ]
+   ],
+   "lab": [
+    36,
+    38.4
+   ],
+   "note": "Down the west side, east along the south, then north over the plank walkway across the atrium with nothing either side of it. Two shoot down from floor 2's edge; the last one comes down the timber stair, which is the way up."
+  },
+  {
+   "id": "F5",
+   "sec": 5,
+   "room": "Floor 2, the props",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "the top of the timber stair",
+   "f": 2,
+   "foes": [
+    [
+     22,
+     28.6
+    ],
+    [
+     27,
+     22.6,
+     "c"
+    ],
+    [
+     34,
+     33.6
+    ],
+    [
+     40,
+     30,
+     "c"
+    ],
+    [
+     36,
+     18.4
+    ]
+   ],
+   "waveDoors": [
+    [
+     34,
+     12.3
+    ]
+   ],
+   "lab": [
+    36,
+    38.4
+   ],
+   "note": "A forest of props under floor 3's fresh slab: short lanes, nothing longer than the gaps between them. Two climb in off the scaffold, the way on."
+  },
+  {
+   "id": "F6",
+   "sec": 5,
+   "room": "The scaffold",
+   "start": 5,
+   "wave": 0,
+   "max": 5,
+   "trigger": "stepping out onto the scaffold",
+   "f": 2,
+   "foes": [
+    [
+     24.6,
+     11.25,
+     "c"
+    ],
+    [
+     28.4,
+     11.25
+    ],
+    [
+     21.6,
+     11.25,
+     "c"
+    ],
+    [
+     26,
+     11.25,
+     "",
+     3
+    ],
+    [
+     27.6,
+     13.6,
+     "",
+     3
+    ]
+   ],
+   "lab": [
+    27,
+    9.6
+   ],
+   "note": "A 1.5 m plank deck outside the north face, bracing every few metres, and two on the lift above firing down. West along it to the ladder."
+  },
+  {
+   "id": "F7",
+   "sec": 6,
+   "room": "Floor 3, west",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "stepping in off the scaffold",
+   "f": 3,
+   "foes": [
+    [
+     28,
+     18.4,
+     "c"
+    ],
+    [
+     34,
+     21
+    ],
+    [
+     38,
+     26.4,
+     "c"
+    ],
+    [
+     25,
+     27.6
+    ],
+    [
+     22,
+     33.6,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     19.5,
+     18.4
+    ]
+   ],
+   "lab": [
+    30,
+    38.4
+   ],
+   "note": "Formwork, rebar and block stacks. The plywood wall to the office wing has its door barred from their side, so the way on is the west stair to the top. The last two come down it."
+  },
+  {
+   "id": "F8",
+   "sec": 7,
+   "room": "The top deck",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "the stair head's door",
+   "f": 4,
+   "foes": [
+    [
+     27,
+     23,
+     "c"
+    ],
+    [
+     33,
+     19.4
+    ],
+    [
+     40,
+     25
+    ],
+    [
+     46,
+     30.6,
+     "c"
+    ],
+    [
+     30,
+     30
+    ]
+   ],
+   "waveDoors": [
+    [
+     51,
+     18.4
+    ]
+   ],
+   "lab": [
+    36,
+    38.4
+   ],
+   "note": "Open sky, the city round it, column formwork and starter bars standing up across the deck, the crane's mast in the middle. Two come up the east stair: that's the way down into the office."
+  },
+  {
+   "id": "F9",
+   "sec": 8,
+   "room": "Records + the meeting room",
+   "start": 4,
+   "wave": 0,
+   "max": 4,
+   "trigger": "the east stair's door into the records room",
+   "f": 3,
+   "foes": [
+    [
+     45,
+     21,
+     "c"
+    ],
+    [
+     44.4,
+     25.6
+    ],
+    [
+     52,
+     21.4
+    ],
+    [
+     49,
+     25.6,
+     "c"
+    ]
+   ],
+   "lab": [
+    48,
+    38.4
+   ],
+   "note": "The wing's finished: plastered walls, a fluorescent tube, filing. Four holding the records, the meeting room and the corridor in front of the foreman's office."
+  },
+  {
+   "id": "F10",
+   "sec": 8,
+   "room": "The foreman's office",
+   "kind": "waves",
+   "start": 4,
+   "wave": 7,
+   "max": 5,
+   "killTo": 11,
+   "trigger": "C2, after the voicemail (I6)",
+   "f": 3,
+   "waves": [
+    {
+     "n": 4,
+     "from": "up the east stair, into the records room and the corridor"
+    },
+    {
+     "n": 4,
+     "from": "through the office's plywood door, off floor 3"
+    },
+    {
+     "n": 3,
+     "from": "down the east stair from the deck"
+    }
+   ],
+   "opens": "the way down: the last wave came down the east stair, and with them dead it's clear",
+   "foes": [
+    [
+     47.6,
+     25.6
+    ],
+    [
+     52,
+     25.6,
+     "c"
+    ],
+    [
+     44,
+     25.6,
+     "c"
+    ],
+    [
+     50.6,
+     21
+    ]
+   ],
+   "waveDoors": [
+    [
+     51,
+     18.6
+    ],
+    [
+     41.6,
+     31.1
+    ]
+   ],
+   "lab": [
+    46.5,
+    38.4
+   ],
+   "note": "The remaining gunmen converge on the office to get rid of the records and keep him from leaving with them (the scenario). He holds the office: the desk and the plan table are low cover, the cabinet full. Kill 11; at most 5 up."
+  },
+  {
+   "id": "F11",
+   "sec": 9,
+   "room": "The east stair, between floors",
+   "start": 4,
+   "wave": 0,
+   "max": 4,
+   "trigger": "back into the east stair",
+   "f": 3,
+   "foes": [
+    [
+     50.6,
+     17.6,
+     "",
+     2
+    ],
+    [
+     52.6,
+     14.6,
+     "c",
+     2
+    ],
+    [
+     50,
+     17.6,
+     "",
+     4
+    ],
+    [
+     53,
+     17.6,
+     "",
+     4
+    ]
+   ],
+   "lab": [
+    51,
+    10.4
+   ],
+   "note": "Trapped between floors (the scenario): two waiting at the foot of the flight below, two coming down from the deck behind him."
+  },
+  {
+   "id": "F12",
+   "sec": 9,
+   "room": "Floor 2, east",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "the foot of the east stair",
+   "f": 2,
+   "foes": [
+    [
+     45,
+     22,
+     "c"
+    ],
+    [
+     44,
+     31
+    ],
+    [
+     51,
+     30,
+     "c"
+    ],
+    [
+     52,
+     24.4
+    ],
+    [
+     46,
+     14
+    ],
+    [
+     31,
+     21.6,
+     "",
+     2
+    ]
+   ],
+   "waveDoors": [
+    [
+     55.5,
+     23.4
+    ]
+   ],
+   "lab": [
+    48,
+    38.4
+   ],
+   "note": "The side of floor 2 the climb never saw, the same props, and the atrium from the other side: one across it on the west slab where he fought F5. Two come up the scaffold stair tower, the way down."
+  },
+  {
+   "id": "F13",
+   "sec": 9,
+   "room": "Floor 1, the workers' quarters",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "in off the tower",
+   "f": 1,
+   "foes": [
+    [
+     45,
+     30,
+     "c"
+    ],
+    [
+     50,
+     32.4
+    ],
+    [
+     52.6,
+     31.4,
+     "c"
+    ],
+    [
+     45,
+     22
+    ],
+    [
+     51,
+     22.4,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     52.3,
+     36.6
+    ]
+   ],
+   "lab": [
+    48,
+    40.2
+   ],
+   "note": "Plywood rooms with bunks and lockers where the workers sleep, and floor 1's east slab through the door. The walkway he crossed is in sight across the atrium. Two come up the ramp from the yard: the way down."
+  },
+  {
+   "id": "F14",
+   "sec": 2,
+   "room": "The yard, from the ramp",
+   "kind": "waves",
+   "start": 4,
+   "wave": 8,
+   "max": 6,
+   "killTo": 12,
+   "trigger": "C3, at the top of the ramp",
+   "f": 0,
+   "waves": [
+    {
+     "n": 4,
+     "from": "in the yard, moved in among the materials"
+    },
+    {
+     "n": 4,
+     "from": "out of the van at the gate"
+    },
+    {
+     "n": 4,
+     "from": "out of the lobby, behind him"
+    }
+   ],
+   "opens": "the gate: the last of them came in by it",
+   "foes": [
+    [
+     30,
+     51.4,
+     "c"
+    ],
+    [
+     44.5,
+     50.6
+    ],
+    [
+     23,
+     47.6
+    ],
+    [
+     50,
+     52,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     42,
+     60.2
+    ],
+    [
+     34.5,
+     36.8
+    ]
+   ],
+   "lab": [
+    36,
+    63.6
+   ],
+   "note": "Loop: the yard again, from the north-east corner down the ramp, with the gate he came in by at the far end. Reinforcements arrive by van (C3). Kill 12, at most 6 up; then out through the gate."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 0,
+   "x": 47,
+   "y": 59.4,
+   "sec": 2,
+   "name": "The guard hut",
+   "req": false,
+   "src": "scenario",
+   "what": "Vehicles have been arriving outside normal working hours.",
+   "sug": "The guard's logbook: trucks and vans in after ten at night, plate numbers but no supplier.",
+   "does": ""
+  },
+  {
+   "id": "I2",
+   "f": 0,
+   "x": 45,
+   "y": 33.7,
+   "sec": 3,
+   "name": "The equipment store",
+   "req": false,
+   "src": "scenario",
+   "what": "Packages and paperwork that don't belong with the building materials.",
+   "sug": "Taped cartons among the tool crates, waybills with no supplier, a bundle of courier slips.",
+   "does": ""
+  },
+  {
+   "id": "I3",
+   "f": 3,
+   "x": 45,
+   "y": 22.8,
+   "sec": 8,
+   "name": "The meeting room",
+   "req": false,
+   "src": "scenario",
+   "what": "A room taken over for meetings and deliveries.",
+   "sug": "Monobloc chairs round the table, full ashtrays, a cot, a wall calendar with nights circled.",
+   "does": ""
+  },
+  {
+   "id": "I4",
+   "f": 3,
+   "x": 45,
+   "y": 29.4,
+   "sec": 8,
+   "name": "The delivery paperwork",
+   "req": true,
+   "src": "scenario",
+   "what": "The paperwork for the forged passports from Mission 2: they were delivered here, then moved somewhere else. Among the delivery notes, again and again, \"2 loads\", with no explanation.",
+   "sug": "",
+   "does": ""
+  },
+  {
+   "id": "I5",
+   "f": 3,
+   "x": 49,
+   "y": 32.4,
+   "sec": 8,
+   "name": "The blueprints",
+   "req": true,
+   "src": "scenario",
+   "what": "Spread on the desks and pinned to the walls: plans of several buildings associated with Politician A, \"The Despot\". Entrances circled, service access highlighted, security positions, parking entrances and maintenance routes marked. He takes it that The Despot owns or controls the site.",
+   "sug": "",
+   "does": ""
+  },
+  {
+   "id": "I6",
+   "f": 3,
+   "x": 44.4,
+   "y": 33.8,
+   "sec": 8,
+   "name": "The voicemail",
+   "req": true,
+   "src": "scenario",
+   "what": "Very short: no names, no address, nothing about what's being moved. Only a specific time.",
+   "sug": "On the office phone's answering machine.",
+   "does": "Saves CP12, then C2: F10 starts."
+  },
+  {
+   "id": "I7",
+   "f": 0,
+   "x": 44.6,
+   "y": 63.4,
+   "sec": 1,
+   "name": "The way out",
+   "req": true,
+   "src": "suggestion",
+   "what": "",
+   "sug": "Out through the gate to his car with the documents.",
+   "does": "Ends the level (ALevelExitTrigger::Fire)."
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 0,
+   "x": 40.4,
+   "y": 52,
+   "sec": 2,
+   "at": "in the yard, once he starts asking about the delivery",
+   "src": "scenario",
+   "shows": "They realise he's investigating the delivery, and the men in the yard are not construction security. Who he asks, and how it turns, is yours. F1 starts as it ends.",
+   "path": []
+  },
+  {
+   "id": "C2",
+   "f": 3,
+   "x": 46.6,
+   "y": 33,
+   "sec": 8,
+   "at": "the voicemail played (I6)",
+   "src": "scenario",
+   "shows": "The remaining gunmen converging on the office: men on the east stair, the plywood door shaking, to destroy the records and stop him leaving with them. F10 starts as it ends.",
+   "path": []
+  },
+  {
+   "id": "C3",
+   "f": 1,
+   "x": 53,
+   "y": 37.4,
+   "sec": 9,
+   "at": "the top of the ramp",
+   "src": "suggestion",
+   "shows": "A van turns in at the gate and more of them get out. F14 starts as it ends.",
+   "path": [
+    [
+     42,
+     67.5
+    ],
+    [
+     42,
+     61.5
+    ],
+    [
+     42,
+     58
+    ]
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 0,
+   "x": 3,
+   "y": 65.25,
+   "sec": 1,
+   "at": "level start"
+  },
+  {
+   "id": "CP2",
+   "f": 0,
+   "x": 42,
+   "y": 59.4,
+   "sec": 2,
+   "at": "through the gate"
+  },
+  {
+   "id": "CP3",
+   "f": 0,
+   "x": 34.5,
+   "y": 37.4,
+   "sec": 2,
+   "at": "the lobby front, F1 done"
+  },
+  {
+   "id": "CP4",
+   "f": 0,
+   "x": 35.6,
+   "y": 28.4,
+   "sec": 3,
+   "at": "the doorway into the hall, F2 done"
+  },
+  {
+   "id": "CP5",
+   "f": 1,
+   "x": 21,
+   "y": 19.2,
+   "sec": 4,
+   "at": "floor 1: out of the west stair"
+  },
+  {
+   "id": "CP6",
+   "f": 2,
+   "x": 24.4,
+   "y": 19.5,
+   "sec": 5,
+   "at": "floor 2: the top of the timber stair"
+  },
+  {
+   "id": "CP7",
+   "f": 2,
+   "x": 33,
+   "y": 11.25,
+   "sec": 5,
+   "at": "out on the scaffold"
+  },
+  {
+   "id": "CP8",
+   "f": 3,
+   "x": 27,
+   "y": 13.2,
+   "sec": 6,
+   "at": "floor 3: in off the scaffold"
+  },
+  {
+   "id": "CP9",
+   "f": 4,
+   "x": 21,
+   "y": 19.2,
+   "sec": 7,
+   "at": "the top deck: out of the stair head"
+  },
+  {
+   "id": "CP10",
+   "f": 3,
+   "x": 51,
+   "y": 19.2,
+   "sec": 8,
+   "at": "the office wing: down the east stair"
+  },
+  {
+   "id": "CP11",
+   "f": 3,
+   "x": 47.6,
+   "y": 28.2,
+   "sec": 8,
+   "at": "the foreman's office, F9 done"
+  },
+  {
+   "id": "CP12",
+   "f": 3,
+   "x": 47,
+   "y": 34.6,
+   "sec": 8,
+   "at": "the voicemail heard (I6), before C2"
+  },
+  {
+   "id": "CP13",
+   "f": 2,
+   "x": 49.5,
+   "y": 19.2,
+   "sec": 9,
+   "at": "floor 2 east: the foot of the east stair, F11 done"
+  },
+  {
+   "id": "CP14",
+   "f": 1,
+   "x": 55.5,
+   "y": 30.4,
+   "sec": 9,
+   "at": "the foot of the tower, F12 done"
+  },
+  {
+   "id": "CP15",
+   "f": 1,
+   "x": 52.6,
+   "y": 37.6,
+   "sec": 9,
+   "at": "the ramp's landing, before C3"
+  },
+  {
+   "id": "CP16",
+   "f": 0,
+   "x": 40,
+   "y": 59.4,
+   "sec": 2,
+   "at": "the gate, F14 done"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 0,
+   "x": 20.4,
+   "y": 33.6,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 52.6,
+   "y": 29.6,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 19.4,
+   "y": 34.6,
+   "label": "first aid"
+  },
+  {
+   "f": 2,
+   "x": 40.6,
+   "y": 35.2,
+   "label": "first aid"
+  },
+  {
+   "f": 3,
+   "x": 19.4,
+   "y": 34.6,
+   "label": "first aid"
+  },
+  {
+   "f": 3,
+   "x": 52.6,
+   "y": 34,
+   "label": "first aid"
+  },
+  {
+   "f": 1,
+   "x": 43.2,
+   "y": 35,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 11.4,
+   "y": 59.4,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": [
+  3,
+  65.25
+ ],
+ "sightlines_measured": {
+  "1": {
+   "len": 28.25,
+   "floor": 0,
+   "a": [
+    28.13,
+    62.63
+   ],
+   "b": [
+    0.3,
+    67.53
+   ]
+  },
+  "2": {
+   "len": 35.5,
+   "floor": 0,
+   "a": [
+    9.38,
+    57.38
+   ],
+   "b": [
+    44.68,
+    61.09
+   ]
+  },
+  "3": {
+   "len": 28.75,
+   "floor": 0,
+   "a": [
+    46.88,
+    29.63
+   ],
+   "b": [
+    21.49,
+    43.12
+   ]
+  },
+  "4": {
+   "len": 26.25,
+   "floor": 1,
+   "a": [
+    25.13,
+    12.38
+   ],
+   "b": [
+    37.45,
+    35.55
+   ]
+  },
+  "5": {
+   "len": 28.5,
+   "floor": 2,
+   "a": [
+    24.38,
+    35.63
+   ],
+   "b": [
+    41.13,
+    12.57
+   ]
+  },
+  "6": {
+   "len": 25.75,
+   "floor": 3,
+   "a": [
+    18.38,
+    25.13
+   ],
+   "b": [
+    41.52,
+    13.84
+   ]
+  },
+  "7": {
+   "len": 29,
+   "floor": 4,
+   "a": [
+    34.13,
+    13.13
+   ],
+   "b": [
+    53.53,
+    34.68
+   ]
+  },
+  "8": {
+   "len": 11.5,
+   "floor": 3,
+   "a": [
+    46.88,
+    24.38
+   ],
+   "b": [
+    49.27,
+    35.62
+   ]
+  },
+  "9": {
+   "len": 26,
+   "floor": 1,
+   "a": [
+    44.63,
+    26.63
+   ],
+   "b": [
+    19.9,
+    18.59
+   ]
+  }
+ }
+}

@@ -1,4 +1,5 @@
 #include "Gameplay/EncounterEvent.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "Gameplay/EncounterTrigger.h"
 #include "Enemies/BarkSubsystem.h"
 #include "Enemies/EnemyBase.h"
@@ -64,6 +65,7 @@ void AEncounterEvent::BeginPlay()
 	Super::BeginPlay();
 
 	SetActorTickEnabled(false);
+	UCheckpointSubsystem::RegisterPlaced(this);
 	if (bStartOnBeginPlay)
 	{
 		StartEvent();

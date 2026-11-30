@@ -13,7 +13,8 @@ UENUM(BlueprintType)
 enum class EPlayerSetting : uint8
 {
 	MouseSensitivity,
-	ControllerSensitivity
+	ControllerSensitivity,
+	MouseAimSensitivity
 };
 
 /** A player setting on a slider, for the Options page. The Blueprint child (WBP_SettingSlider)

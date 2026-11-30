@@ -101,8 +101,18 @@ void UProjectBopisAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	ProneReloadAlpha = FMath::FInterpConstantTo(ProneReloadAlpha, bUpperBodyMontage ? 1.0f : 0.0f,
 		DeltaSeconds, ProneReloadBlendSpeed);
 	bIsAiming = Character->IsAiming() && !Character->IsWeaponBlocked();
+	bIsUnarmed = Holder && Holder->IsHolstered();
 
-	if (Weapon)
+	if (bIsUnarmed)
+	{
+		// Put away: he walks as the lowered one-handed pistol does, on Lyra's unarmed clips (open
+		// hands, the left arm at his side), but with no gun to close the hand on (UpdateRightHandGrip)
+		// and none in the left. Raised, it would be the pistol's poses: blocked combat never raises it.
+		CurrentAnimType = EWeaponAnimType::PistolOneHanded;
+		bIsPistolHold = true;
+		bIsDualWield = false;
+	}
+	else if (Weapon)
 	{
 		CurrentAnimType = Weapon->GetAnimType();
 		bIsPistolHold = IsPistolAnimType(CurrentAnimType);
@@ -994,7 +1004,8 @@ void UProjectBopisAnimInstance::UpdateRightHandGrip(const AWeaponBase* Weapon, f
 		RightHandGripPose = Pose;
 	}
 
-	const float Target = (Pose && !bEquipAnimating && !bThrowingGrenade) ? 1.0f : 0.0f;
+	// Put away, the hand is empty: the clips' open hand stays.
+	const float Target = (Pose && !bIsUnarmed && !bEquipAnimating && !bThrowingGrenade) ? 1.0f : 0.0f;
 	RightHandGripPoseAlpha = FMath::FInterpTo(RightHandGripPoseAlpha, Target, DeltaSeconds, UpperBodyInterpSpeed);
 }
 

@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Weapons/WeaponBase.h"
+#include "Gameplay/CheckpointState.h"
 #include "AmmoPickup.generated.h"
 
 class USphereComponent;
@@ -17,11 +18,15 @@ class USoundBase;
  *  pickup, which is only destroyed once empty. Never respawns.
  */
 UCLASS()
-class PROJECTBOPIS_API AAmmoPickup : public AActor
+class PROJECTBOPIS_API AAmmoPickup : public AActor, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: the amount left.
+	virtual int32 SaveCheckpointState() const override { return Amount; }
+	virtual void RestoreCheckpointState(int32 State) override { Amount = State; }
+
 
 	AAmmoPickup();
 

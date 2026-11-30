@@ -1,0 +1,3747 @@
+{
+ "name": "Mission 14: The Criminal's estate, part I",
+ "level": "Lvl_14_Estate",
+ "drafted": "2026-11-29",
+ "guides": "Gunmen and pickups are rough guides (user, 2026-11-12); the geometry is followed.",
+ "time_model": {
+  "walk_m_s": 2.5,
+  "s_per_gunman": [
+   12,
+   20
+  ],
+  "s_per_inspect": [
+   15,
+   45
+  ],
+  "s_per_cutscene": [
+   5,
+   12
+  ],
+  "route_m": 416,
+  "minutes": [
+   21,
+   36
+  ]
+ },
+ "route": [
+  {
+   "sec": 1,
+   "f": 0,
+   "pts": [
+    [
+     4,
+     103
+    ],
+    [
+     13,
+     101
+    ],
+    [
+     13,
+     92
+    ],
+    [
+     17,
+     82.6
+    ],
+    [
+     12,
+     79
+    ],
+    [
+     12,
+     78
+    ]
+   ]
+  },
+  {
+   "sec": 2,
+   "f": 0,
+   "pts": [
+    [
+     12,
+     78
+    ],
+    [
+     12,
+     68.5
+    ],
+    [
+     20,
+     68.5
+    ],
+    [
+     23,
+     64
+    ],
+    [
+     24,
+     64
+    ]
+   ]
+  },
+  {
+   "sec": 3,
+   "f": 0,
+   "pts": [
+    [
+     24,
+     64
+    ],
+    [
+     30,
+     64
+    ],
+    [
+     35,
+     60
+    ],
+    [
+     37.2,
+     59
+    ],
+    [
+     37.2,
+     58
+    ],
+    [
+     37.2,
+     57.4
+    ],
+    [
+     28,
+     57.2
+    ],
+    [
+     20,
+     53
+    ],
+    [
+     13.2,
+     48
+    ],
+    [
+     13.2,
+     46
+    ]
+   ]
+  },
+  {
+   "sec": 4,
+   "f": 0,
+   "pts": [
+    [
+     13.2,
+     46
+    ],
+    [
+     13.2,
+     40
+    ],
+    [
+     10,
+     35
+    ],
+    [
+     10,
+     27
+    ],
+    [
+     17,
+     27
+    ],
+    [
+     23,
+     30
+    ],
+    [
+     24,
+     30
+    ]
+   ]
+  },
+  {
+   "sec": 5,
+   "f": 0,
+   "pts": [
+    [
+     24,
+     30
+    ],
+    [
+     28.6,
+     28
+    ],
+    [
+     28.6,
+     40
+    ],
+    [
+     39,
+     40.6
+    ],
+    [
+     43,
+     41
+    ],
+    [
+     44,
+     41
+    ],
+    [
+     47,
+     43
+    ],
+    [
+     47,
+     49
+    ]
+   ]
+  },
+  {
+   "sec": 6,
+   "f": 0,
+   "pts": [
+    [
+     47,
+     49
+    ],
+    [
+     47,
+     56
+    ],
+    [
+     60,
+     58.6
+    ],
+    [
+     66,
+     59.6
+    ],
+    [
+     70,
+     64
+    ],
+    [
+     70,
+     76
+    ],
+    [
+     72,
+     80
+    ],
+    [
+     74.8,
+     80
+    ]
+   ]
+  },
+  {
+   "sec": 7,
+   "f": 0,
+   "pts": [
+    [
+     74.8,
+     80
+    ],
+    [
+     82,
+     79.5
+    ],
+    [
+     89,
+     78.6
+    ],
+    [
+     104,
+     77
+    ],
+    [
+     106,
+     71
+    ]
+   ]
+  },
+  {
+   "sec": 8,
+   "f": 0,
+   "pts": [
+    [
+     106,
+     71
+    ],
+    [
+     110,
+     71
+    ],
+    [
+     124,
+     71.6
+    ],
+    [
+     130,
+     77
+    ],
+    [
+     125.2,
+     79
+    ],
+    [
+     125.2,
+     80
+    ]
+   ]
+  },
+  {
+   "sec": 9,
+   "f": 0,
+   "pts": [
+    [
+     125.2,
+     80
+    ],
+    [
+     124,
+     87
+    ],
+    [
+     132,
+     82
+    ],
+    [
+     133.2,
+     80.6
+    ],
+    [
+     133.2,
+     80
+    ]
+   ]
+  },
+  {
+   "sec": 10,
+   "f": 0,
+   "pts": [
+    [
+     133.2,
+     80
+    ],
+    [
+     131,
+     78
+    ],
+    [
+     131,
+     58
+    ],
+    [
+     126,
+     51
+    ],
+    [
+     124,
+     48.6
+    ],
+    [
+     115,
+     48.6
+    ],
+    [
+     113,
+     45.4
+    ],
+    [
+     105,
+     45.4
+    ],
+    [
+     103,
+     48.6
+    ],
+    [
+     95,
+     48.6
+    ],
+    [
+     93,
+     45.4
+    ],
+    [
+     85,
+     45.4
+    ],
+    [
+     83,
+     48.4
+    ],
+    [
+     76,
+     48.4
+    ],
+    [
+     74,
+     45
+    ],
+    [
+     74,
+     44
+    ]
+   ]
+  }
+ ],
+ "order_played": [
+  "1 (C1 (the hideout), C2, the service yard)",
+  "2 (the motor pool (I1))",
+  "3 (the staff quarters, the kitchen garden)",
+  "4 (the barracks (waves))",
+  "5 (the cockpit, the west walk)",
+  "6 (the drive, the gardens' west side)",
+  "7 (the fountain court)",
+  "8 (the pool terrace)",
+  "9 (the pool house)",
+  "10 (the pool's east side, the front terrace, C3)"
+ ],
+ "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
+ "sheets": {
+  "0": "ground",
+  "1": "the residence's upper floor, +5"
+ },
+ "sections": [
+  {
+   "id": 1,
+   "name": "The road, the service yard",
+   "ground": "ground",
+   "kind": "cutscenes + fight",
+   "what": "The hideout scene first (C1). Then in alone by the service gate (C2): a truck, an SUV, the guard hut, a generator.",
+   "route_m": 36,
+   "mins": [
+    2,
+    3.5
+   ]
+  },
+  {
+   "id": 2,
+   "name": "The motor pool",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "His cars under a roof, a lift, a workbench; a campaign van (I1).",
+   "route_m": 24,
+   "mins": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "id": 3,
+   "name": "The staff quarters, the kitchen garden",
+   "ground": "ground",
+   "kind": "fights",
+   "what": "Rooms the staff left in a hurry; the vegetable beds, a water tank, a shed.",
+   "route_m": 45,
+   "mins": [
+    2.5,
+    5
+   ]
+  },
+  {
+   "id": 4,
+   "name": "The guards' barracks",
+   "ground": "ground",
+   "kind": "wave encounter",
+   "what": "Bunks, lockers, gun racks: what's left of his men live here. Waves (F5).",
+   "route_m": 35,
+   "mins": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": 5,
+   "name": "The cockpit, the west walk",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "His private sabungan: tiered seats round a low-walled pit, the cages. Out to the walk along the residence's west wall.",
+   "route_m": 42,
+   "mins": [
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 6,
+   "name": "The gardens, the west side",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "The drive and the hedged gardens: palms, beds, the fountain ahead.",
+   "route_m": 52,
+   "mins": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The fountain court",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "Through the garden wall to the fountain and the hedges of the gardens' east side.",
+   "route_m": 36,
+   "mins": [
+    2,
+    3.5
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The pool terrace",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "Through the wall to the pool terrace: loungers, a bar, cabanas; along the pool's south side.",
+   "route_m": 32,
+   "mins": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "id": 9,
+   "name": "The pool house",
+   "ground": "ground",
+   "kind": "fight",
+   "what": "Sofas, a bar, the changing rooms.",
+   "route_m": 19,
+   "mins": [
+    1.5,
+    2.5
+   ]
+  },
+  {
+   "id": 10,
+   "name": "The front terrace",
+   "ground": "ground",
+   "kind": "fight + the end",
+   "what": "Up the pool's east side and along the front terrace, between its potted palms, to the residence's doors (C3).",
+   "route_m": 95,
+   "mins": [
+    2,
+    4
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": 1,
+   "to": 2,
+   "f": 0,
+   "a": [
+    10,
+    78
+   ],
+   "b": [
+    14,
+    78
+   ],
+   "note": "the motor pool's roller door"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "f": 0,
+   "a": [
+    24,
+    63
+   ],
+   "b": [
+    24,
+    65
+   ],
+   "note": "the staff door"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "f": 0,
+   "a": [
+    12,
+    46
+   ],
+   "b": [
+    14.4,
+    46
+   ],
+   "note": "the barracks door"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "f": 0,
+   "a": [
+    24,
+    29
+   ],
+   "b": [
+    24,
+    31
+   ],
+   "note": "the cockpit door"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "f": 0,
+   "a": [
+    44,
+    50
+   ],
+   "b": [
+    50,
+    50
+   ],
+   "note": "off the walk onto the drive"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "f": 0,
+   "a": [
+    75,
+    58
+   ],
+   "b": [
+    75,
+    98
+   ],
+   "note": "past the fountain"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "f": 0,
+   "a": [
+    106,
+    68
+   ],
+   "b": [
+    106,
+    76
+   ],
+   "note": "through the wall to the pool"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "f": 0,
+   "a": [
+    124,
+    80
+   ],
+   "b": [
+    126.4,
+    80
+   ],
+   "note": "the pool house door"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "f": 0,
+   "a": [
+    132,
+    80
+   ],
+   "b": [
+    134.4,
+    80
+   ],
+   "note": "out by its north door"
+  }
+ ],
+ "streaming": "Round the grounds to the house: the service side (1 to 3), the barracks and the cockpit (4, 5), the gardens (6, 7), the pool house and the terrace (8). The residence is drawn but shut: Mission 15 plays it, from the front doors this level ends at.",
+ "areas": [
+  {
+   "id": "ROAD",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 0,
+   "y0": 100,
+   "x1": 30,
+   "y1": 106,
+   "h": 0,
+   "label": "the road"
+  },
+  {
+   "id": "ROADe",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 30,
+   "y0": 100,
+   "x1": 140,
+   "y1": 106,
+   "h": 3,
+   "label": "the road, the wall"
+  },
+  {
+   "id": "SY",
+   "sec": 1,
+   "f": 0,
+   "kind": "flat",
+   "x0": 2,
+   "y0": 78,
+   "x1": 40,
+   "y1": 100,
+   "h": 0,
+   "label": "service yard"
+  },
+  {
+   "id": "GAR",
+   "sec": 2,
+   "f": 0,
+   "kind": "room",
+   "x0": 2,
+   "y0": 58,
+   "x1": 24,
+   "y1": 78,
+   "h": 0,
+   "label": "motor pool"
+  },
+  {
+   "id": "STAFF",
+   "sec": 3,
+   "f": 0,
+   "kind": "room",
+   "x0": 24,
+   "y0": 58,
+   "x1": 40,
+   "y1": 78,
+   "h": 0,
+   "label": "staff quarters"
+  },
+  {
+   "id": "KG",
+   "sec": 3,
+   "f": 0,
+   "kind": "flat",
+   "x0": 2,
+   "y0": 46,
+   "x1": 44,
+   "y1": 58,
+   "h": 0,
+   "label": "kitchen garden"
+  },
+  {
+   "id": "BAR",
+   "sec": 4,
+   "f": 0,
+   "kind": "room",
+   "x0": 2,
+   "y0": 22,
+   "x1": 24,
+   "y1": 46,
+   "h": 0,
+   "label": "guards' barracks"
+  },
+  {
+   "id": "COCK",
+   "sec": 5,
+   "f": 0,
+   "kind": "room",
+   "x0": 24,
+   "y0": 22,
+   "x1": 44,
+   "y1": 46,
+   "h": 0,
+   "label": "the cockpit"
+  },
+  {
+   "id": "WL",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 2,
+   "y0": 2,
+   "x1": 44,
+   "y1": 22,
+   "h": 6,
+   "label": "the west lawn's trees, the generator house"
+  },
+  {
+   "id": "WWn",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 44,
+   "y0": 2,
+   "x1": 50,
+   "y1": 36,
+   "h": 6,
+   "label": "trees"
+  },
+  {
+   "id": "WW",
+   "sec": 5,
+   "f": 0,
+   "kind": "flat",
+   "x0": 44,
+   "y0": 36,
+   "x1": 50,
+   "y1": 50,
+   "h": 0,
+   "label": "west walk"
+  },
+  {
+   "id": "GDNw",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 44,
+   "y0": 58,
+   "x1": 75,
+   "y1": 98,
+   "h": 0,
+   "label": "the gardens"
+  },
+  {
+   "id": "GDNe",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 75,
+   "y0": 58,
+   "x1": 106,
+   "y1": 98,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "DRV",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 44,
+   "y0": 50,
+   "x1": 106,
+   "y1": 58,
+   "h": 0,
+   "label": "the drive"
+  },
+  {
+   "id": "TERw",
+   "sec": 0,
+   "f": 0,
+   "kind": "flat",
+   "x0": 50,
+   "y0": 44,
+   "x1": 70,
+   "y1": 50,
+   "h": 0,
+   "label": ""
+  },
+  {
+   "id": "TER",
+   "sec": 10,
+   "f": 0,
+   "kind": "flat",
+   "x0": 70,
+   "y0": 44,
+   "x1": 138,
+   "y1": 50,
+   "h": 0,
+   "label": "front terrace"
+  },
+  {
+   "id": "POOL",
+   "sec": 8,
+   "f": 0,
+   "kind": "flat",
+   "x0": 106,
+   "y0": 50,
+   "x1": 138,
+   "y1": 80,
+   "h": 0,
+   "label": "pool terrace"
+  },
+  {
+   "id": "POOLw",
+   "sec": 0,
+   "f": 0,
+   "kind": "void",
+   "x0": 112,
+   "y0": 56,
+   "x1": 130,
+   "y1": 70,
+   "h": 0,
+   "label": "the pool"
+  },
+  {
+   "id": "PH",
+   "sec": 9,
+   "f": 0,
+   "kind": "room",
+   "x0": 112,
+   "y0": 80,
+   "x1": 138,
+   "y1": 98,
+   "h": 0,
+   "label": "pool house"
+  },
+  {
+   "id": "GATEm",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 106,
+   "y0": 80,
+   "x1": 112,
+   "y1": 100,
+   "h": 3,
+   "label": ""
+  },
+  {
+   "id": "KIT",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 50,
+   "y0": 8,
+   "x1": 62,
+   "y1": 24,
+   "h": 0,
+   "label": "kitchen"
+  },
+  {
+   "id": "SRV",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 50,
+   "y0": 24,
+   "x1": 62,
+   "y1": 44,
+   "h": 0,
+   "label": "servants' hall"
+  },
+  {
+   "id": "GH",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 62,
+   "y0": 8,
+   "x1": 86,
+   "y1": 30,
+   "h": 0,
+   "label": "great hall"
+  },
+  {
+   "id": "SALA",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 62,
+   "y0": 30,
+   "x1": 86,
+   "y1": 44,
+   "h": 0,
+   "label": "sala"
+  },
+  {
+   "id": "DIN",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 86,
+   "y0": 8,
+   "x1": 106,
+   "y1": 24,
+   "h": 0,
+   "label": "dining room"
+  },
+  {
+   "id": "TRO",
+   "sec": 0,
+   "f": 0,
+   "kind": "room",
+   "x0": 86,
+   "y0": 24,
+   "x1": 106,
+   "y1": 44,
+   "h": 0,
+   "label": "trophy room"
+  },
+  {
+   "id": "COURT",
+   "sec": 0,
+   "f": 0,
+   "kind": "flat",
+   "x0": 106,
+   "y0": 8,
+   "x1": 122,
+   "y1": 44,
+   "h": 0,
+   "label": "east court"
+  },
+  {
+   "id": "GST",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 122,
+   "y0": 8,
+   "x1": 138,
+   "y1": 44,
+   "h": 8,
+   "label": "guesthouse"
+  },
+  {
+   "id": "GALn",
+   "sec": 0,
+   "f": 1,
+   "kind": "flat",
+   "x0": 62,
+   "y0": 8,
+   "x1": 86,
+   "y1": 12,
+   "h": 5,
+   "label": "gallery"
+  },
+  {
+   "id": "GALe",
+   "sec": 0,
+   "f": 1,
+   "kind": "flat",
+   "x0": 82,
+   "y0": 12,
+   "x1": 86,
+   "y1": 30,
+   "h": 5,
+   "label": ""
+  },
+  {
+   "id": "GHv",
+   "sec": 0,
+   "f": 1,
+   "kind": "void",
+   "x0": 62,
+   "y0": 12,
+   "x1": 82,
+   "y1": 30,
+   "h": 5,
+   "label": "the great hall below"
+  },
+  {
+   "id": "LIB",
+   "sec": 0,
+   "f": 1,
+   "kind": "room",
+   "x0": 50,
+   "y0": 8,
+   "x1": 62,
+   "y1": 24,
+   "h": 5,
+   "label": "library"
+  },
+  {
+   "id": "UPW",
+   "sec": 0,
+   "f": 1,
+   "kind": "room",
+   "x0": 50,
+   "y0": 24,
+   "x1": 62,
+   "y1": 44,
+   "h": 5,
+   "label": "rooms"
+  },
+  {
+   "id": "UPC",
+   "sec": 0,
+   "f": 1,
+   "kind": "room",
+   "x0": 62,
+   "y0": 30,
+   "x1": 86,
+   "y1": 44,
+   "h": 5,
+   "label": "the upper landing"
+  },
+  {
+   "id": "STUDY",
+   "sec": 0,
+   "f": 1,
+   "kind": "room",
+   "x0": 86,
+   "y0": 8,
+   "x1": 106,
+   "y1": 24,
+   "h": 5,
+   "label": "his study"
+  },
+  {
+   "id": "SUITE",
+   "sec": 0,
+   "f": 1,
+   "kind": "room",
+   "x0": 86,
+   "y0": 24,
+   "x1": 106,
+   "y1": 44,
+   "h": 5,
+   "label": "the master suite"
+  },
+  {
+   "id": "WALLd1",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 44,
+   "y0": 57.6,
+   "x1": 58,
+   "y1": 58.4,
+   "h": 2,
+   "label": ""
+  },
+  {
+   "id": "WALLd2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 62,
+   "y0": 57.6,
+   "x1": 106,
+   "y1": 58.4,
+   "h": 2,
+   "label": ""
+  },
+  {
+   "id": "WALLg1",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 74.6,
+   "y0": 58.4,
+   "x1": 75.4,
+   "y1": 78,
+   "h": 2,
+   "label": ""
+  },
+  {
+   "id": "WALLg2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 74.6,
+   "y0": 82,
+   "x1": 75.4,
+   "y1": 98,
+   "h": 2,
+   "label": ""
+  },
+  {
+   "id": "WALLv",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 74.6,
+   "y0": 50,
+   "x1": 75.4,
+   "y1": 57.6,
+   "h": 2,
+   "label": ""
+  },
+  {
+   "id": "WALLp1",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 105.6,
+   "y0": 50,
+   "x1": 106.4,
+   "y1": 68,
+   "h": 2,
+   "label": ""
+  },
+  {
+   "id": "WALLp2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 105.6,
+   "y0": 76,
+   "x1": 106.4,
+   "y1": 98,
+   "h": 2,
+   "label": ""
+  }
+ ],
+ "openings": [
+  {
+   "f": 0,
+   "a": [
+    10,
+    78
+   ],
+   "b": [
+    14,
+    78
+   ],
+   "k": "roller"
+  },
+  {
+   "f": 0,
+   "a": [
+    24,
+    63
+   ],
+   "b": [
+    24,
+    65
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    36,
+    58
+   ],
+   "b": [
+    38.4,
+    58
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    12,
+    46
+   ],
+   "b": [
+    14.4,
+    46
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    24,
+    29
+   ],
+   "b": [
+    24,
+    31
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    44,
+    40
+   ],
+   "b": [
+    44,
+    42
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    112,
+    86
+   ],
+   "b": [
+    112,
+    88.4
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    132,
+    80
+   ],
+   "b": [
+    134.4,
+    80
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    124,
+    80
+   ],
+   "b": [
+    126.4,
+    80
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    72,
+    44
+   ],
+   "b": [
+    76,
+    44
+   ],
+   "k": "front doors"
+  },
+  {
+   "f": 0,
+   "a": [
+    50,
+    36
+   ],
+   "b": [
+    50,
+    37.2
+   ],
+   "k": "side door"
+  },
+  {
+   "f": 0,
+   "a": [
+    72,
+    30
+   ],
+   "b": [
+    76,
+    30
+   ],
+   "k": "arch"
+  },
+  {
+   "f": 0,
+   "a": [
+    62,
+    18
+   ],
+   "b": [
+    62,
+    20.4
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    86,
+    14
+   ],
+   "b": [
+    86,
+    16.4
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    94,
+    24
+   ],
+   "b": [
+    96.4,
+    24
+   ],
+   "k": "double"
+  },
+  {
+   "f": 0,
+   "a": [
+    54,
+    24
+   ],
+   "b": [
+    55.2,
+    24
+   ],
+   "k": "door1"
+  },
+  {
+   "f": 0,
+   "a": [
+    106,
+    30
+   ],
+   "b": [
+    106,
+    31.2
+   ],
+   "k": "double"
+  },
+  {
+   "f": 1,
+   "a": [
+    92,
+    24
+   ],
+   "b": [
+    94.4,
+    24
+   ],
+   "k": "double"
+  },
+  {
+   "f": 1,
+   "a": [
+    86,
+    18
+   ],
+   "b": [
+    86,
+    20.4
+   ],
+   "k": "double"
+  },
+  {
+   "f": 1,
+   "a": [
+    72,
+    30
+   ],
+   "b": [
+    74.4,
+    30
+   ],
+   "k": "double"
+  }
+ ],
+ "barriers": [
+  {
+   "f": 1,
+   "a": [
+    62,
+    12
+   ],
+   "b": [
+    82,
+    12
+   ],
+   "k": "fence",
+   "label": "the gallery's balustrade"
+  },
+  {
+   "f": 1,
+   "a": [
+    82,
+    12
+   ],
+   "b": [
+    82,
+    30
+   ],
+   "k": "fence",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    2,
+    100
+   ],
+   "b": [
+    10,
+    100
+   ],
+   "k": "gate",
+   "label": "the wall"
+  },
+  {
+   "f": 0,
+   "a": [
+    16,
+    100
+   ],
+   "b": [
+    30,
+    100
+   ],
+   "k": "gate",
+   "label": ""
+  },
+  {
+   "f": 0,
+   "a": [
+    106,
+    44
+   ],
+   "b": [
+    122,
+    44
+   ],
+   "k": "gate",
+   "label": "the east court's gate, shut"
+  },
+  {
+   "f": 0,
+   "a": [
+    70,
+    44
+   ],
+   "b": [
+    70,
+    50
+   ],
+   "k": "gate",
+   "label": "a hedge across the terrace"
+  }
+ ],
+ "stairs": [
+  {
+   "id": "G",
+   "f": 0,
+   "r": [
+    63,
+    12,
+    67,
+    26
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 5,
+   "label": "the grand stair, between the great hall and the gallery",
+   "sec": 0,
+   "dir": "up"
+  },
+  {
+   "id": "E",
+   "f": 0,
+   "r": [
+    101,
+    36,
+    105,
+    43.75
+   ],
+   "up": "N",
+   "h": 0,
+   "rise": 5,
+   "label": "the trophy room's stair, up to the master suite",
+   "sec": 0,
+   "dir": "up"
+  }
+ ],
+ "cover": [
+  {
+   "f": 0,
+   "r": [
+    20,
+    84,
+    26,
+    87.5
+   ],
+   "tall": true,
+   "label": "truck"
+  },
+  {
+   "f": 0,
+   "r": [
+    30,
+    90,
+    35,
+    92.4
+   ],
+   "tall": true,
+   "label": "SUV"
+  },
+  {
+   "f": 0,
+   "r": [
+    4,
+    88,
+    8,
+    90
+   ],
+   "tall": false,
+   "label": "fuel pump"
+  },
+  {
+   "f": 0,
+   "r": [
+    30,
+    80,
+    34,
+    82
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    6,
+    94,
+    10,
+    96.6
+   ],
+   "tall": true,
+   "label": "guard hut"
+  },
+  {
+   "f": 0,
+   "r": [
+    20,
+    90,
+    23,
+    93
+   ],
+   "tall": true,
+   "label": "water tower"
+  },
+  {
+   "f": 0,
+   "r": [
+    28,
+    93,
+    31,
+    96
+   ],
+   "tall": true,
+   "label": "pallets"
+  },
+  {
+   "f": 0,
+   "r": [
+    36,
+    84,
+    39.75,
+    88
+   ],
+   "tall": true,
+   "label": "generator"
+  },
+  {
+   "f": 0,
+   "r": [
+    4,
+    62,
+    9,
+    67
+   ],
+   "tall": true,
+   "label": "car"
+  },
+  {
+   "f": 0,
+   "r": [
+    14,
+    62,
+    19,
+    67
+   ],
+   "tall": true,
+   "label": "car"
+  },
+  {
+   "f": 0,
+   "r": [
+    4,
+    70,
+    9,
+    75
+   ],
+   "tall": true,
+   "label": "car"
+  },
+  {
+   "f": 0,
+   "r": [
+    18,
+    70,
+    22,
+    74
+   ],
+   "tall": true,
+   "label": "lift"
+  },
+  {
+   "f": 0,
+   "r": [
+    2.25,
+    58.25,
+    8,
+    60
+   ],
+   "tall": false,
+   "label": "workbench"
+  },
+  {
+   "f": 0,
+   "r": [
+    28,
+    66,
+    28.4,
+    77.75
+   ],
+   "tall": true,
+   "label": "partition"
+  },
+  {
+   "f": 0,
+   "r": [
+    32,
+    58.25,
+    32.4,
+    62
+   ],
+   "tall": true,
+   "label": "partition"
+  },
+  {
+   "f": 0,
+   "r": [
+    34,
+    70,
+    39.75,
+    72
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    30,
+    74,
+    31.6,
+    77.75
+   ],
+   "tall": true,
+   "label": "bunk"
+  },
+  {
+   "f": 0,
+   "r": [
+    6,
+    50,
+    14,
+    52
+   ],
+   "tall": false,
+   "label": "vegetable beds"
+  },
+  {
+   "f": 0,
+   "r": [
+    22,
+    49,
+    30,
+    51
+   ],
+   "tall": false,
+   "label": "vegetable beds"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    54,
+    18,
+    56
+   ],
+   "tall": true,
+   "label": "water tank"
+  },
+  {
+   "f": 0,
+   "r": [
+    20,
+    48,
+    24,
+    52.4
+   ],
+   "tall": true,
+   "label": "chicken coop"
+  },
+  {
+   "f": 0,
+   "r": [
+    32,
+    52,
+    36,
+    56.4
+   ],
+   "tall": true,
+   "label": "shed"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    47,
+    43.75,
+    50
+   ],
+   "tall": true,
+   "label": "trellis"
+  },
+  {
+   "f": 0,
+   "r": [
+    4,
+    24,
+    8,
+    30
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    4,
+    38,
+    8,
+    44
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    32,
+    21,
+    34
+   ],
+   "tall": true,
+   "label": "bunks"
+  },
+  {
+   "f": 0,
+   "r": [
+    10,
+    36,
+    14,
+    38
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    18,
+    22.25,
+    23.75,
+    24
+   ],
+   "tall": true,
+   "label": "lockers"
+  },
+  {
+   "f": 0,
+   "r": [
+    18,
+    40,
+    23.75,
+    42
+   ],
+   "tall": true,
+   "label": "gun racks"
+  },
+  {
+   "f": 0,
+   "r": [
+    27,
+    24,
+    41,
+    26
+   ],
+   "tall": true,
+   "label": "seats"
+  },
+  {
+   "f": 0,
+   "r": [
+    27,
+    42,
+    41,
+    43.75
+   ],
+   "tall": true,
+   "label": "seats"
+  },
+  {
+   "f": 0,
+   "r": [
+    40,
+    28,
+    42,
+    39
+   ],
+   "tall": true,
+   "label": "seats"
+  },
+  {
+   "f": 0,
+   "r": [
+    30,
+    30,
+    38,
+    38
+   ],
+   "tall": false,
+   "label": "the pit's wall"
+  },
+  {
+   "f": 0,
+   "r": [
+    24.25,
+    37,
+    26,
+    40
+   ],
+   "tall": false,
+   "label": "cages"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    60.6,
+    64,
+    62.2
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    64,
+    54,
+    66
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    48,
+    70,
+    50,
+    80
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    54,
+    70,
+    64,
+    72
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    56,
+    76,
+    58,
+    90
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    46,
+    86,
+    54,
+    88
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    60,
+    84,
+    70,
+    86
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    62,
+    88,
+    64,
+    97.75
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    70,
+    90,
+    74.4,
+    92
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    80,
+    70,
+    88,
+    78
+   ],
+   "tall": true,
+   "label": "fountain"
+  },
+  {
+   "f": 0,
+   "r": [
+    84,
+    60,
+    86,
+    70
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    75.4,
+    64,
+    80,
+    66
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    75.4,
+    88,
+    79,
+    90
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    102,
+    80,
+    105.6,
+    82
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    62,
+    100,
+    64
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    92,
+    72,
+    102,
+    74
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    84,
+    80,
+    86,
+    90
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    88,
+    100,
+    90
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    78,
+    92,
+    84,
+    94
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    94,
+    70,
+    97.75
+   ],
+   "tall": true,
+   "label": "gazebo"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    52,
+    54,
+    54
+   ],
+   "tall": true,
+   "label": "palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    52,
+    68,
+    54
+   ],
+   "tall": true,
+   "label": "palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    52,
+    84,
+    54
+   ],
+   "tall": true,
+   "label": "palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    96,
+    52,
+    98,
+    54
+   ],
+   "tall": true,
+   "label": "palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    44.25,
+    46,
+    45.75,
+    47.5
+   ],
+   "tall": true,
+   "label": "palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    79,
+    44.25,
+    81,
+    47.2
+   ],
+   "tall": true,
+   "label": "potted palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    99,
+    44.25,
+    101,
+    47.2
+   ],
+   "tall": true,
+   "label": "potted palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    119,
+    44.25,
+    121,
+    47.2
+   ],
+   "tall": true,
+   "label": "potted palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    89,
+    46.8,
+    91,
+    49.75
+   ],
+   "tall": true,
+   "label": "potted palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    109,
+    46.8,
+    111,
+    49.75
+   ],
+   "tall": true,
+   "label": "potted palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    129,
+    46.8,
+    131,
+    49.75
+   ],
+   "tall": true,
+   "label": "potted palm"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    52,
+    111,
+    55
+   ],
+   "tall": false,
+   "label": "loungers"
+  },
+  {
+   "f": 0,
+   "r": [
+    132,
+    52,
+    136,
+    56
+   ],
+   "tall": true,
+   "label": "cabana"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    74,
+    112,
+    78
+   ],
+   "tall": true,
+   "label": "bar"
+  },
+  {
+   "f": 0,
+   "r": [
+    132,
+    72,
+    137.75,
+    77.5
+   ],
+   "tall": true,
+   "label": "cabana"
+  },
+  {
+   "f": 0,
+   "r": [
+    118,
+    72,
+    122,
+    74
+   ],
+   "tall": false,
+   "label": "loungers"
+  },
+  {
+   "f": 0,
+   "r": [
+    126,
+    52,
+    129,
+    54
+   ],
+   "tall": false,
+   "label": "loungers"
+  },
+  {
+   "f": 0,
+   "r": [
+    116,
+    84,
+    122,
+    86
+   ],
+   "tall": false,
+   "label": "sofas"
+  },
+  {
+   "f": 0,
+   "r": [
+    126,
+    88,
+    130,
+    96
+   ],
+   "tall": true,
+   "label": "bar"
+  },
+  {
+   "f": 0,
+   "r": [
+    114,
+    92,
+    118,
+    97.75
+   ],
+   "tall": true,
+   "label": "changing rooms"
+  },
+  {
+   "f": 0,
+   "r": [
+    132,
+    84,
+    137.75,
+    86
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    34,
+    70,
+    36
+   ],
+   "tall": false,
+   "label": "sofas"
+  },
+  {
+   "f": 0,
+   "r": [
+    78,
+    34,
+    82,
+    36
+   ],
+   "tall": false,
+   "label": "sofas"
+  },
+  {
+   "f": 0,
+   "r": [
+    70.4,
+    38,
+    71.6,
+    39.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    76.4,
+    38,
+    77.6,
+    39.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    62.25,
+    40,
+    64,
+    43.75
+   ],
+   "tall": true,
+   "label": "cabinet"
+  },
+  {
+   "f": 0,
+   "r": [
+    84,
+    31,
+    85.75,
+    35
+   ],
+   "tall": true,
+   "label": "piano"
+  },
+  {
+   "f": 0,
+   "r": [
+    72,
+    31.4,
+    76,
+    32.6
+   ],
+   "tall": false,
+   "label": "console"
+  },
+  {
+   "f": 0,
+   "r": [
+    70.4,
+    15,
+    71.6,
+    16.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    78.4,
+    15,
+    79.6,
+    16.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    70.4,
+    23,
+    71.6,
+    24.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    78.4,
+    23,
+    79.6,
+    24.2
+   ],
+   "tall": true,
+   "label": "column"
+  },
+  {
+   "f": 0,
+   "r": [
+    73,
+    18,
+    77,
+    21
+   ],
+   "tall": false,
+   "label": "long table"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    10,
+    85.75,
+    12
+   ],
+   "tall": true,
+   "label": "statue"
+  },
+  {
+   "f": 0,
+   "r": [
+    82,
+    26,
+    85.75,
+    29.75
+   ],
+   "tall": false,
+   "label": "sofas"
+  },
+  {
+   "f": 0,
+   "r": [
+    68,
+    8.25,
+    72,
+    10
+   ],
+   "tall": true,
+   "label": "fireplace"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    13,
+    102,
+    17
+   ],
+   "tall": false,
+   "label": "dining table"
+  },
+  {
+   "f": 0,
+   "r": [
+    104,
+    8.25,
+    105.75,
+    13
+   ],
+   "tall": true,
+   "label": "sideboard"
+  },
+  {
+   "f": 0,
+   "r": [
+    88,
+    20,
+    90,
+    23.75
+   ],
+   "tall": true,
+   "label": "cabinet"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    28,
+    96,
+    30
+   ],
+   "tall": true,
+   "label": "trophy cases"
+  },
+  {
+   "f": 0,
+   "r": [
+    90,
+    36,
+    96,
+    38
+   ],
+   "tall": true,
+   "label": "trophy cases"
+  },
+  {
+   "f": 0,
+   "r": [
+    86.25,
+    40,
+    88,
+    43.75
+   ],
+   "tall": true,
+   "label": "mounted boar"
+  },
+  {
+   "f": 0,
+   "r": [
+    97,
+    32,
+    99,
+    34
+   ],
+   "tall": false,
+   "label": "billiards"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    12,
+    60,
+    14
+   ],
+   "tall": true,
+   "label": "ranges"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    18,
+    58,
+    20
+   ],
+   "tall": false,
+   "label": "island"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    30,
+    60,
+    32
+   ],
+   "tall": false,
+   "label": "table"
+  },
+  {
+   "f": 0,
+   "r": [
+    58,
+    38,
+    61.75,
+    43.75
+   ],
+   "tall": true,
+   "label": "linen presses"
+  },
+  {
+   "f": 0,
+   "r": [
+    110,
+    14,
+    114,
+    18
+   ],
+   "tall": true,
+   "label": "fountain"
+  },
+  {
+   "f": 0,
+   "r": [
+    116,
+    26,
+    121.75,
+    30
+   ],
+   "tall": true,
+   "label": "car"
+  },
+  {
+   "f": 0,
+   "r": [
+    108,
+    36,
+    112,
+    38
+   ],
+   "tall": false,
+   "label": "planters"
+  },
+  {
+   "f": 0,
+   "r": [
+    116,
+    38,
+    120,
+    43.75
+   ],
+   "tall": true,
+   "label": "hedge"
+  },
+  {
+   "f": 0,
+   "r": [
+    106.25,
+    22,
+    108,
+    26
+   ],
+   "tall": false,
+   "label": "bench"
+  },
+  {
+   "f": 0,
+   "r": [
+    118,
+    9,
+    121.75,
+    13
+   ],
+   "tall": true,
+   "label": "garden shed"
+  },
+  {
+   "f": 1,
+   "r": [
+    84,
+    8.25,
+    85.75,
+    10
+   ],
+   "tall": true,
+   "label": "statue"
+  },
+  {
+   "f": 1,
+   "r": [
+    66,
+    8.25,
+    68,
+    9.6
+   ],
+   "tall": false,
+   "label": "bench"
+  },
+  {
+   "f": 1,
+   "r": [
+    82.25,
+    22,
+    83.6,
+    24
+   ],
+   "tall": false,
+   "label": "chairs"
+  },
+  {
+   "f": 1,
+   "r": [
+    92,
+    12,
+    100,
+    15
+   ],
+   "tall": false,
+   "label": "his desk"
+  },
+  {
+   "f": 1,
+   "r": [
+    86.25,
+    8.25,
+    88,
+    14
+   ],
+   "tall": true,
+   "label": "bookcases"
+  },
+  {
+   "f": 1,
+   "r": [
+    104,
+    8.25,
+    105.75,
+    16
+   ],
+   "tall": true,
+   "label": "bookcases"
+  },
+  {
+   "f": 1,
+   "r": [
+    96,
+    18,
+    100,
+    20
+   ],
+   "tall": false,
+   "label": "sofas"
+  },
+  {
+   "f": 1,
+   "r": [
+    90,
+    30,
+    98,
+    36
+   ],
+   "tall": false,
+   "label": "the bed"
+  },
+  {
+   "f": 1,
+   "r": [
+    86.25,
+    26,
+    88,
+    32
+   ],
+   "tall": true,
+   "label": "wardrobes"
+  },
+  {
+   "f": 1,
+   "r": [
+    100,
+    40,
+    105.75,
+    43.75
+   ],
+   "tall": true,
+   "label": "dressing room"
+  },
+  {
+   "f": 1,
+   "r": [
+    98,
+    26,
+    100,
+    28
+   ],
+   "tall": false,
+   "label": "chairs"
+  }
+ ],
+ "arms": "not set yet: the remaining gunmen and his security, the best left to him; the residence's guard heaviest",
+ "fights": [
+  {
+   "id": "F1",
+   "sec": 1,
+   "room": "The service yard",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "C2 ends",
+   "f": 0,
+   "foes": [
+    [
+     24,
+     92
+    ],
+    [
+     30,
+     84,
+     "c"
+    ],
+    [
+     36,
+     95
+    ],
+    [
+     18,
+     80
+    ],
+    [
+     8,
+     84
+    ],
+    [
+     38,
+     80
+    ]
+   ],
+   "waveDoors": [
+    [
+     12,
+     78.6
+    ]
+   ],
+   "lab": [
+    30,
+    97.6
+   ],
+   "note": "A truck, an SUV, the guard hut. Two out of the motor pool."
+  },
+  {
+   "id": "F2",
+   "sec": 2,
+   "room": "The motor pool",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "under the roller door",
+   "f": 0,
+   "foes": [
+    [
+     11.6,
+     64
+    ],
+    [
+     20,
+     60,
+     "c"
+    ],
+    [
+     6,
+     68.5
+    ],
+    [
+     16,
+     76
+    ],
+    [
+     22,
+     70
+    ]
+   ],
+   "waveDoors": [
+    [
+     23.4,
+     64
+    ]
+   ],
+   "lab": [
+    -6,
+    70
+   ],
+   "note": "Cars and a lift: close. Two in from the staff quarters."
+  },
+  {
+   "id": "F3",
+   "sec": 3,
+   "room": "The staff quarters",
+   "start": 4,
+   "wave": 2,
+   "max": 4,
+   "trigger": "the staff door",
+   "f": 0,
+   "foes": [
+    [
+     34,
+     66
+    ],
+    [
+     30,
+     60,
+     "c"
+    ],
+    [
+     38,
+     75
+    ],
+    [
+     26,
+     74
+    ]
+   ],
+   "waveDoors": [
+    [
+     37.2,
+     58.6
+    ]
+   ],
+   "lab": [
+    32,
+    80.4
+   ],
+   "note": "Partitions and bunks. Two in from the garden."
+  },
+  {
+   "id": "F4",
+   "sec": 3,
+   "room": "The kitchen garden",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "out of the staff quarters",
+   "f": 0,
+   "foes": [
+    [
+     26,
+     53
+    ],
+    [
+     18,
+     48,
+     "c"
+    ],
+    [
+     8,
+     55
+    ],
+    [
+     40,
+     54
+    ],
+    [
+     30,
+     48
+    ]
+   ],
+   "waveDoors": [
+    [
+     13.2,
+     46.6
+    ]
+   ],
+   "lab": [
+    24,
+    60.4
+   ],
+   "note": "Low beds, a water tank and a shed. Two out of the barracks."
+  },
+  {
+   "id": "F5",
+   "sec": 4,
+   "room": "The guards' barracks",
+   "kind": "waves",
+   "start": 6,
+   "wave": 10,
+   "max": 6,
+   "killTo": 16,
+   "trigger": "the barracks door",
+   "f": 0,
+   "waves": [
+    {
+     "n": 6,
+     "from": "among the bunks"
+    },
+    {
+     "n": 5,
+     "from": "in from the cockpit"
+    },
+    {
+     "n": 5,
+     "from": "in behind him from the garden"
+    }
+   ],
+   "opens": "the cockpit's door",
+   "foes": [
+    [
+     6,
+     34
+    ],
+    [
+     15,
+     28,
+     "c"
+    ],
+    [
+     20,
+     37
+    ],
+    [
+     11,
+     42
+    ],
+    [
+     3,
+     22.6
+    ],
+    [
+     21,
+     30
+    ]
+   ],
+   "waveDoors": [
+    [
+     23.4,
+     30
+    ],
+    [
+     13.2,
+     45.4
+    ]
+   ],
+   "lab": [
+    13,
+    48.4
+   ],
+   "note": "His men's own building: they fight hardest here. Kill 16, at most 6 up."
+  },
+  {
+   "id": "F6",
+   "sec": 5,
+   "room": "The cockpit",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "through the cockpit door",
+   "f": 0,
+   "foes": [
+    [
+     34,
+     28
+    ],
+    [
+     34,
+     34,
+     "c"
+    ],
+    [
+     26.6,
+     33
+    ],
+    [
+     36,
+     40.6
+    ],
+    [
+     42.6,
+     26
+    ],
+    [
+     43,
+     44
+    ]
+   ],
+   "waveDoors": [
+    [
+     44.6,
+     41
+    ]
+   ],
+   "lab": [
+    34,
+    49
+   ],
+   "note": "The seats are full height round the pit; the pit's wall is low. Two in from the walk."
+  },
+  {
+   "id": "F7",
+   "sec": 6,
+   "room": "The gardens, the west side",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "off the west walk",
+   "f": 0,
+   "foes": [
+    [
+     54,
+     68
+    ],
+    [
+     66,
+     64,
+     "c"
+    ],
+    [
+     52,
+     80
+    ],
+    [
+     64,
+     74
+    ],
+    [
+     51,
+     84
+    ],
+    [
+     68,
+     92
+    ]
+   ],
+   "waveDoors": [
+    [
+     60,
+     98.6
+    ]
+   ],
+   "lab": [
+    52,
+    98.4
+   ],
+   "note": "Hedges, palms and beds: lanes between them. Two from the main gate's side."
+  },
+  {
+   "id": "F8",
+   "sec": 7,
+   "room": "The fountain, the east side",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "at the fountain",
+   "f": 0,
+   "foes": [
+    [
+     82,
+     66
+    ],
+    [
+     88,
+     68.6,
+     "c"
+    ],
+    [
+     96,
+     80
+    ],
+    [
+     102,
+     68
+    ],
+    [
+     92,
+     94
+    ],
+    [
+     100,
+     60
+    ]
+   ],
+   "waveDoors": [
+    [
+     60,
+     57
+    ]
+   ],
+   "lab": [
+    94,
+    98.4
+   ],
+   "note": "More of them now: the residence is close. Three in behind him through the parterre."
+  },
+  {
+   "id": "F9",
+   "sec": 8,
+   "room": "The pool terrace",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "onto the pool terrace",
+   "f": 0,
+   "foes": [
+    [
+     110,
+     60
+    ],
+    [
+     116,
+     74.6,
+     "c"
+    ],
+    [
+     124,
+     76
+    ],
+    [
+     134,
+     66
+    ],
+    [
+     128,
+     54
+    ],
+    [
+     136,
+     78
+    ]
+   ],
+   "waveDoors": [
+    [
+     125.2,
+     80.6
+    ]
+   ],
+   "lab": [
+    121,
+    49
+   ],
+   "note": "The pool is open water: nothing but loungers on its edge, the bar and the cabanas. Two out of the pool house."
+  },
+  {
+   "id": "F10",
+   "sec": 9,
+   "room": "The pool house",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "into the pool house",
+   "f": 0,
+   "foes": [
+    [
+     118,
+     90
+    ],
+    [
+     124,
+     84,
+     "c"
+    ],
+    [
+     132,
+     92
+    ],
+    [
+     120,
+     96
+    ],
+    [
+     136,
+     88
+    ]
+   ],
+   "waveDoors": [
+    [
+     133.2,
+     80.6
+    ]
+   ],
+   "lab": [
+    125,
+    101.4
+   ],
+   "note": "Sofas, a bar, the changing rooms. Two in off the pool's east side."
+  },
+  {
+   "id": "F11",
+   "sec": 10,
+   "room": "The front terrace",
+   "start": 6,
+   "wave": 3,
+   "max": 6,
+   "trigger": "up the pool's east side",
+   "f": 0,
+   "foes": [
+    [
+     134,
+     60
+    ],
+    [
+     114,
+     46,
+     "c"
+    ],
+    [
+     104,
+     48.4
+    ],
+    [
+     94,
+     45.6
+    ],
+    [
+     84,
+     48.6
+    ],
+    [
+     77,
+     46.6,
+     "c"
+    ]
+   ],
+   "waveDoors": [
+    [
+     74,
+     43.4
+    ]
+   ],
+   "lab": [
+    90,
+    42
+   ],
+   "note": "The most of them so far, between him and the front doors: portico columns, planters. Three out of the doors. Then C3."
+  }
+ ],
+ "inspects": [
+  {
+   "id": "I1",
+   "f": 0,
+   "x": 11.6,
+   "y": 60.8,
+   "sec": 2,
+   "name": "The campaign van",
+   "req": false,
+   "src": "suggestion",
+   "what": "",
+   "sug": "His face on its side and a slogan: the political power the money bought.",
+   "does": ""
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "C1",
+   "f": 0,
+   "x": 4,
+   "y": 103,
+   "sec": 1,
+   "at": "before the level",
+   "src": "scenario",
+   "shows": "Deal with the Devil: the hideout; a man in a clean suit for The Despot's interests. The murder case cleared, Isa back in the police, if he removes The Criminal. He refuses the man and the side; \"You know this guy will keep kidnapping and selling people unless you get rid of him, right?\" He goes anyway, alone.",
+   "path": []
+  },
+  {
+   "id": "C2",
+   "f": 0,
+   "x": 13,
+   "y": 101.4,
+   "sec": 1,
+   "at": "the service gate",
+   "src": "scenario",
+   "shows": "Night. The estate's wall, the service gate: the last stronghold. F1 starts as it ends.",
+   "path": [
+    [
+     4,
+     103
+    ],
+    [
+     12,
+     101
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "f": 0,
+   "x": 74,
+   "y": 46,
+   "sec": 8,
+   "at": "the front doors",
+   "src": "scenario",
+   "shows": "The doors of the residence. The assault is underway and goes on inside: the level ends unresolved (Mission 15 starts here).",
+   "path": [
+    [
+     74,
+     46
+    ],
+    [
+     74,
+     41
+    ]
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "f": 0,
+   "x": 13,
+   "y": 96,
+   "sec": 1,
+   "at": "level start (after C2)"
+  },
+  {
+   "id": "CP2",
+   "f": 0,
+   "x": 12,
+   "y": 76.4,
+   "sec": 2,
+   "at": "the motor pool, F1 done"
+  },
+  {
+   "id": "CP3",
+   "f": 0,
+   "x": 25.6,
+   "y": 64,
+   "sec": 3,
+   "at": "the staff door, F2 done"
+  },
+  {
+   "id": "CP4",
+   "f": 0,
+   "x": 37.2,
+   "y": 56.6,
+   "sec": 3,
+   "at": "the garden, F3 done"
+  },
+  {
+   "id": "CP5",
+   "f": 0,
+   "x": 13.2,
+   "y": 47.6,
+   "sec": 4,
+   "at": "the barracks door, F4 done (Checkpoint Before F5)"
+  },
+  {
+   "id": "CP6",
+   "f": 0,
+   "x": 25.6,
+   "y": 30,
+   "sec": 5,
+   "at": "the cockpit door, F5 done"
+  },
+  {
+   "id": "CP7",
+   "f": 0,
+   "x": 47,
+   "y": 47,
+   "sec": 6,
+   "at": "the west walk, F6 done"
+  },
+  {
+   "id": "CP8",
+   "f": 0,
+   "x": 74.8,
+   "y": 81.6,
+   "sec": 7,
+   "at": "the fountain, F7 done"
+  },
+  {
+   "id": "CP9",
+   "f": 0,
+   "x": 108,
+   "y": 71,
+   "sec": 8,
+   "at": "the pool terrace, F8 done"
+  },
+  {
+   "id": "CP10",
+   "f": 0,
+   "x": 125.2,
+   "y": 81.6,
+   "sec": 9,
+   "at": "the pool house door, F9 done"
+  },
+  {
+   "id": "CP11",
+   "f": 0,
+   "x": 131,
+   "y": 76,
+   "sec": 10,
+   "at": "the pool's east side, F10 done (Checkpoint Before F11)"
+  }
+ ],
+ "pickups": [
+  {
+   "f": 0,
+   "x": 3,
+   "y": 98,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 23,
+   "y": 77,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 39,
+   "y": 77,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 3,
+   "y": 57,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 3,
+   "y": 45,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 43,
+   "y": 23,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 45,
+   "y": 37.5,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 46,
+   "y": 97,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 105,
+   "y": 97,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 137,
+   "y": 51,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 137,
+   "y": 97,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 111,
+   "y": 49,
+   "label": "first aid"
+  }
+ ],
+ "civilians": [],
+ "start": {
+  "f": 0,
+  "x": 4,
+  "y": 103
+ },
+ "sightlines_measured": {
+  "1": {
+   "same": {
+    "len": 38,
+    "sheet": 0,
+    "a": [
+     2.5,
+     86.5
+    ],
+    "b": [
+     39.67,
+     78.6
+    ]
+   }
+  },
+  "2": {
+   "same": {
+    "len": 21.25,
+    "sheet": 0,
+    "a": [
+     23.5,
+     58.5
+    ],
+    "b": [
+     2.25,
+     58.5
+    ]
+   }
+  },
+  "3": {
+   "same": {
+    "len": 32,
+    "sheet": 0,
+    "a": [
+     2.5,
+     47.5
+    ],
+    "b": [
+     32.93,
+     57.39
+    ]
+   }
+  },
+  "4": {
+   "same": {
+    "len": 25,
+    "sheet": 0,
+    "a": [
+     8.5,
+     22.5
+    ],
+    "b": [
+     18.67,
+     45.34
+    ]
+   }
+  },
+  "5": {
+   "same": {
+    "len": 26.75,
+    "sheet": 0,
+    "a": [
+     49.5,
+     43.5
+    ],
+    "b": [
+     24.7,
+     33.48
+    ]
+   }
+  },
+  "6": {
+   "same": {
+    "len": 32,
+    "sheet": 0,
+    "a": [
+     44.5,
+     59.5
+    ],
+    "b": [
+     74.17,
+     71.49
+    ]
+   }
+  },
+  "7": {
+   "same": {
+    "len": 37,
+    "sheet": 0,
+    "a": [
+     89.5,
+     95.5
+    ],
+    "b": [
+     88.21,
+     58.52
+    ]
+   }
+  },
+  "8": {
+   "same": {
+    "len": 38.5,
+    "sheet": 0,
+    "a": [
+     132.5,
+     79.5
+    ],
+    "b": [
+     107.75,
+     50.01
+    ]
+   }
+  },
+  "9": {
+   "same": {
+    "len": 26.75,
+    "sheet": 0,
+    "a": [
+     137.5,
+     81.5
+    ],
+    "b": [
+     112.7,
+     91.52
+    ]
+   }
+  },
+  "10": {
+   "same": {
+    "len": 20.25,
+    "sheet": 0,
+    "a": [
+     75.5,
+     49.5
+    ],
+    "b": [
+     95.15,
+     44.6
+    ]
+   }
+  }
+ }
+}

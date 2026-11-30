@@ -5,11 +5,13 @@
 #include "Gameplay/SwingDoor.h"
 #include "Gameplay/EncounterTrigger.h"
 #include "Gameplay/EncounterEvent.h"
+#include "Gameplay/WalkAroundVolume.h"
 #include "Enemies/EnemyBase.h"
 #include "ProjectBopisCharacter.h"
 #include "ProjectBopis.h"
 #include "Weapons/WeaponHolderComponent.h"
 #include "Weapons/WeaponBase.h"
+#include "UI/PlayerHUDWidget.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/Character.h"
 #include "Components/CapsuleComponent.h"
@@ -21,6 +23,13 @@
 
 void FCutsceneAftermath::Apply() const
 {
+	for (AWalkAroundVolume* WalkAround : WalkAroundsToEnd)
+	{
+		if (WalkAround)
+		{
+			WalkAround->EndWalkAround(true);
+		}
+	}
 	for (ASwingDoor* Door : DoorsToUnlock)
 	{
 		if (Door)
@@ -170,6 +179,10 @@ bool UCutscenePlayerComponent::Play(ULevelSequence* Sequence, AProjectBopisChara
 	bDamageableBefore = Player->CanBeDamaged();
 	Player->SetCanBeDamaged(false);
 	SetPlayerHidden(Player, true);
+	if (UPlayerHUDWidget* HUD = Player->GetHUD())
+	{
+		HUD->SetHiddenFor(EHUDHideReason::Cutscene, true);
+	}
 
 	// The level's enemies hold while it plays.
 	if (ULevelStartSubsystem* Holds = GetWorld()->GetSubsystem<ULevelStartSubsystem>())
@@ -294,6 +307,10 @@ void UCutscenePlayerComponent::EndCutscene()
 		Player->SetActorLocationAndRotation(Where, FRotator(0.0f, Yaw, 0.0f), false, nullptr, ETeleportType::TeleportPhysics);
 
 		SetPlayerHidden(Player, false);
+		if (UPlayerHUDWidget* HUD = Player->GetHUD())
+		{
+			HUD->SetHiddenFor(EHUDHideReason::Cutscene, false);
+		}
 		Player->SetCanBeDamaged(bDamageableBefore);
 		if (UInteractComponent* Interaction = Player->GetInteraction())
 		{
@@ -341,7 +358,7 @@ void UCutscenePlayerComponent::SetPlayerHidden(AProjectBopisCharacter* Player, b
 	const UWeaponHolderComponent* Holder = Player->GetWeaponHolder();
 	if (AWeaponBase* Weapon = Holder ? Holder->GetEquippedWeapon() : nullptr)
 	{
-		Weapon->SetActorHiddenInGame(bHide);
+		Weapon->SetActorHiddenInGame(bHide || Holder->IsHolstered());
 	}
 }
 

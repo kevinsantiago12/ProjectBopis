@@ -348,6 +348,13 @@ public:
 	    Speed times as fast (as Reload). Nothing if no reload is running. */
 	void SetReloadSpeed(float Speed);
 
+	/** Freezes a running reload where it is: its timer and the gun's own animation. A speed
+	    change while frozen still applies, from the resume on. */
+	void PauseReload();
+
+	/** Carries a frozen reload on from where it stopped. */
+	void ResumeReload();
+
 	float GetReloadSpeed() const { return ReloadSpeed; }
 
 	/** Finishes a reload on the spot: a magazine fills now; a per-round weapon gets the cycle
@@ -882,6 +889,9 @@ protected:
 	int32 TakeReserve(int32 Wanted);
 
 	bool bIsReloading = false;
+
+	/** PauseReload is holding the reload. */
+	bool bReloadPaused = false;
 	FTimerHandle ReloadTimerHandle;
 
 	/** The running reload's speed (see Reload). */

@@ -21,7 +21,7 @@ args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 first = int(args[0]) if args else 0
 count = int(args[1]) if len(args) > 1 else 100000
 FORCE = "force" in args                        # re-render meshes already rendered
-index = json.load(open(os.path.join(VIS, "meshes.json")))[first:first + count]
+index = json.load(open(os.path.join(VIS, os.environ.get("VISUAL_INDEX", "meshes.json"))))[first:first + count]   # see export_meshes_ue.py
 
 scene = bpy.context.scene
 scene.render.engine = "BLENDER_WORKBENCH"

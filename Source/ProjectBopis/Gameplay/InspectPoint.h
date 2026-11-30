@@ -4,6 +4,7 @@
 #include "GameFramework/Actor.h"
 #include "Gameplay/Interactable.h"
 #include "Gameplay/CutscenePlayerComponent.h"
+#include "Gameplay/CheckpointState.h"
 #include "InspectPoint.generated.h"
 
 class USphereComponent;
@@ -17,11 +18,15 @@ class UCutscenePlayerComponent;
  *  After it the player is back where the double finished, and OnInspected fires.
  */
 UCLASS()
-class PROJECTBOPIS_API AInspectPoint : public AActor, public IInteractable
+class PROJECTBOPIS_API AInspectPoint : public AActor, public IInteractable, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: 1 once inspected.
+	virtual int32 SaveCheckpointState() const override { return bDone ? (bAfterDue ? 2 : 1) : 0; }
+	virtual void RestoreCheckpointState(int32 State) override;
+
 	AInspectPoint();
 
 	// IInteractable
@@ -81,5 +86,11 @@ private:
 	/** The cutscene is over (or there was none): After, then OnInspected. */
 	void HandleCutsceneFinished(AProjectBopisCharacter* Player);
 
+	/** The After list, then the Blueprint's OnInspected: once inspected, or after a reload at its checkpoint. */
+	void RunAfter(AProjectBopisCharacter* Player);
+
 	bool bDone = false;
+
+	/** Its After list hasn't run yet: true only while the checkpoint it saves is being taken. */
+	bool bAfterDue = false;
 };

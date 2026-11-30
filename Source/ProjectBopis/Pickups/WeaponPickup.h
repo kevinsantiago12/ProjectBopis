@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Gameplay/CheckpointState.h"
 #include "WeaponPickup.generated.h"
 
 class AWeaponBase;
@@ -28,11 +29,15 @@ enum class EPickupAmmoMode : uint8
  *  - otherwise: the rounds go to the shared ammo pool, up to its maximum, and the pickup goes.
  */
 UCLASS()
-class PROJECTBOPIS_API AWeaponPickup : public AActor
+class PROJECTBOPIS_API AWeaponPickup : public AActor, public ICheckpointState
 {
 	GENERATED_BODY()
 
 public:
+	// ICheckpointState: the rounds left.
+	virtual int32 SaveCheckpointState() const override { return RoundsRemaining; }
+	virtual void RestoreCheckpointState(int32 State) override { RoundsRemaining = State; }
+
 
 	AWeaponPickup();
 

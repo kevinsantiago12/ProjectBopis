@@ -23,6 +23,7 @@ void UBopisGameUserSettings::LoadSettings(bool bForceReload)
 	// A hand-edited file can't leave the view frozen or spinning.
 	SetMouseSensitivity(MouseSensitivity);
 	SetControllerSensitivity(ControllerSensitivity);
+	SetMouseAimSensitivity(MouseAimSensitivity);
 }
 
 void UBopisGameUserSettings::SetToDefaults()
@@ -53,4 +54,9 @@ void UBopisGameUserSettings::SetMouseSensitivity(float Value)
 void UBopisGameUserSettings::SetControllerSensitivity(float Value)
 {
 	ControllerSensitivity = FMath::Clamp(Value, MinSensitivity, MaxSensitivity);
+}
+
+void UBopisGameUserSettings::SetMouseAimSensitivity(float Value)
+{
+	MouseAimSensitivity = FMath::Clamp(Value, MinSensitivity, MaxSensitivity);
 }

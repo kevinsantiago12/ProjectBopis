@@ -22,6 +22,9 @@ public:
 	/** Gives Amount back, up to MaxHealth. Nothing once depleted — healing doesn't revive. */
 	void Heal(float Amount);
 
+	/** Sets health outright (a checkpoint putting it back), between 1 and MaxHealth. */
+	void SetHealth(float NewHealth) { Health = FMath::Clamp(NewHealth, 1.0f, MaxHealth); }
+
 	UFUNCTION(BlueprintPure, Category = "Health")
 	float GetHealth() const { return Health; }
 

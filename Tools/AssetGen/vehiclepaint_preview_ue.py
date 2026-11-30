@@ -18,6 +18,10 @@ VEHICLES = {
     "SM_SUV": ({"M_SUV_Body": "SUV"}, "SUV"),
     "SM_SportsCar": ({"M_SportsCar_Body": "SportsCar"}, "SportsCar"),
     "SM_Truck_Box": ({"M_BoxTruck_Body": "BoxTruck_Cab", "M_BoxTruck_Box": "BoxTruck_Box"}, "BoxTruck"),
+    # Volume 2 (vehiclepaint2_import_ue.py): children of the pack's own body instances
+    "/Game/VehicleVarietyVol2/Meshes/SM_Sedan_01a": ({"Mi_Sedan_Body_01a": "Sedan"}, "Sedan"),
+    "/Game/VehicleVarietyVol2/Meshes/SM_SUV_01a": ({"MI_SUV_Body_01a": "SUV2_Body", "MI_SUV_Pieces_01a": "SUV2_Trim"},
+                                                   "SUV2"),
 }
 VIEWS = [("front", 35, 22), ("rear", 215, 22)]   # (name, camera yaw around the grid, pitch)
 EXPOSURE = 10.0
@@ -116,17 +120,22 @@ if os.environ.get("VEHPAINT_TRY") == "1":
     OUT = os.path.join(OUT, "try")
     os.makedirs(OUT, exist_ok=True)
 
-only = os.environ.get("VEHPAINT_ONLY", "")   # e.g. "Hatchback": only that vehicle
+only = os.environ.get("VEHPAINT_ONLY", "")   # e.g. "Hatchback" or "Sedan,SUV2": only those vehicles
 for mesh_name, (slots, folder) in VEHICLES.items():
-    if only and folder != only:
+    if only and folder not in only.split(","):
         continue
-    mesh = unreal.load_asset(PACK + "/" + mesh_name)
+    mesh = unreal.load_asset(mesh_name if mesh_name.startswith("/Game/") else PACK + "/" + mesh_name)
+    mesh_name = mesh.get_name()
     b = mesh.get_bounding_box()
     say("%s: %d verts at LOD0, bounds %s to %s" % (mesh_name, unreal.EditorStaticMeshLibrary.get_number_verts(mesh, 0),
                                                   b.min, b.max))   # the vert count also waits for the build
     for s in mesh.get_editor_property("static_materials"):   # full mips: a commandlet never streams them in
         if s.material_interface:
-            for t in unreal.MaterialEditingLibrary.get_material_used_textures(s.material_interface) or []:
+            texs = list(unreal.MaterialEditingLibrary.get_material_used_textures(s.material_interface) or [])
+            if isinstance(s.material_interface, unreal.MaterialInstance):   # (comes back empty for some)
+                texs += [p.parameter_value for p in s.material_interface.get_editor_property(
+                    "texture_parameter_values") or [] if p.parameter_value]
+            for t in texs:
                 t.set_editor_property("never_stream", True)
     length, width, height = b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z
     body_slots = {}

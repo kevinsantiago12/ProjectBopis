@@ -673,6 +673,13 @@ void UShootdodgeComponent::RequestGetUp(bool bThenReload)
 		? AnimInstance->PlaySlotAnimationAsDynamicMontage(Anims.Getup, SlotName, 0.15f, 0.2f, GetupPlayRate)
 		: nullptr;
 
+	// The get-up takes the whole body: a reload on the floor freezes where it is and carries
+	// on from there once he's up (Finish).
+	if (GetupMontage)
+	{
+		Character->PauseReload();
+	}
+
 	if (!GetupMontage)
 	{
 		Finish();
@@ -705,6 +712,9 @@ void UShootdodgeComponent::Finish()
 	}
 
 	Character->SetAnimationDrivenRotation(false);
+
+	// A reload frozen for the get-up carries on from where it was.
+	Character->ResumeReload();
 
 	// On the feet again: the reload asked for while lying there goes now.
 	if (bReloadQueued)

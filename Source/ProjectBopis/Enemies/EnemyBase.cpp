@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "Enemies/EnemyBase.h"
+#include "Gameplay/CheckpointSubsystem.h"
 #include "Enemies/BopisAIController.h"
 #include "Enemies/BarkSubsystem.h"
 #include "Enemies/BarkSet.h"
@@ -139,6 +140,13 @@ void AEnemyBase::Tick(float DeltaSeconds)
 void AEnemyBase::BeginPlay()
 {
 	Super::BeginPlay();
+
+	// Dead before the checkpoint: gone.
+	if (!UCheckpointSubsystem::RegisterPlaced(this) || IsActorBeingDestroyed())
+	{
+		return;
+	}
+
 	RollVoicePitch();
 
 	// The engine creates the update-rate settings the first time URO runs; set ours then.
