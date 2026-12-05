@@ -26,6 +26,10 @@ public:
 	UFUNCTION(Exec)
 	void StartAt(const FString& Tag);
 
+	/** The player spawned at a test start this play (StartAt's tagged PlayerStart, or the editor's
+	    Play From Here): past the level's intro, so a cutscene that plays at the start skips itself. */
+	static bool IsTestStart(const UObject* WorldContext);
+
 protected:
 	/** The level's own start (its untagged PlayerStart), or the test start Bopis.StartAt names. The
 	    editor's "Play From Here" still comes first. */
@@ -51,6 +55,9 @@ private:
 	TArray<TWeakObjectPtr<AActor>> Corpses;
 
 	FTimerHandle CorpseCheckTimer;
+
+	/** Set as the player's start is chosen: a test start (see IsTestStart). */
+	bool bTestStart = false;
 };
 
 

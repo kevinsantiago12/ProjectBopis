@@ -1,0 +1,227 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ProjectBopis.uproject" -log="C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Saved\Logs\AutoSDKInfo.txt
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\kevin\AppData\Local\UnrealBuildTool\Trace.uba with size 314b
+[2026.12.04-17.14.08:379][  0]LogInit: Display: Running engine for game: ProjectBopis
+[2026.12.04-17.14.08:379][  0]LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+[2026.12.04-17.14.08:379][  0]LogTrace: Display: Control listening on port 33909
+[2026.12.04-17.14.08:379][  0]LogCsvProfiler: Display: Metadata set : platform="Windows"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : config="Development"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : os="Windows 11 (25H2) [10.0.26200.9974] "
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|12th Gen Intel(R) Core(TM) i5-12600K"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : asan="0"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : compacttset="0"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : commandline="" "C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\ProjectBopis.uproject" -run=pythonscript -script="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\kitchen_counter_import_ue.py" -unattended -nosplash -nop4 -abslog="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\kitchen_counter_import_ue_log.txt" -nullrhi -NoShaderCompile""
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : loginid="64fa6c7d4316c6cf5db437a7e0c7890c"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : llm="0"
+[2026.12.04-17.14.08:380][  0]LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+[2026.12.04-17.14.08:381][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+[2026.12.04-17.14.08:381][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.04-17.14.08:381][  0]LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading VulkanPC ini files took 0.06 seconds
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading Mac ini files took 0.06 seconds
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading Android ini files took 0.06 seconds
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading IOS ini files took 0.07 seconds
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading Windows ini files took 0.08 seconds
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading TVOS ini files took 0.08 seconds
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading Unix ini files took 0.08 seconds
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading VisionOS ini files took 0.08 seconds
+[2026.12.04-17.14.08:381][  0]LogConfig: Display: Loading Linux ini files took 0.09 seconds
+[2026.12.04-17.14.08:381][  0]RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+[2026.12.04-17.14.08:381][  0]LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=416MiB, MaxMemoryAvailable=73515MiB
+[2026.12.04-17.14.08:381][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.12.04-17.14.08:381][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.12.04-17.14.08:381][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.12.04-17.14.08:381][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.12.04-17.14.08:381][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.12.04-17.14.08:381][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.12.04-17.14.08:381][  0]LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.12.04-17.14.08:381][  0]LogHAL: Display: Platform has ~ 32 GB [34137300992 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.04-17.14.08:381][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.04-17.14.08:381][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.04-17.14.08:731][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.04-17.14.08:854][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.12.04-17.14.08:854][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.12.04-17.14.08:854][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.04-17.14.08:854][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.04-17.14.08:854][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.12.04-17.14.08:855][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.12.04-17.14.08:860][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.12.04-17.14.08:861][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.12.04-17.14.08:861][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.12.04-17.14.08:861][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.12.04-17.14.08:861][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.12.04-17.14.08:861][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.12.04-17.14.08:861][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.12.04-17.14.08:861][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.12.04-17.14.08:861][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.12.04-17.14.08:901][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.12.04-17.14.08:929][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.12.04-17.14.08:956][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.12.04-17.14.08:984][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.12.04-17.14.08:987][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.12.04-17.14.09:017][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.12.04-17.14.09:017][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.12.04-17.14.09:017][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.12.04-17.14.09:017][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.12.04-17.14.09:017][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.12.04-17.14.09:021][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.12.04-17.14.09:310][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
+[2026.12.04-17.14.09:312][  0]LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.12.04-17.14.09:519][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.12.04-17.14.09:519][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.12.04-17.14.09:520][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.12.04-17.14.09:520][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.12.04-17.14.10:328][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.12.04-17.14.10:330][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.12.04-17.14.10:337][  0]LogDerivedDataCache: Display: C:/Users/kevin/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.04ms. RandomReadSpeed=722.71MBs, RandomWriteSpeed=167.11MBs. Assigned SpeedClass 'Local'
+[2026.12.04-17.14.10:343][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.12.04-17.14.10:603][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.04-17.14.10:603][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.04-17.14.10:644][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.12.04-17.14.10:647][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.04-17.14.10:661][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.12.04-17.14.10:661][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.12.04-17.14.10:661][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.12.04-17.14.10:678][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.12.04-17.14.10:678][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.12.04-17.14.10:678][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.12.04-17.14.10:678][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.12.04-17.14.10:802][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.12.04-17.14.10:802][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.12.04-17.14.10:865][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.12.04-17.14.10:867][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 1.804 ms
+[2026.12.04-17.14.11:224][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.04-17.14.11:226][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.04-17.14.11:505][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.04-17.14.11:505][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.04-17.14.11:894][  0]LogFabLauncher: Display: FabLauncher (version 0.6.0) active
+[2026.12.04-17.14.11:949][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.12.04-17.14.11:997][  0]LogAssetRegistry: Display: PlatformFileJournal journal has wrapped for volume 'C:'. AssetRegistry discovery of files on this volume will be uncached. Notes on wrapping:
+NTFS Journal has wrapped for volume 'C:'; the number of files written to this volume exceeded the buffer size of the journal and some entries were dropped.
+If this happens frequently increase the buffer size of the journal:
+Launch cmd.exe as admin and run command `fsutil usn createJournal C: m=<SizeInBytes>`
+<SizeInBytes> defaults to 33554432 (32MB), Recommended <SizeInBytes> is 0x40000000 (1GB). You can see the current value via `fsutil usn queryJournal C:`, 'Maximum Size' field.
+[2026.12.04-17.14.12:381][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.12.04-17.14.12:382][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.04-17.14.12:382][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.12.04-17.14.12:382][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.12.04-17.14.12:627][  0]LogAssetRegistry: Display: Asset registry cache read as 208.3 MiB from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_1A0F22424FD434A21D1B788305B36F87.bin (memory-mapped=yes)
+[2026.12.04-17.14.12:634][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.254s loading caches from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry.
+[2026.12.04-17.14.12:997][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.04-17.14.13:051][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.04-17.14.13:343][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.12.04-17.14.13:449][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+[2026.12.04-17.14.13:450][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+[2026.12.04-17.14.13:475][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
+[2026.12.04-17.14.13:571][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
+[2026.12.04-17.14.13:571][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
+[2026.12.04-17.14.13:576][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
+[2026.12.04-17.14.13:577][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
+[2026.12.04-17.14.13:577][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
+[2026.12.04-17.14.13:577][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
+[2026.12.04-17.14.13:578][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
+[2026.12.04-17.14.13:579][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
+[2026.12.04-17.14.13:579][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
+[2026.12.04-17.14.13:580][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
+[2026.12.04-17.14.13:581][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
+[2026.12.04-17.14.13:582][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
+[2026.12.04-17.14.13:583][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
+[2026.12.04-17.14.13:583][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
+[2026.12.04-17.14.13:583][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
+[2026.12.04-17.14.13:583][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
+[2026.12.04-17.14.13:583][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 108.759 ms
+[2026.12.04-17.14.13:583][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... started...
+[2026.12.04-17.14.13:583][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... took 195 us (total: 108.955 ms)
+[2026.12.04-17.14.13:584][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
+[2026.12.04-17.14.13:595][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 11.709 ms (total: 120.664 ms)
+[2026.12.04-17.14.13:596][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.12.04-17.14.13:599][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 3.176 ms (total: 123.840 ms)
+[2026.12.04-17.14.13:599][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.04-17.14.13:614][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 15.110 ms (total: 138.951 ms)
+[2026.12.04-17.14.13:614][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\kitchen_counter_import_ue.py
+[2026.12.04-17.14.13:616][  0]LogPython: Warning: [COUNTER] M_KitchenCounter_Tile exists, kept
+[2026.12.04-17.14.13:618][  0]LogPython: Warning: [COUNTER] M_KitchenCounter_Concrete exists, kept
+[2026.12.04-17.14.13:619][  0]LogPython: Warning: [COUNTER] M_KitchenCounter_Steel exists, kept
+[2026.12.04-17.14.13:620][  0]LogPython: Warning: [COUNTER] M_KitchenCounter_Cloth exists, kept
+[2026.12.04-17.14.13:623][  0]LogPython: Warning: [COUNTER] M_KitchenCounter_Plastic exists, kept
+[2026.12.04-17.14.13:635][  0]LogInterchangeEngine: Display: Interchange import: Using stack [OverridePipeline] to import.
+[2026.12.04-17.14.13:635][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/KitchenCounter/SM_KitchenCounter_Sink.fbx]
+[2026.12.04-17.14.13:665][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_Sink_R (Required Memory Estimate: 1.57049 MB)...
+[2026.12.04-17.14.13:677][  0]LogStaticMesh: Display: SM_KitchenCounter_Sink_R has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.04-17.14.13:678][  0]LogStaticMesh: Display: SM_KitchenCounter_Sink_R has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.04-17.14.13:686][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...odels/KitchenCounter/SM_KitchenCounter_Sink.fbx]
+[2026.12.04-17.14.16:291][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file loaded ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/SourceControl/UncontrolledChangelists.json
+[2026.12.04-17.14.16:454][  0]LogPython: Warning: [COUNTER] SM_KitchenCounter_Sink_R imported: bounds [0.0, -1.0, 2.5]..[100.0, 60.0, 111.2] cm, tris 1000, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete', 'Steel=M_KitchenCounter_Steel', 'Cloth=M_KitchenCounter_Cloth', 'Plastic=M_KitchenCounter_Plastic']
+[2026.12.04-17.14.16:461][  0]LogInterchangeEngine: Display: Interchange import: Using stack [OverridePipeline] to import.
+[2026.12.04-17.14.16:461][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/KitchenCounter/SM_KitchenCounter_Plain.fbx]
+[2026.12.04-17.14.16:487][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_Plain_R (Required Memory Estimate: 0.968407 MB)...
+[2026.12.04-17.14.16:494][  0]LogStaticMesh: Display: SM_KitchenCounter_Plain_R has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.04-17.14.16:495][  0]LogStaticMesh: Display: SM_KitchenCounter_Plain_R has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.04-17.14.16:499][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...odels/KitchenCounter/SM_KitchenCounter_Plain.fbx]
+[2026.12.04-17.14.16:520][  0]LogPython: Warning: [COUNTER] SM_KitchenCounter_Plain_R imported: bounds [0.0, -0.0, 2.5]..[100.0, 60.0, 85.0] cm, tris 614, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete', 'Steel=M_KitchenCounter_Steel', 'Cloth=M_KitchenCounter_Cloth']
+[2026.12.04-17.14.16:527][  0]LogInterchangeEngine: Display: Interchange import: Using stack [OverridePipeline] to import.
+[2026.12.04-17.14.16:527][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/KitchenCounter/SM_KitchenCounter_Open.fbx]
+[2026.12.04-17.14.16:541][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_Open_R (Required Memory Estimate: 0.067852 MB)...
+[2026.12.04-17.14.16:549][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...odels/KitchenCounter/SM_KitchenCounter_Open.fbx]
+[2026.12.04-17.14.16:563][  0]LogPython: Warning: [COUNTER] SM_KitchenCounter_Open_R imported: bounds [0.0, -0.0, 38.0]..[100.0, 60.0, 85.0] cm, tris 36, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete']
+[2026.12.04-17.14.16:569][  0]LogInterchangeEngine: Display: Interchange import: Using stack [OverridePipeline] to import.
+[2026.12.04-17.14.16:570][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/KitchenCounter/SM_KitchenCounter_Pier.fbx]
+[2026.12.04-17.14.16:585][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_Pier_R (Required Memory Estimate: 0.084601 MB)...
+[2026.12.04-17.14.16:589][  0]LogStaticMesh: Display: SM_KitchenCounter_Pier_R has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.04-17.14.16:590][  0]LogStaticMesh: Display: SM_KitchenCounter_Pier_R has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.04-17.14.16:593][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...odels/KitchenCounter/SM_KitchenCounter_Pier.fbx]
+[2026.12.04-17.14.16:607][  0]LogPython: Warning: [COUNTER] SM_KitchenCounter_Pier_R imported: bounds [0.0, -0.0, 0.0]..[10.0, 60.0, 85.0] cm, tris 48, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete']
+[2026.12.04-17.14.16:614][  0]LogInterchangeEngine: Display: Interchange import: Using stack [OverridePipeline] to import.
+[2026.12.04-17.14.16:615][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/KitchenCounter/SM_KitchenCounter_PierEndL.fbx]
+[2026.12.04-17.14.16:630][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_PierEndL (Required Memory Estimate: 0.110817 MB)...
+[2026.12.04-17.14.16:635][  0]LogStaticMesh: Display: SM_KitchenCounter_PierEndL has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.04-17.14.16:636][  0]LogStaticMesh: Display: SM_KitchenCounter_PierEndL has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.04-17.14.16:638][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...odels/KitchenCounter/SM_KitchenCounter_PierEndL.fbx]
+[2026.12.04-17.14.16:651][  0]LogPython: Warning: [COUNTER] SM_KitchenCounter_PierEndL imported: bounds [0.0, -0.0, 0.0]..[10.0, 60.0, 85.0] cm, tris 65, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete']
+[2026.12.04-17.14.16:657][  0]LogInterchangeEngine: Display: Interchange import: Using stack [OverridePipeline] to import.
+[2026.12.04-17.14.16:658][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/KitchenCounter/SM_KitchenCounter_PierEndR.fbx]
+[2026.12.04-17.14.16:672][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_PierEndR (Required Memory Estimate: 0.110764 MB)...
+[2026.12.04-17.14.16:676][  0]LogStaticMesh: Display: SM_KitchenCounter_PierEndR has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.04-17.14.16:679][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...odels/KitchenCounter/SM_KitchenCounter_PierEndR.fbx]
+[2026.12.04-17.14.16:691][  0]LogPython: Warning: [COUNTER] SM_KitchenCounter_PierEndR imported: bounds [0.0, -0.0, 0.0]..[10.0, 60.0, 85.0] cm, tris 65, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete']
+[2026.12.04-17.14.16:691][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.12.04-17.14.16:691][  0]LogInit: Display: 
+[2026.12.04-17.14.16:691][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.12.04-17.14.16:691][  0]LogInit: Display: -----------------------------------
+[2026.12.04-17.14.16:691][  0]LogInit: Display: LogPython: Warning: [COUNTER] M_KitchenCounter_Tile exists, kept
+[2026.12.04-17.14.16:691][  0]LogInit: Display: LogPython: Warning: [COUNTER] M_KitchenCounter_Concrete exists, kept
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] M_KitchenCounter_Steel exists, kept
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] M_KitchenCounter_Cloth exists, kept
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] M_KitchenCounter_Plastic exists, kept
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] SM_KitchenCounter_Sink_R imported: bounds [0.0, -1.0, 2.5]..[100.0, 60.0, 111.2] cm, tris 1000, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete', 'Steel=M_KitchenCounter_Steel', 'Cloth=M_KitchenCounter_Cloth', 'Plastic=M_KitchenCounter_Plastic']
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] SM_KitchenCounter_Plain_R imported: bounds [0.0, -0.0, 2.5]..[100.0, 60.0, 85.0] cm, tris 614, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete', 'Steel=M_KitchenCounter_Steel', 'Cloth=M_KitchenCounter_Cloth']
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] SM_KitchenCounter_Open_R imported: bounds [0.0, -0.0, 38.0]..[100.0, 60.0, 85.0] cm, tris 36, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete']
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] SM_KitchenCounter_Pier_R imported: bounds [0.0, -0.0, 0.0]..[10.0, 60.0, 85.0] cm, tris 48, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete']
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] SM_KitchenCounter_PierEndL imported: bounds [0.0, -0.0, 0.0]..[10.0, 60.0, 85.0] cm, tris 65, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete']
+[2026.12.04-17.14.16:693][  0]LogInit: Display: LogPython: Warning: [COUNTER] SM_KitchenCounter_PierEndR imported: bounds [0.0, -0.0, 0.0]..[10.0, 60.0, 85.0] cm, tris 65, slots ['Tile=MI_KitchenCounter_Tile_White', 'Concrete=M_KitchenCounter_Concrete']
+[2026.12.04-17.14.16:693][  0]LogInit: Display: 
+[2026.12.04-17.14.16:694][  0]LogInit: Display: Success - 0 error(s), 11 warning(s)
+[2026.12.04-17.14.16:694][  0]LogInit: Display: 
+Execution of commandlet took:  3.22 seconds, PeakPhysMemoryMB=2212 MB, PeakVirtMemoryMB=2168 MB
+[2026.12.04-17.14.16:933][  0]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.12.04-17.14.17:256][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.12.04-17.14.17:256][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.04-17.14.17:647][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file saved ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/SourceControl/UncontrolledChangelists.json

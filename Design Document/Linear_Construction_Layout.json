@@ -5244,6 +5244,89 @@
    "does": "Ends the level (ALevelExitTrigger::Fire)."
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 3,
+   "f": 0,
+   "room": "The hall, under the atrium",
+   "who": [
+    [
+     31.22,
+     21.65
+    ],
+    [
+     29.78,
+     20.95
+    ]
+   ],
+   "at": [
+    30.5,
+    21.3
+   ],
+   "listen": [
+    36.6,
+    28.75
+   ],
+   "heard_m": 9.63,
+   "note": "Unseen, short of the doorway into the hall."
+  },
+  {
+   "id": "O2",
+   "fight": "F7",
+   "sec": 6,
+   "f": 3,
+   "room": "Floor 3, west",
+   "who": [
+    [
+     30.27,
+     19.38
+    ],
+    [
+     31.73,
+     20.02
+    ]
+   ],
+   "at": [
+    31,
+    19.7
+   ],
+   "listen": [
+    25.2,
+    19.5
+   ],
+   "heard_m": 5.8,
+   "note": "Unseen, short of stepping in off the scaffold."
+  },
+  {
+   "id": "O3",
+   "fight": "F12",
+   "sec": 9,
+   "f": 2,
+   "room": "Floor 2, east",
+   "who": [
+    [
+     51.36,
+     27.99
+    ],
+    [
+     51.64,
+     26.41
+    ]
+   ],
+   "at": [
+    51.5,
+    27.2
+   ],
+   "listen": [
+    51,
+    17.25
+   ],
+   "heard_m": 9.96,
+   "note": "Unseen, short of the foot of the east stair."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

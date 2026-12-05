@@ -116,6 +116,7 @@ AActor* AProjectBopisGameMode::ChoosePlayerStart_Implementation(AController* Pla
 		APlayerStart* Start = *It;
 		if (Start->IsA<APlayerStartPIE>())
 		{
+			bTestStart = true;
 			return Start;	// the editor's "Play From Here"
 		}
 		if (Start->PlayerStartTag.IsNone())
@@ -136,6 +137,7 @@ AActor* AProjectBopisGameMode::ChoosePlayerStart_Implementation(AController* Pla
 		if (TestStart)
 		{
 			GEngine->AddOnScreenDebugMessage(-1, 4.0f, FColor::Cyan, FString::Printf(TEXT("Test start: %s"), *Wanted));
+			bTestStart = true;
 			return TestStart;
 		}
 		StartTags.Sort();
@@ -172,4 +174,11 @@ void AProjectBopisGameMode::StartAt(const FString& Tag)
 	{
 		Travel->FadeAndOpenLevel(TSoftObjectPtr<UWorld>(), 0.3f);
 	}
+}
+
+bool AProjectBopisGameMode::IsTestStart(const UObject* WorldContext)
+{
+	const UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
+	const AProjectBopisGameMode* Mode = World ? World->GetAuthGameMode<AProjectBopisGameMode>() : nullptr;
+	return Mode && Mode->bTestStart;
 }

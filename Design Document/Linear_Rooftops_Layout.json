@@ -4145,6 +4145,116 @@
    "does": ""
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 3,
+   "f": 0,
+   "room": "His roof",
+   "who": [
+    [
+     30.88,
+     73.8
+    ],
+    [
+     32.12,
+     72.8
+    ]
+   ],
+   "at": [
+    31.5,
+    73.3
+   ],
+   "listen": [
+    23.8,
+    69.6
+   ],
+   "heard_m": 8.54,
+   "note": "Unseen, short of the roof door."
+  },
+  {
+   "id": "O2",
+   "fight": "F6",
+   "sec": 5,
+   "f": 0,
+   "room": "The water-tank roof",
+   "who": [
+    [
+     104.91,
+     84.75
+    ],
+    [
+     106.09,
+     85.85
+    ]
+   ],
+   "at": [
+    105.5,
+    85.3
+   ],
+   "listen": [
+    110.7,
+    78.3
+   ],
+   "heard_m": 8.72,
+   "note": "Unseen, short of over the plank."
+  },
+  {
+   "id": "O3",
+   "fight": "F10",
+   "sec": 7,
+   "f": 0,
+   "room": "The high roof",
+   "who": [
+    [
+     154.18,
+     33.48
+    ],
+    [
+     155.02,
+     32.12
+    ]
+   ],
+   "at": [
+    154.6,
+    32.8
+   ],
+   "listen": [
+    153.78,
+    42.44
+   ],
+   "heard_m": 9.68,
+   "note": "Unseen, short of the top of the ladder."
+  },
+  {
+   "id": "O4",
+   "fight": "F15",
+   "sec": 9,
+   "f": 0,
+   "room": "The road roofs, middle",
+   "who": [
+    [
+     133.81,
+     109.57
+    ],
+    [
+     134.79,
+     110.83
+    ]
+   ],
+   "at": [
+    134.3,
+    110.2
+   ],
+   "listen": [
+    124.75,
+    108
+   ],
+   "heard_m": 9.8,
+   "note": "Unseen, short of the drop onto the tin."
+  }
+ ],
  "trail": [
   [
    1,

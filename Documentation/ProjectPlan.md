@@ -999,6 +999,10 @@ archetype-composition idea, not extended from the old classes.
 - [x] **Level names** *(done 2026-11-29: "for all the levels Name them Lvl_01_LevelName")*: `Lvl_01_Slum` to `Lvl_15_EstateFinale`, listed in the spec (*Level names*); the Mission 2-8 layouts' *Open* lists say so.
 - [x] **69. Shells for Missions 2-15** *(done 2026-11-29: "start shells for each level? only rooms, no obstacles, or stairs, just the rooms, although pick appropriate texture if you can?")*: `Lvl_02_Restaurant` to `Lvl_15_EstateFinale` from the paper layouts' JSON (`Tools/LevelGen/shell_plans.mjs` + `build_shells_ue.py`), rooms, floors, roofs, drops and backdrop only, with world-mapped materials (`/Game/ThirdPerson/Shells/`). Spec: *Shells*.
   - [ ] The user walks them and says what to change.
+- [x] **70. Overheard conversations in the paper layouts** *(done 2026-12-05: "add "overheard" mook conversation setups, where it triggers from an "unspotted" position and a conversation happens between enemies. Try for a at least 3 of these per level. This should add some length to the level but dont count it because it is interrrupateble. No need to worry about the conversation content. Thats a future task"; "note it can be overheard on adjacent rooms if you need")*: 3-4 a level, 53 in all, in each
+  layout's plan, JSON (`overheard`) and an *Overheard* sheet (`Tools/LevelGen/overheard.mjs`). Spec: *Overheard conversations*.
+  - [ ] Build the first one in a map (an `AEncounterEvent` + a listening trigger; spec) and check the two open points there.
+  - [ ] The lines (a later task, the user's).
 
 ## Phase 6 — First playable slice
 > **2026-10-16:** the game is **linear, with room encounters** (user; lore PART 4
@@ -1036,6 +1040,37 @@ settled by playing it rather than decided up front.
   - [ ] Bake it, add it to `MapsToCook`, measure it on the Deck.
 - [ ] Place 2+ enemy archetypes and at least one weapon pickup.
 - [ ] Playtest question to answer: does the same room genuinely support both a close-range and a long-range approach? (Kept from the old premise — still worth asking, but no longer the only question. Also: does the space push the player to keep moving?)
+
+## Facial animation (started 2026-11-29)
+> Plan and as-built notes: [FacialAnimation_Analysis.md](FacialAnimation_Analysis.md) §6. OVRLipSync baked offline into
+> curve-only face clips on the body's `Face` slot; procedural blinks and eye darts on the CC2 head.
+- [x] 1. Decisions (user): OVRLipSync, offline bake.
+- [x] 2. Our own head AnimBP, `ABP_CCHead_Bopis`.
+- [x] 3. `UBopisHeadAnimInstance`: blinks, eye darts, dead lids, LOD/off-screen gate. *(Compiled clean; user-tested 2026-11-30.)*
+- [x] 4. The `Face` slot in `ABP_Player`; slot group `FaceGroup` on `SK_Mannequin`. *(User-tested 2026-11-30; group set 2026-12-01.)*
+- [x] 5. OVRLipSync in the project; first bakes (Ranz Spotted and Death, Tagalog).
+- [x] 6. Make Face Clip converter (`ProjectBopisEditor`). *(Compiled clean 2026-11-30; user: "Looks good".)*
+- [x] 7. Face clips on barks (`UBarkSet::FaceClips`) and SayLine steps. *(Compiled clean 2026-11-30; user-tested 2026-12-01.)*
+- [x] 7b. Jaw flap for lines with no clip. *(Compiled clean 2026-12-01; PIE-tested by the user 2026-12-01: fine.)*
+- [x] 8. Bake and convert the rest of the Ranz barks; spec section on Face rows in cutscenes. *(2026-12-01: all 36 checked and
+      in `Ranz_BarkSet_tl`; the spec's Cutscene utility → Authoring → Faces, not yet tried in a sequence.)*
+- [~] 9. Deck trace: a fight, and a cutscene with two talking characters. *(Fight traced 2026-12-02 on `Lvl_BackAlleys_Arena`:
+      no regression, faces ≈0.5 ms a frame on all threads; spec *Facial animation Deck trace*. The cutscene waits for a
+      scene with voiced lines.)*
+- [x] Expressions, the basics (2026-12-01): six clips tuned from headless renders, `FaceBase` slot, resting faces (player
+      Tired, enemies Scowl), per-bark expressions, eased crossfades, the blink rule. *(Compiled clean 23:47; not tested in PIE.)*
+- [x] By hand: `FaceBase` slot + `FaceBaseGroup` on `SK_Mannequin` (set 2026-12-02).
+- [x] Fix (2026-12-02): the face montage cancelled the roll and reload; `StartExpression` now plays with `bStopAllMontages = false`. PIE confirmed.
+- [x] PIE test of the expressions. *(2026-12-02: "Looks good for now".)*
+- [x] Lip sync timing (2026-12-02): converter aligns each clip to its voice, less blur, sharpened; compiled, 36 remade.
+- [x] Lip sync: `FindLag` confidence test (applied, compiled 2026-12-02), 36 clips remade, timing re-checked.
+- [x] Lip sync follows the voice in slow motion (`FFaceSync` in `PlayVoice`, compiled 2026-12-02; PIE: "Looks right").
+- [x] Lip sync: PIE look, normal speed and in Focus ("Looks right", 2026-12-02). Weak bakes (Spotted_04/06, LostSight_03/04,
+  Reloading_01) not re-baked; only if they stand out later.
+- [ ] Later: an Expression on SayLine steps; toning strong expressions down while a line plays.
+- [x] Remove the F9/F10 test keys from `BP_Player_CC`. *(2026-12-01.)*
+- [ ] Tidy-up: the dead-lid timing during death screams; OVRLipSync's runtime
+      module editor-only before packaging.
 
 ## Main menu (started 2026-11-07)
 > User: "an actual running scene but static camera"; "For this trial lets use the backalley".

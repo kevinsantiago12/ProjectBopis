@@ -2519,6 +2519,89 @@
    "does": "C3; the way out"
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 3,
+   "f": 0,
+   "room": "The machine shop",
+   "who": [
+    [
+     28.57,
+     19.43
+    ],
+    [
+     27.43,
+     20.57
+    ]
+   ],
+   "at": [
+    28,
+    20
+   ],
+   "listen": [
+    26.54,
+    31.08
+   ],
+   "heard_m": 11.17,
+   "note": "Unseen, short of into the machine shop."
+  },
+  {
+   "id": "O2",
+   "fight": "F6",
+   "sec": 6,
+   "f": 0,
+   "room": "The office, the bunkroom",
+   "who": [
+    [
+     96.75,
+     16.24
+    ],
+    [
+     97.25,
+     17.76
+    ]
+   ],
+   "at": [
+    97,
+    17
+   ],
+   "listen": [
+    87.56,
+    19.18
+   ],
+   "heard_m": 9.69,
+   "note": "Unseen, short of through his office door."
+  },
+  {
+   "id": "O3",
+   "fight": "F8",
+   "sec": 8,
+   "f": 0,
+   "room": "The test range",
+   "who": [
+    [
+     78.24,
+     39.25
+    ],
+    [
+     79.76,
+     38.75
+    ]
+   ],
+   "at": [
+    79,
+    39
+   ],
+   "listen": [
+    87.95,
+    39.75
+   ],
+   "heard_m": 8.98,
+   "note": "Unseen, short of through the range door."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

@@ -3962,6 +3962,116 @@
    "does": ""
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 2,
+   "f": 0,
+   "room": "The north sheds",
+   "who": [
+    [
+     36.36,
+     30.98
+    ],
+    [
+     37.64,
+     30.02
+    ]
+   ],
+   "at": [
+    37,
+    30.5
+   ],
+   "listen": [
+    29.79,
+    36.05
+   ],
+   "heard_m": 9.1,
+   "note": "Unseen, short of out of the first shed."
+  },
+  {
+   "id": "O2",
+   "fight": "F6",
+   "sec": 4,
+   "f": 0,
+   "room": "The warehouse, west",
+   "who": [
+    [
+     68.32,
+     27.23
+    ],
+    [
+     67.68,
+     25.77
+    ]
+   ],
+   "at": [
+    68,
+    26.5
+   ],
+   "listen": [
+    73,
+    34.5
+   ],
+   "heard_m": 9.43,
+   "note": "Unseen, short of the loading door."
+  },
+  {
+   "id": "O3",
+   "fight": "F10",
+   "sec": 6,
+   "f": 0,
+   "room": "The stack tops",
+   "who": [
+    [
+     100.66,
+     89.66
+    ],
+    [
+     99.34,
+     88.74
+    ]
+   ],
+   "at": [
+    100,
+    89.2
+   ],
+   "listen": [
+    109.61,
+    90.88
+   ],
+   "heard_m": 9.76,
+   "note": "Unseen, short of the top of the ladder."
+  },
+  {
+   "id": "O4",
+   "fight": "F12",
+   "sec": 7,
+   "f": 0,
+   "room": "The front office",
+   "who": [
+    [
+     101.22,
+     108.69
+    ],
+    [
+     102.78,
+     108.31
+    ]
+   ],
+   "at": [
+    102,
+    108.5
+   ],
+   "listen": [
+    96.08,
+    101.25
+   ],
+   "heard_m": 9.36,
+   "note": "Unseen, short of the front office door."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

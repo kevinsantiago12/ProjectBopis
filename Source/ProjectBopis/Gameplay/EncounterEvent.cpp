@@ -1,6 +1,7 @@
 #include "Gameplay/EncounterEvent.h"
 #include "Gameplay/CheckpointSubsystem.h"
 #include "Gameplay/EncounterTrigger.h"
+#include "Enemies/BarkSet.h"
 #include "Enemies/BarkSubsystem.h"
 #include "Enemies/EnemyBase.h"
 #include "ProjectBopisCharacter.h"
@@ -50,6 +51,19 @@ void AEncounterEvent::OnConstruction(const FTransform& Transform)
 	Super::OnConstruction(Transform);
 
 #if WITH_EDITOR
+	// Face clips by name, for lines that don't have one yet.
+	for (FEncounterEventStep& Step : Steps)
+	{
+		if (Step.Sound && !Step.Face)
+		{
+			Step.Face = UBarkSet::FindFaceClip(Step.Sound);
+		}
+	}
+	if (InterruptSound && !InterruptFace)
+	{
+		InterruptFace = UBarkSet::FindFaceClip(InterruptSound);
+	}
+
 	int32 Lines = 0;
 	for (const FEncounterEventStep& Step : Steps)
 	{
@@ -243,7 +257,7 @@ void AEncounterEvent::RunNextStep()
 			Seconds = Step.Sound ? Step.Sound->GetDuration()
 				: 1.0f + 0.06f * Step.Subtitle.ToString().Len();
 		}
-		Say(Speaker, Step.Sound, Step.SpeakerName, Step.Subtitle, Seconds);
+		Say(Speaker, Step.Sound, Step.Face, Step.SpeakerName, Step.Subtitle, Seconds);
 		if (Step.Animation)
 		{
 			PlayStepAnim(Speaker, Step.Animation, true);
@@ -289,7 +303,7 @@ void AEncounterEvent::Interrupt(AEnemyBase* Noticed)
 		{
 			const float Seconds = InterruptSound ? InterruptSound->GetDuration()
 				: 1.0f + 0.06f * InterruptSubtitle.ToString().Len();
-			Say(Noticed, InterruptSound, FText::GetEmpty(), InterruptSubtitle, Seconds);
+			Say(Noticed, InterruptSound, InterruptFace, FText::GetEmpty(), InterruptSubtitle, Seconds);
 		}
 		else
 		{
@@ -332,7 +346,8 @@ void AEncounterEvent::EndRun()
 	}
 }
 
-void AEncounterEvent::Say(AEnemyBase* Speaker, USoundBase* Sound, const FText& SpeakerName, const FText& Line, float Seconds)
+void AEncounterEvent::Say(AEnemyBase* Speaker, USoundBase* Sound, UAnimSequenceBase* Face, const FText& SpeakerName,
+	const FText& Line, float Seconds)
 {
 	if (CurrentVoice)
 	{
@@ -345,7 +360,7 @@ void AEncounterEvent::Say(AEnemyBase* Speaker, USoundBase* Sound, const FText& S
 	if (Sound)
 	{
 		CurrentVoice = UBarkSubsystem::PlayVoice(Speaker, Sound, VoiceFullRange, VoiceFalloff,
-			Speaker ? Speaker->GetVoicePitch() : 1.0f);
+			Speaker ? Speaker->GetVoicePitch() : 1.0f, 1.0f, Face);
 	}
 
 	// The subtitle, if the player's close enough to be hearing it.

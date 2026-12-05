@@ -305,6 +305,39 @@ Set on the class defaults through the bridge and saved. `FocusSpreadMultiplier` 
 so in Focus and in dives the duals still fire dead on whatever their spread. Max Payne's
 duals keep their spread in bullet time.
 
+### Every gun's spread from Max Payne 2 (2026-12-02)
+
+User: "adjust the gun spreads to match max payne", "not the shotguns". Offered the choice, they picked
+**MP2's own scale** and **kept** our extras (burst wander, moving multiplier), which Max Payne doesn't have.
+
+- **Scale:** `Spread` = atan(`BULLETSPREAD` / 2500) in degrees, read as the cone's half-angle. This
+  takes the "offset of up to Accuracy / 2500" reading above literally. It hasn't been checked against the
+  game's executable.
+- **Pairing:** the .45 and the .357 both take the Desert Eagle's number. The AKS-74U takes the
+  Kalashnikov's, the M4 the Colt Commando's, the SVD the Dragunov's, and the machine pistols the Ingram's.
+- **Not touched:** the shotguns (by the user's say) and the grenade launcher (no spread).
+- **Enemies aren't affected:** they fire `bExact` (see *Enemy shooting*).
+- **Set on the class defaults** through the bridge, compiled and saved. Not tested in play.
+
+| Blueprint | MP2 gun (value) | Spread before | Now |
+|---|---|---|---|
+| `BP_Pistol9mm` | Beretta (100) | 0.40° | **2.29°** |
+| `BP_DualPistol9mm` | Dual Beretta (150) | 3.0° | **3.43°** |
+| `BP_Pistol45`, `BP_Pistol45_EnemyOnly` | Desert Eagle (25) | 0.40° | **0.57°** |
+| `BP_DualPistol45` | Dual Desert Eagle (250) | 4.0° | **5.71°** |
+| `BP_Revolver` | Desert Eagle (25) | 0.30° | **0.57°** |
+| `BP_MachinePistol` | Ingram (250) | 1.2° (+1.5° burst) | **5.71°** (+1.5°) |
+| `BP_DualMachinePistol` | Dual Ingram (375) | 1.8° (+2.25°) | **8.53°** (+2.25°) |
+| `BP_AssaultCarbine` | Kalashnikov (75) | 1.5° (+4°) | **1.72°** (+4°) |
+| `BP_AssaultRifle` | Colt Commando (14) | 0.6° (+2°) | **0.32°** (+2°) |
+| `BP_SniperRifle` | Dragunov (17) | 0.15° | **0.39°** |
+
+The moving multipliers are unchanged: ×1.5, the AKS-74U ×1.8 and the SVD ×2. The dual table above is superseded.
+
+**Focus stays tighter than Max Payne (user, 2026-12-02):** "you shoot straighter in focus". This departs from
+Max Payne on purpose: there, the spread holds in bullet time. `FocusSpreadMultiplier` stays at 0, so every gun
+fires dead on in Focus and in dives.
+
 ### Enemy firing pattern — per weapon (increment 2b)
 
 User: enemy timing "should be based on weapon type, ie bursts of very fast
@@ -1520,6 +1553,21 @@ scratchpad's `t8/`.
   Blood (0.25). The fix is the concrete one, on `MetalSmoke` (and
   `WoodSmoke`, `GlassSmoke`, also 125 cm): Uniform Curve Scale 0.25, or
   0.15 to match concrete.
+
+### Facial animation Deck trace (2026-12-02, `Lvl_BackAlleys_Arena`)
+- **The trace:** `20261202_163226.utrace`, 707 MB, 251 s of fights with Tagalog barks, face clips, Focus during lines and kills.
+  Build: Development, `-Maps Lvl_MainMenu,Lvl_MenuScene_BackAlley,Lvl_BackAlleys_Arena` (3.6 GB, 0 errors). Compared with trace 26
+  (`20261106_030058`, same map; the file is gone, its numbers are in the progress log).
+- **Overall:** median 60 fps; busiest 20% of seconds 55 fps (trace 26: fights 54-60); 80% of seconds at 58+, none under 50. World
+  tick busy 12.2 ms (13-14), average 9.2. GPU `SceneRender` about 12.5 ms a frame. No regression from the facial work.
+- **Faces (ms per frame, all threads):** `ABP_CCHead_Bopis_C` 0.17 (0.08 on the game thread), the head components (`CCMH_Head_Male`)
+  0.34 (0.25 game thread, mostly tick overhead). The estimate was 0.02-0.05 for our part; it's about three times that, still small.
+  `AudioComponent` 0.04 (the lip sync callbacks included); `BarkSubsystem` nothing measurable. CC2's `CC_SkelMesh_C` 1.25 is the
+  biggest character cost, as before.
+- **Stalls (not facial):** one 865 ms frame at 38 s inside `P_Pistol_MuzzleFlash_01` (`MilitaryWeapSilver`, Cascade) in the
+  end-of-frame render update: a first-use cost, once. Two 2.6-2.7 s frames at 117 s and 250 s: the arena restart (map reload, ~1 s
+  of `FlushAsyncLoading`), as expected.
+- **Not traced:** a cutscene with two talking characters (none has voiced lines with face clips yet).
 
 ### Forward + MSAA Deck trace (2026-11-01, 20:48)
 **The trace.** `20261101_204849.utrace`, 323 MB, `Lvl_Sandbox`, same start
@@ -2900,8 +2948,15 @@ Lyra clips already carry.
   per Blueprint (EditDefaultsOnly, `Footsteps`). `PlayDiveLandingThud` plays
   it after the thud with `SpawnSoundAttached` on the mesh, so it follows the
   landing slide; not while ragdolled. Empty: silent (enemies, unless given
-  one). For variety, a Sound Cue with a Random node. Candidate:
-  `/Game/Audio/Pained_Grunt` (`SC_Barks`). History of the puff:
+  one). For variety, a Sound Cue with a Random node. **Set on
+  `BP_PlayerCharacter`: `/Game/Dialog/Tagalog/Hurt/Ranz_Hurt_01`** (2026-12-01,
+  user: "Use Ranz Hurt 1"). It was `/Game/Audio/Pained_Grunt`, whose source
+  .wav holds two grunts (0.05–0.65 s and 0.80–1.45 s), so it sounded twice
+  ("The landing grunt from the player plays twice"); the code plays it once.
+  `Pained_Grunt` was then deleted (user: "remove the double grunt clip, only
+  use the hurt folder clips"); `ThugTest_BarkSet`'s Hurt lines are
+  `Ranz_Hurt_01`–`05`. Grunts come from `/Game/Dialog/Tagalog/Hurt/` only.
+  History of the puff:
 - **Landing puff (2026-11-23; user: "can we add a puff on shootdodge landing?"):**
   `FFootstepEffect::LandingPuff` (Niagara, per surface; empty falls back to
   `Default`'s). `PlayDiveLandingThud` passes `bLandingPuff` to
@@ -5736,6 +5791,24 @@ now play through `UBarkSubsystem::PlayVoice`. Link lines: speakers purple,
 move/face targets green, set-off trigger orange, started/chained events white
 (interrupted chain red). Not built: a Play Sound step. *(Stage 2: User-tested 2026-10-25.)*
 
+**Overheard conversations (proposed 2026-12-05; user: "add "overheard" mook conversation setups, where it triggers from an "unspotted" position and a conversation happens between enemies. Try for a at least 3 of these per level. This should add some length to the level but dont count it because it is interrrupateble. No need to worry about the conversation content. Thats a future task"; then "note it can be overheard on adjacent rooms if you need").**
+In the paper layouts, not yet in any map. Every layout (`Linear_*_Layout.json`, key `overheard`) has 3-4, 53 in all, placed by
+`Tools/LevelGen/overheard.mjs` from each generator's pick of fights:
+- **Where:** on a room fight he comes to unseen (not one a cutscene, an inspect or a chase starts, not a room met again). The talkers
+  (`who`) are the fight's two closest gunmen (three if a third is within 4.5 m), drawn 1.6 m apart round their midpoint (`at`); on
+  the fight they go to their own spots. The listening spot (`listen`) is on the route 2 m before the first point within 8 m of them,
+  so outside the fight's trigger: 6-12 m away (`heard_m`). The next room is fine, through a wall or a doorway.
+- **Building one, with what exists** (*Scripted events*): an `AEncounterEvent` of SayLine steps between the talkers, started by a
+  small trigger at the listening spot (its `EventsToStart`), the talkers with their senses on (not waiting on the fight's trigger,
+  as SayLine speakers need). Seen, shot at or hit, a talker is alerted and the event is interrupted; its `EventsOnInterrupted` runs
+  a one-step event, **SetOffEncounter** (the fight's trigger), so the whole room comes in. Heard out, `EventsOnFinished` can do the
+  same, or nothing (he steps in himself). The voice range (`VoiceFullRange` 400, `VoiceFalloff` 2500) and `SubtitleRange` 3000
+  reach the listening spot; through a wall the sound isn't occluded today.
+- **To check when the first one is built:** that an event whose speaker is already alerted doesn't start (or ends at once), and that
+  the fight's other gunmen, waiting on their trigger, don't hear the player before it fires.
+- **Not in the minutes:** a conversation heard out is about 20-45 s, but it's interruptible, so the layouts' minute ranges leave it out.
+- The lines are a later task.
+
 **Enemy barks (2026-10-21):** seven types (`EBarkType`: Spotted, LostSight,
 Reloading, Hurt, AllyDown, Grenade, Death). Data: `UBarkSet` (one voice, one
 language: per type `FBarkLines` = sounds, `Chance`, `Cooldown`) grouped by
@@ -6133,6 +6206,38 @@ editor rebuild, clean 16:49 (DLL newer than every edited source). **Not yet test
       back. Its transform can be either way: it's put where it was last seen.
     - Add the trigger to Triggers To Set Off. Hold Position and an Ambush Point still apply, from
       where it stands.
+  - **Faces: lip sync on a line (2026-12-01; written from the engine code, not yet tried in a
+    sequence).** A talking character gets a Face row beside its body animation:
+    1. **The voice:** an Audio track with the line's wave (on the binding, so it comes from the
+       character).
+    2. **The clip:** the line's `<Wave>_Face` (Make Face Clip, *Facial animation*), as a second
+       section on the character's Animation track, on its own row, starting on the same frame as
+       the audio. Same length, so no trimming.
+    3. **Its settings follow the body's section:**
+       - **The double** (`Player`, Force Custom Mode on): tick Force Custom Mode on the face section
+         too. In custom mode Sequencer plays every section through its own anim instance, which
+         blends an additive clip in a separate additive pass (`FAnimSequencerInstanceProxy`,
+         `IsValidAdditive`), so the face's curves add to the body's.
+       - **A cast enemy** (through its AnimBP): leave Force Custom Mode off and set the face
+         section's **Slot Name to `Face`** (the body stays on `DefaultSlot`). It plays through
+         `ABP_Player`'s Face slot, the same as a bark.
+       - Weight 1, When Finished on Restore State, no blend-in needed (the clip starts and ends on
+         `sil`).
+    4. **Nothing else to set:** the head copies the body's curves, so the mouth follows. Blinks and
+       eye darts keep running from the head's own AnimBP.
+    5. **The expression (optional), per line:** a third row on the same Animation track with an
+       `AS_Expr_*` clip. It can start a little before the line and run on after it. On the double, Force
+       Custom Mode; on an enemy, Slot Name `FaceBase`. **Ease In / Ease Out on every expression section,
+       curve Cubic In/Out** (user: "make sure expression changes are eased out and in"). Overlap two
+       sections to crossfade from one mood to the next. The clips loop, so a section can be as long as
+       the moment needs.
+    - **A line without a clip** has a still mouth in a cutscene: the jaw flap only follows voices
+      `PlayVoice` plays (barks, scripted lines), not Audio tracks.
+    - **Close-ups:** the face runs at LOD 0–1 only (`MaxFaceLOD`), so it's on in any shot where a
+      mouth can be read.
+    - **To check the first time it's used:** that the face clip and a Force Custom Mode body clip
+      really do stack on the double (the engine code says yes), and that a face section with Slot
+      Name `Face` on an enemy doesn't cut off its body section.
 - **Not covered yet:**
   - The HUD stays up during cutscenes, as in inspects.
   - A scripted event's Move To that a cutscene stops isn't picked up again.
@@ -7437,6 +7542,60 @@ hit bones, physics and weapon attachment all run on it.
   shape targets; skin textures 4K (cap to 1–2K for the Deck).
   **Full review (2026-11-01):** [CC_Character_Performance.md](CC_Character_Performance.md):
   measured costs, 11 prioritized fixes, and what still needs a bridge count.
+
+### Facial animation (2026-11-29 → 12-01; steps 1–7 built)
+
+Full analysis and as-built notes: [FacialAnimation_Analysis.md](FacialAnimation_Analysis.md).
+
+- **Head:** `ABP_CCHead_Bopis` (parent `UBopisHeadAnimInstance`) copies the body's pose and curves, adds the C++ curves
+  (Modify Curve, Add), then the ARKit and Oculus viseme pose blends. A Blend by Bool on `bFaceActive` skips the pose blends
+  past LOD `MaxFaceLOD` (1) or when not rendered for `OffscreenGraceTime` (0.25 s). The pose-blend node has no LOD threshold of its own in 5.8.
+- **Procedural:** blinks every 2–6 s (0.18 s, 15% double), eye darts every 0.6–2.5 s (yaw 0.25, pitch 0.12, 40% back to
+  centre), lids at `DeadLidClosure` 0.5 once dead.
+- **Lip sync:** OVRLipSync's offline model bakes a LipSyncSequence (15 visemes + laughter, 100 fps) per wave. **Make Face Clip**
+  (content browser, `ProjectBopisEditor/FaceClipConverter`) turns it into `<Wave>_Face` beside the wave: curve-only, additive
+  (local space, ref pose), on `SK_Mannequin`, gain 1, laughter × 0.5 to `MouthSmileLeft/Right`.
+  - **Timing (2026-12-02):** the bake's own delay correction left mouths 0–230 ms late, and over-smoothed (a third of the
+    voice's speed). So each clip is lined up with its own wave: `FindLag` cross-correlates the voice's 10 ms loudness with
+    the visemes' openness (0–300 ms), then the clip moves that much earlier plus `LeadFrames` 3 (lips form before the
+    sound). ±1-frame de-jitter, then an unsharp mask (`SharpenAmount` 1.2 over ±4 frames). The log prints each lag.
+  - **Confidence (applied 2026-12-02):** a measured lag is trusted only if its cosine match is ≥ 0.4, under the 300 ms
+    limit and 0.1 better than `DefaultLagFrames` 4 (40 ms); otherwise 40 ms. Stops poor bakes and held screams picking a
+    lag at the limit. After the remake 30 of 36 lines lead their voice by 0–80 ms with a match of 0.45–0.82.
+  - **Open:** Spotted_04, Spotted_06, LostSight_03/04 and Reloading_01 match their voice poorly at any lag (best ≤ 0.3):
+    the bake is the problem, not the timing. Re-baking them with the offline model is the fix if they look wrong in PIE.
+  - **Check:** `Tools/AnimAuthoring/FaceTest/lip_timing_ue.py` (headless): lag, syllables a second and speed, voice
+    against mouth, per line.
+- **Face slot:** `ABP_Player`'s last node is slot `Face`, group `FaceGroup`. Face clips add only curves, which reach the head by name.
+  Its own group, so a face montage never stops a body montage.
+- **Playing it:** `UBarkSubsystem::PlayVoice(..., Face)` plays the clip as a dynamic montage on `Face` at the voice's pitch
+  (blend 0.05/0.1 s). Bark sets hold `FaceClips` (sound → clip; **Fill Face Clips** button, also refills on edit; the bridge has to
+  write the map itself). SayLine steps have `Face`, the encounter `InterruptFace`, filled by name in `OnConstruction`.
+  The lookup by name (`UBarkSet::FindFaceClip`) is editor only; the references are hard, so the clips cook.
+- **Follows the voice, not the clock (2026-12-02):** slow motion slows sounds by the audio pitch (Focus `FocusPitch` 0.6) but
+  montages by time dilation (0.3; kill cam 0.15, death 0.2, wheel 0.03, melee hit-stop), so a face montage left alone drifts
+  off its line. `PlayVoice` binds `OnAudioPlaybackPercentNative` before `Play()` (a voice only reports if bound then); each
+  report sets the montage's play rate to the voice's measured speed (eased 0.3) over the speaker's `GetActorTimeDilation()`,
+  plus the gap to the voice's position closed over 0.1 s (file-local `FFaceSync`). No jumps, any dilation, mid-line changes
+  included. `OnAudioFinishedNative` stops the montage (0.1 s), so a cut-off voice closes its mouth. Expression hold timers
+  still count world time, so expressions last longer in slow motion (harmless).
+- **No clip:** the jaw flap (7b, built 2026-12-01). `PlayVoice` tags the voice `FlapVoice`; the head drives `JawOpen` from the
+  wave's baked envelope (*Enable Amplitude Envelope Analysis*) × `JawGain` 3, or a talking rhythm without one. Capped at `JawMax` 0.5.
+- **In cutscenes:** a Face row on the character's Animation track; see *Cutscene utility* → *Authoring* → *Faces*.
+- **Expressions (2026-12-01):** a second curve-only slot, `FaceBase` (group `FaceBaseGroup`, by hand), before `Face`.
+  - **Clips:** six looping clips in `/Game/Characters/CC/Face/Expressions/` (Tired, Scowl, Worried, Pain, Angry, Smirk), off
+    the viseme mouth curves.
+  - **Resting face:** `ABopisCharacterBase::DefaultExpression` (player Tired, enemies Scowl).
+  - **Barks:** `FBarkLines::Expression` for the line + 0.6 s, through `PlayExpression`.
+  - **Blending:** every change is cubic in-out over `ExpressionBlendTime` 0.4, as a crossfade.
+  - **Never stops the body (2026-12-02):** a montage play stops every montage in its slot group by default, and the
+    face then cut the roll and the reload (the resting-face timer replayed it within 0.5 s). `StartExpression` plays with
+    `bStopAllMontages = false` and fades the old face out itself, so no slot-group setup can let a face cancel a body move.
+  - **Lids:** the head's blink adds only what the expression's lids leave.
+  - **Tuning:** `Tools/AnimAuthoring/Expressions/` (weights JSON, headless render, contact sheet, clip maker). Details:
+    *FacialAnimation_Analysis.md* §3c.
+- **Packaging, open:** the plugin's runtime module is `Type: Runtime`, so a build ships its 40 MB DLL; nothing at runtime
+  needs it once the clips are baked. Make it editor-only before packaging.
 
 ## Enemies
 
@@ -13049,6 +13208,15 @@ and doesn't edit it.
     through `ULevelTravelSubsystem` (0.3 s fade);
   - **`StartAt off`** clears it (the word is needed, since packaged builds can't fill a missing argument);
   - **`Bopis.StartAt S3`** in the editor's command line sets it before pressing Play.
+- **The intro skips itself (2026-12-02; user: "when I use the StartAt console command, the intro cutscene still
+  plays"):** `ChoosePlayerStart` sets `bTestStart` when it returns a test start or Play From Here's
+  `APlayerStartPIE`; `AProjectBopisGameMode::IsTestStart(WorldContext)` reads it. An `ACutsceneTrigger` with Play
+  At Start checks it in `BeginPlay` (after `RegisterPlaced`, before building its double) and, on a test start,
+  marks itself played (so a checkpoint saves it as 1) and returns: no cutscene, no After list. Without this the
+  intro also put the player back at its double's end spot. A tagged start that isn't found (the warning) and a
+  checkpoint reload (`RestartPlayer` skips `ChoosePlayerStart`) aren't test starts. **The After list is left out
+  on purpose:** it can set off the opening fight, whose gunmen would hunt the player from the level start; what it
+  unlocks or enables stays shut in a test run. Running it instead is a one-line change.
 
   The choice lasts until the editor closes, across Plays and reloads. `ECVF_Cheat`, so Shipping can't set it.
 

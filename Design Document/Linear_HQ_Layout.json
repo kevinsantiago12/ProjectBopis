@@ -4487,6 +4487,120 @@
    "does": "C3 fires after it"
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 3,
+   "f": 3,
+   "room": "The campaign floor, east",
+   "who": [
+    [
+     58.64,
+     42.72
+    ],
+    [
+     59.36,
+     41.28
+    ]
+   ],
+   "at": [
+    59,
+    42
+   ],
+   "listen": [
+    49.75,
+    42.13
+   ],
+   "heard_m": 9.25,
+   "note": "Unseen, short of off the service stair."
+  },
+  {
+   "id": "O2",
+   "fight": "F6",
+   "sec": 4,
+   "f": 2,
+   "room": "The function hall",
+   "who": [
+    [
+     26.56,
+     46.83
+    ],
+    [
+     27.44,
+     48.17
+    ],
+    [
+     26.2,
+     48.03
+    ]
+   ],
+   "at": [
+    26.73,
+    47.68
+   ],
+   "listen": [
+    25.13,
+    38.1
+   ],
+   "heard_m": 9.71,
+   "note": "Unseen, short of into the hall."
+  },
+  {
+   "id": "O3",
+   "fight": "F8",
+   "sec": 5,
+   "f": 1,
+   "room": "The east offices",
+   "who": [
+    [
+     65.79,
+     43.45
+    ],
+    [
+     65.21,
+     41.95
+    ]
+   ],
+   "at": [
+    65.5,
+    42.7
+   ],
+   "listen": [
+    58,
+    38
+   ],
+   "heard_m": 8.85,
+   "note": "Unseen, short of the east offices' door."
+  },
+  {
+   "id": "O4",
+   "fight": "F11",
+   "sec": 7,
+   "f": 0,
+   "room": "Security and the mail room",
+   "who": [
+    [
+     23.06,
+     32.56
+    ],
+    [
+     23.54,
+     31.04
+    ]
+   ],
+   "at": [
+    23.3,
+    31.8
+   ],
+   "listen": [
+    26.49,
+    40.95
+   ],
+   "heard_m": 9.69,
+   "note": "Unseen, short of the security office door."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

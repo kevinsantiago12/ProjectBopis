@@ -2408,6 +2408,89 @@
    "does": "C3"
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 2,
+   "f": 0,
+   "room": "The second dock house",
+   "who": [
+    [
+     42.72,
+     56.64
+    ],
+    [
+     41.28,
+     57.36
+    ]
+   ],
+   "at": [
+    42,
+    57
+   ],
+   "listen": [
+    35.41,
+    49.96
+   ],
+   "heard_m": 9.64,
+   "note": "Unseen, short of the second house's door."
+  },
+  {
+   "id": "O2",
+   "fight": "F6",
+   "sec": 5,
+   "f": 0,
+   "room": "The main deck",
+   "who": [
+    [
+     37.28,
+     11.36
+    ],
+    [
+     38.72,
+     10.64
+    ]
+   ],
+   "at": [
+    38,
+    11
+   ],
+   "listen": [
+    37.18,
+    19.27
+   ],
+   "heard_m": 8.31,
+   "note": "Unseen, short of top of the gangway."
+  },
+  {
+   "id": "O3",
+   "fight": "F9",
+   "sec": 8,
+   "f": 2,
+   "room": "The after hold",
+   "who": [
+    [
+     47.43,
+     15.43
+    ],
+    [
+     48.57,
+     16.57
+    ]
+   ],
+   "at": [
+    48,
+    16
+   ],
+   "listen": [
+    40.25,
+    17
+   ],
+   "heard_m": 7.81,
+   "note": "Unseen, short of foot of the stair."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

@@ -5,6 +5,7 @@
 #include "BarkSet.generated.h"
 
 class USoundBase;
+class UAnimSequenceBase;
 
 /** The moments an enemy calls out. */
 UENUM(BlueprintType)
@@ -43,6 +44,11 @@ struct FBarkLines
 	/** Seconds before anyone in the level says this type again: one "there he is", not five. */
 	UPROPERTY(EditAnywhere, Category = "Bark", meta = (ClampMin = "0.0"))
 	float Cooldown = 3.0f;
+
+	/** The face held while saying it (an expression from /Game/Characters/CC/Face/Expressions), on
+	    the FaceBase slot, then back to the speaker's resting face. None: the resting face stays. */
+	UPROPERTY(EditAnywhere, Category = "Bark")
+	TObjectPtr<UAnimSequenceBase> Expression;
 };
 
 /** One voice's barks in one language. */
@@ -54,6 +60,23 @@ class PROJECTBOPIS_API UBarkSet : public UDataAsset
 public:
 	UPROPERTY(EditAnywhere, Category = "Bark")
 	TMap<EBarkType, FBarkLines> Lines;
+
+	/** Each sound's face clip (the `<Sound>_Face` that Make Face Clip writes beside it), played
+	    on the speaker's Face slot with the line. Filled by name, by the button below or on any
+	    edit of the set. A sound without one plays with a still mouth. */
+	UPROPERTY(EditAnywhere, Category = "Bark|Face")
+	TMap<TObjectPtr<USoundBase>, TObjectPtr<UAnimSequenceBase>> FaceClips;
+
+	/** Rebuilds FaceClips from every line's `<Sound>_Face`. Editor only. */
+	UFUNCTION(CallInEditor, Category = "Bark|Face")
+	void FillFaceClips();
+
+	/** The face clip Make Face Clip wrote for Sound, beside it, or none. Editor only (none in a game). */
+	static UAnimSequenceBase* FindFaceClip(const USoundBase* Sound);
+
+#if WITH_EDITOR
+	virtual void PostEditChangeProperty(FPropertyChangedEvent& Event) override;
+#endif
 };
 
 /** One voice (a thug, a boss) in every language it has. An enemy points at this. */

@@ -2962,6 +2962,89 @@
    "does": "the east door opens; F12 on the east quay"
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 2,
+   "f": 0,
+   "room": "The cold room",
+   "who": [
+    [
+     3.63,
+     31.79
+    ],
+    [
+     3.37,
+     30.21
+    ]
+   ],
+   "at": [
+    3.5,
+    31
+   ],
+   "listen": [
+    11.3,
+    35.42
+   ],
+   "heard_m": 8.97,
+   "note": "Unseen, short of the cold room door."
+  },
+  {
+   "id": "O2",
+   "fight": "F8",
+   "sec": 6,
+   "f": 0,
+   "room": "The brine room",
+   "who": [
+    [
+     97.56,
+     34.33
+    ],
+    [
+     98.44,
+     35.67
+    ]
+   ],
+   "at": [
+    98,
+    35
+   ],
+   "listen": [
+    93.41,
+    43.96
+   ],
+   "heard_m": 10.06,
+   "note": "Unseen, short of the brine room door."
+  },
+  {
+   "id": "O3",
+   "fight": "F11",
+   "sec": 7,
+   "f": 0,
+   "room": "The cold storage",
+   "who": [
+    [
+     117.74,
+     27.3
+    ],
+    [
+     116.26,
+     26.7
+    ]
+   ],
+   "at": [
+    117,
+    27
+   ],
+   "listen": [
+    110,
+    21.25
+   ],
+   "heard_m": 9.06,
+   "note": "Unseen, short of into the cold storage."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

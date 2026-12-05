@@ -3004,6 +3004,89 @@
    "does": ""
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 3,
+   "f": 0,
+   "room": "The loading dock",
+   "who": [
+    [
+     115.76,
+     54.3
+    ],
+    [
+     117.24,
+     53.7
+    ]
+   ],
+   "at": [
+    116.5,
+    54
+   ],
+   "listen": [
+    119.01,
+    63.41
+   ],
+   "heard_m": 9.74,
+   "note": "Unseen, short of past the tanks."
+  },
+  {
+   "id": "O2",
+   "fight": "F7",
+   "sec": 5,
+   "f": 0,
+   "room": "The west quay",
+   "who": [
+    [
+     36.44,
+     15.67
+    ],
+    [
+     35.56,
+     14.33
+    ]
+   ],
+   "at": [
+    36,
+    15
+   ],
+   "listen": [
+    43.32,
+    20.64
+   ],
+   "heard_m": 9.24,
+   "note": "Unseen, short of over the fallen crates."
+  },
+  {
+   "id": "O3",
+   "fight": "F10",
+   "sec": 8,
+   "f": 0,
+   "room": "The landing ramps",
+   "who": [
+    [
+     19.43,
+     17.43
+    ],
+    [
+     20.57,
+     18.57
+    ]
+   ],
+   "at": [
+    20,
+    18
+   ],
+   "listen": [
+    21.5,
+    27.5
+   ],
+   "heard_m": 9.62,
+   "note": "Unseen, short of out of the chute door."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

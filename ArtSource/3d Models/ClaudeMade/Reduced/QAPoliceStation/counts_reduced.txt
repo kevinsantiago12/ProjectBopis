@@ -1,0 +1,13 @@
+SM_Armchair: LOD0 17308 -> 16314 (planar) -> 4500 tris; pack LOD1 8064; ucx 1; slots ['MI_Armchair']; size (70.1, 74.0, 85.8) cm
+SM_ArmchairB: LOD0 17189 -> 16137 (planar) -> 4500 tris; pack LOD1 6056; ucx 1; slots ['MI_Armchair.001']; size (74.8, 74.6, 90.3) cm
+SM_BlindsVertical: LOD0 6566 -> 6566 (planar) -> 3500 tris; pack LOD1 890; ucx 1; slots ['MI_BlindsVertical', 'MI_BlindsVertical_Translucent']; size (10.3, 300.0, 295.1) cm
+SM_BlindsVertical_closed: LOD0 4742 -> 4742 (planar) -> 2800 tris; pack LOD1 890; ucx 1; slots ['MI_BlindsVertical.001', 'MI_BlindsVertical_Translucent.001']; size (8.0, 300.4, 295.1) cm
+SM_FanHead: LOD0 4260 -> 3690 (planar) -> 2800 tris; pack LOD1 1930; ucx 1; slots ['MI_Fan']; size (30.8, 51.7, 51.7) cm
+SM_InformationBoard_01: LOD0 9995 -> 9990 (planar) -> 2500 tris; pack LOD1 3515; ucx 1; slots ['MI_InformationBoard']; size (66.7, 242.6, 199.8) cm
+SM_InformationBoard_05_InformationBoard_05_LOD0: LOD0 5311 -> 5309 (planar) -> 2200 tris; pack LOD1 2375; ucx 1; slots ['MI_InformationBoard.001', 'MI_Evidence']; size (4.2, 121.9, 107.1) cm
+SM_Phone: LOD0 8136 -> 8136 (planar) -> 2600 tris; pack LOD1 3444; ucx 1; slots ['MI_Phone']; size (42.0, 25.0, 12.2) cm
+SM_PhoneA: LOD0 8150 -> 8150 (planar) -> 2600 tris; pack LOD1 3500; ucx 1; slots ['MI_Phone.001']; size (45.2, 43.5, 9.8) cm
+SM_PhoneB: LOD0 8150 -> 8150 (planar) -> 2600 tris; pack LOD1 3500; ucx 1; slots ['MI_Phone.002']; size (43.1, 50.6, 10.0) cm
+SM_PhoneC: LOD0 8156 -> 8156 (planar) -> 2600 tris; pack LOD1 3482; ucx 1; slots ['MI_Phone.003']; size (42.8, 25.0, 12.3) cm
+SM_RadioSets: LOD0 5524 -> 5020 (planar) -> 2000 tris; pack LOD1 2382; ucx 1; slots ['MI_WalkieTalkie']; size (22.4, 50.3, 33.7) cm
+SM_Sofa: LOD0 12472 -> 9225 (planar) -> 4000 tris; pack LOD1 2312; ucx 1; slots ['MI_Sofa']; size (95.0, 220.3, 68.0) cm

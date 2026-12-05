@@ -3,6 +3,7 @@
 #include "Gameplay/CutscenePlayerComponent.h"
 #include "Gameplay/LevelStartSubsystem.h"
 #include "ProjectBopisCharacter.h"
+#include "ProjectBopisGameMode.h"
 #include "Components/BoxComponent.h"
 #include "Components/ArrowComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -75,6 +76,13 @@ void ACutsceneTrigger::BeginPlay()
 	// Played before the checkpoint: not again. What its After list did comes back with those actors.
 	if (!UCheckpointSubsystem::RegisterPlaced(this) || bPlayed)
 	{
+		return;
+	}
+
+	// A test start (StartAt, Play From Here) is past the intro: it counts as played, After list and all left alone.
+	if (bPlayAtStart && AProjectBopisGameMode::IsTestStart(this))
+	{
+		bPlayed = true;
 		return;
 	}
 

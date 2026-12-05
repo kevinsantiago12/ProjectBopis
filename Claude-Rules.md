@@ -295,6 +295,9 @@ list, not just chat.
   good spot to put it, where you have to kill x amount of enemies for the next event that would open the door start".
   Linear levels may now use wave encounters (waves, an alive cap, a kill count that opens the way on) beside room
   encounters. Mission 2's restaurant is the first.
+- **Overheard conversations (2026-12-05):** "add "overheard" mook conversation setups, where it triggers from an "unspotted" position and a conversation happens between enemies. Try for a at least 3 of these per level. This should add some length to the level but dont count it because it is interrrupateble. No need to worry about the conversation content. Thats a future task"; "note it can be overheard on adjacent rooms if you need". Every story level's layout gets at least three: gunmen talking
+  before a fight, heard unspotted from outside the room or the next room, cut short when he's seen. Left out of the minutes. No lines
+  written until the user asks.
 - **No live civilians in Mission 2 (2026-11-13):** "remove the civilians in real time,we will evacuate them via cutscene".
   People who'd be in a fight are got out in a cutscene, not placed as live NPCs.
 - **Back alleys in story levels (2026-11-13):** "add more backalleys, somilar to what we have in the arena", "except

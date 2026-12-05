@@ -3379,6 +3379,116 @@
    "does": ""
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 3,
+   "f": 0,
+   "room": "The staff quarters",
+   "who": [
+    [
+     32.44,
+     63.67
+    ],
+    [
+     31.56,
+     62.33
+    ]
+   ],
+   "at": [
+    32,
+    63
+   ],
+   "listen": [
+    22.73,
+    64.41
+   ],
+   "heard_m": 9.38,
+   "note": "Unseen, short of the staff door."
+  },
+  {
+   "id": "O2",
+   "fight": "F6",
+   "sec": 5,
+   "f": 0,
+   "room": "The cockpit",
+   "who": [
+    [
+     34,
+     30.2
+    ],
+    [
+     34,
+     31.8
+    ]
+   ],
+   "at": [
+    34,
+    31
+   ],
+   "listen": [
+    24.66,
+    29.71
+   ],
+   "heard_m": 9.43,
+   "note": "Unseen, short of through the cockpit door."
+  },
+  {
+   "id": "O3",
+   "fight": "F8",
+   "sec": 7,
+   "f": 0,
+   "room": "The fountain, the east side",
+   "who": [
+    [
+     84.27,
+     66.98
+    ],
+    [
+     85.73,
+     67.62
+    ]
+   ],
+   "at": [
+    85,
+    67.3
+   ],
+   "listen": [
+    84.66,
+    79.16
+   ],
+   "heard_m": 11.86,
+   "note": "Unseen, short of at the fountain."
+  },
+  {
+   "id": "O4",
+   "fight": "F10",
+   "sec": 9,
+   "f": 0,
+   "room": "The pool house",
+   "who": [
+    [
+     133.43,
+     90.57
+    ],
+    [
+     134.57,
+     89.43
+    ]
+   ],
+   "at": [
+    134,
+    90
+   ],
+   "listen": [
+    126.95,
+    85.16
+   ],
+   "heard_m": 8.55,
+   "note": "Unseen, short of into the pool house."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

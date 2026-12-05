@@ -458,6 +458,16 @@ def pack_of(path):
 
 
 os.makedirs(OUT, exist_ok=True)
+# MEASURE_PATH=/Game/<pack>[/sub] (2026-12-05, for QAPoliceStation): measures every static mesh under that path instead
+# of MESHES, traces openings in the pieces whose names match MEASURE_OPENINGS (a regex), writes manifest/<pack>.json and
+# merges the pack into index.json (the other packs' entries are kept).
+EXTRA = os.environ.get("MEASURE_PATH")
+if EXTRA:
+    _ar = unreal.AssetRegistryHelpers.get_asset_registry()
+    MESHES = sorted(str(a.package_name) for a in _ar.get_assets_by_path(EXTRA, recursive=True)
+                    if str(a.asset_class_path.asset_name) == "StaticMesh")
+    _rx = re.compile(os.environ.get("MEASURE_OPENINGS", "^$"))
+    OPENINGS = {m for m in MESHES if _rx.search(m.rsplit("/", 1)[1])}
 index, packs = {}, {}
 for path in MESHES:
     try:
@@ -473,6 +483,11 @@ for path in MESHES:
 for name, d in packs.items():
     with open(os.path.join(OUT, name + ".json"), "w") as f:
         json.dump(d, f, indent=1)
+if EXTRA:
+    with open(os.path.join(OUT, "index.json")) as f:
+        old = json.load(f)["meshes"]
+    old.update(index)
+    index = old
 with open(os.path.join(OUT, "index.json"), "w") as f:
     json.dump({"units": "cm, local, unscaled", "source": "Tools/AssetGen/measure_ue.py", "meshes": index}, f, indent=1)
 log("wrote %d meshes in %d packs to %s" % (len(index), len(packs), OUT))

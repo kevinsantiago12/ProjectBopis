@@ -2058,6 +2058,33 @@ User: "Can you start shells for each level? only rooms, no obstacles, or stairs,
 - **A camera at a route point can start inside a mass** when the point is on a stair (no area there): the "blue floor" in two captures was the
   sky seen from inside the block under a landing, not a hole.
 
+### QAPoliceStation: the office kit (2026-12-05)
+User: "since I added the QA Police asset pack, can you start analyzing it, maybe read the showcase map and update the generator with that data?"
+- **Read the demo map, not just the meshes.** The pack's Blueprints are only groups of meshes (`BP_Wall_3m` = wall skin + skirting + chair rail), and the demo
+  shows the rules the meshes don't: a 3 m grid, a 3.0 m ceiling, 3.3 m floor to floor, door handing by Y scale -1, one lamp per cell. Data in `kit/qa_office.py`.
+- **Its walls are one-sided skins** 10 cm off the line. Unlike our box walls, a partition needs both faces placed, and an outside wall needs a box or a
+  face from another kit behind it, or the outside shows nothing ("Walls stay inside" still applies). `wall_faces()` does the two-face pattern.
+- **Its lamps are rect lights,** so every one placed needs the §8 fill point light (`fill_light()`).
+- **Look at the sheets before trusting a name.** `SM_CaseFile` is printed "U.S. Marshal"; nothing in its name says so.
+- **Headless gotchas:** `SM_BoxBigC` is in the registry but won't load, and `Exporter.run_asset_export_task(None)` is an engine assertion, not a
+  Python error: it kills the run. `make_mesh_sheets.ps1`'s param can't be called `$Index` (PowerShell names ignore case: it clobbered `$index`).
+
+### Timber frames under the corrugated roofs (2026-12-05)
+User, of the yard's garage roof: "There is nothing holding those sheet metals", a photo of a steel-framed lean-to, "like this image except wood", then
+"put this in the gen when dealing with currogated awnings".
+- **One frame maker, two users.** `kit/timber.py` `roof_frame()` gives the pieces in Unreal cm: purlins (6 x 6) under the sheets at 10/50/90% down the
+  slope, rafters (7 x 12) down the slope at most 150 cm apart (the end ones 15 cm in), a beam (10 x 15) on each row of posts, and a plate along the high
+  edge when no post row stands within 25 cm of it. `beam_bottom(s)` is where a post at slope coordinate `s` stops. All of it is Megapack's
+  `SM_wooden_beams_05` (12 tris, 737.6 cm along its local Y, pivot at its centre) scaled; positive roll tilts its local +Y end down.
+- **The generator:** `story_ground.sheet_roof()` calls it for every corrugated lean-to (the garage roof, the covered alley's), works out from the layout
+  rect which Unreal axis the roof falls along, and stops its posts under the beams instead of at the sheets. Physical material Wood. The covered alley
+  has no posts, so it gets only the plate along the compound wall.
+- **The handcrafted map:** `analysis/s3_roof_frame.py` (offline, writes `Saved/LinearSlums/s3_roof_frame.json`) then `place_roof_frame_ue.py` (headless,
+  map closed in the editor; skips labels already there, shortens the posts). The generator's numbers matched the map's piece for piece.
+- **Window awnings are not this.** They already stand on `SM_awning_base_01`'s frame (awnings pass); roof terraces have their plank frame (terraces pass).
+- **Runner gotcha again:** a script named `roof_…` failed to load headless (`\r` in the path). Name headless scripts so no path part starts with t, r or n
+  after a backslash (here `place_roof_frame_ue.py`).
+
 ### Not decided (the user's call)
 - **Wall material: hollow blocks only on faces with no door or window
   (2026-11-03).** The user's rules, latest first:

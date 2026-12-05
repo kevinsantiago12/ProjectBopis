@@ -3360,6 +3360,116 @@
    "does": "Ends the level (ALevelExitTrigger::Fire)."
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F2",
+   "sec": 4,
+   "f": 0,
+   "room": "H1 kitchen",
+   "who": [
+    [
+     63.77,
+     67.77
+    ],
+    [
+     62.23,
+     68.23
+    ]
+   ],
+   "at": [
+    63,
+    68
+   ],
+   "listen": [
+    64.3,
+    77.61
+   ],
+   "heard_m": 9.7,
+   "note": "Unseen, short of the back door."
+  },
+  {
+   "id": "O2",
+   "fight": "F7",
+   "sec": 6,
+   "f": 0,
+   "room": "Guard room",
+   "who": [
+    [
+     119.1,
+     37.33
+    ],
+    [
+     120.7,
+     37.37
+    ]
+   ],
+   "at": [
+    119.9,
+    37.35
+   ],
+   "listen": [
+    112,
+    42.2
+   ],
+   "heard_m": 9.27,
+   "note": "Unseen, short of the passage steps."
+  },
+  {
+   "id": "O3",
+   "fight": "F9",
+   "sec": 7,
+   "f": 0,
+   "room": "Hall (G1)",
+   "who": [
+    [
+     143.99,
+     46.46
+    ],
+    [
+     142.41,
+     46.74
+    ]
+   ],
+   "at": [
+    143.2,
+    46.6
+   ],
+   "listen": [
+    134.57,
+    42.25
+   ],
+   "heard_m": 9.66,
+   "note": "Unseen, short of the garage door."
+  },
+  {
+   "id": "O4",
+   "fight": "F11",
+   "sec": 7,
+   "f": 1,
+   "room": "+4 rooms + gallery",
+   "who": [
+    [
+     147.52,
+     36.16
+    ],
+    [
+     149.08,
+     35.84
+    ]
+   ],
+   "at": [
+    148.3,
+    36
+   ],
+   "listen": [
+    141.55,
+    42.75
+   ],
+   "heard_m": 9.55,
+   "note": "Unseen, short of the top of the stair."
+  }
+ ],
  "checkpoints": [
   {
    "id": "CP1",

@@ -1,6 +1,6 @@
 # Visual catalogue: the art packs' meshes
 
-From the visual pass of 2026-11-03. The user asked for "the models themselves via editor or
+From the visual pass of 2026-11-03 (QAPoliceStation added 2026-12-05). The user asked for "the models themselves via editor or
 blender, not just metadata". All 1,098 static meshes in Megapack (Favela, MiddleEast, Yakohama),
 AsiaSlum and Philippines_Markets were rendered in Blender from three angles. Each mesh was
 reviewed on a contact sheet next to its editor thumbnail.
@@ -766,6 +766,101 @@ most editor thumbnails are untextured too.
 **Yakohama summary:** nothing here beats AsiaSlum or Favela for a PH alley. At most the plain
 walls, pipes and borders could serve as untextured geometry with our own materials.
 
+## QAPoliceStation (467)
+
+Added 2026-12-05 (user: "since I added the QA Police asset pack, can you start analyzing it, maybe read the showcase map
+and update the generator with that data?"). Not a slum pack: it's the **office and precinct interior kit** for Missions 3, 5,
+6, 7, 9, 12, 14 and 15. "Fit" here means a 2002 Philippine office, precinct or jail, not a back alley.
+- **Sheets:** `Saved/LevelGen/visual/sheets/QAPoliceStation_00..23.png` (three Blender views each; the pack's assets carry no
+  stored editor thumbnails, so the first tile is blank). Run with `VISUAL_PACKS=/Game/QAPoliceStation` (export),
+  `VISUAL_INDEX=meshes_QAPoliceStation.json` (render, thumbs), `make_mesh_sheets.ps1 -IndexFile meshes_QAPoliceStation.json`.
+- **Numbers:** `Tools/AssetGen/manifest/QAPoliceStation.json` (`MEASURE_PATH=/Game/QAPoliceStation/Meshes`, openings traced
+  through the wall and window pieces). The demo maps' placements: `Saved/LevelGen/dump_OA_PoliceStation_Demo.json` and
+  `dump_QA_*.json` (`DUMP_MAPS=...`, `DUMP_TAG=QAPoliceStation`).
+- **Generator data:** `Tools/LevelGen/kit/qa_office.py`.
+- `SM_BoxBigC` is listed by the asset registry but won't load (the export skips it). It's a Los Angeles box anyway.
+
+**How the demo map is built (`OA_PoliceStation_Demo`, 1,198 actors).**
+- **A 3 m grid.** Every wall line, floor tile (`SM_Floor_3m/_6m`) and ceiling tile (`SM_Ceiling_3m/_6m`, at 3.0 m) sits on
+  it. Floors and ceilings are 2-tri planes with a corner pivot. The holding-cell maps stack a second storey at 3.3 m: a 30 cm
+  slab, so the kit wants a **3.3 m storey**.
+- **Walls are faces, not boxes.** `SM_Wall_3m` is a 1.2 cm skin 10 cm off the wall line (pivot at the run's start, running
+  along local −Y). A partition is two faces back to back, the second turned 180° and started at the far end
+  (`BP_WallWindowInner*` does exactly this), giving a 22.4 cm wall. An outside wall takes only its inside face. Each face
+  carries a **skirting** (0–20 cm) and a **chair rail** (`SM_Plinth_*`, 1.0–1.2 m). The `BP_Wall_*` Blueprints are just those
+  three meshes.
+- **Openings** (traced): `SM_Wall_3000_door` 1.0 × 2.12 m near one end, `SM_Wall_3m_door` the same in the middle (with its own
+  reveal, 11.2 cm deep), `SM_Wall_6m_door` at 2.48–3.48 m, `SM_Wall_3m_MainDoor` 1.04 × 2.92 m for the glass door with transom.
+  Each has a matching skirting and plinth with the same gap.
+- **Door handing** is the whole door Blueprint at Y scale −1 (8 of the demo's doors).
+- **Glazed partitions:** `SM_WallWindowInnerA` (a high strip, sill 1.72 m) and `B` (sill 1.0 m) with their `SM_WindowInner*`
+  frame and `_Glass` once per wall, `SM_Plinth_crutch_*` under B. Horizontal blinds (`SM_BlindsA/B_*`, open, closed, broken)
+  hang in them.
+- **Lights:** `BP_CeilingLamp` (`SM_CeilingLampA`, 10 tris) in the middle of the cells, about one per 3 m cell: a static
+  `RectLight` 4,000 (6,000 in two), radius 5 m, warm white. Cells use `BP_CeilingLampPrisonA/B`, 6,000–15,000. The desk lamp is a
+  `RectLight` 400. **These need our fill point light** (Claude-Rules §8, rect lights shine one way).
+- **Ceilings carry** smoke sensors, sprinklers, square vents and speakers, 25–32 of each over the demo's 57 ceiling cells.
+- **A desk** (19 in the demo): the chair about 95 cm out from its front on a 1.2 m chair mat. On top, by how often: desk lamp,
+  paper cup, pencils, phone, keyboard + mouse + pad, paper tray, folders, a coffee maker on one in four.
+
+**Building kit: use (Missions 3, 6, 8 offices; 7 and 12 back offices; a precinct or a jail).**
+- Walls, corners (inside and outside, ~290 cm legs), wall ends, skirting and plinth: 6–52 tris each. The paint is plain
+  off-white: good for a 2002 government or company office. The cells' `MI_WallBlock` is bare painted block.
+- Columns: `SM_ColumnA` (1.02 m square), `B` (half, against a wall), `C` (0.53 m round), with skirting and plinth, and `_Case`
+  versions with a fire-hose cabinet let in.
+- Floors and ceilings: plain planes, 2 tris. The ceiling is a flat panel, **not a drop-ceiling grid** (still a gap).
+- Doors: `BP_Door` (dark flush timber, 0.95 × 2.08 m leaf), `BP_MainDoor/_A` (black-framed glass, 2.85 m), `BP_DoorSteel`
+  (no push bar). 78–444 tris.
+- `SM_Window_A/B` + `SM_Window_Glass`: 3 × 3.3 m floor-to-floor glazing in black frames, `SM_WindowColumn` between them. A
+  glass office front or a lobby, not a house window.
+- `SM_Stairs` + `_walls`, `_rails_A-D`, `_balustrade`: a 6 × 2.8 m concrete dog-leg core rising 3.3 m (219 tris, 24 collision
+  boxes) with chrome rails (2.5–2.8k tris each: heavy for a rail).
+- Holding cells: `BP_Cell` (`SM_Cell_Cell`, 2.81 × 3.0 m bar front, 554 tris), `BP_DoorCell`, `BP_DoorPrison`, `SM_Wall_DoorCell_L/R`
+  (3 m faces with a 2.04 × 2.2 m hole), `SM_PrisonBed`, `SM_Mattress`, steel `BP_Toilet`. A PNP precinct lock-up reads right.
+  `SM_DecalCell01-10` are scratched-in wall marks (2 tris, no collision; Latin script, check the words before using).
+
+**Furniture: use.**
+- Desks: steel tanker desks `SM_SteelTankerDesk`/`_C`/`_D` (`BP_SteelTankerDesk_A-C`, drawers that open), `SM_Desk`/`B`
+  (`BP_Desk`). 0.76–0.91 × 1.52 m, 150–1,078 tris. Very 2002 government office.
+- Chairs: `SM_ChairOffice` / `_Green` (vinyl swivel, 3.4k tris), `SM_Chair` (visitor, 960), `SM_ChairA` (2k).
+- Tables: `SM_MeetingTable`, `SM_TableRound_module/_corner`, `SM_TableIsland`, `SM_Table` (half-round), `SM_Table_Chair`
+  (school desk-chair: a precinct briefing room or a classroom).
+- Storage: filing cabinets `SM_FileCabinetA-E` (+ `_A_Yellow`; `BP_FileCabinetB/C/E` with drawers), `BP_Cabinet/_A` (1.25 m
+  cupboard), `SM_Rack` (steel shelving, 2k tris), lockers `BP_SM_LockerRoom*`, `BP_LockerRooms`, `SM_LockerRoomBench`, coat racks.
+- Room props: `BP_WaterCooler` with 5-gallon bottles, `BP_Fan` (stand fan), trash bins, wall clocks, cork and white boards
+  (`SM_InformationBoard_06/08`, 82–90 tris; `_02/_03/_07` too), `SM_Pulpit`, `SM_Microphone`, `SM_CCTV`, emergency buttons.
+- Desk clutter: pencils, markers, cups, stapler, tape, paper, folders, binders, paper trays, notebooks, clips, stickers
+  (12–2,200 tris; `SM_PaperCups` 2.7k, `SM_GlassWithPencils` 2.2k are the heavy ones).
+- Fire safety: extinguisher, `BP_CaseFireSafety`, alarm, sensor, sprinkler, `SM_SignExit`/`_Green`/`SM_SignEmergencyExit`.
+- Cardboard boxes (`SM_Box`, `SM_BoxA-E`, `SM_BoxBig`, `_BigD`, `_BoxPortable*`): 12–130 tris, cheap clutter.
+
+**Maybe.**
+- `SM_SystemUnit`: a black horizontal desktop case. Our beige tower reads more 2002.
+- `SM_Thermos`, `SM_ThermosMug`, `SM_MugAluminum`: modern-looking travel bottles; fine in the background.
+- `SM_BottleWaterA-E`: "atmo water" bottles, an invented brand. Plausible.
+- `SM_StorageShelvingWeapon` / `_open`: police weapon cabinets, 4k tris (no Lite). For an armoury, or Mission 12.
+- `SM_DartTarget` + darts: a precinct break room.
+- `SM_Ladder`: a 1.27 m, 72-tri wall ladder piece. Too short alone; our SteelKit ladders cover it.
+- `SM_YellowLine`: a 3 m painted floor line, 2 tris.
+
+**No.**
+- **Wrong country:** `SM_Flag_USA`, `SM_Flag`, `SM_Banner_Flag`, `SM_BannerA-E` ("To protect and to serve"), `SM_BoxBigA-C` and
+  `SM_BoxBigOpenA` (City of Los Angeles), `SM_CapSheriff*`, `SM_PoliceBadge*`, `SM_ShoulderA/B` (US patches), `SM_Map` and
+  `SM_InformationBoard_04` (US maps), `SM_CaseFile` (printed "U.S. Marshal"), the `SM_Nameplate*` desk and door plates
+  (US ranks and "CID").
+- **Wrong era:** `SM_Laptop`/`Close`, `SM_PC`/`SM_PC1` (flat panels), `SM_TV`/`SM_TV_for_wal`, `SM_WaterCoolerModern`, the slim
+  `SM_Keyboard`, takeaway cups (`SM_BigCupCoffee`, `SM_CoffeeToGo`), `SM_SportsWaterBottle`. Use the Tripo CRT, beige tower and
+  keyboard, the ClaudeMade mouse, fax and typewriter instead.
+- **Ask first:** `SM_CriminalPhoto_01-11`, `SM_Poster`, `SM_Children_sDrawing`, the photo frames `SM_Frame01-15` and the
+  certificates: printed people and art. `SM_CapPolice` says POLICE: only if it reads as PNP.
+- **Heavy (use the Lite copy):** armchairs 17k, sofa 12k, the four phones 8k each, cork board `_01` 10k, `_05` 5.3k, vertical
+  blinds 6.6k / 4.7k, radio bank 5.5k, fan head 4.3k. Lite copies (2026-12-05) in
+  `/Game/ThirdPerson/Props/ClaudeMade/Reduced/QAPoliceStation/`; `qa_office.swap()` picks them.
+
+**QAPoliceStation summary:** the first real office and precinct kit we have, and cheap: the building pieces are 2–220 tris,
+and most props are under 1k. It fills the office gap for eight missions. Missing still: a drop-ceiling grid, terrazzo, a
+timber executive desk, cubicles, a reception desk. No vehicle: **no police patrol car**.
+
 ---
 
 ## What this means for the generator
@@ -835,3 +930,6 @@ cobra lamps (Favela), monobloc chairs, rice sacks, crates, cardboard, basins and
 - **Rio:** the Christ statue and the monorail.
 - **Script:** anything with Chinese, Japanese or Cyrillic text.
 - **Military:** T-walls and barbed wire.
+- **USA (QAPoliceStation):** US flags and banners, Los Angeles boxes, sheriff caps, US badges and patches, US maps,
+  the "U.S. Marshal" case file, US-rank nameplates.
+- **After 2002 (QAPoliceStation):** laptops, flat monitors and TVs, the modern water cooler, takeaway cups.

@@ -19,6 +19,21 @@
 #include "Engine/DamageEvents.h"
 #include "Kismet/GameplayStatics.h"
 #include "ProjectBopis.h"
+#include "TimerManager.h"
+
+namespace
+{
+	/** The body slot expressions play on, under the lip sync's "Face". */
+	const FName ExpressionSlot(TEXT("FaceBase"));
+
+	/** An expression's blend: eased at both ends, so a face never snaps or moves at a constant speed. */
+	FMontageBlendSettings EasedBlend(float Seconds)
+	{
+		FMontageBlendSettings Settings(Seconds);
+		Settings.Blend.BlendOption = EAlphaBlendOption::CubicInOut;
+		return Settings;
+	}
+}
 
 ABopisCharacterBase::ABopisCharacterBase()
 {
@@ -296,6 +311,12 @@ float ABopisCharacterBase::TakeDamage(float DamageAmount, FDamageEvent const& Da
 void ABopisCharacterBase::Die(AController* Killer, const FVector& ShotDirection)
 {
 	bIsDead = true;
+
+	// The resting face goes with him, eased out: a dead face is slack. (A death bark's own
+	// expression can still play after this, and fades out the same way.)
+	GetWorldTimerManager().ClearTimer(ExpressionTimer);
+	GetWorldTimerManager().ClearTimer(ExpressionHoldTimer);
+	RestoreExpression();
 
 	// Any hit reaction or stagger ends here; the death animation needs the bones back.
 	EndHitReactions();
@@ -798,6 +819,73 @@ void ABopisCharacterBase::BeginPlay()
 		{
 			Part->SetTickGroup(TG_PostPhysics);
 		}
+	}
+
+	// The resting face, checked twice a second: a CC body is dressed after BeginPlay, so the AnimBP
+	// may not be up yet. A random first delay, so a room of them doesn't check on the same frame.
+	if (DefaultExpression)
+	{
+		GetWorldTimerManager().SetTimer(ExpressionTimer, this, &ABopisCharacterBase::KeepExpression,
+			0.5f, true, FMath::FRandRange(0.05f, 0.5f));
+	}
+}
+
+void ABopisCharacterBase::PlayExpression(UAnimSequenceBase* Expression, float Seconds)
+{
+	if (!Expression)
+	{
+		return;
+	}
+	StartExpression(Expression);
+	GetWorldTimerManager().SetTimer(ExpressionHoldTimer, this, &ABopisCharacterBase::RestoreExpression, Seconds, false);
+}
+
+void ABopisCharacterBase::RestoreExpression()
+{
+	if (DefaultExpression && !bIsDead)
+	{
+		StartExpression(DefaultExpression);
+		return;
+	}
+	UAnimInstance* Anim = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (Anim && ExpressionMontage.IsValid())
+	{
+		Anim->Montage_StopWithBlendSettings(EasedBlend(ExpressionBlendTime), ExpressionMontage.Get());
+	}
+	ExpressionMontage = nullptr;
+}
+
+void ABopisCharacterBase::StartExpression(UAnimSequenceBase* Expression)
+{
+	UAnimInstance* Anim = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (!Anim || !Expression)
+	{
+		return;
+	}
+	UAnimMontage* NewMontage = UAnimMontage::CreateSlotAnimationAsDynamicMontage_WithBlendSettings(Expression,
+		ExpressionSlot, EasedBlend(ExpressionBlendTime), EasedBlend(ExpressionBlendTime), 1.0f, 1000);
+	if (!NewMontage)
+	{
+		return;
+	}
+	// Montage_Play's default stops every montage in the slot's group, so a face could cancel a
+	// roll or a reload. Play with bStopAllMontages = false and fade the old face out by hand:
+	// still an eased crossfade, and the body's montages are never touched.
+	if (ExpressionMontage.IsValid())
+	{
+		Anim->Montage_StopWithBlendSettings(EasedBlend(ExpressionBlendTime), ExpressionMontage.Get());
+	}
+	const float Length = Anim->Montage_PlayWithBlendSettings(NewMontage, EasedBlend(ExpressionBlendTime), 1.0f,
+		EMontagePlayReturnType::MontageLength, 0.0f, false);
+	ExpressionMontage = Length > 0.0f ? NewMontage : nullptr;
+}
+
+void ABopisCharacterBase::KeepExpression()
+{
+	UAnimInstance* Anim = GetMesh() ? GetMesh()->GetAnimInstance() : nullptr;
+	if (Anim && !bIsDead && !Anim->IsSlotActive(ExpressionSlot))
+	{
+		StartExpression(DefaultExpression);
 	}
 }
 

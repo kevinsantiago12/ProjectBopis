@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveOverheard, overheardSvg, overheardSheet, OH_CSS } from "./overheard.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OUT_HTML = path.join(ROOT, "Design Document", "Linear_Slums_Layout.html");
@@ -488,6 +489,10 @@ function stairSvg(s, t) {
   const tri = { N: `M${cx} ${y0 + 0.3} l${-h} ${h * 1.6} h${2 * h}z`, S: `M${cx} ${y1 - 0.3} l${-h} ${-h * 1.6} h${2 * h}z`, E: `M${x1 - 0.3} ${cy} l${-h * 1.6} ${-h} v${2 * h}z`, W: `M${x0 + 0.3} ${cy} l${h * 1.6} ${-h} v${2 * h}z` }[s.up];
   return out + `<path d="${tri}" class="arrowhead"/>`;
 }
+// Overheard conversations (user, 2026-12-05): gunmen talking before a fight, heard unseen; interruptible, so not in the minutes.
+const OVERHEARD = resolveOverheard(["F2","F7","F9","F11"].map(fight => ({ fight })), FIGHTS,
+  F => [...(ROUTE_IN[F.sec - 1] || []), ...(ROUTE_IN[F.sec] || [])]);
+
 function plan(f, vb, opt = {}) {
   const [vx, vy, vw, vh] = vb, t = opt.t || 1, fs = n => r2(n * t);
   const inView = (x, y) => x >= vx - 1 && x <= vx + vw + 1 && y >= vy - 1 && y <= vy + vh + 1;
@@ -555,6 +560,7 @@ function plan(f, vb, opt = {}) {
     if (any && (F.f === f)) s += `<text x="${F.lab[0]}" y="${F.lab[1]}" class="t-w" text-anchor="middle" style="font-size:${fs(0.82)}px">${F.id} · ${F.start}${F.wave ? "+" + F.wave : ""}</text>`;
     else if (any) s += `<text x="${r2(F.foes.find(e => (e[3] ?? F.f) === f)[0] + 0.75 * t)}" y="${r2(F.foes.find(e => (e[3] ?? F.f) === f)[1] + 1.25 * t)}" class="t-w" style="font-size:${fs(0.62)}px">${F.id}</text>`;
   }
+  s += overheardSvg(OVERHEARD, f, fs);
   for (const i of INSPECTS.filter(i => i.f === f)) s += `<g transform="translate(${i.x} ${i.y})"><circle r="${fs(0.62)}" class="insp${i.req ? " req" : ""}"/><line x1="${fs(0.44)}" y1="${fs(0.44)}" x2="${fs(0.95)}" y2="${fs(0.95)}" class="insp-h"/><text x="${fs(1.15)}" y="${fs(-0.5)}" class="t-i" style="font-size:${fs(0.72)}px">${i.id}</text></g>`;
   for (const c of CHECKPOINTS.filter(c => c.f === f)) s += `<g transform="translate(${c.x} ${c.y})"><path d="M0 ${fs(0.7)}V${fs(-0.85)}l${fs(1)} ${fs(0.35)}l${fs(-1)} ${fs(0.35)}" class="cp"/><text x="${fs(-0.3)}" y="${fs(1.55)}" class="t-cp" text-anchor="middle" style="font-size:${fs(0.6)}px">${c.id}</text></g>`;
   if (f === 0 && inView(...START)) s += `<circle cx="${START[0]}" cy="${START[1]}" r="${fs(0.6)}" class="start"/><text x="${START[0] + 1.2 * t}" y="${START[1] + 2 * t}" class="t-a" style="font-size:${fs(0.74)}px">START</text>`;
@@ -647,7 +653,7 @@ const json = {
   floors: { "0": "ground", "1": "+4 (bodega mezzanine +3)", "2": "+8" }, storey_m: 4,
   sections: SECTIONS.map(({ label, secs, ...S }) => S), connectors: CONNECTORS, streaming: STREAM_NOTE,
   areas: AREAS, openings: OPENINGS, barriers: BARRIERS, stairs: STAIRS, landings: LANDINGS, cover: COVER, roofs: ROOFS,
-  arms: ARMS, mass_auto: MASS.map(r => r.map(r2)), fights: FIGHTS, inspects: INSPECTS, checkpoints: CHECKPOINTS, pickups: PICKUPS,
+  arms: ARMS, mass_auto: MASS.map(r => r.map(r2)), fights: FIGHTS, inspects: INSPECTS, overheard: OVERHEARD, checkpoints: CHECKPOINTS, pickups: PICKUPS,
   civilians: CIVILIANS, start: START, flee: FLEE,
   sightlines_measured: Object.fromEntries(Object.entries(SIGHT).map(([s, v]) => [s, { len: r2(v.len), floor: v.f, a: v.a.map(r2), b: v.b.map(r2) }])),
 };
@@ -666,6 +672,7 @@ const legend = `<div class="legend">
   <span><svg viewBox="-1 -1 2 2"><circle r=".8" class="spawn"/></svg>Wave door</span>
   <span><svg viewBox="-1 -1 2 2"><circle r=".42" class="civ"/></svg>Civilian (no fights)</span>
   <span><svg viewBox="-1.2 -1.2 2.6 2.6"><circle r=".62" class="insp req"/><line x1=".44" y1=".44" x2=".95" y2=".95" class="insp-h"/></svg>Inspect (filled = needed)</span>
+  <span><svg viewBox="-1.2 -1 2.6 2"><path d="M-.95 -.6h1.9v1h-1.1l-.5 .45v-.45h-.3z" class="oh-b"/></svg>Overheard: gunmen talking, heard unseen</span>
   <span><svg viewBox="-1 -1 2.4 2"><path d="M0 .7V-.85l1 .35l-1 .35" class="cp"/></svg>Checkpoint</span>
   <span><svg viewBox="-1 -1 2 2"><rect x="-.42" y="-.42" width=".84" height=".84" class="pick" transform="rotate(45)"/></svg>Pickup</span>
   <span><svg viewBox="0 0 3.2 1.4"><path d="M0 .7H3.2" class="conn"/></svg>Section border (a door, both ways)</span>
@@ -782,6 +789,7 @@ code { font: 500 .9em var(--mono); }
 .t-dim { font-family: var(--mono); font-weight: 500; fill: var(--muted); }
 .t-sec { font: 800 1.9px var(--display); fill: var(--trig); letter-spacing: .06px; opacity: .85; }
 @media (max-width: 900px) { .lists, .grid3, .grid2, .gridE { grid-template-columns: 1fr; } }
+${OH_CSS}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs><pattern id="roofL" width=".6" height=".6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2=".6" class="rl"/></pattern></defs></svg>
 
@@ -854,6 +862,7 @@ code { font: 500 .9em var(--mono); }
     <p class="note"><b>Level 1 arms: ${ARMS}</b>, for Navarro and the gunmen alike. No ammo, weapons or grenades are placed: what you carry on comes from what they drop. First aid is the only pickup.</p></div>
   </div>
 
+${overheardSheet(OVERHEARD)}
   <div class="sheet">
     <div class="sheet-head"><h2>Inspects · story beats</h2><span class="meta">the new interactable · <span class="src">scenario</span> = your text · <span class="src sug">suggestion</span> = mine, yours to replace</span></div>
     <div class="pad tw"><table><tr><th>#</th><th>Sec</th><th>Inspect</th><th>What's there</th><th>Does</th></tr>${inspRows}</table></div>

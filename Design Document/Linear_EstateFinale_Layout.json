@@ -3107,6 +3107,89 @@
    "does": ""
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F2",
+   "sec": 2,
+   "f": 0,
+   "room": "The great hall, crossing it",
+   "who": [
+    [
+     67.3,
+     20
+    ],
+    [
+     65.7,
+     20
+    ]
+   ],
+   "at": [
+    66.5,
+    20
+   ],
+   "listen": [
+    74,
+    28.54
+   ],
+   "heard_m": 11.37,
+   "note": "Unseen, short of through the arch."
+  },
+  {
+   "id": "O2",
+   "fight": "F4",
+   "sec": 4,
+   "f": 0,
+   "room": "The trophy room",
+   "who": [
+    [
+     90.64,
+     34.02
+    ],
+    [
+     89.36,
+     34.98
+    ]
+   ],
+   "at": [
+    90,
+    34.5
+   ],
+   "listen": [
+    97,
+    26.6
+   ],
+   "heard_m": 10.56,
+   "note": "Unseen, short of the dining room's door."
+  },
+  {
+   "id": "O3",
+   "fight": "F7",
+   "sec": 7,
+   "f": 1,
+   "room": "His study",
+   "who": [
+    [
+     100.72,
+     20.64
+    ],
+    [
+     99.28,
+     21.36
+    ]
+   ],
+   "at": [
+    100,
+    21
+   ],
+   "listen": [
+    99.36,
+    29.63
+   ],
+   "heard_m": 8.65,
+   "note": "Unseen, short of the study door."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

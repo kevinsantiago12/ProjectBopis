@@ -8,10 +8,11 @@
 .EXAMPLE
     .\Tools\LevelGen\analysis\make_mesh_sheets.ps1
 #>
-param([int]$Cell = 150, [int]$Columns = 5, [int]$Rows = 4)
+param([int]$Cell = 150, [int]$Columns = 5, [int]$Rows = 4,
+      [string]$IndexFile = 'meshes.json')   # meshes_<pack>.json for one pack (export_meshes_ue.py VISUAL_PACKS)
 Add-Type -AssemblyName System.Drawing
 $vis = Join-Path $PSScriptRoot '..\..\..\Saved\LevelGen\visual' | Resolve-Path
-$index = Get-Content (Join-Path $vis 'meshes.json') -Raw | ConvertFrom-Json
+$index = @(Get-Content (Join-Path $vis $IndexFile) -Raw | ConvertFrom-Json | ForEach-Object { $_ })   # PS 5.1 passes a JSON array on as one object
 New-Item -ItemType Directory -Force (Join-Path $vis 'sheets') | Out-Null
 $font = New-Object System.Drawing.Font 'Arial', 8
 $label = 28

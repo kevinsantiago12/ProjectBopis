@@ -7,6 +7,7 @@
 
 class UAudioComponent;
 class USoundBase;
+class UAnimSequenceBase;
 
 /**
  *  Every enemy's barks go through here, so a room full of them doesn't talk over itself: only the
@@ -23,9 +24,10 @@ public:
 	bool TryBark(AActor* Speaker, const UBarkVoice* Voice, EBarkType Type);
 
 	/** Plays a voice from Speaker's head (its root without one) in 3D: full within FullRange,
-	    gone Falloff further out. */
+	    gone Falloff further out. With a Face clip, it plays on the speaker's Face slot at the
+	    same pitch, so the mouth keeps time with the voice. */
 	static UAudioComponent* PlayVoice(AActor* Speaker, USoundBase* Sound, float FullRange, float Falloff,
-		float Pitch = 1.0f, float Volume = 1.0f);
+		float Pitch = 1.0f, float Volume = 1.0f, UAnimSequenceBase* Face = nullptr);
 
 	/** A pitch for Speaker in Voice: from the voice's range, as far as it can get from the
 	    pitches the voice's other speakers have, so a room of them doesn't sound like twins.

@@ -103,6 +103,16 @@ class PROJECTBOPIS_API ABopisCharacterBase : public ACharacter
 	UPROPERTY(EditAnywhere, Category = "Animation")
 	TMap<EChargingStyle, TObjectPtr<UAnimMontage>> ChargingReloadMontages;
 
+	/** The resting face: a looping curve-only clip on the body's FaceBase slot (the expressions
+	    in /Game/Characters/CC/Face/Expressions), under the lip sync. It starts once the body's
+	    AnimBP is up, comes back after a bark's expression, and fades out at death. None: neutral. */
+	UPROPERTY(EditAnywhere, Category = "Face")
+	TObjectPtr<UAnimSequenceBase> DefaultExpression;
+
+	/** Seconds an expression takes to come or go, eased at both ends. */
+	UPROPERTY(EditAnywhere, Category = "Face", meta = (ClampMin = "0.0"))
+	float ExpressionBlendTime = 0.4f;
+
 public:
 
 	ABopisCharacterBase();
@@ -121,6 +131,11 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Health")
 	bool IsDead() const { return bIsDead; }
+
+	/** Shows Expression on the FaceBase slot for Seconds, then goes back to the resting face. Every
+	    change is a crossfade, eased in and out. Works on the dead too (a death scream's pain), but
+	    then fades to a slack face, not the resting one. */
+	void PlayExpression(UAnimSequenceBase* Expression, float Seconds);
 
 	/** Thrown by a blast: goes limp now (if not already) and the whole body gets this velocity
 	    change (cm/s), on top of whatever the damage did. Dead bodies only. */
@@ -539,6 +554,21 @@ protected:
 	float SilentEquipDuration = 0.0f;
 
 private:
+
+	/** Starts DefaultExpression if the slot is empty (on ExpressionTimer: the AnimBP may not be up at BeginPlay). */
+	void KeepExpression();
+
+	/** Back to DefaultExpression, eased; or, dead or without one, eased out to a neutral face. */
+	void RestoreExpression();
+
+	/** Plays Expression looping on FaceBase, crossfading (eased) from whatever was there. */
+	void StartExpression(UAnimSequenceBase* Expression);
+
+	FTimerHandle ExpressionTimer;
+	FTimerHandle ExpressionHoldTimer;
+
+	/** The expression playing now, to fade it out. */
+	TWeakObjectPtr<UAnimMontage> ExpressionMontage;
 
 	/** Legs straight back to the animation: blend 0, physics and motors off. */
 	void StopSimulatingLegs();

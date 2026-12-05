@@ -1,0 +1,52 @@
+﻿[
+    "  running 2%",
+    "  running 10%",
+    "  running 16%",
+    "  running 22%",
+    "  running 27%",
+    "  running 33%",
+    "  running 39%",
+    "  running 47%",
+    "  running 52%",
+    "  running 58%",
+    "  running 64%",
+    "  running 70%",
+    "  running 77%",
+    "  running 83%",
+    "  running 89%",
+    "  running 95%",
+    "  running 99%",
+    "  success 100%",
+    {
+        "type":  "text_to_model",
+        "status":  "success",
+        "progress":  100,
+        "input":  {
+                      "pbr":  true,
+                      "prompt":  "early 2000s beige mid-tower desktop computer case, front panel with CD-ROM drive, floppy disk drive slot, power and reset buttons, small LEDs, vent slots at the bottom, aged yellowed beige plastic, no logos, no text, no branding",
+                      "delight":  false,
+                      "texture":  true,
+                      "auto_size":  true,
+                      "export_uv":  true,
+                      "model_version":  "v3.1-20260211",
+                      "negative_prompt":  "logo, text, brand name, letters, RGB lights, glass side panel",
+                      "texture_quality":  "standard",
+                      "texture_version":  "v3.5-20260815",
+                      "geometry_quality":  "standard",
+                      "texture_alignment":  "geometry"
+                  },
+        "output":  {
+                       "model_url":  "https://openapi-dl.data.tripo3d.com/tcli_6ea57f1615d146b6a143df768bb049ad/20261205/7e483587-cc81-4df8-9b9e-34875e53058d/tripo_pbr_model_7e483587-cc81-4df8-9b9e-34875e53058d.glb?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV82ZWE1N2YxNjE1ZDE0NmI2YTE0M2RmNzY4YmIwNDlhZC8yMDI2MTIwNS83ZTQ4MzU4Ny1jYzgxLTRkZjgtOWI5ZS0zNDg3NWU1MzA1OGQvdHJpcG9fcGJyX21vZGVsXzdlNDgzNTg3LWNjODEtNGRmOC05YjllLTM0ODc1ZTUzMDU4ZC5nbGIiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTY1MTg5OTF9fX1dfQ__\u0026Signature=ZJ5XSWT~cn6xKEU2S3Zr6xDVOfAH9Lm6isY2PhIc7Rg2trMtZ9KgEY81ygeGNUwf~cNxqiw8se4dpbi~tuqkv~OjH9q1s5HYVBRV67syOEVC8NPttaK6BjhLlcVgHcJUpwJ3bJwOW6JsxthPeCYk-3Gr8xXynDGyZJy39t2gv5Wq1NDwAVHLdt4w~bEQSkIY3iVjsLWb~k1pbvwam9hcmlm4-Jrr-btH0g6V2-QIUZZUDDgVOR2K0oX66RYYFAswT-GU2r48lCoh5Tbb-s7NoEwYWQvEdWYh2O523WgHGR9fLol5WSlw6hZOfd8eS6OYpha3etQTS7Nr96xSKvTUkg__\u0026Key-Pair-Id=K1676C64NMVM2J",
+                       "rendered_image_url":  "https://openapi-dl.data.tripo3d.com/tcli_6ea57f1615d146b6a143df768bb049ad/20261205/7e483587-cc81-4df8-9b9e-34875e53058d/legacy_mesh.webp?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV82ZWE1N2YxNjE1ZDE0NmI2YTE0M2RmNzY4YmIwNDlhZC8yMDI2MTIwNS83ZTQ4MzU4Ny1jYzgxLTRkZjgtOWI5ZS0zNDg3NWU1MzA1OGQvbGVnYWN5X21lc2gud2VicCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5NjUxODk5MX19fV19\u0026Signature=MMz26HfBWkr~8TtjMrlK2U2J6z-Y-KmR7~l1v0hvSqwoYyLCgZaM8eDMXVt0pT710ojqxT4sTig~xWp6AB~Sl9MpWzYfd~ci4XqPoitCOmOmAlyLWdxGoXOP4cH4QbflFRDXrJNylu20bsgBoUfML0A0Biyw7MXxN~DimbDEwI0nmL7-9n21swaOUXRGrnBxbfmEB7Abc1t--TPVBeYByZP0sfkINRWGPoYXXGR82zQmVchbGvhckDKIpvdDwz5dgawfDwSCwup~crYbrOWyEFnas3B2sY2CvlUdd6romzVvU4ij2Z7tX5O3AWa-FlCX2SyjpU8zAzYZZv-~Q4ak2A__\u0026Key-Pair-Id=K1676C64NMVM2J",
+                       "generated_image_url":  "https://openapi-dl.data.tripo3d.com/tcli_6ea57f1615d146b6a143df768bb049ad/20261205/7e483587-cc81-4df8-9b9e-34875e53058d/text2image_7e483587-cc81-4df8-9b9e-34875e53058d.jpeg?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV82ZWE1N2YxNjE1ZDE0NmI2YTE0M2RmNzY4YmIwNDlhZC8yMDI2MTIwNS83ZTQ4MzU4Ny1jYzgxLTRkZjgtOWI5ZS0zNDg3NWU1MzA1OGQvdGV4dDJpbWFnZV83ZTQ4MzU4Ny1jYzgxLTRkZjgtOWI5ZS0zNDg3NWU1MzA1OGQuanBlZyIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5NjUxODk5MX19fV19\u0026Signature=iFQZGIFbjwqswd468pP69~wg6mZLSUf7nBBRSeyxjMsGMkAsiERvI~yITKQOFnY5Uf5l7SO1-th2BstrwBaqtZwPdt0pIRYPh~CZxdqlND7g~6ZsnN60fG0DrHfrZCE26QntIVXA2joZYLJsIb8pNz9LGHnxHIbMiCn0sBDf0F3eqnRgbbZ8USJVwiMjB9d~TrS81TwymxPbRVfp66SHRBMXZlJ-EhQcGqxWAC5ZbvmCMlHK2fjDMYXDn3pJSEo9q6meh~4~r9iq9ER8lYXkOHHzS2gTu4p23IC-jh8syyhJNzgai0hyWD9d7zi5DuxijlNAUoL61YuFJjTo7qredQ__\u0026Key-Pair-Id=K1676C64NMVM2J"
+                   },
+        "currency":  "USD",
+        "task_id":  "7e483587-cc81-4df8-9b9e-34875e53058d",
+        "created_at":  "2026-12-05T01:01:00.643894Z",
+        "completed_at":  "2026-12-05T01:03:10.380350Z",
+        "credits_consumed":  20.00,
+        "cost_amount":  "0.20",
+        "files_expire_at":  "2026-12-13T00:00:00Z",
+        "files_expired":  false
+    }
+]

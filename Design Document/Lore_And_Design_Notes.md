@@ -1127,7 +1127,16 @@ draft. Act III, chapter 3.*
 - [UNDECIDED] How many captives and how their release is shown (cutscene only, 2026-11-13).
 - [UNDECIDED] Time of day (a night raid fits; the epilogue's dawn is the first daylight).
 
-Paper layout: `Design Document/Linear_Ship_Layout.html`.
+**Scope change (2026-12-05, user):** "for 13, I think we keep the level exterior only, since one of the planned
+packs have a ship". The level is the dockside and **the ship's exterior** (quay, decks, deckhouse
+outside); no ship interior is built. Beats 4–6 above (the solo assault through the ship's corridors,
+quarters and machinery, and where the captives are held) were written for an interior. They need
+re-reading against this:
+- [UNDECIDED] Where on an exterior-only ship the captives are held and found (beat 6).
+- [UNDECIDED] How "her view and help are limited" (beat 4) plays when the fight stays on deck.
+
+Paper layout: `Design Document/Linear_Ship_Layout.html` (drawn with the interior; not yet
+revised for this).
 
 ---
 
@@ -1547,6 +1556,12 @@ you have to kill x amount of enemies for the next event that would open the
 door start". Alongside room encounters, a linear level can now have a **wave
 encounter**: enemies come in waves, and killing a set number fires the event
 that opens the way on. First used in Mission 2's restaurant.
+
+**Overheard conversations — *stated 2026-12-05*.** "add "overheard" mook conversation setups, where it triggers from an "unspotted" position and a conversation happens between enemies. Try for a at least 3 of these per level. This should add some length to the level but dont count it because it is interrrupateble. No need to worry about the conversation content. Thats a future task"; then "note it can be overheard on adjacent rooms if you need". Before some
+fights, two or three of the room's gunmen are talking. Coming up on them **unspotted**, the
+player can stop and listen, from outside the room or from the next room. If he's seen, steps
+in, or fires, they break off and the fight starts. **At least three a level.** They add length,
+but it isn't counted, as it can be cut short. What they say is a later task.
 
 ## Arena mode: 3 maps × 5 levels — *stated 2026-11-08*
 **Stated by the user:** "As part of the Game Modes. Arena, I envision a same

@@ -451,7 +451,7 @@ PLATE_A = (AS + "SM_MetalPlate_A_001", AS + "SM_MetalPlate_A_002")     # 162.4 w
 def sheet_roof(label, rect, high, z_hi, z_lo, folder, finish="Rust", rng=GROUND_RNG2, posts=None, post_mat=None):
     """Corrugated sheets over rect (layout m), falling from its `high` side (north/south/east/west) at z_hi to the
     opposite side at z_lo (cm, sheet underside), 15 cm end laps and 18 cm side laps, alternate columns 2 cm up.
-    posts: layout points for 8 cm steel posts up to the low edge's beam."""
+    posts: layout points for 8 cm steel posts, each stopping under the timber frame's beam on its row (kit/timber.py)."""
     x0, y0, x1, y1 = rect
     dx, dy = {"north": (0, 1), "south": (0, -1), "west": (1, 0), "east": (-1, 0)}[high]      # layout downslope
     along = "x" if high in ("north", "south") else "y"
@@ -484,10 +484,23 @@ def sheet_roof(label, rect, high, z_hi, z_lo, folder, finish="Rust", rng=GROUND_
                      (0.0, 0.0, 0.0), top, mats=[BM + "MI_BackAlleys_MetalSheet_" + finish])
             items[-1]["folder"] = folder
             k += 1
+    # The timber frame holding the sheets (2026-12-05; user: "There is nothing holding those sheet metals", "like this image
+    # except wood", "put this in the gen when dealing with currogated awnings"): purlins under the sheets, rafters down the
+    # slope, a beam on each row of posts (a plate along the high edge), from kit/timber.py, which also built the map's.
+    from kit.timber import roof_frame
+    lo_line = {"north": y1, "south": y0, "west": x1, "east": x0}[high]
+    hi_pt, lo_pt = ((a0, line), (a0, lo_line)) if along == "x" else ((line, a0), (lo_line, a0))
+    Uh, Ul, Ua1 = ue(*hi_pt), ue(*lo_pt), ue(*((a1, line) if along == "x" else (line, a1)))
+    sa = 0 if abs(Uh[0] - Ul[0]) > abs(Uh[1] - Ul[1]) else 1         # the Unreal axis the roof falls along
+    axis = "y" if sa == 0 else "x"
+    post_s = [ue(px, py)[sa] for px, py in (posts or ())]
+    pieces, beam_bottom = roof_frame(label, axis, Uh[1 - sa], Ua1[1 - sa], Uh[sa], Ul[sa], z_hi, z_lo, post_lines=post_s)
+    for lab, mesh, (fx, fy, fz), (_, fyaw, froll), fs in pieces:
+        put(lab, mesh, fx, fy, fz, fyaw, fs, folder=folder, roll=froll)
+        items[-1]["phys"] = PHYS + "Wood"
     for j, (px, py) in enumerate(posts or ()):
         X, Y = ue(px, py)
-        dd = (px - line) * dx if dx else (py - line) * dy
-        zt = z_hi - (z_hi - z_lo) * max(0.0, min(1.0, abs(dd) / run))
+        zt = beam_bottom(post_s[j])                     # the post stops under its beam
         put("%s_Post%d" % (label, j), CUBE, X - 4.0, Y - 4.0, ground_z(px, py), 0, (0.08, 0.08, (zt - ground_z(px, py)) / 100.0),
             folder=folder, mats=[post_mat or BM + "MI_BackAlleys_MetalSheet_Rust"])
         items[-1]["phys"] = PHYS + "Metal"

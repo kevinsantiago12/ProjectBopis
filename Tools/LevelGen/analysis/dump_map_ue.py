@@ -10,6 +10,13 @@ import traceback
 import unreal
 
 MAPS = ["/Game/Megapack/Maps/Favela/Favela", "/Game/AsiaSlum/DemoMap/Demomap_AsiaSlum"]
+# DUMP_MAPS=<path>,<path> dumps only those maps and writes dump_materials_<DUMP_TAG or "extra">.json, leaving
+# dump_materials.json alone (2026-12-05, for the QAPoliceStation demo maps). Light components are dumped too (class,
+# intensity, colour, radius, mobility), so a Blueprint lamp's light shows up beside its fitting.
+MAT_NAME = "dump_materials.json"
+if os.environ.get("DUMP_MAPS"):
+    MAPS = [m.strip() for m in os.environ["DUMP_MAPS"].split(",") if m.strip()]
+    MAT_NAME = "dump_materials_%s.json" % os.environ.get("DUMP_TAG", "extra")
 OUT = os.path.join(unreal.Paths.project_saved_dir(), "LevelGen")
 os.makedirs(OUT, exist_ok=True)
 mel = unreal.MaterialEditingLibrary
@@ -70,6 +77,18 @@ def dump_component(c):
             n = c.get_instance_count()
             d["instances"] = [xf(c.get_instance_transform(i, True)) for i in range(n)]
         return d
+    if isinstance(c, unreal.LightComponent):
+        d["light"] = c.get_class().get_name()
+        d["xf"] = xf(c.get_world_transform())
+        d["intensity"] = round(c.get_editor_property("intensity"), 2)
+        lc = c.get_editor_property("light_color")
+        d["color"] = [lc.r, lc.g, lc.b]
+        try:
+            d["radius"] = round(c.get_editor_property("attenuation_radius"))
+        except Exception:
+            pass
+        d["mobility"] = str(c.get_editor_property("mobility")).split(".")[-1]
+        return d
     if isinstance(c, unreal.DecalComponent):
         s = c.get_editor_property("decal_size")
         d["decal"] = note_material(c.get_decal_material())
@@ -104,6 +123,6 @@ for path in MAPS:
     except Exception:
         say("FAILED %s: %s" % (path, traceback.format_exc()))
 
-with open(os.path.join(OUT, "dump_materials.json"), "w") as f:
+with open(os.path.join(OUT, MAT_NAME), "w") as f:
     json.dump(materials, f, indent=0)
 say("materials: %d" % len(materials))

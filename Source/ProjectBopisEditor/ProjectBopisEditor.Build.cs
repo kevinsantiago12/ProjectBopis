@@ -20,7 +20,10 @@ public class ProjectBopisEditor : ModuleRules
 			"ProjectBopis",
 			"AnimGraph",
 			"AnimGraphRuntime",
-			"BlueprintGraph"
+			"BlueprintGraph",
+			"OVRLipSync",
+			"ContentBrowser",
+			"AssetRegistry"
 		});
 	}
 }

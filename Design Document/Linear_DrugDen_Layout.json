@@ -3152,6 +3152,116 @@
    "does": "C3 fires after it"
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 2,
+   "f": 0,
+   "room": "The kitchen, the bunk room",
+   "who": [
+    [
+     25.92,
+     46.52
+    ],
+    [
+     27.48,
+     46.88
+    ]
+   ],
+   "at": [
+    26.7,
+    46.7
+   ],
+   "listen": [
+    17.45,
+    45.31
+   ],
+   "heard_m": 9.35,
+   "note": "Unseen, short of through the knocked-out wall."
+  },
+  {
+   "id": "O2",
+   "fight": "F6",
+   "sec": 4,
+   "f": 0,
+   "room": "The yard",
+   "who": [
+    [
+     49.14,
+     38.28
+    ],
+    [
+     49.86,
+     39.72
+    ]
+   ],
+   "at": [
+    49.5,
+    39
+   ],
+   "listen": [
+    40.11,
+    36.56
+   ],
+   "heard_m": 9.7,
+   "note": "Unseen, short of on the balcony."
+  },
+  {
+   "id": "O3",
+   "fight": "F9",
+   "sec": 6,
+   "f": 0,
+   "room": "Storage, the south end",
+   "who": [
+    [
+     61.74,
+     23.5
+    ],
+    [
+     61.86,
+     21.9
+    ]
+   ],
+   "at": [
+    61.8,
+    22.7
+   ],
+   "listen": [
+    56.22,
+    12.75
+   ],
+   "heard_m": 11.41,
+   "note": "Unseen, short of into storage."
+  },
+  {
+   "id": "O4",
+   "fight": "F13",
+   "sec": 8,
+   "f": 1,
+   "room": "The office",
+   "who": [
+    [
+     37.49,
+     19.07
+    ],
+    [
+     36.51,
+     20.33
+    ]
+   ],
+   "at": [
+    37,
+    19.7
+   ],
+   "listen": [
+    46,
+    23.4
+   ],
+   "heard_m": 9.73,
+   "note": "Unseen, short of up the stair."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

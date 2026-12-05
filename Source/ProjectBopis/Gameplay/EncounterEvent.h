@@ -10,6 +10,7 @@ class AEncounterTrigger;
 class AEncounterEvent;
 class USoundBase;
 class UAnimMontage;
+class UAnimSequenceBase;
 class UAudioComponent;
 class UTextRenderComponent;
 class UBillboardComponent;
@@ -59,6 +60,10 @@ struct FEncounterEventStep
 	/** The voice. None: a subtitle-only line, timed by its length. */
 	UPROPERTY(EditAnywhere, Category = "Step", meta = (EditCondition = "Type == EEncounterStepType::SayLine", EditConditionHides))
 	TObjectPtr<USoundBase> Sound;
+
+	/** The mouth for the voice (its `<Sound>_Face`). Filled by name in the editor when empty. */
+	UPROPERTY(EditAnywhere, Category = "Step", meta = (EditCondition = "Type == EEncounterStepType::SayLine", EditConditionHides))
+	TObjectPtr<UAnimSequenceBase> Face;
 
 	UPROPERTY(EditAnywhere, Category = "Step", meta = (MultiLine = "true", EditCondition = "Type == EEncounterStepType::SayLine", EditConditionHides))
 	FText Subtitle;
@@ -184,6 +189,10 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Encounter|Interrupt")
 	TObjectPtr<USoundBase> InterruptSound;
 
+	/** Its mouth. Filled by name in the editor when empty. */
+	UPROPERTY(EditAnywhere, Category = "Encounter|Interrupt")
+	TObjectPtr<UAnimSequenceBase> InterruptFace;
+
 	UPROPERTY(EditAnywhere, Category = "Encounter|Interrupt", meta = (MultiLine = "true"))
 	FText InterruptSubtitle;
 
@@ -210,7 +219,8 @@ private:
 	/** Ends it either way: stops its anims and hands its speakers back to their own business. */
 	void EndRun();
 
-	void Say(AEnemyBase* Speaker, USoundBase* Sound, const FText& SpeakerName, const FText& Line, float Seconds);
+	void Say(AEnemyBase* Speaker, USoundBase* Sound, UAnimSequenceBase* Face, const FText& SpeakerName,
+		const FText& Line, float Seconds);
 	void DrawLinks() const;
 
 	/** Blends out the current line's animation, if it's still playing. */

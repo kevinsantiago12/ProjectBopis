@@ -902,4 +902,6 @@ a shooting range.
   the two halves of the assault on The Criminal's estate, ending at dawn.
 - 2026-11-29 — First shells of Missions 2 to 15 in the engine: the rooms of each
   level, in materials that suit them, ready to walk.
+- 2026-12-05 — Overheard conversations: at least three a level, gunmen talking before a
+  fight, heard from cover or the next room. Being seen cuts them short and starts the fight.
 

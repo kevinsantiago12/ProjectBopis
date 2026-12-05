@@ -7,6 +7,7 @@
 #include "Styling/AppStyle.h"
 #include "Gameplay/EncounterTrigger.h"
 #include "Gameplay/EncounterEvent.h"
+#include "FaceClipConverter.h"
 
 #define LOCTEXT_NAMESPACE "ProjectBopisEditor"
 
@@ -19,6 +20,8 @@ class FProjectBopisEditorModule : public IModuleInterface
 public:
 	virtual void StartupModule() override
 	{
+		FaceClipConverter::Register();
+
 		IPlacementModeModule& Placement = IPlacementModeModule::Get();
 
 		const FPlacementCategoryInfo Category(LOCTEXT("EncounterCategory", "Encounter"),
@@ -52,6 +55,8 @@ public:
 
 	virtual void ShutdownModule() override
 	{
+		FaceClipConverter::Unregister();
+
 		if (IPlacementModeModule::IsAvailable())
 		{
 			IPlacementModeModule::Get().UnregisterPlacementCategory(CategoryName);

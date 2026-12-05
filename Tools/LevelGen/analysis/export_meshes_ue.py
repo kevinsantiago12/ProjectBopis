@@ -79,7 +79,11 @@ for pack in PACKS:
         sub = path.split("/")[2] + ("_" + path.split("/")[4] if path.startswith("/Game/Megapack/Meshes/") else "")
         os.makedirs(os.path.join(OUT, "fbx", sub), exist_ok=True)
         mesh = unreal.load_asset(path)
-        fbx = os.path.join(OUT, "fbx", sub, name + ".fbx")
+        if mesh is None:   # listed by the registry but won't load (QAPoliceStation SM_BoxBigC, 2026-12-05): the exporter asserts on None
+            unreal.log_warning("[MESH] %s FAILED to load, skipped" % path)
+            n_fail += 1
+            continue
+        fbx =os.path.join(OUT, "fbx", sub, name + ".fbx")
         ok = export(mesh, fbx, opts)
         n_ok += ok
         n_fail += not ok

@@ -4102,6 +4102,116 @@
    "does": "the way out; C4 at the front doors"
   }
  ],
+ "overheard": [
+  {
+   "id": "O1",
+   "fight": "F3",
+   "sec": 2,
+   "f": 1,
+   "room": "The prefunction",
+   "who": [
+    [
+     31.28,
+     25.36
+    ],
+    [
+     32.72,
+     24.64
+    ]
+   ],
+   "at": [
+    32,
+    25
+   ],
+   "listen": [
+    27.24,
+    32.58
+   ],
+   "heard_m": 8.95,
+   "note": "Unseen, short of into the prefunction."
+  },
+  {
+   "id": "O2",
+   "fight": "F6",
+   "sec": 4,
+   "f": 1,
+   "room": "The kitchen",
+   "who": [
+    [
+     57.41,
+     7.66
+    ],
+    [
+     58.59,
+     8.74
+    ]
+   ],
+   "at": [
+    58,
+    8.2
+   ],
+   "listen": [
+    51.42,
+    14.6
+   ],
+   "heard_m": 9.18,
+   "note": "Unseen, short of the servery door."
+  },
+  {
+   "id": "O3",
+   "fight": "F10",
+   "sec": 6,
+   "f": 0,
+   "room": "The laundry",
+   "who": [
+    [
+     26.37,
+     11.79
+    ],
+    [
+     26.63,
+     10.21
+    ]
+   ],
+   "at": [
+    26.5,
+    11
+   ],
+   "listen": [
+    19.25,
+    17
+   ],
+   "heard_m": 9.41,
+   "note": "Unseen, short of foot of the fire stair."
+  },
+  {
+   "id": "O4",
+   "fight": "F14",
+   "sec": 9,
+   "f": 1,
+   "room": "The VIP salon",
+   "who": [
+    [
+     92.58,
+     14.39
+    ],
+    [
+     91.02,
+     14.01
+    ]
+   ],
+   "at": [
+    91.8,
+    14.2
+   ],
+   "listen": [
+    91.2,
+    23.93
+   ],
+   "heard_m": 9.75,
+   "note": "Unseen, short of top of the VIP stair."
+  }
+ ],
  "cutscenes": [
   {
    "id": "C1",

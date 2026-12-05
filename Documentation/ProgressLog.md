@@ -14,6 +14,263 @@
 
 ---
 
+## 2026-12-05 — Timber frame under the yard's garage roof (`Lvl_01_Slum`, S3), and in the generator
+- **User:** "you know the currogated roof areas on S3. There is nothing holding those sheet metals", a photo of a steel lean-to, "like this image except
+  wood"; then "put this in the gen when dealing with currogated awnings".
+- **Into the map** (headless, editor closed; backup `Saved/Backups/Lvl_01_Slum_before_roofframe_20261205_1916.umap`): 15 pieces of Megapack's
+  `SM_wooden_beams_05` under `GarageRoof` (10 rafters, 3 purlins, a beam on each post row), tagged S3, folder `Slums/Roofs`; the 7 posts now stop
+  under the beams (223.6 cm on the east row, 295.4 cm by the yard gate). The tricycle under it clears the lowest rafter by about 11 cm, the hatchback
+  by 1.15 m. Map saved. **Not yet seen in the viewport.**
+- **Generator:** `Tools/LevelGen/kit/timber.py` (the frame maths), used by `story_ground.sheet_roof()`, so every corrugated lean-to it builds (the garage
+  roof, the covered alley's) gets the frame and its posts stop under the beams. Checked: its garage roof frame matches the map's piece for piece.
+  Tools: `analysis/s3_roofs_ue.py` (read-only), `analysis/s3_roof_frame.py`, `place_roof_frame_ue.py`. Notes in LESSONS (*Timber frames*).
+- **Not done:** the map's covered-alley lean-to in S5 still has no frame (only the generator has it). `gen_level.py linear_slums` still stops at the
+  old `KeyError: 'open'` in `story_interiors.py` (after story_ground, which runs clean), so check_overlaps / check_dressing couldn't run on a fresh
+  plan. Nothing committed.
+
+## 2026-12-05 — QAPoliceStation analysed: showcase map read, catalogue, generator kit
+- **User:** "since I added the QA Police asset pack, can you start analyzing it, maybe read the showcase map and update the generator with that data?"
+- **Read, headless and read-only** (editor closed; no bridge calls): the five pack maps dumped (`analysis/dump_map_ue.py` with `DUMP_MAPS`; now
+  also records lights) to `Saved/LevelGen/dump_OA_PoliceStation_Demo.json` and `dump_QA_*.json`; all 467 meshes measured
+  (`Tools/AssetGen/measure_ue.py` with `MEASURE_PATH`, openings traced through the wall and window pieces) to
+  `Tools/AssetGen/manifest/QAPoliceStation.json` (merged into `index.json`); exported and rendered in Blender, contact sheets
+  `Saved/LevelGen/visual/sheets/QAPoliceStation_00..23.png` (`VISUAL_PACKS` / `VISUAL_INDEX` / `-IndexFile` switches added).
+- **What the demo map does:** a 3 m grid; 3.0 m ceilings, 3.3 m floor to floor; walls are one-sided 1.2 cm skins 10 cm off the
+  line, each with a skirting and a chair rail at 1.0-1.2 m (a partition is two faces back to back, 22.4 cm); door holes 1.0 x 2.12 m,
+  the glass main door 1.04 x 2.92 m; door handing by Y scale -1; ceiling lamps are static rect lights (4,000, radius 5 m), about one
+  per 3 m cell, so each needs our §8 fill light; desks get the chair ~95 cm out on a chair mat, a desk lamp, phone, cup, pencils.
+- **New finds:** `SM_Window_A/B` are 3 x 3.3 m floor-to-floor glazing modules (curtain wall / glass office front: two Needs now Check);
+  `SM_Stairs` is a 6 x 2.8 m office stair core rising 3.3 m; `SM_CaseFile` is printed "U.S. Marshal" (added to the don't-use list);
+  `SM_BoxBigC` won't load (the export now skips unloadable meshes instead of crashing). **No vehicles:** the police patrol car is still Need.
+- **Written:** `Tools/LevelGen/VISUAL_CATALOGUE.md` (QAPoliceStation section + anachronisms); `Tools/LevelGen/kit/qa_office.py` (the
+  kit table: faces, openings, doors, glazing, floors, ceilings, columns, stair, lamps and light values, desks and desk sets, storage,
+  the Lite and 2002 swaps, `allowed()`, `swap()`, `wall_faces()`, `fill_light()`); README and LESSONS notes. Data only: no pass uses
+  it yet, so no plan changes and check_overlaps / check_dressing weren't needed.
+- **Docs:** `Asset_Pieces_List.md` (curtain wall and glass office front Need -> Check, office stair core, office columns, mattress
+  and prison bed, lockers for the barracks, case file dropped, patrol car noted; page rebuilt: 40 Have, 36 Check, 128 Need);
+  `Mission_Asset_Coverage.md` (06 15% -> 35% and shell-ready, 07 70% -> 75%, 12 40% -> 45%, the office gap struck, patrol car still open).
+- Nothing placed in any level; `Lvl_01_Slum` untouched. Nothing committed.
+- **Open:** `asset_pieces_page.mjs` counts the 13 Done / Out rows as unknown (it only knows Have / Check / Need; it was so before
+  today). An office pass in the generator (rooms from a layout's office areas using `kit/qa_office.py`) is the next step if wanted.
+
+## 2026-12-05 — Overheard conversations in the paper layouts
+- **User:** "add "overheard" mook conversation setups, where it triggers from an "unspotted" position and a conversation happens between enemies. Try for a at least 3 of these per level. This should add some length to the level but dont count it because it is interrrupateble. No need to worry about the conversation content. Thats a future task"; then, mid-task, "note it can be overheard on adjacent rooms if you need".
+- **Made:** `Tools/LevelGen/overheard.mjs` (places them, draws them, writes the *Overheard* sheet), used by all 15
+  `layout_linear_*.mjs`. 53 in all: 4 in Missions 1, 2, 4, 5, 6, 7, 8 and 14; 3 in the rest. Each is on a room fight he reaches unseen:
+  two or three of its gunmen talking (a speech mark on the plan), and a listening spot on the route 2 m short of the fight
+  (a dotted line), 6-12 m away. The JSON has a new `overheard` key; nothing else in any layout changed (checked against a copy).
+  Not counted in the minutes. The lines are a later task.
+- **How to build one** is in the spec (*Overheard conversations*): the existing `AEncounterEvent` SayLine steps, a listening
+  trigger, and an interrupted event that sets off the fight. Not built in any map yet. `Lvl_01_Slum` itself is untouched.
+- Docs: spec, design notes (PART 4), plan item 70, GDD changelog (md + html), Claude-Rules §8. Nothing committed.
+
+## 2026-12-05 — 2002 computer set, fax, typewriter; QAPoliceStation heavy meshes reduced
+- **User:** "make the CRT monitor and beige PC in blender. The heavy pieces, import them into blender and attempt reduction"
+- **Computer set (ClaudeMade):** `/Game/ThirdPerson/Props/ClaudeMade/OfficeTech/`: `SM_CRTMonitor` (15-inch, swivel foot), `SM_PCTower`
+  (CD drive, floppy, vent slots, PSU fan and card slots on the back), `SM_Keyboard` (104 keys), `SM_Mouse` (ball mouse). 0.4k to 1.4k
+  triangles, aged beige, no brands, cables to the desk. UCX collision on all but the mouse (auto box); LODs 50 / 25 % on the three bigger ones.
+  - Then ("actually, use tripo3d, remake the monitor pc and keyboard"): Tripo versions in `/Game/ThirdPerson/Props/CRTMonitor/`,
+    `PCTower/`, `Keyboard/` (`props_import_tripo_ue.py` rows; 2.8k / 1.9k / 3.1k triangles; one hull each, LODs 50 / 25 %). 180 credits
+    (balance 4,760). `retopo_pass.py` gained a yaw argument (Tripo put the fronts on +X); `PCTower/office_tripo_fix.py` zeroed Tripo's
+    speckled metallic and recoloured the tower from yellow-orange to the monitor's beige. Preview: `PCTower/preview_office_tripo_0/1.png`.
+    The ClaudeMade monitor, tower and keyboard (same asset names, `ClaudeMade/OfficeTech/`) are still there until the user decides.
+  - Then ("the tripo has a bunch of deformities, can you fix those in blender?" / "only for the PC set"): `PCTower/pcset_geo_fix.py`
+    (Blender, re-runnable from `SM_<name>_tripo.fbx` backups made on its first run; `only=<name>` runs one). Monitor: dented glass refit
+    to a smooth bulge, bezel flattened, dents pushed out. Keyboard: the cable arching up behind it removed, hole filled. Tower: the torn
+    middle of the front panel (black holes and spikes) covered by a clean plate 0.8 mm proud, UV'd into a free corner of the atlas and
+    painted panel beige with a round fan grille; `T_PCTower_*_tripo.png` keep Tripo's textures. Triangles now 2.8k / 2.2k / 3.0k.
+    Compare renders: `PCTower/compare_fix_<name>.png`. Reimported headless with the editor closed (the bridge call was refused):
+    `PCTower/pcset_ucx.py` adds a 32-vert `UCX_` hull to each FBX (`SM_<name>_ue.fbx`), and `Tools/AssetGen/pcset_reimport_ue.py`
+    replaces the three meshes and `T_PCTower_D/_N/_ORM` at the same paths, keeping their materials and setting LODs 50 / 25 %
+    (`EditorStaticMeshLibrary.set_lods`; the commandlet has no `StaticMeshEditorSubsystem`). One hull each. Not yet looked at in the editor.
+  - Then ("fix the buttons on the monitor, they should be flat" / "flat rectangles" / "bezeled"): `monitor_buttons()` in
+    `pcset_geo_fix.py` presses Tripo's lumpy knobs on the chin under the glass and the strip below back into their face, and puts a
+    flat rectangle over each one (10 buttons, 1.8 mm proud, 0.6 mm bevel round the face, flat shaded). The band's slope with each
+    button's depth taken from the face beside it; lumps wider than 3 cm are bezel ridges and stay. The buttons share a free corner of
+    the atlas painted the bezel's beige (`T_CRTMonitor_*_tripo.png` keep Tripo's originals). Some of Tripo's painted knob shading still
+    shows round a few buttons. `SM_CRTMonitor` now 2.9k triangles; reimported with its textures by `pcset_reimport_ue.py`.
+  - Then ("Yes, clean them"): the knob shading within 5 mm of each button is painted out (feathered, the bezel's median colour from
+    just beyond), plus blotches anywhere on the chin and strip faces that stray from the bezel's brightness; recessed faces (the
+    slot) are left. A painted ring at the chin's far left survives (it sits where the bezel curves away). Bezel verts round a
+    button sit on its face plane (no lip, no dent).
+  - Then ("fix the key size uniformity on the keyboard as well please"): `keyboard_keys()` in `pcset_geo_fix.py`. Tripo's keys were
+    trapezoids, many fused into long strips, so they are deleted and a standard 104-key ANSI set goes on Tripo's stepped body:
+    tapered caps on one 19.2 mm grid (2.4 mm gaps, 16.6 mm deep), tops level with Tripo's key tops on each step. A clean floor
+    (a plate per step, risers, short walls tucked under the frame) goes under them in shadowed beige. Tripo's mesh had seven
+    steps, so the F row takes the back one and the front one is a flat palm ledge. Frame faces the old keys hid that faced the
+    wrong way were turned round, and the step past the F row (beside the numpad) got a wall and a strip of case. The caps are
+    **blank** (no legends). `SM_Keyboard` now 1.6k triangles (LODs 822 / 411; not checked in the editor that the 50 % LOD keeps
+    the caps square). Reimported with its textures.
+  - Then ("make a fax machine and typewriter too"): `SM_FaxMachine` (thermal-paper fax, handset with coiled cord, keypad, LCD,
+    start/stop, sloped paper feed with a stack, output tray with a sheet; 2k tris) and `SM_Typewriter` (manual, olive painted steel,
+    four stepped rows of round keys, chrome stems and space bar, ribbon spools, platen, return lever, A4 sheet; 2.8k tris). UCX
+    collision and LODs 50 / 25 % on both. New slots `Painted_Olive` (Plastic textures, olive, Metal surface), `Alu`, `Plastic_White` (paper).
+  - New slots: `Casing_Beige` (Plastic textures, Electronics surface), `Plastic_Beige/_BeigeDark/_Black`, `Screen` → new `M_CM_Screen`
+    (dark glossy glass; `Glow` × `GlowColor` lights it, 0 = off; Glass surface).
+  - Build: `ClaudeMade/OfficeTech/scripts/office_tech.py` (uses `cm_props.Mesh`; `render` writes previews and a desk set). Import:
+    `Tools/AssetGen/claude_props_import_ue.py` (new `SETS` list; `cm_render.py` learnt the beige tints, `Screen` and a texture folder).
+- **Reduced pack meshes:** `Tools/AssetGen/qa_heavy_export_ue.py` (read-only) counted all 467 pack meshes and exported the heavy ones; Blender
+  `ClaudeMade/Reduced/QAPoliceStation/scripts/qa_reduce.py` reduced LOD0 (planar dissolve, collapse, pack normals copied back) and kept
+  the pack's UCX; `Tools/AssetGen/qa_lite_import_ue.py` brought 13 `SM_<name>_Lite` meshes into
+  `/Game/ThirdPerson/Props/ClaudeMade/Reduced/QAPoliceStation/` on the pack's own materials, then LODs 50 / 25 %. Pack assets untouched.
+  - Armchairs 17k → 4.5k, sofa 12k → 4k, phones 8.1k → 2.6k, info boards 10k / 5.3k → 2.5k / 2.2k, vertical blinds 6.6k / 4.7k →
+    3.5k / 2.8k, radio bank 5.5k → 2k, fan head 4.3k → 2.8k. The weapon shelving (4.2k) was left alone.
+  - Gotchas: the exported FBX carries every LOD plus the UCX under a 0.01-scale empty (take `_LOD0`, keep the world matrix when
+    unparenting). The phones' coiled cord is 7.3k of their 8.1k triangles, so only the cord is reduced (a whole-mesh collapse ate the keypad).
+  - Checked against a UV checker in Blender (`compare_*.png`: pack LOD0 | Lite | pack LOD1); the pack's normal maps were baked for the
+    full mesh, so expect slight shading drift up close. Not yet looked at in the editor.
+- Nothing placed in levels. Nothing committed.
+- **Fab shopping list (later the same day):** searched Fab's Unreal channel against the asset gaps and checked the UE versions
+  each listing supports. The user plans to get **Container Port Environment** (Leartes, 5.0–5.8), **Warehouse Environment**
+  (ScansMatter, 5.1–5.8), **Modular Hotel Corridor** (Env-Art, up to 5.7: migrate it from a 5.7 project) and **Construction PROPS**
+  (Brasileirisses, 5.3–5.8). Not bought yet. Industrial Cargo Ship dropped (sci-fi). Office packs dropped: QAPoliceStation already
+  covers most offices (`Mission_Asset_Coverage.md` shared gap 3 updated). Casino and blood-decal listings are mature-gated behind
+  an Epic login, so their versions are unchecked.
+- **Mission 13 is exterior only** (user: "for 13, I think we keep the level exterior only, since one of the planned packs have a
+  ship"). The interior rows in `Asset_Pieces_List.md` B7 are now Out; noted in the lore notes, with two new [UNDECIDED] points for the
+  design side (where the captives are held, how Isa's limited view plays on deck). `Linear_Ship_Layout.html` still shows the
+  interior. Check the pack ship's deck for collision and walkability once it's in.
+
+## 2026-12-04 — Claude-made props (Blender, no Tripo)
+- **User:** "use blender to generate stuff we need that we do not have yet, make sure you put them all in a separate folder so I can
+  identify that this was claude made. Only create the ones you are confident that you can generate"
+- **Made:** everything Claude scripted now lives in `ArtSource/3d Models/ClaudeMade/` and `/Game/ThirdPerson/Props/ClaudeMade/`.
+  - Earlier today: tiled kitchen counter (6 modular pieces), flushless toilet, wooden sala set. Moved into ClaudeMade (no outside
+    referencers, no redirectors left); their import scripts point at the new paths.
+  - New, 17 meshes: batya, banga, palayok + lid, kaldero + lid, kawali, clay kalan, gasera, pandakot, bilao, rolled banig, ihaw-ihaw
+    grill, and the fish ball cart's wok (with oil), squeeze bottle, sauce tub and skewer cup. 60 to 3k triangles each.
+  - Shared textures `T_CM_*`, master `M_CM_Prop` (Tint, soot from the vertex colour, `SootAmount`), `M_CM_Liquid`, and one
+    `MI_CM_<slot>` per slot with its physical material. Collision on all, LODs on the bigger ones.
+  - Build scripts: `ClaudeMade/Props/scripts/cm_textures.py`, `cm_props.py`, `cm_render.py`. Import:
+    `Tools/AssetGen/claude_props_import_ue.py`. `Tripo_PropList.md` ticked.
+- Skipped as already in the packs: styrofoam boxes, fish balls and trays, basins, buckets, toilets, LPG.
+- Nothing placed in levels. Nothing committed.
+- **Steel kit (group 1 of the Asset_Pieces_List Needs, "Yes, start group 1"):** `/Game/ThirdPerson/Props/ClaudeMade/SteelKit/`.
+  - Pieces: wall ladder 1 m / 0.5 m sections, top bend and cage; steel stairs rising 1, 2 and 3 m and a ship's ladder; catwalk
+    3 m and 1 m (both rails, one rail, closed end), corner and 2.85 m post; 1 x 1 m grating panel. 36 to 968 triangles.
+  - `M_CM_Steel` (Tint on the paint only, D alpha; rust from the vertex colour) with `MI_CM_Steel_Grey/_Yellow/_Green/_Blue/_Oxide`;
+    `M_CM_Grating` is masked and two-sided. Build: `ClaudeMade/SteelKit/scripts/steel_textures.py`, `steel_kit.py`. Import:
+    `Tools/AssetGen/claude_steel_import_ue.py`.
+  - Collision is authored (UCX boxes): stairs are a ramp, the ship's ladder is a box per step, catwalks are a deck plus a wall per
+    railed side. The ladder top and the cage have none.
+  - **Gotcha:** with UE 5.8's FBX import, `auto_generate_collision = False` also drops UCX collision. Leave it True when the
+    FBX carries UCX, and remove the generated hull from pieces that have none.
+  - The ladders need a climbing system before they're usable; that's C++. The catwalk rail collision also stops bullets.
+  - Not looked at in the editor yet, only in Blender renders.
+
+## 2026-12-03 — Asset pieces list
+- **User:** "can you make a detailed pieces we need for assets?"
+- **Made:** [Asset_Pieces_List.md](Asset_Pieces_List.md): every piece Missions 2–15 need to turn the shells into levels, from the paper
+  layouts and [Mission_Asset_Coverage.md](Mission_Asset_Coverage.md). Each piece is Have (pack piece named), Check (a pack piece to look at) or
+  Need (buy or model), with the missions that use it: 29 Have, 24 Check, 164 Need. Part A is the kit for walls, doors, windows, stairs, ceilings,
+  materials and lights; Part B is props by place; Part C is per level; Part D is where to start (ladders and steel stairs, the 2002 office set, the port kit).
+- Triangle guides there are suggestions, not a decided budget. Docs only. Nothing committed.
+
+## 2026-12-02 — Gun spreads from Max Payne 2
+- **User:** "adjust the gun spreads to match max payne", "not the shotguns". Picked MP2's own scale, and keeping our burst and moving extras.
+- **Source:** the `BULLETSPREAD` defines in `MP2_Init.ras` (the user's install). `Spread` = atan(value / 2500), as the cone's half-angle. That conversion hasn't been checked against the exe.
+- **Set (bridge, class defaults, compiled, saved):**
+  - 9mm 0.4 → 2.29, dual 9mm 3.0 → 3.43.
+  - .45, enemy-only .45 and .357 0.4/0.3 → 0.57; dual .45 4.0 → 5.71.
+  - Machine pistol 1.2 → 5.71, dual 1.8 → 8.53.
+  - AKS-74U 1.5 → 1.72, M4 0.6 → 0.32, SVD 0.15 → 0.39.
+- The spec has the full table (*Every gun's spread from Max Payne 2*). Enemies fire exact, so only the player's guns changed.
+- **Focus:** "you shoot straighter in focus", so it departs from Max Payne here. `FocusSpreadMultiplier` stays 0 (dead on in Focus and in dives).
+- **Not tested in play.** **Not committed:** the 11 weapon Blueprints and the docs.
+
+## 2026-12-02 — StartAt skips the intro
+
+- **User: "when I use the StartAt console command, the intro cutscene still plays":** `StartAt` only picked the spawn;
+  a Play At Start cutscene played anyway, and put the player back at its own end spot. Now the game mode records a test
+  start (`StartAt`'s tagged start, or Play From Here) and `IsTestStart` lets a Play At Start cutscene mark itself played
+  and stay silent, After list left out. "apply and rebuild", applied by Claude; rebuild clean 12:29 (the facial
+  animation session idle), DLL newer than both sources, bridge answered; read back. Spec: *Test starts*. Not yet tested.
+
+## 2026-12-02 — Expressions confirmed; roll/reload fix; lip sync timing
+
+- **Expressions:** the user set `FaceBase` + `FaceBaseGroup` on `SK_Mannequin` by hand; PIE verdict "Looks good for now".
+- **Roll and reload were cut:** starting a montage stops every montage in its slot group by default, and the resting-face
+  timer replayed the face within 0.5 s, cancelling the roll and the reload (the gun's own anim played on). `StartExpression`
+  now plays with `bStopAllMontages = false` and fades the old face itself. Applied on "Apply and rebuild", compiled clean,
+  PIE: "Fixed".
+- **"The lip movement is slow":** measured with the new `Tools/AnimAuthoring/FaceTest/lip_timing_ue.py` (voice loudness against
+  mouth openness, all 36 lines; signals in `Saved/AnimAuthoring/LipTiming/`). The mouth ran 0–230 ms late (the bake's own
+  delay correction falls short) and moved at about a third of the voice's speed, missing syllables.
+- **Converter fix (applied, compiled clean 01:58; the user remade all 36 clips):** each clip lined up with its own voice
+  (`FindLag`, cross-correlation) plus a 30 ms lead; jitter window 50 → 30 ms; an unsharp mask (1.2 over ±40 ms). After:
+  27 of 36 lead their voice by 20–30 ms, syllables per second near the voice's, mouth speed up 50–80%.
+- **Not right yet:** weak matches hit the 300 ms search limit: Spotted_04, LostSight_03/04, Reloading_01 (poor bakes; Spotted_04
+  even anti-correlates) and the screams Death_01/04/05 (a held vowel matches at any lag). A confidence test for `FindLag` was
+  **applied on "apply and rebuild" (compiled 08:45), 36 clips remade**: cosine match, trust a lag only if ≥ 0.4, under the limit and 0.1 better than the 40 ms default,
+  else 40 ms (`DefaultLagFrames = 4`). Simulated on the 36: only AllyDown_01/04, Spotted_01, Grenade_01 keep big shifts.
+- C++ applied by Claude on "apply and rebuild" twice (`BopisCharacterBase.cpp`, `FaceClipConverter.cpp`). Nothing committed.
+
+### ▶ RESUME HERE
+1. **Lip sync confidence fix:** applied, compiled clean 08:45; the user remade all 36; `lip_timing_ue.py` re-run: 30 of 36
+   lead their voice by 0–80 ms (match 0.45–0.82). PIE: "Looks right" (2026-12-02), normal speed and in Focus; the face montage follows its voice's playback
+   (`FFaceSync` in `PlayVoice`, compiled 11:51). **Done.** Weak bakes (Spotted_04/06, LostSight_03/04, Reloading_01) only
+   get re-baked if they stand out later.
+2. **Facial 7b** (jaw flap): PIE-tested by the user 2026-12-01, fine. **Step 9, fight half done (2026-12-02):** Deck build
+   (back-alley maps only, 3.6 GB) and trace `20261202_163226` on `Lvl_BackAlleys_Arena`: busy fights 55 fps, world tick
+   12.2 ms (trace 26: 13-14), faces about 0.5 ms a frame on all threads. No regression. Found, not facial: an 865 ms first-use
+   stall in `P_Pistol_MuzzleFlash_01` (Cascade). Cutscene half waits for a scene with voiced lines. (Deck gotcha: upload
+   `DeckTest/Windows`, not `DeckTest`, or the start command points at nothing: spinner, then back to the play page.)
+3. **Deferred (user: "Not now", 2026-12-02):** the 865 ms first-use stall in `P_Pistol_MuzzleFlash_01` (trace
+   `20261202_163226`, 38 s; spec *Facial animation Deck trace*).
+4. Expressions, later: an Expression on SayLine steps; toning strong expressions down while a line plays; the dead lids
+   half-close during the death scream; OVRLipSync's runtime module editor-only before packaging (40 MB DLL); sunglasses back
+   on `BP_Player_CC` when the user wants.
+5. From 2026-11-29: the user walks the shells (`Lvl_02` to `Lvl_15`); Missions 4 to 15's *Open* lists; Mission 3's open calls (plan 56).
+
+## 2026-12-01 — Dive landing grunt: Ranz_Hurt_01
+
+- **"The landing grunt from the player plays twice":** the code plays it once per touchdown. The sound did it:
+  `Audio Processing/Pained Grunt.wav` (source of `/Game/Audio/Pained_Grunt`) holds two grunts, 0.05–0.65 s and
+  0.80–1.45 s, measured from its loudness. The user's audio, so it wasn't trimmed.
+- **User: "Use Ranz Hurt 1":** `BP_PlayerCharacter` `DiveLandingGrunt` = `/Game/Dialog/Tagalog/Hurt/Ranz_Hurt_01` (one
+  grunt, 1.14 s). Bridge: set, compiled, saved; the saved file references `Ranz_Hurt_01` only. `BP_Player_CC` inherits it.
+  Not yet heard in play.
+- **User: "remove the double grunt clip, only use the hurt folder clips":** `ThugTest_BarkSet` Hurt lines =
+  `Ranz_Hurt_01`–`05` (was `Pained_Grunt`; chance 0.4 and cooldown 1 kept), saved and read back. Nothing else referenced
+  `Pained_Grunt` (tracked and untracked assets searched), so `/Game/Audio/Pained_Grunt` was deleted through the bridge
+  (recoverable from git until committed). The source `Audio Processing/Pained Grunt.wav` is left alone.
+- **Also this session (2026-11-25/26):** checkpoints plan 55 step 4 (fight cleared) built and tested ("that works"),
+  plan 55 done; the crosshair no longer shows in cutscenes and walk-arounds (`UReticleWidget` hides through its root),
+  built 17:56, not yet tested. Entries under *2026-11-25 — Checkpoints, step 1*.
+
+## 2026-12-01 — Facial animation: lip sync on the CC2 heads (plan steps 1–7)
+
+- **Plan:** [FacialAnimation_Analysis.md](FacialAnimation_Analysis.md) §6, nine steps. Lip sync from the user's OVRLipSync
+  plugin, baked offline into curve-only clips; procedural blinks and eye darts; a Face slot on the body. Steps 1–7 are done,
+  each tested in PIE by the user.
+- **Head:** `ABP_CCHead_Bopis` on the new C++ parent `UBopisHeadAnimInstance` (blinks, eye darts, half-closed lids when dead;
+  off past LOD 1 or off screen). It copies the body's pose and curves, then the ARKit and viseme pose blends. `BP_Player_CC` and
+  `BP_Enemy_CC` use it.
+- **Body:** `ABP_Player` has a `Face` slot before Output Pose. Face clips are additive and curve-only, so only the curves
+  add. The slot is in its own group, `FaceGroup`, on `SK_Mannequin` (set by the user; the editor won't name a group `Face`).
+- **Converter:** right-click **Make Face Clip** on a LipSyncSequence writes `<Wave>_Face` beside it
+  (`ProjectBopisEditor/FaceClipConverter`). Gain 1, ±2-frame smoothing; the user's verdict: "Looks good".
+- **Barks and scripted lines:** a bark set maps each sound to its face clip (`UBarkSet::FaceClips`, a **Fill Face Clips**
+  button). `PlayVoice` plays the clip on the `Face` slot at the voice's pitch. SayLine steps and the interrupt line fill their
+  `Face` by name in the editor.
+- **Baked so far:** Ranz Tagalog Spotted 01–06 and Death 01–06, all in `Ranz_BarkSet_tl`. The bridge fills the map by writing
+  it; setting a property through the bridge doesn't run the set's edit hook.
+- **Player:** `Sunglasses_01` taken off `BP_Player_CC`'s look for the eye test (`BP_Player_Cutscene` still has them). Temporary
+  F9/F10 keys in `BP_Player_CC` play two test montages.
+- C++: steps 3, 6 and 7 applied by Claude on "apply and rebuild", each compiled clean. Nothing committed.
+
+### (old) RESUME HERE
+1. ~~Remove the F9/F10 test keys~~ *(done 2026-12-01 through the bridge: compiled, saved, gone from the file).* Put the
+   sunglasses back on `BP_Player_CC` when the user wants.
+2. ~~**Facial step 8**~~ *(done 2026-12-01: all 36 Ranz barks baked, checked, in `Ranz_BarkSet_tl`; the spec's Cutscene utility →
+   Authoring → Faces written, not yet tried in a sequence).*
+3. **Facial 7b** (jaw flap for lines with no clip): compiled clean 2026-12-01, the user tests in PIE. Then step 9 (Deck trace).
+3b. **Expressions (built 2026-12-01, compiled clean):** the `FaceBase` slot and `FaceBaseGroup` are set on
+   `SK_Mannequin` (2026-12-02); the roll/reload cut it caused is fixed (2026-12-02, PIE confirmed); next is PIE (player Tired, thugs Scowl, Angry on Spotted, Pain on Hurt/Death). Tuning
+   sheets in `Saved/AnimAuthoring/Expressions/r3*/sheet.png`. Details in `FacialAnimation_Analysis.md` §3c. Open: the dead lids half-close during the death
+   scream; OVRLipSync's runtime module should be editor-only before packaging (40 MB DLL).
+4. From 2026-11-29: the user walks the shells (`Lvl_02` to `Lvl_15`); Missions 4 to 15's *Open* lists; Mission 3's open calls (plan 56).
+
 ## 2026-11-29 — Shells for Missions 2 to 15
 
 - **User:** "Can you start shells for each level? only rooms, no obstacles, or stairs, just the rooms, although pick appropriate texture if you can?"
@@ -35,7 +292,7 @@
   out capped, stair footprints were holes, the grass read brown, a ground floor's outer face ran up through the room above.
 - Not opened in the editor yet. The bridge wasn't used. Nothing committed.
 
-### ▶ RESUME HERE
+### (old) RESUME HERE
 1. The user walks the shells (`Lvl_02` to `Lvl_15`) and says what to change; the materials compile on first open.
 2. Missions 4 to 15: the user's calls on each layout's *Open* list.
 3. Mission 3's open calls (plan 56) are still waiting.
