@@ -152,8 +152,20 @@ switch ($Command) {
         if (-not $Image -or -not (Test-Path $Image)) { throw '-Image must be an existing PNG/JPEG/WebP (20 MB max).' }
         $b = Generation-Body @{ input = '<file token after upload>' }
         if (-not (Confirm-Spend '/generation/image-to-model' $b)) { return }
-        # upload is free; curl.exe does the multipart, the key goes in on stdin so it never shows in a process list
-        $json = "Authorization: Bearer $(Get-TripoKey)" | & curl.exe -s -H '@-' -F "file=@$((Resolve-Path $Image).Path)" "$Base/files"
+        # upload is free. .NET's HttpClient does the multipart in-process, so the key never reaches a command line or a
+        # process list. (The first version piped the header into curl.exe -H @-; under Windows PowerShell 5.1 the server
+        # answered 400 Bad Request to it, 2026-12-06.)
+        Add-Type -AssemblyName System.Net.Http
+        $path = (Resolve-Path $Image).Path
+        $mime = @{ '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'; '.webp' = 'image/webp' }[[IO.Path]::GetExtension($path).ToLower()]
+        $client = New-Object System.Net.Http.HttpClient
+        $client.DefaultRequestHeaders.Authorization = New-Object System.Net.Http.Headers.AuthenticationHeaderValue('Bearer', (Get-TripoKey))
+        $form = New-Object System.Net.Http.MultipartFormDataContent
+        $part = New-Object System.Net.Http.ByteArrayContent(, [IO.File]::ReadAllBytes($path))
+        $part.Headers.ContentType = [System.Net.Http.Headers.MediaTypeHeaderValue]::Parse($mime)
+        $form.Add($part, 'file', [IO.Path]::GetFileName($path))
+        $json = $client.PostAsync("$Base/files", $form).Result.Content.ReadAsStringAsync().Result
+        $client.Dispose()
         $u = $json | ConvertFrom-Json
         if ($u.code -ne 0) { throw "Upload failed: $json" }
         "Uploaded, token $($u.data.file_token)"

@@ -382,8 +382,12 @@ public:
 	    fires, every other enemy — pellets and rounds in flight included. */
 	void GetFriendlyActors(TArray<AActor*>& OutFriends) const;
 
-	/** The cone a shot goes out in right now, in degrees: Spread, widened by a long burst and
-	    by the holder moving, tightened by Focus. */
+	/** How open the cone is right now, 0 (dead on) to 1 (Spread): the last shot's bloom, closing
+	    since. Before moving and Focus. */
+	float GetCurrentBloom() const;
+
+	/** The cone a shot goes out in right now, in degrees: Spread × the bloom (counting for more on
+	    the move, never past Spread), tightened by Focus. */
 	float GetCurrentSpread() const;
 
 protected:
@@ -748,26 +752,31 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Magazine")
 	bool bShowMagazineMesh = false;
 
-	/** The cone a shot goes out in, in degrees. Max Payne's guns are accurate: keep it small. */
+	/** The widest cone a shot goes out in, in degrees: where the bloom tops out (Max Payne 2's
+	    numbers). A rested gun fires dead on; each shot opens it by BloomPerShot. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Accuracy", meta = (ClampMin = "0.0"))
 	float Spread = 0.5f;
 
-	/** Spread multiplier with the holder moving at MovingSpreadFullSpeed and up (×1 standing
-	    still, in between at lower speeds). Not mid-dive: a shootdodge is as true as standing. */
+	/** How far each shot opens the cone, as a share of Spread: 0.25 is wide open from the fifth quick shot. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Accuracy", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float BloomPerShot = 0.25f;
+
+	/** Seconds after a shot before the cone starts closing again. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Accuracy", meta = (ClampMin = "0.0"))
+	float BloomDecayDelay = 0.15f;
+
+	/** How fast it closes after that, in shares of Spread per second: 1.5 shuts a wide-open cone in 2/3 s. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Accuracy", meta = (ClampMin = "0.0"))
+	float BloomDecayRate = 1.5f;
+
+	/** The bloom counts this much more with the holder moving at MovingSpreadFullSpeed and up (×1
+	    standing still, in between at lower speeds), never past Spread. Not mid-dive: a shootdodge
+	    is as true as standing. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Accuracy", meta = (ClampMin = "1.0"))
 	float MovingSpreadMultiplier = 1.5f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Accuracy", meta = (ClampMin = "1.0"))
 	float MovingSpreadFullSpeed = 400.0f;
-
-	/** Extra spread (degrees) a long burst wanders to, reached after SustainedSpreadTime of
-	    unbroken fire; letting go of the trigger starts the next burst clean. 0 for pistols
-	    and shotguns. */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Accuracy", meta = (ClampMin = "0.0"))
-	float SustainedSpread = 0.0f;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Accuracy", meta = (ClampMin = "0.01"))
-	float SustainedSpreadTime = 1.0f;
 
 	/** Traces fired per shot. 1 for every single-shot weapon; a shotgun's pellet
 	    count. BaseDamage applies per pellet. */
@@ -904,8 +913,9 @@ protected:
 	bool bOffhandFiresNext = false;
 	bool bLastShotWasOffhand = false;
 
-	/** Seconds of unbroken fire so far: how long the current burst has run. */
-	float BurstTime = 0.0f;
+	/** The bloom as the last shot left it (0–1), and when that was (world seconds). */
+	float BloomAtLastShot = 0.0f;
+	float LastShotWorldTime = -1000.0f;
 	float TimeSinceLastShot = 0.0f;
 
 	/** The flash effect for this shot, from the pool, with its smoke on only if a puff is due. */

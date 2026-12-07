@@ -10,7 +10,8 @@ import traceback
 import unreal
 
 MAP = "/Game/ThirdPerson/Lvl_01_Slum"
-PLAN = os.path.join(unreal.Paths.project_saved_dir(), "LinearSlums", "s3_roof_frame.json")
+# ROOF_PLAN: the plan's file name in Saved/LinearSlums (2026-12-06: s5_roof_frame.json, the covered alley's, from analysis/s5_roof_frame.py)
+PLAN = os.path.join(unreal.Paths.project_saved_dir(), "LinearSlums", os.environ.get("ROOF_PLAN", "s3_roof_frame.json"))
 
 
 def say(msg):
@@ -37,6 +38,8 @@ try:
         a.set_actor_scale3d(unreal.Vector(*p["scale"]))
         a.set_folder_path(plan["folder"])
         a.tags = [plan["tag"]]
+        for i, mi in enumerate(p.get("mats") or ()):
+            a.static_mesh_component.set_material(i, unreal.load_asset(mi))
         added += 1
     posts = []
     for lab, top in plan["posts"].items():
@@ -52,7 +55,7 @@ try:
         posts.append([lab, round(c.z + e.z, 1)])
     ok = unreal.EditorLoadingAndSavingUtils.save_map(world, MAP)
     say("added %d, posts %s, saved %s" % (added, posts, ok))
-    for lab in ("GarageRoof_Rafter0", "GarageRoof_Beam1", "GarageRoof_Purlin2"):
+    for lab in [p["label"] for p in plan["add"] if p["label"].endswith(("Rafter0", "Beam0", "Beam1", "Purlin2", "Block0"))]:
         h = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.StaticMeshActor) if a.get_actor_label() == lab]
         if h:
             c, e = h[0].get_actor_bounds(False)

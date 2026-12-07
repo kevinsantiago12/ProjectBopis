@@ -33,14 +33,13 @@ PROPS = [
     # first prop made end to end through Tools/AssetGen/Tripo.ps1 (text, then lowpoly 3000 quads), game-ready pass by
     # ArtSource/3d Models/retopo_pass.py (45 cm tall). Faces +X.
     ("SantoNino", "SantoNino", "Plaster"),
-    # 2002 office set (2026-12-05, "use tripo3d, remake the monitor pc and keyboard"): text, then lowpoly 1500 / 1000 / 1500
-    # quads, retopo_pass.py with yaw -90 (Tripo put the fronts on +X), then PCTower/office_tripo_fix.py (metal off, tower
-    # recoloured to the monitor's beige). Fronts face +Y. Replace the ClaudeMade OfficeTech versions of the same names.
-    # Since replaced by the Blender-fixed meshes (PCTower/pcset_geo_fix.py, then Tools/AssetGen/pcset_reimport_ue.py, which
-    # adds their hulls): these rows keep existing assets, so leave those in place rather than re-importing from here.
-    ("CRTMonitor", "CRTMonitor", "Electronics"),
-    ("PCTower", "PCTower", "Electronics"),
-    ("Keyboard", "Keyboard", "Plastic"),
+    # The 2002 PC set (CRTMonitor, PCTower, Keyboard) was removed 2026-12-07: "remove the pc set from the project, I will buy
+    # an actual asset for that". Its rows, ArtSource folders and pcset_reimport_ue.py went with it.
+    # Mission 3 site heaps (2026-12-05, "use Tripo3d, attempt sand and gravel heap generation"): text, then lowpoly 1500 / 1200
+    # quads, retopo_pass.py (2.5 m across, about 1 m high), then ArtSource/3d Models/heap_ucx.py (metallic zeroed, a 48-point
+    # UCX hull in the FBX). The first sand try came out stony and is kept unused in SandHeap/Tripo/d7d9e2ec-*. "lods" = 50 / 25 %.
+    ("SandHeap", "SandHeap", "Sand", {"lods": True}),
+    ("GravelHeap", "GravelHeap", "Rock", {"lods": True}),
 ]
 eal = unreal.EditorAssetLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -126,7 +125,8 @@ def do_prop(folder, name, surface, extras=None):
         ui.set_editor_property("import_textures", False)
         sd = ui.get_editor_property("static_mesh_import_data")
         sd.set_editor_property("combine_meshes", True)
-        sd.set_editor_property("auto_generate_collision", False)
+        # True keeps a UCX hull from the FBX (UE 5.8 drops it otherwise, see pcset_reimport_ue.py): the "lods" rows carry one
+        sd.set_editor_property("auto_generate_collision", bool(extras.get("lods")))
         sd.set_editor_property("generate_lightmap_u_vs", True)
         sd.set_editor_property("import_uniform_scale", 1.0)
         try:
@@ -148,6 +148,23 @@ def do_prop(folder, name, surface, extras=None):
             [s for s in ("Lid", "LidHang") if mesh.find_socket(s)]))
 
     mesh, new = import_mesh(name)
+    # Retried on every run until the mesh has 3 LODs. 2026-12-05: set_lods returned -1 (no log reason) for the heaps on three runs
+    # with the editor open, -Render or not (pcset_reimport_ue.py got its LODs with the editor closed); the heaps' LODs were then made
+    # through the bridge (StaticMeshTools.generate_lods), so this step now skips them.
+    if extras.get("lods") and mesh.get_num_lods() < 3:
+        sms = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem) or unreal.EditorStaticMeshLibrary  # none in the commandlet
+        opts = unreal.EditorScriptingMeshReductionOptions() if sms is unreal.EditorStaticMeshLibrary else unreal.StaticMeshReductionOptions()
+        opts.set_editor_property("auto_compute_lod_screen_size", True)
+        lods = []
+        for pct in (1.0, 0.5, 0.25):
+            r = unreal.EditorScriptingMeshReductionSettings() if sms is unreal.EditorStaticMeshLibrary else unreal.StaticMeshReductionSettings()
+            r.set_editor_property("percent_triangles", pct)
+            lods.append(r)
+        opts.set_editor_property("reduction_settings", lods)
+        say("set_lods -> %s" % sms.set_lods(mesh, opts))
+        eal.save_loaded_asset(mesh, False)
+        hulls = len(mesh.get_editor_property("body_setup").get_editor_property("agg_geom").get_editor_property("convex_elems"))
+        say("SM_%s LOD tris %s, hulls %d" % (name, [mesh.get_num_triangles(i) for i in range(mesh.get_num_lods())], hulls))
     if new and extras.get("sockets"):
         for sname, loc, rot in extras["sockets"]:
             s = unreal.StaticMeshSocket(mesh)

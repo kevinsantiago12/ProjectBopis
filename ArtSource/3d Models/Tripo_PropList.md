@@ -56,6 +56,12 @@ Placing them in levels still follows `Claude-Rules.md` (§8): each kind of prop 
 - [x] Banig (woven mat, rolled up). ClaudeMade: `SM_BanigRolled`, 1 m, twill and bands in the texture, tied
 - [x] Gasera (kerosene tin lamp). ClaudeMade: `SM_Gasera`, tin can, wick tube, wire bail
 - [x] Bilao (round woven tray). ClaudeMade: `SM_Bilao`, weave in the texture, lashed rim
+- [x] Stacked plastic drawer cabinet (the moulded 6-drawer kind; no brand). ClaudeMade, rebuilt on the shape of Tripo's model of
+  the user's photo (2026-12-06: "the tripo3d is closer to the shape but the claude is cleaner"), every edge soft, openable:
+  `PlasticDrawer/SM_PlasticDrawer` (closed, one piece, 8k triangles) and `_Body` + `_DrawerBig` (x4) + `_DrawerSmall` (x2),
+  57 x 43 x 106 cm, putty frame, teal weave fronts (new `Basket` texture family), UCX boxes. A drawer's pivot is its front's
+  bottom centre; it slides out along +Y. No LODs yet (headless can't make them), no opening code yet. Tripo's versions
+  (`PlasticDrawer/`, `PlasticDrawerPhoto/`, stickers painted out by `paint_out_stickers.py`) stay in ArtSource, not imported
 
 ## Faith and family
 - [x] Santo Niño statue (red robe, crown). Done 2026-12-04, the first prop made through `Tripo.ps1`: text (20 credits) then

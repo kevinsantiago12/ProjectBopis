@@ -1,5 +1,5 @@
-"""Claude-made 2002 office set: a beige 15-inch CRT monitor, a beige mid-tower PC, a beige keyboard, a ball mouse, a
-thermal-paper fax machine with handset and a manual typewriter. Scripted in Blender (no Tripo), no brands or logos. Uses the Mesh helper from ClaudeMade/Props/scripts/cm_props.py
+"""Claude-made 2002 office set: a thermal-paper fax machine with handset and a manual typewriter. (The CRT monitor, tower,
+keyboard and mouse were removed 2026-12-07: "remove the pc set from the project, I will buy an actual asset for that".) Scripted in Blender (no Tripo), no brands or logos. Uses the Mesh helper from ClaudeMade/Props/scripts/cm_props.py
 (world-scale UVs, 0.5 m per UV unit; vertex colour R = 1 clean, 0 grimed).
 
 Slots (the UE import maps slot X to MI_CM_X):
@@ -27,6 +27,12 @@ PAPER, PAINT, ALU = "Plastic_White", "Painted_Olive", "Alu"
 
 
 # ----------------------------------------------------------------------------------------------- helpers
+def done(m):
+    """finish() with rounded edges, except the keycaps: already tapered and dished, too small and too many to pay for."""
+    k = m.slots.index(KEYS) if KEYS in m.slots else -1
+    return m.finish(keep=lambda e: any(f.material_index == k for f in e.link_faces))
+
+
 def planar(m, f):
     """World-scale planar UVs on the face's dominant axis."""
     f.normal_update(); n = f.normal
@@ -102,195 +108,6 @@ def grime(base=0.0, foot=0.0, speck=0.0, scale=20.0):
 
 
 # ----------------------------------------------------------------------------------------------- pieces
-def crt_monitor():
-    """15-inch CRT: 38 x 36 cm face, 40 cm deep with the tube's bell behind, on a swivel foot. Front at y = -0.215."""
-    m = Mesh("SM_CRTMonitor")
-    m.soot = grime(0.02, 0.0, 0.25, 14)
-    # swivel foot and neck
-    m.lathe([(0.0, 0.0), (0.105, 0.0), (0.11, 0.006), (0.1, 0.016), (0.055, 0.024), (0.0, 0.024)], CASE, seg=28, y0=0.01)
-    rbox(m, (-0.055, -0.045, 0.02), (0.055, 0.07, 0.062), CASE, r=0.006)
-    # front shell, then the bell tapering back
-    rbox(m, (-0.19, -0.2, 0.06), (0.19, -0.06, 0.42), CASE, r=0.012)
-    loft(m, (0.0, 0.245, 0.35, 0.33, -0.062), (0.0, 0.235, 0.25, 0.22, 0.2), CASE)
-    for k in range(5):                                                         # vent slots on the back
-        z = 0.27 + k * 0.012
-        rbox(m, (-0.08, 0.199, z), (0.08, 0.2015, z + 0.005), BLACK)
-    # bezel lip round the glass, and the glass bulging out of it
-    sx, sz0, sz1 = 0.148, 0.135, 0.355
-    lip = 0.014
-    for lo, hi in (((-sx - lip, -0.212, sz1), (sx + lip, -0.199, sz1 + lip)),
-                   ((-sx - lip, -0.212, sz0 - lip), (sx + lip, -0.199, sz0)),
-                   ((-sx - lip, -0.212, sz0), (-sx, -0.199, sz1)),
-                   ((sx, -0.212, sz0), (sx + lip, -0.199, sz1))):
-        rbox(m, lo, hi, CASE, r=0.003, seg=1)
-    nx, nzz = 10, 8
-    grid = []
-    for j in range(nzz + 1):
-        row = []
-        for i in range(nx + 1):
-            u, v = i / nx * 2 - 1, j / nzz * 2 - 1
-            x, z = u * sx, sz0 + (v + 1) / 2 * (sz1 - sz0)
-            y = -0.203 - 0.008 * (1 - u * u) * (1 - v * v)
-            row.append(m.bm.verts.new((x, y, z)))
-        grid.append(row)
-    for j in range(nzz):
-        for i in range(nx):
-            vs = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
-            m.face(vs, SCREEN, [(i / nx, j / nzz), ((i + 1) / nx, j / nzz), ((i + 1) / nx, (j + 1) / nzz),
-                                (i / nx, (j + 1) / nzz)])
-    # buttons along the bottom bezel, power on the right with its LED
-    for k in range(4):
-        x = -0.02 + k * 0.026
-        rbox(m, (x, -0.204, 0.082), (x + 0.016, -0.199, 0.092), CASE, r=0.0015, seg=1)
-    rbox(m, (0.12, -0.206, 0.078), (0.15, -0.199, 0.096), CASE, r=0.002, seg=1)
-    rbox(m, (0.158, -0.202, 0.084), (0.164, -0.199, 0.09), LED)
-    # cable out of the back, down to the desk
-    m.tube([(0.06, 0.19, 0.16), (0.06, 0.235, 0.12), (0.065, 0.26, 0.05), (0.07, 0.29, 0.006), (0.09, 0.42, 0.005)],
-           0.004, BLACK, sides=6)
-    o = m.finish()
-    return [o, ucx("SM_CRTMonitor", 0, (-0.19, -0.212, 0.06), (0.19, -0.06, 0.42)),
-            ucx("SM_CRTMonitor", 1, (-0.175, -0.06, 0.13), (0.175, 0.2, 0.355)),
-            ucx("SM_CRTMonitor", 2, (-0.11, -0.1, 0.0), (0.11, 0.12, 0.062))]
-
-
-def pc_tower():
-    """Mid-tower, 18 x 44 x 43 cm: CD drive, a blank 5.25 cover, floppy, power and reset, vent slots; PSU fan, I/O and
-    card slots on the back. Front at y = -0.234."""
-    m = Mesh("SM_PCTower")
-    m.soot = grime(0.03, 0.4, 0.3, 12)
-    for x in (-0.07, 0.055):
-        for y in (-0.2, 0.19):
-            rbox(m, (x, y, 0.0), (x + 0.015, y + 0.012, 0.012), BLACK, skip_bottom=True)
-    rbox(m, (-0.09, -0.22, 0.012), (0.09, 0.222, 0.43), CASE, r=0.004)
-    rbox(m, (-0.092, -0.232, 0.008), (0.092, -0.214, 0.436), CASE, r=0.007)          # front bezel
-    yf = -0.232
-    # CD-ROM drive: face, tray line, eject, LED
-    rbox(m, (-0.074, yf - 0.003, 0.372), (0.074, yf + 0.002, 0.414), CASE, r=0.0015, seg=1)
-    rbox(m, (-0.062, yf - 0.0035, 0.393), (0.062, yf - 0.002, 0.395), BLACK)
-    rbox(m, (0.046, yf - 0.006, 0.378), (0.064, yf - 0.002, 0.386), CASE, r=0.0012, seg=1)
-    rbox(m, (0.036, yf - 0.0035, 0.38), (0.04, yf - 0.002, 0.384), LED)
-    # blank 5.25 cover
-    rbox(m, (-0.074, yf - 0.002, 0.326), (0.074, yf + 0.002, 0.366), CASE, r=0.0015, seg=1)
-    # floppy: slot, eject
-    rbox(m, (-0.05, yf - 0.002, 0.272), (0.05, yf + 0.002, 0.298), CASE, r=0.0015, seg=1)
-    rbox(m, (-0.044, yf - 0.0025, 0.286), (0.044, yf - 0.0015, 0.29), BLACK)
-    rbox(m, (0.03, yf - 0.005, 0.276), (0.044, yf - 0.002, 0.282), CASE, r=0.001, seg=1)
-    # power and reset, power and drive LEDs
-    rbox(m, (-0.016, yf - 0.007, 0.2), (0.016, yf, 0.228), CASE, r=0.003, seg=2)
-    rbox(m, (-0.006, yf - 0.004, 0.178), (0.006, yf, 0.186), CASE, r=0.001, seg=1)
-    rbox(m, (0.03, yf - 0.002, 0.212), (0.036, yf, 0.217), LED)
-    rbox(m, (0.03, yf - 0.002, 0.2), (0.036, yf, 0.205), "Plastic_Red")
-    # vent slots low on the bezel
-    for k in range(8):
-        z = 0.04 + k * 0.013
-        rbox(m, (-0.06, yf - 0.0006, z), (0.06, yf + 0.001, z + 0.005), BLACK)
-    # back: PSU with fan guard, I/O plate, seven card slots
-    yb = 0.222
-    rbox(m, (-0.075, yb - 0.001, 0.335), (0.075, yb + 0.002, 0.42), BLACK)
-    for r_ in (0.035, 0.024, 0.013):
-        pts = [(0.03 + r_ * math.cos(a), yb + 0.0035, 0.378 + r_ * math.sin(a))
-               for a in [2 * math.pi * k / 20 for k in range(21)]]
-        m.tube(pts, 0.0012, BLACK, sides=4, caps=False)
-    rbox(m, (-0.07, yb - 0.001, 0.255), (-0.02, yb + 0.002, 0.32), BLACK)
-    for k in range(7):
-        x = -0.07 + k * 0.02
-        rbox(m, (x, yb - 0.001, 0.05), (x + 0.012, yb + 0.002, 0.2), BLACK)
-    # power cord
-    m.tube([(0.06, yb + 0.002, 0.4), (0.06, yb + 0.05, 0.4), (0.07, yb + 0.1, 0.32), (0.08, yb + 0.13, 0.12),
-            (0.09, yb + 0.16, 0.006), (0.12, yb + 0.35, 0.005)], 0.0045, BLACK, sides=6)
-    o = m.finish()
-    return [o, ucx("SM_PCTower", 0, (-0.092, -0.235, 0.0), (0.092, 0.224, 0.436))]
-
-
-# ANSI 104-key rows as (width in key units, slot) or None for a half-unit gap; "f" rows are the function row.
-ROWS = [
-    [1, None, None, 1, 1, 1, 1, None, 1, 1, 1, 1, None, 1, 1, 1, 1, None, 1, 1, 1],
-    [1] * 13 + [2, None, 1, 1, 1, None, 1, 1, 1, 1],
-    [1.5] + [1] * 12 + [1.5, None, 1, 1, 1, None, 1, 1, 1, ("tall", 1)],
-    [1.75] + [1] * 11 + [2.25, None, 0, 0, 0, None, 1, 1, 1, 0],
-    [2.25] + [1] * 10 + [2.75, None, 0, 1, 0, None, 1, 1, 1, ("tall", 1)],
-    [1.25, 1.25, 1.25, 6.25, 1.25, 1.25, 1.25, 1.25, None, 1, 1, 1, None, 2, 1, 0],
-]
-
-
-def keyboard():
-    """104 keys on a 46 x 17 cm wedge (2.2 cm at the front, 3.4 at the back). Keys every 19 mm. Front at y = -0.085."""
-    m = Mesh("SM_Keyboard")
-    m.soot = grime(0.05, 0.0, 0.35, 30)
-    W, D, P = 0.46, 0.17, 0.019
-    deck = lambda y: 0.022 + (y + D / 2) / D * 0.012                                    # body top height at y
-    rbox(m, (-W / 2, -D / 2, 0.0), (W / 2, D / 2, 0.034), BEIGE, r=0.006, top=deck)
-    # LEDs top right
-    for k in range(3):
-        x = 0.14 + k * 0.022
-        y = -D / 2 + 0.155
-        rbox(m, (x, y, deck(y) - 0.001), (x + 0.004, y + 0.003, deck(y) + 0.0012), LED)
-    x_start, y_top = -0.218, -D / 2 + 0.148
-    for r_i, row in enumerate(ROWS):
-        y = y_top - P * (r_i + (0.5 if r_i else 0))
-        x = x_start
-        for k in row:
-            if k is None:
-                x += P * 0.5; continue
-            tall = isinstance(k, tuple)
-            w = k[1] if tall else k
-            if w == 0:
-                x += P; continue                                                     # an empty unit (no key)
-            h = 2 if tall else 1
-            x0, x1 = x + 0.0012, x + w * P - 0.0012
-            y1, y0 = y + P / 2 - 0.0012, y + P / 2 - h * P + 0.0012
-            zb = deck((y0 + y1) / 2) - 0.002
-            zt = zb + 0.011
-            inset = 0.0022
-            B = [(x0, y0, zb), (x1, y0, zb), (x1, y1, zb), (x0, y1, zb)]
-            T = [(x0 + inset, y0 + inset, zt - 0.001), (x1 - inset, y0 + inset, zt - 0.001),
-                 (x1 - inset, y1 - inset * 0.6, zt), (x0 + inset, y1 - inset * 0.6, zt)]
-            bv = [m.bm.verts.new(p) for p in B]; tv = [m.bm.verts.new(p) for p in T]
-            fs = [m.bm.faces.new(tv)]
-            for j in range(4):
-                fs.append(m.bm.faces.new([bv[j], bv[(j + 1) % 4], tv[(j + 1) % 4], tv[j]]))
-            for f in fs:
-                f.material_index = m.slot(KEYS); f.smooth = False; planar(m, f)
-            x += w * P
-    # cable out of the back
-    m.tube([(0.0, D / 2 - 0.005, 0.02), (0.0, D / 2 + 0.03, 0.02), (0.01, D / 2 + 0.07, 0.006), (0.04, D / 2 + 0.2, 0.004)],
-           0.0025, BLACK, sides=6)
-    o = m.finish()
-    return [o, ucx("SM_Keyboard", 0, (-W / 2, -D / 2, 0.0), (W / 2, D / 2, 0.042))]
-
-
-def mouse():
-    """Two-button ball mouse, 11.5 x 6.2 x 3.6 cm, hump toward the back. Front (cable end) at -Y."""
-    m = Mesh("SM_Mouse")
-    m.soot = grime(0.08, 0.0, 0.3, 40)
-    prof = [(0.0, 0.0), (0.8, 0.0), (0.97, 0.08), (1.0, 0.25), (0.93, 0.55), (0.7, 0.82), (0.38, 0.97), (0.0, 1.0)]
-    RX, RY, H = 0.031, 0.0575, 0.036
-    before = set(m.bm.verts)
-    m.lathe(prof, BEIGE, seg=24, rref=0.03)
-    for v in set(m.bm.verts) - before:
-        x, y, z = v.co
-        v.co = Vector((x * RX, y * RY, z * H * (1.0 + 0.18 * y)))           # taller toward the back (+Y)
-    upper = prof[3:]                                                        # r falling as z rises
-
-    def top(x, y):
-        """Height of the shell at (x, y), so the button lines sit on it."""
-        r = min(math.hypot(x / RX, y / RY), 1.0)
-        for (r0, z0), (r1, z1) in zip(upper, upper[1:]):
-            if r1 <= r <= r0:
-                t = (r0 - r) / (r0 - r1); z = z0 + (z1 - z0) * t; break
-        else:
-            z = upper[0][1]
-        return z * H * (1.0 + 0.18 * y / RY) + 0.0002
-    # button split and the gap behind the buttons
-    m.tube([(0.0, y, top(0.0, y)) for y in (-0.05, -0.04, -0.03, -0.02, -0.012)], 0.0006, BLACK, sides=4)
-    m.tube([(x, -0.012, top(x, -0.012)) for x in (-0.024, -0.016, -0.008, 0.0, 0.008, 0.016, 0.024)], 0.0006, BLACK,
-           sides=4)
-    m.tube([(0.0, -0.055, 0.012), (0.0, -0.075, 0.006), (0.01, -0.11, 0.003), (0.04, -0.2, 0.003)], 0.0018, BLACK,
-           sides=5)
-    o = m.finish()
-    return [o]
-
-
 def fax_machine():
     """Desktop thermal-paper fax with handset: 30 x 26 cm, 7-9.5 cm tall, sloped paper feed at the back with a stack on
     it, keypad, LCD, start/stop, output tray in front with a received sheet. Front at y = -0.2 (tray)."""
@@ -337,7 +154,7 @@ def fax_machine():
     rbox(m, (-0.1, -0.2, 0.018), (0.1, -0.125, 0.022), CASE, r=0.0015, seg=1)
     rbox(m, (-0.095, -0.19, 0.022), (0.095, -0.13, 0.0233), PAPER)
     m.tube([(0.12, 0.13, 0.03), (0.12, 0.17, 0.02), (0.13, 0.2, 0.004), (0.16, 0.33, 0.004)], 0.0025, BLACK, sides=6)
-    o = m.finish()
+    o = done(m)
     return [o, ucx("SM_FaxMachine", 0, (-0.16, -0.2, 0.0), (0.15, 0.13, 0.13)),
             ucx("SM_FaxMachine", 1, (-0.11, 0.09, 0.088), (0.11, 0.2, 0.17))]
 
@@ -377,25 +194,12 @@ def typewriter():
     m.box((-0.125, 0.004, -0.01), (0.125, 0.007, 0.13), PAINT, rot=rot, origin=(0.0, 0.14, 0.16))
     m.box((-0.105, 0.0, 0.0), (0.105, 0.0012, 0.2), PAPER, rot=rot, origin=(0.0, 0.14, 0.15))
     m.tube([(-0.24, 0.12, 0.172), (-0.255, 0.1, 0.2), (-0.255, 0.04, 0.212), (-0.245, 0.0, 0.207)], 0.004, ALU, sides=6)
-    o = m.finish()
+    o = done(m)
     return [o, ucx("SM_Typewriter", 0, (-0.21, -0.17, 0.0), (0.21, 0.15, 0.135)),
             ucx("SM_Typewriter", 1, (-0.25, 0.09, 0.13), (0.25, 0.15, 0.19))]
 
 
-PIECES = {"CRTMonitor": crt_monitor, "PCTower": pc_tower, "Keyboard": keyboard, "Mouse": mouse,
-          "FaxMachine": fax_machine, "Typewriter": typewriter}
-
-
-def desk_set(built):
-    """Preview only: the four on a desk-top slab, as they'd sit."""
-    objs = []
-    def put(key, loc, rz=0.0):
-        src = built[key][0]
-        o = bpy.data.objects.new(src.name + "_A", src.data); bpy.context.scene.collection.objects.link(o)
-        o.location = loc; o.rotation_euler = (0, 0, math.radians(rz)); objs.append(o)
-    put("CRTMonitor", (0.0, 0.1, 0.0)); put("Keyboard", (0.0, -0.3, 0.0)); put("Mouse", (0.33, -0.3, 0.0), -8)
-    put("PCTower", (-0.48, 0.0, 0.0), 4)
-    return objs
+PIECES = {"FaxMachine": fax_machine, "Typewriter": typewriter}
 
 
 if __name__ == "__main__":
@@ -427,7 +231,5 @@ if __name__ == "__main__":
     if "render" in args:
         import cm_render
         shown = {key: [objs[0]] for key, objs in built.items()}
-        if not ONLY:
-            shown["DeskSet"] = desk_set(built)
         cm_render.render_all(shown, OUT, tex_dir=os.path.join(HERE, "..", "..", "Props", "Textures"))
     print("DONE")

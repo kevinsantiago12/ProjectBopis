@@ -2069,6 +2069,21 @@ User: "since I added the QA Police asset pack, can you start analyzing it, maybe
 - **Headless gotchas:** `SM_BoxBigC` is in the registry but won't load, and `Exporter.run_asset_export_task(None)` is an engine assertion, not a
   Python error: it kills the run. `make_mesh_sheets.ps1`'s param can't be called `$Index` (PowerShell names ignore case: it clobbered `$index`).
 
+- **Furnishing a level from it (2026-12-06, `office_hq_ue.py` on `Lvl_06_HQ`):** user, "start populatng the office level with the new added
+  assets, if there are missing pieces, ignore it for now".
+  - **Fill the layout's cover spots by label,** inside their rectangles. The fights keep the cover they were designed with, and a label
+    with no piece keeps its spot clear for later.
+  - **Place by bounds, not by pivot:** spawn, read `get_actor_bounds`, then move the box's centre onto the target and its bottom onto the
+    floor or desk top. It works the same for Blueprints and meshes, whatever the pack's pivots.
+  - **Fronts:** chairs, sofas, file cabinets, cupboards and the lectern face local +X. The Tripo CRT and keyboard face +Y, but the
+    **tower's front panel is +X**: the first capture had every tower side-on to its desk. Check a new prop's front in a capture, not in
+    the import notes.
+  - **Round tables from `SM_TableRound_corner`:** four quarters turned about one point. Their boxes are square, so a box test blocks every
+    chair round them: let the chairs ignore the table's boxes.
+  - **Lit Blueprints:** `BP_CeilingLamp*` and `BP_DeskLamp` carry static rect lights. Use the mesh, or `BP_DeskLamp_off`, until the level
+    is lit, and then add the §8 fill light to each.
+  - **Captures:** exposure bias 5.5 with two 60,000-unit shadowless point lights reads well indoors; 9 washes everything out.
+
 ### Timber frames under the corrugated roofs (2026-12-05)
 User, of the yard's garage roof: "There is nothing holding those sheet metals", a photo of a steel-framed lean-to, "like this image except wood", then
 "put this in the gen when dealing with currogated awnings".
@@ -2077,13 +2092,26 @@ User, of the yard's garage roof: "There is nothing holding those sheet metals", 
   edge when no post row stands within 25 cm of it. `beam_bottom(s)` is where a post at slope coordinate `s` stops. All of it is Megapack's
   `SM_wooden_beams_05` (12 tris, 737.6 cm along its local Y, pivot at its centre) scaled; positive roll tilts its local +Y end down.
 - **The generator:** `story_ground.sheet_roof()` calls it for every corrugated lean-to (the garage roof, the covered alley's), works out from the layout
-  rect which Unreal axis the roof falls along, and stops its posts under the beams instead of at the sheets. Physical material Wood. The covered alley
-  has no posts, so it gets only the plate along the compound wall.
+  rect which Unreal axis the roof falls along, and stops its posts under the beams instead of at the sheets. Physical material Wood.
+- **Roofs on walls (2026-12-06, the covered alley):** `walls=((line, top), ...)` puts a beam on each wall under the roof; where the beam sits higher
+  than the wall, `rest_blocks()` stands 5 x 10 cm timber blocks between them (ends, at most 5 m apart). Where it sits lower, the wall's top runs
+  inside the beam (a top plate). Map: `analysis/lean_to_dump_ue.py` (any lean-to by label), `analysis/s5_roof_frame.py`.
 - **The handcrafted map:** `analysis/s3_roof_frame.py` (offline, writes `Saved/LinearSlums/s3_roof_frame.json`) then `place_roof_frame_ue.py` (headless,
   map closed in the editor; skips labels already there, shortens the posts). The generator's numbers matched the map's piece for piece.
 - **Window awnings are not this.** They already stand on `SM_awning_base_01`'s frame (awnings pass); roof terraces have their plank frame (terraces pass).
 - **Runner gotcha again:** a script named `roof_…` failed to load headless (`\r` in the path). Name headless scripts so no path part starts with t, r or n
   after a backslash (here `place_roof_frame_ue.py`).
+
+### Furnishing the story map's rooms (2026-12-07)
+User: "Im thinking more of populating the interior", "S4, first room in in an office so put a desk and couch in there".
+- **Room by room, as the user names its use,** into the handcrafted map headless: `analysis/dump_room_ue.py` (what stands in a box: walls, doors,
+  windows, spawn points, the user's placeholder blocks), a plan per room (`analysis/furnish_<room>.py`), then `place_furniture_ue.py`.
+- **The user's placeholder blocks** (`SM_Cube*` with no folder) stand where cover was meant: furniture replaces them only when the user says so.
+- **Read the window frames:** `SM_windows_01` stands 8 cm into the room from the sill up, so anything taller than the sill against that wall stands off it.
+- **Facing, from the renders** (`Saved/LevelGen/visual/renders`, `_a` from -X-Y, `_b` from +X+Y, `_t` top with +X up): AsiaSlum `SM_Sofa_A_*` face
+  their +Y, QAPoliceStation `SM_ChairOffice*` their -X, `SM_SteelTankerDesk*` have the drawers (the user's side) on +X. The plain desk meshes have
+  empty drawer holes: use `BP_SteelTankerDesk_A-C`.
+- **Runner gotcha:** `analysisoom_…` hit the `` path bug too (now `dump_room_ue.py`).
 
 ### Not decided (the user's call)
 - **Wall material: hollow blocks only on faces with no door or window

@@ -145,4 +145,22 @@ D = np.where((band_col == 2)[..., None], c(96, 126, 82), D)
 D = D * 0.8 + straw * 0.2
 D = D * (0.8 + 0.25 * h[..., None]) * (0.9 + 0.15 * fnoise(0.7)[..., None])
 family("Banig", D, h * 0.8, 2.5, 0.8, 0.0)
+
+# basket: moulded plastic in a square basket-weave relief (the fronts and panels of the stacked plastic drawer cabinets).
+# Near-white so a tint colours it. 16 cells per tile = 3.1 cm squares; each raised pad carries two strips, turning a
+# quarter from cell to cell.
+N = 16
+cw = S / N
+iu, iv = (xx // cw).astype(int), (yy // cw).astype(int)
+fu, fv = (xx % cw) / cw, (yy % cw) / cw
+edge = np.minimum(np.minimum(fu, 1 - fu), np.minimum(fv, 1 - fv))
+pad = np.clip((edge - 0.07) / 0.06, 0, 1)                                 # raised square, sloped sides, groove between
+along = np.where((iu + iv) % 2 == 0, fv, fu)                              # strips run one way, then the other
+strips = 1 - 0.35 * np.clip(1 - np.abs(along - 0.5) / 0.05, 0, 1)        # a groove splits each pad into two strips
+h = pad * strips
+scr = scratches(120, 70)
+D = np.ones((S, S, 3)) * c(236, 236, 232) * (0.93 + 0.07 * h[..., None]) - scr[..., None] * 0.05
+dirt = np.clip((fnoise(3.0) - 0.6) * 2, 0, 1) * (1 - pad)                # dust settles in the grooves
+D = D * (1 - dirt[..., None] * 0.12)
+family("Basket", D, h * 1.0 - scr * 0.2, 4.0, 0.3 + 0.15 * (1 - pad) + 0.15 * scr, 0.0, ao=0.75 + 0.25 * pad)
 print("DONE")

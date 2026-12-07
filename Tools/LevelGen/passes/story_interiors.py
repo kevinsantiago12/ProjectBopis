@@ -1044,7 +1044,8 @@ for bid, rect, z_, sh_, ign in [("ROW", _bld["ROW"]["rect"], 0.0, sum(_bld["ROW"
         p_["folder"] = "BackAlleys/Roofs"
 ZB = _save_zb
 # the covered alley and the plywood rooms: one lean-to off the houses north of the alley, falling south over both
-sheet_roof("CoveredAlley", (84.0, 66.0 + CW_T + 0.02, 99.0, 75.0), "north", 395.0, 335.0, "BackAlleys/Roofs", "Galv")   # off the compound wall
+sheet_roof("CoveredAlley", (84.0, 66.0 + CW_T + 0.02, 99.0, 75.0), "north", 395.0, 335.0, "BackAlleys/Roofs", "Galv",
+           walls=((70.53, 318.0), (74.97, 318.0)))   # on the plywood rooms' front and back walls (the map's, 2026-12-06)   # off the compound wall
 # The fitted doors' slots, for placing the swinging doors (not <prefix>*: write_plan clears those)
 json.dump(_doors, open(OUT + "doors.json", "w"), indent=0)
 print("story interiors:", _n)

@@ -6,10 +6,12 @@ cm_props.py, into /Game/ThirdPerson/Props/ClaudeMade/.
                     M_CM_Liquid  flat vector Color + scalar Roughness (water, oil, vinegar, ash, coal)
                     MI_CM_<slot> one per FBX material slot (Clay, Plastic_Blue, Liquid_Oil, ...), each with its surface
   <Name>/SM_<Name>  one folder per prop; lids (SM_<Name>_Lid) sit in their pot's folder on the same pivot
-  OfficeTech/SM_<Name> the 2002 computer set (CRTMonitor, PCTower, Keyboard, Mouse) from ClaudeMade/OfficeTech (SETS):
+  OfficeTech/SM_<Name> the 2002 office set (FaxMachine, Typewriter; the PC set went 2026-12-07) from ClaudeMade/OfficeTech (SETS):
                  slots Casing_Beige (Plastic textures, Electronics surface), Plastic_Beige/_BeigeDark/_Black, Screen
                  (M_CM_Screen: Color, Roughness, Specular, GlowColor x Glow, Glass surface); UCX collision comes in with them
-Collision (props) and LODs through the bridge after.
+Collision (props) and LODs through the bridge after, except PROPS_UCX (UCX from the FBX) and PROPS_LOD (auto LODs here).
+  PlasticDrawer/   SM_PlasticDrawer (closed, one piece) and the openable set: _Body, _DrawerBig, _DrawerSmall (pivots
+                   at the drawer front, bottom centre; a drawer slides out along +Y)
 Run: .\\Tools\\AnimAuthoring\\RunUnreal.ps1 .\\Tools\\AssetGen\\claude_props_import_ue.py"""
 import os
 
@@ -21,15 +23,21 @@ DEST = "/Game/ThirdPerson/Props/ClaudeMade"
 SHARED = DEST + "/Shared"
 PHYS = "/Game/ImpactsVFXVol1/Materials/Physical_Materials/"
 PROPS = ["Batya", "Banga", "Palayok", "Palayok_Lid", "Kaldero", "Kaldero_Lid", "Kawali", "FishballWok", "ClayKalan",
-         "Gasera", "Pandakot", "SqueezeBottle", "SauceTub", "SkewerCup", "Bilao", "BanigRolled", "IhawGrill"]
+         "Gasera", "Pandakot", "SqueezeBottle", "SauceTub", "SkewerCup", "Bilao", "BanigRolled", "IhawGrill",
+         "PlasticDrawer", "PlasticDrawer_Body", "PlasticDrawer_DrawerBig", "PlasticDrawer_DrawerSmall"]
+# props whose FBX carry UCX boxes (kept), and props that get auto LODs (screen size per LOD, triangle share per LOD)
+PROPS_UCX = {"PlasticDrawer", "PlasticDrawer_Body", "PlasticDrawer_DrawerBig", "PlasticDrawer_DrawerSmall"}
+PROPS_LOD = {"PlasticDrawer": [(1.0, 1.0), (0.35, 0.45), (0.15, 0.2)], "PlasticDrawer_Body": [(1.0, 1.0), (0.35, 0.5)],
+             "PlasticDrawer_DrawerBig": [(1.0, 1.0), (0.25, 0.5)], "PlasticDrawer_DrawerSmall": [(1.0, 1.0), (0.2, 0.5)]}
 # other ClaudeMade sets, (ArtSource folder under ClaudeMade, Content folder under DEST, names). Their FBX carry UCX boxes
 # (a piece without them, the mouse, gets UE's auto box).
-SETS = [("OfficeTech", "OfficeTech", ["CRTMonitor", "PCTower", "Keyboard", "Mouse", "FaxMachine", "Typewriter"])]
+SETS = [("OfficeTech", "OfficeTech", ["FaxMachine", "Typewriter"])]   # the PC set was removed 2026-12-07 (a bought asset replaces it)
 FAMILY_PHYS = {"Plastic": "Plastic", "Clay": "Clay", "Alu": "Metal", "Iron": "Metal", "Tin": "Metal", "Wood": "Wood",
-               "Weave": "Wood", "Banig": "Cloth", "Casing": "Electronics", "Painted": "Metal"}
+               "Weave": "Wood", "Banig": "Cloth", "Casing": "Electronics", "Painted": "Metal", "Basket": "Plastic"}
 TEXFAM = {"Casing": "Plastic", "Painted": "Plastic"}          # slot families that borrow another family's textures (PC and monitor shells)
 TINT = {"Blue": (0.16, 0.38, 0.75), "Red": (0.72, 0.12, 0.08), "White": (0.9, 0.88, 0.82), "Green": (0.2, 0.55, 0.25),
-        "Beige": (0.74, 0.68, 0.54), "BeigeDark": (0.64, 0.59, 0.47), "Black": (0.05, 0.05, 0.05), "Olive": (0.3, 0.33, 0.25)}
+        "Beige": (0.74, 0.68, 0.54), "BeigeDark": (0.64, 0.59, 0.47), "Black": (0.05, 0.05, 0.05), "Olive": (0.3, 0.33, 0.25),
+        "Putty": (0.8, 0.79, 0.75), "Teal": (0.16, 0.66, 0.64), "Brass": (0.8, 0.58, 0.26)}          # match cm_render.TINT
 LIQ = {"Water": ((0.06, 0.07, 0.06), 0.05, "Water"), "Oil": ((0.55, 0.35, 0.06), 0.05, "Water"),
        "Vinegar": ((0.12, 0.07, 0.03), 0.06, "Water"), "Ash": ((0.35, 0.34, 0.32), 0.95, "Dirt"),
        "Coal": ((0.03, 0.03, 0.03), 0.8, "Rock")}
@@ -239,8 +247,41 @@ def import_mesh(src_dir, folder, name, ucx):
         m.get_num_triangles(0), [(str(s.material_slot_name), s.material_interface.get_name()) for s in m.static_materials]))
 
 
+def set_lods(path, lods):
+    """Auto LODs by reduction, only on a mesh that has one LOD (re-runs leave hand-set LODs alone). Headless there is no
+    StaticMeshEditorSubsystem (and the old library only forwards to it), so there the mesh takes the LargeProp LOD group,
+    whose reduction LODs UE builds itself; the explicit shares in PROPS_LOD then apply only in the editor."""
+    m = unreal.load_asset(path)
+    sms = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    if not sms:
+        try:
+            m.set_lod_group("LargeProp", True)
+        except Exception as e:
+            say("%s: no LOD group (%s), LODs left for the editor" % (m.get_name(), e)); return
+        eal.save_loaded_asset(m)
+        say("%s: LargeProp LOD group, %d LODs, tris %s" % (m.get_name(), m.get_num_lods(),
+                                                         [m.get_num_triangles(i) for i in range(m.get_num_lods())]))
+        return
+    if sms.get_lod_count(m) > 1:
+        say("%s: LODs kept" % m.get_name()); return
+    opts = unreal.StaticMeshReductionOptions()
+    opts.set_editor_property("auto_compute_lod_screen_size", False)
+    sets = []
+    for screen, share in lods:
+        s = unreal.StaticMeshReductionSettings()
+        s.set_editor_property("percent_triangles", share); s.set_editor_property("screen_size", screen)
+        sets.append(s)
+    opts.set_editor_property("reduction_settings", sets)
+    n = sms.set_lods(m, opts)
+    eal.save_loaded_asset(m)
+    say("%s: %d LODs, tris %s, collision convex %d" % (m.get_name(), n, [m.get_num_triangles(i) for i in range(n)],
+                                                      sms.get_convex_collision_count(m)))
+
+
 for name in PROPS:
-    import_mesh(SRC, DEST + "/" + name.split("_")[0], name, False)
+    import_mesh(SRC, DEST + "/" + name.split("_")[0], name, name in PROPS_UCX)
+    if name in PROPS_LOD:
+        set_lods(DEST + "/" + name.split("_")[0] + "/SM_" + name, PROPS_LOD[name])
 for art, content, names in SETS:
     for name in names:
         import_mesh(os.path.join(os.path.dirname(SRC), art), DEST + "/" + content, name, True)

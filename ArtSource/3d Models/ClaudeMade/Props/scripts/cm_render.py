@@ -5,6 +5,7 @@ import bpy, os, math, numpy as np
 from mathutils import Vector
 
 TINT = {"Blue": (0.16, 0.38, 0.75), "Red": (0.72, 0.12, 0.08), "White": (0.9, 0.88, 0.82), "Green": (0.2, 0.55, 0.25),
+        "LightBlue": (0.34, 0.6, 0.9), "Putty": (0.8, 0.79, 0.75), "Teal": (0.16, 0.66, 0.64), "Brass": (0.8, 0.58, 0.26),
         "Grey": (0.42, 0.44, 0.45), "Yellow": (0.85, 0.6, 0.05), "Oxide": (0.42, 0.12, 0.07),
         "Beige": (0.74, 0.68, 0.54), "BeigeDark": (0.64, 0.59, 0.47), "Black": (0.05, 0.05, 0.05), "Olive": (0.3, 0.33, 0.25)}
 TEXFAM = {"Casing": "Plastic", "Painted": "Plastic"}       # slot families that borrow another family's textures
@@ -45,7 +46,7 @@ def setup_material(m, tex_dir):
         nt.links.new(d.outputs[1], b.inputs["Alpha"]); m.blend_method = "CLIP"
 
 
-def render_all(built, out, tex_dir=None):
+def render_all(built, out, tex_dir=None, sheet=True):
     tex_dir = tex_dir or os.path.join(out, "Textures")
     for m in bpy.data.materials:
         setup_material(m, tex_dir)
@@ -76,6 +77,8 @@ def render_all(built, out, tex_dir=None):
         f = os.path.join(out, "preview_%s.png" % key)
         sc.render.filepath = f; bpy.ops.render.render(write_still=True); files.append(f)
         print("RENDERED", key)
+    if not sheet:                                  # an only= run: leave the full set's preview_sheet.png alone
+        return
     T, cols = 420, 5
     rows = (len(files) + cols - 1) // cols
     sheet = np.zeros((rows * T, cols * T, 4), np.float32); sheet[..., 3] = 1

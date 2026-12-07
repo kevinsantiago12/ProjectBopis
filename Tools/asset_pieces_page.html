@@ -13,7 +13,7 @@
    COLOUR white ground, near-black ink, jeepney red for Need, signal yellow for Check, deep blue for Have
    TYPE Barlow Condensed (signage) + Inter
    LAYOUT title, figures and where-to-start across the top; the grid full width; filters then the list */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#121417,#eceef0);--mute:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f5f6f7,#1a1d20);--need:light-dark(#cf2a1f,#ff5a4a);--check:light-dark(#b88300,#f2c230);--have:light-dark(#2350c2,#7a9cff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#121417,#eceef0);--mute:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f5f6f7,#1a1d20);--need:light-dark(#cf2a1f,#ff5a4a);--check:light-dark(#b88300,#f2c230);--have:light-dark(#2350c2,#7a9cff);--done:light-dark(#1d7a5a,#5fd3a6);--out:light-dark(#8a9097,#6b7178)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,6 +32,8 @@ h2{font-size:28px;margin-bottom:12px}
 .fg.need{border-color:var(--need)}.fg.need b{color:var(--need)}
 .fg.check{border-color:var(--check)}.fg.check b{color:var(--check)}
 .fg.have{border-color:var(--have)}.fg.have b{color:var(--have)}
+.fg.done{border-color:var(--done)}.fg.done b{color:var(--done)}
+.fg.out{border-color:var(--out)}.fg.out b{color:var(--out)}
 .bar{display:flex;height:12px;margin-top:16px;border-radius:2px;overflow:hidden}
 .bar i{display:block}
 .start{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
@@ -56,6 +58,8 @@ code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--panel);paddi
 .chip.need[aria-pressed=true]{background:var(--need);border-color:var(--need);color:#fff}
 .chip.check[aria-pressed=true]{background:var(--check);border-color:var(--check);color:#111}
 .chip.have[aria-pressed=true]{background:var(--have);border-color:var(--have);color:#fff}
+.chip.done[aria-pressed=true]{background:var(--done);border-color:var(--done);color:#fff}
+.chip.out[aria-pressed=true]{background:var(--out);border-color:var(--out);color:#fff}
 input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);flex:1 1 16em}
 .lv{border-left:4px solid var(--ink);padding:8px 14px;margin:4px 0 16px;background:var(--panel)}
 .lv:empty{display:none}
@@ -70,6 +74,8 @@ table.list{border-collapse:collapse;width:100%}
 .st.Need{background:var(--need);color:#fff}
 .st.Check{background:var(--check);color:#111}
 .st.Have{background:var(--have);color:#fff}
+.st.Done{background:var(--done);color:#fff}
+.st.Out{background:var(--out);color:#fff}
 .empty{padding:24px;text-align:center;color:var(--mute)}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
@@ -81,12 +87,14 @@ footer{color:var(--mute);font-size:14px}
  <div class="wrap top">
   <div>
    <h1>Asset pieces for Missions 2–15</h1>
-   <p class="lede">{{Need}} of the {{total}} pieces the shells need aren't in any pack yet. The grid below shows where they're missing. Click a cell, a mission or a status to filter the list.</p>
+   <p class="lede">{{Need}} of the {{total}} pieces the shells need still have to be bought or made; {{Done}} are made, {{Have}} are in the packs. The grid below shows where they're missing. Click a cell, a mission or a status to filter the list.</p>
    <div class="figs">
     <div class="fg"><b>{{total}}</b><span>pieces listed</span></div>
     <div class="fg need"><b>{{Need}}</b><span>Need: buy or model</span></div>
     <div class="fg check"><b>{{Check}}</b><span>Check: a pack piece might do</span></div>
     <div class="fg have"><b>{{Have}}</b><span>Have: in a pack, named</span></div>
+    <div class="fg done"><b>{{Done}}</b><span>Done: we made it</span></div>
+    <div class="fg out"><b>{{Out}}</b><span>Out: cut</span></div>
    </div>
    <div class="bar" id="bar" aria-hidden="true"></div>
   </div>
@@ -123,8 +131,8 @@ const D=/*DATA*/null;
 const $=id=>document.getElementById(id);
 const S={m:0,st:new Set(),q:"",f:""};
 const fname={};D.fams.forEach(f=>fname[f.id]=f.name);
-const tot={Have:0,Check:0,Need:0};D.rows.forEach(r=>tot[r.st]++);
-$("bar").innerHTML=["Have","Check","Need"].map(k=>`<i style="width:${tot[k]/D.rows.length*100}%;background:var(--${k.toLowerCase()})"></i>`).join("");
+const tot={Have:0,Check:0,Need:0,Done:0,Out:0};D.rows.forEach(r=>tot[r.st]++);
+$("bar").innerHTML=["Done","Have","Check","Need","Out"].map(k=>`<i style="width:${tot[k]/D.rows.length*100}%;background:var(--${k.toLowerCase()})"></i>`).join("");
 $("start").innerHTML=D.start.map(s=>`<li>${s}</li>`).join("");
 const short=m=>(D.levels[m]?.name||"").replace(/^the /i,"").split(" ")[0];
 const cell={};let max=1;
@@ -142,7 +150,7 @@ function grid(){
  $("grid").innerHTML=h+"</tbody>"}
 function chips(){
  $("mis").innerHTML=`<button class="chip" data-m="0" aria-pressed="${S.m===0}">All missions</button>`+D.mis.map(m=>`<button class="chip" data-m="${m}" aria-pressed="${S.m===m}" title="${D.levels[m]?.name||""}">${m}</button>`).join("");
- $("sts").innerHTML=["Need","Check","Have"].map(k=>`<button class="chip ${k.toLowerCase()}" data-s="${k}" aria-pressed="${S.st.has(k)}">${k} · ${tot[k]}</button>`).join("")}
+ $("sts").innerHTML=["Need","Check","Have","Done","Out"].map(k=>`<button class="chip ${k.toLowerCase()}" data-s="${k}" aria-pressed="${S.st.has(k)}">${k} · ${tot[k]}</button>`).join("")}
 function list(){
  const q=S.q.toLowerCase();
  const rs=D.rows.filter(r=>(!S.m||r.used.includes(S.m))&&(!S.st.size||S.st.has(r.st))&&(!S.f||r.f===S.f)&&(!q||(r.piece+" "+r.notes+" "+fname[r.f]).toLowerCase().replace(/<[^>]+>/g,"").includes(q)));

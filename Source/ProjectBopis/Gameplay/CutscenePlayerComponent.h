@@ -103,6 +103,15 @@ public:
 
 	bool IsPlaying() const { return SequencePlayer != nullptr && !bEnded; }
 
+	/** Seconds of each fade up from black: the cutscene's first shot, then play again after it. 0: a cut. */
+	UPROPERTY(EditAnywhere, Category = "Cutscene|Fade", meta = (ClampMin = "0"))
+	float FadeInTime = 0.5f;
+
+	/** Seconds of each fade down to black: play, before the cutscene (not behind the level start's
+	    black screen, already black), and the cutscene's last shot. 0: a cut. */
+	UPROPERTY(EditAnywhere, Category = "Cutscene|Fade", meta = (ClampMin = "0"))
+	float FadeOutTime = 0.5f;
+
 	FCutsceneFinishedSignature OnFinished;
 
 private:
@@ -112,6 +121,21 @@ private:
 
 	/** Interact during the cutscene. */
 	void Skip();
+
+	/** Black now: the double steps in, the player steps out, and the sequence plays, fading up. */
+	void StartSequence();
+
+	/** The screen from From to To black over Time (0: straight to To). Black is held; clear isn't. */
+	void Fade(float From, float To, float Time) const;
+
+	/** Play's fade to black, before StartSequence. */
+	FTimerHandle FadeTimer;
+
+	/** It began behind the level start's black screen, which fades its first shot up itself. */
+	bool bBehindCurtain = false;
+
+	/** Its last FadeOutTime seconds are fading to black. */
+	bool bFadingOut = false;
 
 	/** Notes where the double stands now, if the cutscene has one and it's spawned. */
 	void RecordDouble();

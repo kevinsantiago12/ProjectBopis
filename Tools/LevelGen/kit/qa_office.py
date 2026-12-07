@@ -137,9 +137,8 @@ DESK_TOP_SET = [(QBP + "BP_DeskLamp", 10), (LITE + "SM_Phone_Lite", 5), (QP + "S
                 (QP + "SM_Scotch", 3), (QP + "SM_Stapler", 2), (QP + "SM_RingBinder", 2), (QBP + "BP_CoffeeMaker", 4)]
 # A workstation in 2002 is a CRT, a beige tower, a keyboard and a ball mouse: ours, not the pack's flat-panel SM_PC / SM_PC1
 # or its slim SM_Keyboard (user 2026-12-05: "use tripo3d, remake the monitor pc and keyboard").
-WORKSTATION_2002 = ["/Game/ThirdPerson/Props/CRTMonitor/SM_CRTMonitor", "/Game/ThirdPerson/Props/PCTower/SM_PCTower",
-                    "/Game/ThirdPerson/Props/Keyboard/SM_Keyboard", "/Game/ThirdPerson/Props/ClaudeMade/OfficeTech/SM_Mouse",
-                    QP + "SM_Mousepad"]
+# 2026-12-07: our PC set was removed ("I will buy an actual asset for that"), so this stays empty until the bought set's paths go in.
+WORKSTATION_2002 = []
 OFFICE_2002_EXTRA = ["/Game/ThirdPerson/Props/ClaudeMade/OfficeTech/SM_FaxMachine",
                      "/Game/ThirdPerson/Props/ClaudeMade/OfficeTech/SM_Typewriter"]
 

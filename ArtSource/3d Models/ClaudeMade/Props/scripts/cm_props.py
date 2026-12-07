@@ -13,6 +13,17 @@ OUT = args[0]
 ONLY = next((a[5:].split(",") for a in args if a.startswith("only=")), None)
 U = 0.5                              # metres per UV unit
 rnd = random.Random(7)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_common"))
+import cm_edges                      # noqa: E402  rounded edges (Claude-Rules section 9)
+
+# edge radius by material family (the slot name's first word), cm_edges sizes. 0 = stays sharp. Only box-built and
+# face-built parts round: lathed and tube parts have their roundness drawn into the profile already.
+ROUND = {"Plastic": 0.003, "Steel": 0.002, "Iron": 0.002, "Tin": 0.001, "Clay": 0.003, "Wood": 0.003,
+         "Grating": 0.0, "Liquid": 0.0, "Banig": 0.0, "BanigRolled": 0.0}
+
+
+def radius(slot):
+    return ROUND.get(slot.split("_")[0], 0.002)
 
 
 def nz(p, scale=8.0):
@@ -27,6 +38,18 @@ class Mesh:
         self.col = self.bm.loops.layers.color.new("Col")
         self.slots = []
         self.soot = lambda co: 0.0          # 0..1 at a point
+        # parts: each primitive call is one; verts made straight on the bmesh (prisms, gratings) form "free" parts
+        self.grp, self.gid, self.kinds, self._n = self.bm.verts.layers.int.new("part"), 0, {}, 0
+
+    def _close(self, kind):
+        """Tag the verts made since the last call as one part of this kind (box, lathe, tube, disk, free)."""
+        self.bm.verts.ensure_lookup_table()
+        n = len(self.bm.verts)
+        if n > self._n:
+            self.gid += 1; self.kinds[self.gid] = kind
+            for i in range(self._n, n):
+                self.bm.verts[i][self.grp] = self.gid
+            self._n = n
 
     def slot(self, name):
         if name not in self.slots: self.slots.append(name)
@@ -40,6 +63,7 @@ class Mesh:
 
     # --- lathe: profile [(r, z)], revolved; r = 0 points collapse to the axis
     def lathe(self, prof, slot, seg=40, rref=None, x0=0.0, y0=0.0, perturb=None):
+        self._close("free")
         rref = rref or max(r for r, z in prof)
         circ = 2 * math.pi * rref
         s = [0.0]
@@ -67,9 +91,11 @@ class Mesh:
                     if v not in vs: vs.append(v); us.append(uv)
                 if len(vs) >= 3:
                     self.face(vs, slot, us)
+        self._close("lathe")
 
     # --- tube along a polyline
     def tube(self, pts, r, slot, sides=8, caps=True):
+        self._close("free")
         pts = [Vector(p) for p in pts]
         tang = [((pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()) for i in range(len(pts))]
         up = Vector((0, 0, 1)) if abs(tang[0].z) < 0.9 else Vector((1, 0, 0))
@@ -90,9 +116,11 @@ class Mesh:
         if caps:
             self.face(list(reversed(rings[0][0])), slot, [(0, 0)] * sides, smooth=False)
             self.face(rings[-1][0], slot, [(0, 0)] * sides, smooth=False)
+        self._close("tube")
 
     # --- box from 8 corners (or axis-aligned), planar UVs
     def box(self, lo, hi, slot, rot=None, origin=(0, 0, 0), grain=0):
+        self._close("free")
         x0, y0, z0 = lo; x1, y1, z1 = hi
         C = [Vector(v) for v in ((x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
                                  (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1))]
@@ -106,20 +134,36 @@ class Mesh:
             ax = max(range(3), key=lambda i: abs(n[i])); rest = [i for i in range(3) if i != ax]
             if grain in rest: rest = [grain] + [i for i in rest if i != grain]
             for l in f.loops: l[self.uv].uv = (l.vert.co[rest[0]] / U, l.vert.co[rest[1]] / U)
+        self._close("box")
 
     def disk(self, r, z, slot, seg=32, x0=0.0, y0=0.0, up=True):
+        self._close("free")
         c = self.bm.verts.new((x0, y0, z))
         ring = [self.bm.verts.new((x0 + r * math.cos(2 * math.pi * k / seg), y0 + r * math.sin(2 * math.pi * k / seg), z))
                 for k in range(seg)]
         for k in range(seg):
             vs = [c, ring[k], ring[(k + 1) % seg]] if up else [c, ring[(k + 1) % seg], ring[k]]
             self.face(vs, slot, [((v.co.x) / U, (v.co.y) / U) for v in vs], smooth=False)
+        self._close("disk")
 
-    def finish(self, solidify=None, weld=True):
+    def finish(self, solidify=None, weld=True, bevel=None, soft=True, keep=None):
+        """soft: rounded edges through cm_edges (box and free parts, radius by slot family; keep(edge) -> True stays
+        square). Off for solidified sheets and for the legacy bevel=(width, segments) path (the plastic drawer, whose
+        8 mm all-edge rounding the user approved)."""
+        self._close("free")
         bm = self.bm
-        if weld:
+        top = 0.0
+        self.rounded = 0
+        if weld and soft and not solidify and not bevel:
+            cm_edges.weld(bm, eps=1e-6)
+            kinds, grp = self.kinds, self.grp
+            hard = lambda e: kinds.get(e.verts[0][grp]) not in ("box", "free") or kinds.get(e.verts[1][grp]) not in ("box", "free") \
+                or (keep is not None and keep(e))
+            top, self.rounded = cm_edges.mark(bm, {i: radius(s) for i, s in enumerate(self.slots)}, keep=hard)
+        elif weld:
             bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
         bm.normal_update()
+        self.flipped = cm_edges.flipped(bm)
         me = bpy.data.meshes.new(self.name)
         bm.to_mesh(me); bm.free()
         me.use_auto_smooth = True; me.auto_smooth_angle = math.radians(40)
@@ -131,6 +175,16 @@ class Mesh:
             o.select_set(True); bpy.context.view_layer.objects.active = o
             m = o.modifiers.new("S", "SOLIDIFY"); m.thickness = solidify; m.offset = -1; m.use_even_offset = True
             bpy.ops.object.modifier_apply(modifier="S")
+        if bevel:                                     # (width, segments): rounded moulded edges on box builds
+            for x in bpy.context.scene.objects: x.select_set(False)
+            o.select_set(True); bpy.context.view_layer.objects.active = o
+            m = o.modifiers.new("B", "BEVEL"); m.width = bevel[0]; m.segments = bevel[1]
+            m.limit_method = 'ANGLE'; m.angle_limit = math.radians(40); m.harden_normals = True
+            bpy.ops.object.modifier_apply(modifier="B")
+        if top > 0:                                   # small radii: one segment, a chamfer the hardened normals shade round
+            cm_edges.apply_bevel(o, top, 1 if top <= 0.002 else 2)
+        elif weld and soft and not solidify and not bevel:
+            cm_edges.clean(o.data)                     # the weld merged flat faces into n-gons: triangulate them
         # vertex colour from the soot field, written after any solidify
         me = o.data
         ca = me.color_attributes.get("Col") or me.color_attributes.new("Col", 'BYTE_COLOR', 'CORNER')
@@ -141,7 +195,7 @@ class Mesh:
                 ca.data[li].color = (v, v, v, 1.0)
         me.update()                                   # or the depsgraph (render, FBX export) keeps the old colours
         tris = sum(len(p.vertices) - 2 for p in me.polygons)
-        print("%s tris %d dims %s slots %s" % (self.name, tris, tuple(round(d, 3) for d in o.dimensions), self.slots))
+        print("%s tris %d dims %s slots %s rounded %d FLIPPED %d" % (self.name, tris, tuple(round(d, 3) for d in o.dimensions), self.slots, self.rounded, self.flipped))
         return o
 
 
@@ -315,7 +369,7 @@ def pandakot():
     for sx in (-1, 1):
         x = sx * W / 2
         pts = [(x, lip, 0.002), (x, 0, 0.004), (x, 0.01, Hb), (x, -0.05, Hb * 0.7)]
-        q(pts if sx > 0 else list(reversed(pts)))
+        q(pts if sx < 0 else list(reversed(pts)))                    # inward, like the floor and back (was flipped to 2026-12-06)
     o = m.finish(solidify=0.0012)
     h = Mesh("SM_Pandakot_h")                                                                      # stick handle, nailed on
     rot = Matrix.Rotation(math.radians(-62), 3, 'X')
@@ -512,10 +566,195 @@ def ihaw_grill():
     return [shell]
 
 
+def ucx_box(name, lo, hi):
+    """UCX_<name>: a convex box hull exported with the mesh (UE keeps it with auto_generate_collision on)."""
+    me = bpy.data.meshes.new("UCX_" + name); bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector([lo[i] + (v.co[i] + 0.5) * (hi[i] - lo[i]) for i in range(3)])
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new("UCX_" + name, me); bpy.context.scene.collection.objects.link(o)
+    o.hide_render = True
+    return o
+
+
+def rounded_slab(m, x0, x1, y0, y1, z0, z1, r, rc, slot, seg=4, cseg=4):
+    """A slab with its top edges rounded over (radius r) and its corners rounded in plan (radius rc); flat bottom.
+    The rounding is smooth shaded, the flat top and bottom are not. UVs world scale, projected along each face's
+    main axis like box()."""
+    def ring(inset, z):
+        rr = max(rc - inset, 0.002)
+        pts = []
+        for cx, cy, a0 in ((x1 - rc, y0 + rc, -90), (x1 - rc, y1 - rc, 0), (x0 + rc, y1 - rc, 90), (x0 + rc, y0 + rc, 180)):
+            for k in range(cseg + 1):
+                a = math.radians(a0 + 90 * k / cseg)
+                pts.append(m.bm.verts.new((cx + rr * math.cos(a), cy + rr * math.sin(a), z)))
+        return pts                                     # counter-clockwise seen from above
+
+    def uv(vs):
+        n = (vs[1].co - vs[0].co).cross(vs[-1].co - vs[0].co)
+        ax = max(range(3), key=lambda i: abs(n[i]))
+        a, b = [(1, 2), (0, 2), (0, 1)][ax]
+        return [(v.co[a] / U, v.co[b] / U) for v in vs]
+
+    rings = [ring(0.0, z0)] + [ring(r * (1 - math.cos(math.pi / 2 * k / seg)), z1 - r + r * math.sin(math.pi / 2 * k / seg))
+                               for k in range(seg + 1)]
+    n = len(rings[0])
+    for i in range(len(rings) - 1):
+        for j in range(n):
+            q = [rings[i][j], rings[i][(j + 1) % n], rings[i + 1][(j + 1) % n], rings[i + 1][j]]
+            m.face(q, slot, uv(q), smooth=i > 0)
+    m.face(rings[-1], slot, uv(rings[-1]), smooth=False)
+    m.face(rings[0][::-1], slot, uv(rings[0][::-1]), smooth=False)
+
+
+def bowed(m, x0, x1, z0, z1, yback, cx, hw, yc, ye, slot, n=10):
+    """A closed block whose front face bows out: y = ye at x = cx +- hw, yc at cx, a parabola between. Built only over
+    x0..x1 (a part of that front), so a front can be put together from pieces with a gap (the grip slot) between them.
+    The front face is smooth shaded; UVs world scale like box()."""
+    xs = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
+    yf = [yc + (ye - yc) * ((x - cx) / hw) ** 2 for x in xs]
+    bm = m.bm
+    F0 = [bm.verts.new((x, y, z0)) for x, y in zip(xs, yf)]
+    F1 = [bm.verts.new((x, y, z1)) for x, y in zip(xs, yf)]
+    B0 = [bm.verts.new((x, yback, z0)) for x in xs]
+    B1 = [bm.verts.new((x, yback, z1)) for x in xs]
+    uv_xz = lambda vs: [(v.co.x / U, v.co.z / U) for v in vs]
+    uv_xy = lambda vs: [(v.co.x / U, v.co.y / U) for v in vs]
+    uv_yz = lambda vs: [(v.co.y / U, v.co.z / U) for v in vs]
+    for i in range(n):
+        q = [F0[i], F0[i + 1], F1[i + 1], F1[i]]; m.face(q, slot, uv_xz(q), smooth=True)            # front
+        q = [F1[i], F1[i + 1], B1[i + 1], B1[i]]; m.face(q, slot, uv_xy(q), smooth=False)           # top
+        q = [B0[i], B0[i + 1], F0[i + 1], F0[i]]; m.face(q, slot, uv_xy(q), smooth=False)           # bottom
+        q = [B1[i], B1[i + 1], B0[i + 1], B0[i]]; m.face(q, slot, uv_xz(q), smooth=False)           # back
+    q = [F0[0], F1[0], B1[0], B0[0]]; m.face(q, slot, uv_yz(q), smooth=False)                      # ends
+    q = [B0[-1], B1[-1], F1[-1], F0[-1]]; m.face(q, slot, uv_yz(q), smooth=False)
+
+
+# Plastic drawer cabinet: shared measures (Blender, front -Y). After the user's photo, on the shape of Tripo's model of it.
+PD_W, PD_D, PD_H = 0.283, 0.211, 1.06                  # half width, half depth, height
+PD_BASE, PD_TOP, PD_GAP = 0.035, 1.03, 0.025           # drawer zone between base and top slab; rail between rows
+PD_PITCH = (PD_TOP - PD_BASE) / 5
+PD_ROWH = PD_PITCH - PD_GAP                            # every row the same height, so one big drawer mesh serves four
+PD_YC, PD_YE, PD_YB = -PD_D + 0.003, -PD_D + 0.015, -PD_D + 0.043   # front: centre, ends, back face (4 cm deep)
+PD_TRAY = 0.355                                        # tray depth behind the front
+PD_SMALL = [(-PD_W + 0.008, -0.008), (0.008, PD_W - 0.008)]         # the two small fronts' spans
+PD_BIG = (-PD_W + 0.008, PD_W - 0.008)
+
+
+def pd_row(i):
+    """Bottom and top of row i (0 = bottom, 4 = the small drawers)."""
+    b = PD_BASE + i * PD_PITCH + PD_GAP / 2
+    return b, b + PD_ROWH
+
+
+def pd_frame(m, interior):
+    """The cabinet without its drawers. interior: open bays (shelves, top-bay divider) for the openable body;
+    without it the bays stay hidden behind the fronts and get nothing."""
+    W, D, H, BASE, TOP, GAP, YB = PD_W, PD_D, PD_H, PD_BASE, PD_TOP, PD_GAP, PD_YB
+    BODY, FIELD = "Plastic_Putty", "Basket_Putty"
+    m.box((-W, -D + 0.008, 0.0), (W, D, BASE), BODY)                                          # base
+    rounded_slab(m, -W - 0.002, W + 0.002, -D, D + 0.002, TOP, H, 0.012, 0.015, BODY)          # top slab, edges rounded over
+    m.box((-W + 0.035, -D + 0.035, H - 0.001), (W - 0.035, D - 0.035, H + 0.0015), FIELD)     # its textured field
+    m.box((-W + 0.008, D - 0.012, BASE - 0.004), (W - 0.008, D, TOP + 0.004), BODY)           # back
+    lines = [PD_BASE + i * PD_PITCH for i in range(6)]
+    for sx in (-1, 1):
+        xo, xi = sx * W, sx * (W - 0.006)                       # outer face of posts and rails, recessed panel face
+        lo, hi = min(xo, xi), max(xo, xi)
+        m.box((min(xi, sx * (W - 0.03)), -D + 0.04, BASE - 0.004), (max(xi, sx * (W - 0.03)), D - 0.01, TOP + 0.004), FIELD)
+        m.box((lo, PD_YE + 0.003, BASE - 0.004), (hi, YB + 0.05, TOP + 0.004), BODY)          # front post, up to the fronts
+        m.box((lo, D - 0.035, BASE - 0.004), (hi, D, TOP + 0.004), BODY)                      # back post
+        for z in lines[1:5]:                                                                  # side rails
+            m.box((lo, YB + 0.05, z - GAP / 2), (hi, D - 0.035, z + GAP / 2), BODY)
+    for i, z in enumerate(lines):                                                             # front rails
+        z0, z1 = max(z - GAP / 2, BASE - 0.002), min(z + GAP / 2, TOP + 0.002)
+        m.box((-W + 0.006, PD_YE + 0.002, z0), (W - 0.006, YB + 0.02, z1), BODY)
+    if interior:
+        for z in lines[1:5]:                                                                  # shelves between the bays
+            m.box((-W + 0.03, YB + 0.02, z - 0.003), (W - 0.03, D - 0.012, z + 0.003), BODY)
+        m.box((-0.004, YB + 0.005, lines[4]), (0.004, D - 0.012, TOP), BODY)                 # divider, small drawers' bay
+
+
+def pd_front(m, x0, x1, b, t, small):
+    """One drawer front over x0..x1, rows b..t: bowed 1.2 cm, a deep grip slot near the bottom, a lock if small."""
+    FRONT, SLOT = "Basket_Teal", "Plastic_Teal"
+    cx, hw = (x0 + x1) / 2, (x1 - x0) / 2
+    s0, s1 = b + 0.009, b + 0.029                                   # the grip slot's band
+    g0, g1 = x0 + 0.035, x1 - 0.035                                 # and its ends
+    kw = dict(yback=PD_YB, cx=cx, hw=hw, yc=PD_YC, ye=PD_YE, slot=FRONT)
+    bowed(m, x0, x1, s1, t, n=6, **kw)                              # above the slot
+    bowed(m, x0, x1, b, s0, n=6, **kw)                              # below it
+    bowed(m, x0, g0, s0 - 0.0005, s1 + 0.0005, n=2, **kw)           # the slot's two ends
+    bowed(m, g1, x1, s0 - 0.0005, s1 + 0.0005, n=2, **kw)
+    m.box((g0 - 0.001, PD_YB - 0.003, s0 - 0.001), (g1 + 0.001, PD_YB + 0.012, s1 + 0.001), SLOT)  # slot back
+    if small:                                                       # key lock, top centre
+        m.tube([(cx, PD_YC + 0.001, t - 0.03), (cx, PD_YC - 0.005, t - 0.03)], 0.011, "Alu_Brass", 14)
+
+
+def pd_tray(m, cx, hw, b):
+    """The open box behind a front: floor, sides, back; plain plastic."""
+    T, S = 0.005, "Plastic_Teal"
+    z0, z1, y0, y1 = b + 0.004, b + PD_ROWH - 0.012, PD_YB, PD_YB + PD_TRAY
+    m.box((cx - hw, y0, z0), (cx + hw, y1, z0 + T), S)                                        # floor
+    for sx in (-1, 1):
+        m.box((cx + sx * hw - (T if sx > 0 else 0), y0, z0), (cx + sx * hw + (T if sx < 0 else 0), y1, z1), S)  # sides
+    m.box((cx - hw, y1 - T, z0), (cx + hw, y1, z1), S)                                         # back
+
+
+PD_SOOT = lambda co: 0.3 * smoothstep(0.1, 0.0, co.z) * (0.6 + 0.4 * nz(co, 6)) + 0.05 * max(0.0, nz(co, 4) - 0.45)
+
+
+def plastic_drawer():
+    """Free-standing stacked plastic drawer cabinet, the moulded kind every 2002 house had. After the user's photo
+    (2026-12-06), rebuilt on the shape of Tripo's model of it ("the tripo3d is closer to the shape but the claude is
+    cleaner"), every edge soft ("its smooth edges"): 57 x 43 x 106 cm, front -Y, no brand, no stickers.
+    Five equal rows (two small drawers on top), fronts nearly the full width, 4 cm deep and bowed 1.2 cm, each with a deep
+    finger slot near its bottom; grey rails between the rows; sides of posts, rails and recessed panels.
+    Openable (user, 2026-12-06: "make it openable"):
+      SM_PlasticDrawer             closed, one piece: dressing that is never opened
+      SM_PlasticDrawer_Body        the cabinet with open bays
+      SM_PlasticDrawer_DrawerBig   front + tray, rows 0-3; pivot at the front's back face, bottom, centre
+      SM_PlasticDrawer_DrawerSmall front + tray, row 4 (two of them); same pivot
+    A drawer slides out along -Y (UE +Y) from its row's pivot: x = 0 (big) or the small span's centre, y = PD_YB,
+    z = pd_row(i)[0]. Slots: Plastic_Putty (frame), Basket_Putty (side panels, top field), Basket_Teal (fronts),
+    Plastic_Teal (grip slots, trays), Alu_Brass (locks)."""
+    W, D, H = PD_W, PD_D, PD_H
+    out = []
+    # closed
+    m = Mesh("SM_PlasticDrawer")
+    pd_frame(m, interior=False)
+    for r in range(5):
+        b, t = pd_row(r)
+        for x0, x1 in (PD_SMALL if r == 4 else [PD_BIG]):
+            pd_front(m, x0, x1, b, t, r == 4)
+    m.soot = PD_SOOT
+    out.append(m.finish(weld=False, bevel=(0.008, 2)))       # moulded plastic: every edge soft (user, 2026-12-06)
+    ucx_box(out[-1].name, (-W - 0.002, -D, 0.0), (W + 0.002, D + 0.002, H + 0.002))
+    # body
+    m = Mesh("SM_PlasticDrawer_Body")
+    pd_frame(m, interior=True)
+    m.soot = PD_SOOT
+    out.append(m.finish(weld=False, bevel=(0.008, 2)))
+    ucx_box(out[-1].name, (-W - 0.002, PD_YB, 0.0), (W + 0.002, D + 0.002, H + 0.002))
+    # drawers, built in place on row 0 / row 4, then moved so the pivot is the origin
+    for name, (x0, x1), r, small, tray_hw in (("SM_PlasticDrawer_DrawerBig", PD_BIG, 0, False, 0.243),
+                                               ("SM_PlasticDrawer_DrawerSmall", PD_SMALL[1], 4, True, 0.105)):
+        b, t = pd_row(r)
+        cx, hw = (x0 + x1) / 2, (x1 - x0) / 2
+        m = Mesh(name)
+        pd_front(m, x0, x1, b, t, small)
+        pd_tray(m, cx, tray_hw, b)
+        bmesh.ops.translate(m.bm, verts=m.bm.verts, vec=Vector((-cx, -PD_YB, -b)))
+        m.soot = lambda co: 0.05 * max(0.0, nz(co, 4) - 0.45)
+        out.append(m.finish(weld=False, bevel=(0.008, 2)))
+        ucx_box(name, (-hw, PD_YC - PD_YB - 0.002, 0.0), (hw, PD_TRAY, PD_ROWH))
+    return out
+
+
 PROPS = {"Batya": batya, "Banga": banga, "Palayok": palayok, "Kaldero": kaldero, "Kawali": kawali,
          "FishballWok": fishball_wok, "ClayKalan": clay_kalan, "Gasera": gasera, "Pandakot": pandakot,
          "SqueezeBottle": squeeze_bottle, "SauceTub": sauce_tub, "SkewerCup": skewer_cup, "Bilao": bilao,
-         "BanigRolled": banig_rolled, "IhawGrill": ihaw_grill}
+         "BanigRolled": banig_rolled, "IhawGrill": ihaw_grill, "PlasticDrawer": plastic_drawer}
 
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -525,7 +764,8 @@ if __name__ == "__main__":
         built[key] = fn()
     os.makedirs(OUT, exist_ok=True)
     names = {key: [o.name for o in objs] for key, objs in built.items()}
-    blend = os.path.join(OUT, "CM_Props.blend")
+    # an only= run keeps its own blend, so it doesn't replace the full set's CM_Props.blend
+    blend = os.path.join(OUT, "CM_Props.blend" if not ONLY else "CM_Props_%s.blend" % "_".join(ONLY))
     for objs in built.values():
         for o in objs:
             for x in bpy.context.scene.objects: x.select_set(False)
@@ -540,11 +780,13 @@ if __name__ == "__main__":
         for o in objs:
             for x in bpy.context.scene.objects: x.select_set(False)
             o.select_set(True); bpy.context.view_layer.objects.active = o
+            ucx = bpy.data.objects.get("UCX_" + o.name)                  # its collision hull, if it has one
+            if ucx: ucx.hide_set(False); ucx.select_set(True)
             bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, o.name + ".fbx"), use_selection=True,
                                      apply_scale_options='FBX_SCALE_UNITS', mesh_smooth_type='FACE', path_mode='STRIP',
                                      add_leaf_bones=False, use_tspace=True, colors_type='LINEAR')
     if "render" in args:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import cm_render
-        cm_render.render_all(built, OUT)
+        cm_render.render_all(built, OUT, sheet=not ONLY)
     print("DONE")

@@ -1,0 +1,37 @@
+﻿[
+    "  running 4%",
+    "  running 11%",
+    "  running 18%",
+    "  running 25%",
+    "  running 32%",
+    "  running 42%",
+    "  running 49%",
+    "  running 56%",
+    "  running 63%",
+    "  running 70%",
+    "  success 100%",
+    {
+        "type":  "highpoly_to_lowpoly",
+        "status":  "success",
+        "progress":  100,
+        "input":  {
+                      "bake":  true,
+                      "quad":  true,
+                      "smart_uv":  true,
+                      "face_limit":  1200,
+                      "original_model_id":  "33e9f0b7-0ff8-4d33-9f0a-f0e01a9609da"
+                  },
+        "output":  {
+                       "model_url":  "https://openapi-dl.data.tripo3d.com/tcli_6ea57f1615d146b6a143df768bb049ad/20261205/5e172aab-00f0-496c-995d-d8bbc04ce193/tripo_poly_5e172aab-00f0-496c-995d-d8bbc04ce193.fbx?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV82ZWE1N2YxNjE1ZDE0NmI2YTE0M2RmNzY4YmIwNDlhZC8yMDI2MTIwNS81ZTE3MmFhYi0wMGYwLTQ5NmMtOTk1ZC1kOGJiYzA0Y2UxOTMvdHJpcG9fcG9seV81ZTE3MmFhYi0wMGYwLTQ5NmMtOTk1ZC1kOGJiYzA0Y2UxOTMuZmJ4IiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk2NTk4MDYzfX19XX0_\u0026Signature=a9zTB~kXFDYmTdzqzP-HzOMYaQZTeefQol9GNkriNc35aDEvshxt-oXomCCObigHQ410GLWHGNw~5vGyuRgvPzBnzQ9thArzuWveLR5sskNJiRJrT7oLo3cHNwoG71-NkNr-ibfmZ1a557VImyMRJsdcZDem3P0kBpKCAoYbgzxByscJXpqEPzLbrVUrizDpH0j8brmOp-czmP4gK2e2nrA2TeEoLSvi3~jB9zUKzxNfxWY5TCZyWMzqjCkCMoEIh7huavwiB-G34Bsh1PYqMLKocORFc38AyuCsNDQc0RGrIpY4O7uIrDTVI0o8aQswG7Wg0kh4PP~yxGDm0q8dAg__\u0026Key-Pair-Id=K1676C64NMVM2J",
+                       "rendered_image_url":  "https://openapi-dl.data.tripo3d.com/tcli_6ea57f1615d146b6a143df768bb049ad/20261205/5e172aab-00f0-496c-995d-d8bbc04ce193/legacy_mesh.webp?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV82ZWE1N2YxNjE1ZDE0NmI2YTE0M2RmNzY4YmIwNDlhZC8yMDI2MTIwNS81ZTE3MmFhYi0wMGYwLTQ5NmMtOTk1ZC1kOGJiYzA0Y2UxOTMvbGVnYWN5X21lc2gud2VicCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5NjU5ODA2M319fV19\u0026Signature=iiEtSxUSdzt06bN3qeP24dkN2IjYZxmvPgcTHscBrq6Y9DGM6dTkho8-iGeWG~KCO27trcHITPBLkwt8cefzz5QntLmOqOLN9WXCJ1hBXVRqBeqCEUvHfCjA~Rfl~pxRDaOIo8k4rYq69UBDGRS73JaafVGeDoe6wg-9cRXOPdQYTjER1O4N1Ky3maS6VFQ9JOeBQYb55KXL7TkUKq~1jZbBtS4jkmhaYvX~-6kay1r7wZGl-fUiIinQmqIW4IqtquoCjAxqgfHMg0MlE8x8y2xfbjesPgoACHO~gibpEVS4JDOMtLQGetzc-u1kHmtKUjapnNAZcMzoxdol72ABsA__\u0026Key-Pair-Id=K1676C64NMVM2J"
+                   },
+        "currency":  "USD",
+        "task_id":  "5e172aab-00f0-496c-995d-d8bbc04ce193",
+        "created_at":  "2026-12-05T23:00:31.934740Z",
+        "completed_at":  "2026-12-05T23:01:02.793388Z",
+        "credits_consumed":  40.00,
+        "cost_amount":  "0.40",
+        "files_expire_at":  "2026-12-13T00:00:00Z",
+        "files_expired":  false
+    }
+]

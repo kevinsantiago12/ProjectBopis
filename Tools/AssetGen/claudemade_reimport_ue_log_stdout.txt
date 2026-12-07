@@ -1,0 +1,508 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ProjectBopis.uproject" -log="C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+Log file: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Saved\Logs\AutoSDKInfo.txt
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\kevin\AppData\Local\UnrealBuildTool\Trace.uba with size 315b
+[2026.12.06-20.02.27:700][  0]LogInit: Display: Running engine for game: ProjectBopis
+[2026.12.06-20.02.27:700][  0]LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+[2026.12.06-20.02.27:700][  0]LogTrace: Display: Control listening on port 1985
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : platform="Windows"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : config="Development"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : os="Windows 11 (26H2) [10.0.26300.9974] "
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|12th Gen Intel(R) Core(TM) i5-12600K"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : asan="0"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : compacttset="0"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : commandline="" "C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\ProjectBopis.uproject" -run=pythonscript -script="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\claudemade_reimport_ue.py" -unattended -nosplash -nop4 -abslog="C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\claudemade_reimport_ue_log.txt" -nullrhi -NoShaderCompile""
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : loginid="64fa6c7d4316c6cf5db437a7e0c7890c"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : llm="0"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+[2026.12.06-20.02.27:701][  0]LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+[2026.12.06-20.02.27:701][  0]LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading VulkanPC ini files took 0.05 seconds
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading Mac ini files took 0.05 seconds
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading IOS ini files took 0.05 seconds
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading Android ini files took 0.06 seconds
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading Unix ini files took 0.07 seconds
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading VisionOS ini files took 0.07 seconds
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading TVOS ini files took 0.07 seconds
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading Windows ini files took 0.07 seconds
+[2026.12.06-20.02.27:702][  0]LogConfig: Display: Loading Linux ini files took 0.07 seconds
+[2026.12.06-20.02.27:702][  0]RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+[2026.12.06-20.02.27:702][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.12.06-20.02.27:702][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.12.06-20.02.27:702][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.12.06-20.02.27:702][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+[2026.12.06-20.02.27:702][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+[2026.12.06-20.02.27:702][  0]LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+[2026.12.06-20.02.27:702][  0]LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=416MiB, MaxMemoryAvailable=73515MiB
+[2026.12.06-20.02.27:702][  0]LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+[2026.12.06-20.02.27:703][  0]LogHAL: Display: Platform has ~ 32 GB [34137300992 / 34359738368 / 32], which maps to Largest [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+[2026.12.06-20.02.27:703][  0]LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+[2026.12.06-20.02.27:703][  0]LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.06-20.02.28:012][  0]LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+[2026.12.06-20.02.28:128][  0]LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+[2026.12.06-20.02.28:128][  0]LogCsvProfiler: Display: Metadata set : rhiname="Null"
+[2026.12.06-20.02.28:128][  0]LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+[2026.12.06-20.02.28:128][  0]LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+[2026.12.06-20.02.28:128][  0]LogCsvProfiler: Display: Metadata set : gpu=""
+[2026.12.06-20.02.28:128][  0]LogCsvProfiler: Display: Metadata set : gpudriver=""
+[2026.12.06-20.02.28:134][  0]LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+[2026.12.06-20.02.28:134][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+[2026.12.06-20.02.28:135][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+[2026.12.06-20.02.28:135][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+[2026.12.06-20.02.28:135][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+[2026.12.06-20.02.28:135][  0]LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+[2026.12.06-20.02.28:135][  0]LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+[2026.12.06-20.02.28:135][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+[2026.12.06-20.02.28:135][  0]LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+[2026.12.06-20.02.28:175][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+[2026.12.06-20.02.28:200][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+[2026.12.06-20.02.28:224][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+[2026.12.06-20.02.28:248][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+[2026.12.06-20.02.28:250][  0]LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+[2026.12.06-20.02.28:275][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+[2026.12.06-20.02.28:275][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+[2026.12.06-20.02.28:276][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+[2026.12.06-20.02.28:276][  0]LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+[2026.12.06-20.02.28:276][  0]LogTargetPlatformManager: Display: Building Assets For WindowsEditor
+[2026.12.06-20.02.28:279][  0]LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+[2026.12.06-20.02.28:560][  0]LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
+[2026.12.06-20.02.28:561][  0]LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+[2026.12.06-20.02.28:769][  0]LogZenServiceInstance: Display: Writing plugin version info to 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugin_versions.json'
+[2026.12.06-20.02.28:769][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/5.8/Saved/Zen/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.12.06-20.02.28:770][  0]LogZenServiceInstance: Display: Read zen version cache file from 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen.version', version: '5.8.13-202605190912-windows-x64-release-094f62c2'
+[2026.12.06-20.02.28:770][  0]LogZenServiceInstance: Display: Installed service at 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe' is up to date
+[2026.12.06-20.02.28:771][  0]LogZenServiceInstance: Display: Launching executable 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zenserver.exe', working dir 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install', data dir 'C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Data', args '--port 8558 --data-dir C:\Users\kevin\AppData\Local\UnrealEngine\Common\Zen\Data --http asio --gc-cache-duration-seconds 1209600 --gc-interval-seconds 21600 --gc-low-diskspace-threshold 2147483648 --cache-bucket-limit-overwrites --quiet --restrict-content-types --allow-external-oidctoken-exe=false --plugins-config "C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/zen_plugins_v1.json" --security-config-path "C:/Users/kevin/AppData/Local/UnrealEngine/Common/Zen/Install/security-config.json" --owner-pid 32000  --child-id Zen_32000_Startup'
+[2026.12.06-20.02.31:087][  0]LogZenServiceInstance: Display: Unreal Zen Storage Server HTTP service at http://[::1]:8558 status: OK!.
+[2026.12.06-20.02.31:089][  0]LogDerivedDataCache: Display: ZenLocal: Using ZenServer HTTP service at [::1] with namespace ue.ddc. Status: OK!.
+[2026.12.06-20.02.31:122][  0]LogDerivedDataCache: Display: C:/Users/kevin/AppData/Local/UnrealEngine/Common/DerivedDataCache: Performance: Latency=0.11ms. RandomReadSpeed=201.95MBs, RandomWriteSpeed=36.52MBs. Assigned SpeedClass 'Local'
+[2026.12.06-20.02.31:152][  0]LogEditorDomain: Display: EditorDomain is Disabled
+[2026.12.06-20.02.31:669][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+[2026.12.06-20.02.31:670][  0]LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+[2026.12.06-20.02.31:741][  0]LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+[2026.12.06-20.02.31:746][  0]LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+[2026.12.06-20.02.31:774][  0]LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+[2026.12.06-20.02.31:775][  0]LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+[2026.12.06-20.02.31:775][  0]LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+[2026.12.06-20.02.31:808][  0]LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.12.06-20.02.31:809][  0]LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+[2026.12.06-20.02.31:809][  0]LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+[2026.12.06-20.02.31:809][  0]LogMeshReduction: Display: No distributed automatic mesh merging module available
+[2026.12.06-20.02.32:039][  0]LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+[2026.12.06-20.02.32:040][  0]LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+[2026.12.06-20.02.32:165][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+[2026.12.06-20.02.32:168][  0]LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 3.144 ms
+[2026.12.06-20.02.32:686][  0]LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+[2026.12.06-20.02.32:692][  0]LogAudio: Display: Registering Engine Module Parameter Interfaces...
+[2026.12.06-20.02.33:789][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.06-20.02.33:789][  0]LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+[2026.12.06-20.02.34:203][  0]LogFabLauncher: Display: FabLauncher (version 0.6.0) active
+[2026.12.06-20.02.34:294][  0]LogToolsetRegistry: Display: Registering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.12.06-20.02.34:374][  0]LogAssetRegistry: Display: PlatformFileJournal journal has wrapped for volume 'C:'. AssetRegistry discovery of files on this volume will be uncached. Notes on wrapping:
+NTFS Journal has wrapped for volume 'C:'; the number of files written to this volume exceeded the buffer size of the journal and some entries were dropped.
+If this happens frequently increase the buffer size of the journal:
+Launch cmd.exe as admin and run command `fsutil usn createJournal C: m=<SizeInBytes>`
+<SizeInBytes> defaults to 33554432 (32MB), Recommended <SizeInBytes> is 0x40000000 (1GB). You can see the current value via `fsutil usn queryJournal C:`, 'Maximum Size' field.
+[2026.12.06-20.02.35:657][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PreLoad): 1 .ref files found, 1 referenced binaries
+[2026.12.06-20.02.35:657][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.06-20.02.35:658][  0]LogAssetRegistry: Display: FindShardedCacheFiles: 1 via .ref, 0 via migration fallback, 1 total
+[2026.12.06-20.02.35:658][  0]LogAssetRegistry: Display: LoadCacheFiles: loading 1 cache files, memory-mapping=enabled
+[2026.12.06-20.02.36:104][  0]LogAssetRegistry: Display: Asset registry cache read as 209.8 MiB from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry/CachedAssetRegistry_0_FA60260446818E2ED31583A279C2DBD7.bin (memory-mapped=yes)
+[2026.12.06-20.02.36:113][  0]LogAssetRegistry: Display: AssetDataGatherer spent 0.457s loading caches from ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Intermediate/CachedAssetRegistry.
+[2026.12.06-20.02.36:811][  0]LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+[2026.12.06-20.02.36:949][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.06-20.02.37:775][  0]LogCsvProfiler: Display: Metadata set : raytracing="0"
+[2026.12.06-20.02.37:981][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.EditorAppToolset
+[2026.12.06-20.02.37:981][  0]LogToolsetRegistry: Display: Registering Toolset EditorToolset.LogsToolset
+[2026.12.06-20.02.38:025][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... started...
+[2026.12.06-20.02.38:224][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.actor.ActorTools
+[2026.12.06-20.02.38:225][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.asset.AssetTools
+[2026.12.06-20.02.38:232][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.blueprint.BlueprintTools
+[2026.12.06-20.02.38:233][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.curve_table.CurveTableTools
+[2026.12.06-20.02.38:234][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_asset.DataAssetTools
+[2026.12.06-20.02.38:234][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.data_table.DataTableTools
+[2026.12.06-20.02.38:236][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material.MaterialTools
+[2026.12.06-20.02.38:238][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.material_instance.MaterialInstanceTools
+[2026.12.06-20.02.38:241][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.object.ObjectTools
+[2026.12.06-20.02.38:243][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.primitive.PrimitiveTools
+[2026.12.06-20.02.38:245][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.scene.SceneTools
+[2026.12.06-20.02.38:245][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.skeletal_mesh.SkeletalMeshTools
+[2026.12.06-20.02.38:247][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.static_mesh.StaticMeshTools
+[2026.12.06-20.02.38:249][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.string_table.StringTableTools
+[2026.12.06-20.02.38:249][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.programmatic.ProgrammaticToolset
+[2026.12.06-20.02.38:249][  0]LogToolsetRegistry: Display: Registering Toolset editor_toolset.toolsets.texture.TextureTools
+[2026.12.06-20.02.38:250][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py... took 224.894 ms
+[2026.12.06-20.02.38:250][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... started...
+[2026.12.06-20.02.38:255][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/IKRig/Content/Python/init_unreal.py... took 6.372 ms (total: 231.267 ms)
+[2026.12.06-20.02.38:255][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.06-20.02.38:287][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 31.813 ms (total: 263.081 ms)
+[2026.12.06-20.02.38:288][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... started...
+[2026.12.06-20.02.38:309][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/init_unreal.py... took 22.166 ms (total: 285.247 ms)
+[2026.12.06-20.02.38:310][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... started...
+[2026.12.06-20.02.38:310][  0]LogPython: Display: Running start-up script C:/Program Files/Epic Games/UE_5.8/Engine/Plugins/Importers/USDImporter/Content/Python/init_unreal.py... took 343 us (total: 285.590 ms)
+[2026.12.06-20.02.38:310][  0]LogPythonScriptCommandlet: Display: Running Python script: C:\Users\kevin\Documents\Unreal Projects\ProjectBopis\Tools\AssetGen\claudemade_reimport_ue.py
+[2026.12.06-20.02.38:371][  0]LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/claudemade_reimport_ue.py:65: DeprecationWarning: EditorStaticMeshLibrary: Function 'get_lod_screen_sizes' on 'EditorStaticMeshLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Static Mesh Editor Subsystem
+  screens = list(sml.get_lod_screen_sizes(m)) if n_lod > 1 else []
+
+[2026.12.06-20.02.38:404][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Banga.fbx]
+[2026.12.06-20.02.38:485][  0]LogStaticMesh: Display: Building static mesh SM_Banga (Required Memory Estimate: 2.648058 MB)...
+[2026.12.06-20.02.38:725][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Banga.fbx]
+[2026.12.06-20.02.38:742][  0]LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/claudemade_reimport_ue.py:101: DeprecationWarning: EditorScriptingMeshReductionOptions: Struct 'EditorScriptingMeshReductionOptions' is deprecated: 'EditorScriptingMeshReductionOptions' was renamed to 'StaticMeshReductionOptions'.
+  opts = unreal.EditorScriptingMeshReductionOptions()
+
+[2026.12.06-20.02.38:745][  0]LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/claudemade_reimport_ue.py:105: DeprecationWarning: EditorScriptingMeshReductionSettings: Struct 'EditorScriptingMeshReductionSettings' is deprecated: 'EditorScriptingMeshReductionSettings' was renamed to 'StaticMeshReductionSettings'.
+  s = unreal.EditorScriptingMeshReductionSettings()
+
+[2026.12.06-20.02.38:745][  0]LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/claudemade_reimport_ue.py:111: DeprecationWarning: EditorStaticMeshLibrary: Function 'set_lods' on 'EditorStaticMeshLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Static Mesh Editor Subsystem
+  sml.set_lods(m, opts)
+
+[2026.12.06-20.02.44:889][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file loaded ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/SourceControl/UncontrolledChangelists.json
+[2026.12.06-20.02.45:078][  0]LogPython: Warning: [CMREIMPORT] SM_Banga replaced: tris [1728, 863, 432] -> [1724, 862, 430], collision (0, 1, 0, 0), size [54.0, 54.1, 56.6] cm
+[2026.12.06-20.02.45:141][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_BanigRolled.fbx]
+[2026.12.06-20.02.45:210][  0]LogStaticMesh: Display: Building static mesh SM_BanigRolled (Required Memory Estimate: 1.959137 MB)...
+[2026.12.06-20.02.45:461][  0]LogStaticMesh: Display: SM_BanigRolled has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.02.45:462][  0]LogStaticMesh: Display: SM_BanigRolled has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.45:462][  0]LogStaticMesh: Display: SM_BanigRolled has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.45:465][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_BanigRolled.fbx]
+[2026.12.06-20.02.45:495][  0]LogPython: Warning: [CMREIMPORT] SM_BanigRolled replaced: tris [1276, 638, 319] -> [1276, 638, 318], collision (0, 1, 0, 0), size [100.0, 15.3, 15.3] cm
+[2026.12.06-20.02.45:523][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Batya.fbx]
+[2026.12.06-20.02.45:615][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Batya.fbx]
+[2026.12.06-20.02.45:642][  0]LogPython: Warning: [CMREIMPORT] SM_Batya replaced: tris [1556, 778, 388] -> [1556, 778, 388], collision (0, 1, 0, 0), size [71.4, 63.2, 26.3] cm
+[2026.12.06-20.02.45:701][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Bilao.fbx]
+[2026.12.06-20.02.45:826][  0]LogStaticMesh: Display: Building static mesh SM_Bilao (Required Memory Estimate: 4.351722 MB)...
+[2026.12.06-20.02.46:327][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Bilao.fbx]
+[2026.12.06-20.02.46:370][  0]LogPython: Warning: [CMREIMPORT] SM_Bilao replaced: tris [2968, 1484, 742] -> [2840, 1420, 710], collision (0, 1, 0, 0), size [51.9, 52.4, 4.2] cm
+[2026.12.06-20.02.46:405][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_ClayKalan.fbx]
+[2026.12.06-20.02.46:484][  0]LogStaticMesh: Display: Building static mesh SM_ClayKalan (Required Memory Estimate: 2.613638 MB)...
+[2026.12.06-20.02.46:802][  0]LogStaticMesh: Display: SM_ClayKalan has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.02.46:802][  0]LogStaticMesh: Display: SM_ClayKalan has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.46:803][  0]LogStaticMesh: Display: SM_ClayKalan has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.46:806][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_ClayKalan.fbx]
+[2026.12.06-20.02.46:836][  0]LogPython: Warning: [CMREIMPORT] SM_ClayKalan replaced: tris [1704, 852, 425] -> [1696, 848, 423], collision (0, 2, 0, 0), size [35.2, 34.7, 28.3] cm
+[2026.12.06-20.02.46:866][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubiclePanel_120.fbx]
+[2026.12.06-20.02.46:914][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubiclePanel_120.fbx]
+[2026.12.06-20.02.46:939][  0]LogPython: Warning: [CMREIMPORT] SM_CubiclePanel_120 replaced: tris [280] -> [280], collision (0, 1, 0, 0) (UCX), size [120.0, 6.0, 150.0] cm
+[2026.12.06-20.02.46:965][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubiclePanel_150.fbx]
+[2026.12.06-20.02.47:004][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubiclePanel_150.fbx]
+[2026.12.06-20.02.47:027][  0]LogPython: Warning: [CMREIMPORT] SM_CubiclePanel_150 replaced: tris [280] -> [280], collision (0, 1, 0, 0) (UCX), size [150.0, 6.0, 150.0] cm
+[2026.12.06-20.02.47:050][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubiclePanel_60.fbx]
+[2026.12.06-20.02.47:088][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubiclePanel_60.fbx]
+[2026.12.06-20.02.47:111][  0]LogPython: Warning: [CMREIMPORT] SM_CubiclePanel_60 replaced: tris [280] -> [280], collision (0, 1, 0, 0) (UCX), size [60.0, 6.0, 150.0] cm
+[2026.12.06-20.02.47:135][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubiclePanel_90.fbx]
+[2026.12.06-20.02.47:172][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubiclePanel_90.fbx]
+[2026.12.06-20.02.47:194][  0]LogPython: Warning: [CMREIMPORT] SM_CubiclePanel_90 replaced: tris [280] -> [280], collision (0, 1, 0, 0) (UCX), size [90.0, 6.0, 150.0] cm
+[2026.12.06-20.02.47:221][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubiclePedestal.fbx]
+[2026.12.06-20.02.47:276][  0]LogStaticMesh: Display: Building static mesh SM_CubiclePedestal (Required Memory Estimate: 1.170841 MB)...
+[2026.12.06-20.02.47:302][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubiclePedestal.fbx]
+[2026.12.06-20.02.47:329][  0]LogPython: Warning: [CMREIMPORT] SM_CubiclePedestal replaced: tris [872] -> [744], collision (0, 1, 0, 0) (UCX), size [40.0, 56.4, 62.0] cm
+[2026.12.06-20.02.47:353][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubiclePost.fbx]
+[2026.12.06-20.02.47:387][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubiclePost.fbx]
+[2026.12.06-20.02.47:407][  0]LogPython: Warning: [CMREIMPORT] SM_CubiclePost replaced: tris [132] -> [132], collision (0, 1, 0, 0) (UCX), size [6.0, 6.0, 150.6] cm
+[2026.12.06-20.02.47:444][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubicleWorkstation.fbx]
+[2026.12.06-20.02.47:592][  0]LogStaticMesh: Display: Building static mesh SM_CubicleWorkstation (Required Memory Estimate: 4.025927 MB)...
+[2026.12.06-20.02.47:693][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubicleWorkstation.fbx]
+[2026.12.06-20.02.47:765][  0]LogPython: Warning: [CMREIMPORT] SM_CubicleWorkstation replaced: tris [2708] -> [2580], collision (0, 10, 0, 0) (UCX), size [162.0, 162.0, 150.6] cm
+[2026.12.06-20.02.47:790][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubicleWorksurface_150.fbx]
+[2026.12.06-20.02.47:824][  0]LogStaticMesh: Display: Building static mesh SM_CubicleWorksurface_150 (Required Memory Estimate: 0.374101 MB)...
+[2026.12.06-20.02.47:848][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubicleWorksurface_150.fbx]
+[2026.12.06-20.02.47:872][  0]LogPython: Warning: [CMREIMPORT] SM_CubicleWorksurface_150 replaced: tris [268] -> [236], collision (0, 1, 0, 0) (UCX), size [150.0, 75.0, 32.5] cm
+[2026.12.06-20.02.47:896][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Cubicle/SM_CubicleWorksurface_Corner.fbx]
+[2026.12.06-20.02.47:938][  0]LogStaticMesh: Display: Building static mesh SM_CubicleWorksurface_Corner (Required Memory Estimate: 0.634501 MB)...
+[2026.12.06-20.02.47:969][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/Cubicle/SM_CubicleWorksurface_Corner.fbx]
+[2026.12.06-20.02.47:997][  0]LogPython: Warning: [CMREIMPORT] SM_CubicleWorksurface_Corner replaced: tris [468] -> [404], collision (0, 2, 0, 0) (UCX), size [150.0, 150.0, 32.5] cm
+[2026.12.06-20.02.48:041][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_FishballWok.fbx]
+[2026.12.06-20.02.48:163][  0]LogStaticMesh: Display: Building static mesh SM_FishballWok (Required Memory Estimate: 3.981406 MB)...
+[2026.12.06-20.02.48:645][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_FishballWok.fbx]
+[2026.12.06-20.02.48:683][  0]LogPython: Warning: [CMREIMPORT] SM_FishballWok replaced: tris [2600, 1300, 650] -> [2598, 1298, 649], collision (0, 1, 0, 0), size [50.8, 42.4, 10.2] cm
+[2026.12.06-20.02.48:716][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Gasera.fbx]
+[2026.12.06-20.02.48:776][  0]LogStaticMesh: Display: Building static mesh SM_Gasera (Required Memory Estimate: 1.440841 MB)...
+[2026.12.06-20.02.48:923][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Gasera.fbx]
+[2026.12.06-20.02.48:953][  0]LogPython: Warning: [CMREIMPORT] SM_Gasera replaced: tris [936, 468, 233] -> [934, 467, 233], collision (0, 1, 0, 0), size [8.8, 8.2, 16.3] cm
+[2026.12.06-20.02.49:005][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_IhawGrill.fbx]
+[2026.12.06-20.02.49:062][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_IhawGrill.fbx]
+[2026.12.06-20.02.49:100][  0]LogPython: Warning: [CMREIMPORT] SM_IhawGrill replaced: tris [712] -> [712], collision (0, 3, 0, 0), size [85.0, 57.2, 73.3] cm
+[2026.12.06-20.02.49:151][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Kaldero.fbx]
+[2026.12.06-20.02.49:218][  0]LogStaticMesh: Display: Building static mesh SM_Kaldero (Required Memory Estimate: 1.877039 MB)...
+[2026.12.06-20.02.49:551][  0]LogStaticMesh: Display: SM_Kaldero has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.02.49:552][  0]LogStaticMesh: Display: SM_Kaldero has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.49:553][  0]LogStaticMesh: Display: SM_Kaldero has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.49:556][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Kaldero.fbx]
+[2026.12.06-20.02.49:584][  0]LogPython: Warning: [CMREIMPORT] SM_Kaldero replaced: tris [1224, 612, 306] -> [1220, 610, 304], collision (0, 1, 0, 0), size [37.0, 29.2, 15.8] cm
+[2026.12.06-20.02.49:621][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Kaldero_Lid.fbx]
+[2026.12.06-20.02.49:676][  0]LogStaticMesh: Display: Building static mesh SM_Kaldero_Lid (Required Memory Estimate: 1.206396 MB)...
+[2026.12.06-20.02.49:704][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Kaldero_Lid.fbx]
+[2026.12.06-20.02.49:730][  0]LogPython: Warning: [CMREIMPORT] SM_Kaldero_Lid replaced: tris [784] -> [782], collision (0, 1, 0, 0), size [29.6, 29.6, 4.4] cm
+[2026.12.06-20.02.49:763][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Kawali.fbx]
+[2026.12.06-20.02.49:886][  0]LogStaticMesh: Display: Building static mesh SM_Kawali (Required Memory Estimate: 3.906231 MB)...
+[2026.12.06-20.02.50:425][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Kawali.fbx]
+[2026.12.06-20.02.50:456][  0]LogPython: Warning: [CMREIMPORT] SM_Kawali replaced: tris [2552, 1276, 638] -> [2552, 1276, 638], collision (0, 1, 0, 0), size [44.8, 36.4, 8.7] cm
+[2026.12.06-20.02.50:531][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/KitchenCounter/SM_KitchenCounter_Open.fbx]
+[2026.12.06-20.02.50:556][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_Open (Required Memory Estimate: 0.058052 MB)...
+[2026.12.06-20.02.50:585][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...eMade/KitchenCounter/SM_KitchenCounter_Open.fbx]
+[2026.12.06-20.02.50:608][  0]LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_Open replaced: tris [36] -> [30], collision (0, 1, 0, 0), size [100.0, 60.0, 47.0] cm
+[2026.12.06-20.02.50:637][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/KitchenCounter/SM_KitchenCounter_Pier.fbx]
+[2026.12.06-20.02.50:662][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_Pier (Required Memory Estimate: 0.078313 MB)...
+[2026.12.06-20.02.50:694][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...eMade/KitchenCounter/SM_KitchenCounter_Pier.fbx]
+[2026.12.06-20.02.50:719][  0]LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_Pier replaced: tris [48] -> [44], collision (0, 1, 0, 0), size [10.0, 60.0, 85.0] cm
+[2026.12.06-20.02.50:747][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/KitchenCounter/SM_KitchenCounter_PierEndL.fbx]
+[2026.12.06-20.02.50:772][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_PierEndL (Required Memory Estimate: 0.107512 MB)...
+[2026.12.06-20.02.50:784][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...eMade/KitchenCounter/SM_KitchenCounter_PierEndL.fbx]
+[2026.12.06-20.02.50:806][  0]LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_PierEndL replaced: tris [65] -> [63], collision (0, 1, 0, 0), size [10.0, 60.0, 85.0] cm
+[2026.12.06-20.02.50:834][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/KitchenCounter/SM_KitchenCounter_PierEndR.fbx]
+[2026.12.06-20.02.50:860][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_PierEndR (Required Memory Estimate: 0.107512 MB)...
+[2026.12.06-20.02.50:871][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...eMade/KitchenCounter/SM_KitchenCounter_PierEndR.fbx]
+[2026.12.06-20.02.50:892][  0]LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_PierEndR replaced: tris [65] -> [63], collision (0, 1, 0, 0), size [10.0, 60.0, 85.0] cm
+[2026.12.06-20.02.50:960][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/KitchenCounter/SM_KitchenCounter_Plain.fbx]
+[2026.12.06-20.02.51:004][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_Plain (Required Memory Estimate: 0.949468 MB)...
+[2026.12.06-20.02.51:064][  0]LogStaticMesh: Display: SM_KitchenCounter_Plain has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.02.51:064][  0]LogStaticMesh: Display: SM_KitchenCounter_Plain has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.51:065][  0]LogStaticMesh: Display: SM_KitchenCounter_Plain has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.51:068][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...eMade/KitchenCounter/SM_KitchenCounter_Plain.fbx]
+[2026.12.06-20.02.51:101][  0]LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_Plain replaced: tris [614, 307, 154] -> [602, 300, 151], collision (0, 1, 0, 0), size [100.0, 60.0, 82.5] cm
+[2026.12.06-20.02.51:135][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/KitchenCounter/SM_KitchenCounter_Sink.fbx]
+[2026.12.06-20.02.51:190][  0]LogStaticMesh: Display: Building static mesh SM_KitchenCounter_Sink (Required Memory Estimate: 1.56828 MB)...
+[2026.12.06-20.02.51:309][  0]LogStaticMesh: Display: SM_KitchenCounter_Sink has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.02.51:309][  0]LogStaticMesh: Display: SM_KitchenCounter_Sink has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.51:309][  0]LogStaticMesh: Display: SM_KitchenCounter_Sink has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.51:321][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...eMade/KitchenCounter/SM_KitchenCounter_Sink.fbx]
+[2026.12.06-20.02.51:364][  0]LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_Sink replaced: tris [1000, 500, 250] -> [1000, 499, 249], collision (0, 2, 0, 0), size [100.0, 61.0, 108.7] cm
+[2026.12.06-20.02.51:416][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/OfficeTech/SM_CRTMonitor.fbx]
+[2026.12.06-20.02.51:503][  0]LogStaticMesh: Display: Building static mesh SM_CRTMonitor (Required Memory Estimate: 2.761639 MB)...
+[2026.12.06-20.02.51:872][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...laudeMade/OfficeTech/SM_CRTMonitor.fbx]
+[2026.12.06-20.02.51:926][  0]LogPython: Warning: [CMREIMPORT] SM_CRTMonitor replaced: tris [1134, 567, 284] -> [1774, 887, 443], collision (0, 3, 0, 0) (UCX), size [38.0, 63.3, 42.0] cm
+[2026.12.06-20.02.51:973][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/OfficeTech/SM_FaxMachine.fbx]
+[2026.12.06-20.02.52:095][  0]LogStaticMesh: Display: Building static mesh SM_FaxMachine (Required Memory Estimate: 4.220424 MB)...
+[2026.12.06-20.02.52:605][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...laudeMade/OfficeTech/SM_FaxMachine.fbx]
+[2026.12.06-20.02.52:699][  0]LogPython: Warning: [CMREIMPORT] SM_FaxMachine replaced: tris [2048, 1024, 512] -> [2704, 1351, 675], collision (0, 2, 0, 0) (UCX), size [32.8, 53.1, 16.6] cm
+[2026.12.06-20.02.52:731][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/OfficeTech/SM_Keyboard.fbx]
+[2026.12.06-20.02.52:802][  0]LogStaticMesh: Display: Building static mesh SM_Keyboard (Required Memory Estimate: 2.160844 MB)...
+[2026.12.06-20.02.52:978][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...laudeMade/OfficeTech/SM_Keyboard.fbx]
+[2026.12.06-20.02.53:025][  0]LogPython: Warning: [CMREIMPORT] SM_Keyboard replaced: tris [1228, 614, 306] -> [1324, 662, 330], collision (0, 1, 0, 0) (UCX), size [46.0, 37.1, 4.1] cm
+[2026.12.06-20.02.53:047][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/OfficeTech/SM_Mouse.fbx]
+[2026.12.06-20.02.53:085][  0]LogStaticMesh: Display: Building static mesh SM_Mouse (Required Memory Estimate: 0.638392 MB)...
+[2026.12.06-20.02.53:101][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...laudeMade/OfficeTech/SM_Mouse.fbx]
+[2026.12.06-20.02.53:126][  0]LogPython: Warning: [CMREIMPORT] SM_Mouse replaced: tris [412] -> [410], collision (0, 1, 0, 0), size [7.2, 25.8, 3.7] cm
+[2026.12.06-20.02.53:157][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/OfficeTech/SM_PCTower.fbx]
+[2026.12.06-20.02.53:333][  0]LogStaticMesh: Display: Building static mesh SM_PCTower (Required Memory Estimate: 5.863425 MB)...
+[2026.12.06-20.02.54:141][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...laudeMade/OfficeTech/SM_PCTower.fbx]
+[2026.12.06-20.02.54:222][  0]LogPython: Warning: [CMREIMPORT] SM_PCTower replaced: tris [1440, 720, 360] -> [3776, 1888, 942], collision (0, 1, 0, 0) (UCX), size [21.6, 81.2, 43.6] cm
+[2026.12.06-20.02.54:265][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/OfficeTech/SM_Typewriter.fbx]
+[2026.12.06-20.02.54:482][  0]LogStaticMesh: Display: Building static mesh SM_Typewriter (Required Memory Estimate: 8.561077 MB)...
+[2026.12.06-20.02.55:433][  0]LogStaticMesh: Display: SM_Typewriter has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.02.55:434][  0]LogStaticMesh: Display: SM_Typewriter has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.55:434][  0]LogStaticMesh: Display: SM_Typewriter has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.55:449][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...laudeMade/OfficeTech/SM_Typewriter.fbx]
+[2026.12.06-20.02.55:562][  0]LogPython: Warning: [CMREIMPORT] SM_Typewriter replaced: tris [2838, 1419, 710] -> [5502, 2751, 1375], collision (0, 2, 0, 0) (UCX), size [50.4, 35.9, 34.4] cm
+[2026.12.06-20.02.55:595][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Palayok.fbx]
+[2026.12.06-20.02.55:679][  0]LogStaticMesh: Display: Building static mesh SM_Palayok (Required Memory Estimate: 2.42842 MB)...
+[2026.12.06-20.02.56:026][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Palayok.fbx]
+[2026.12.06-20.02.56:052][  0]LogPython: Warning: [CMREIMPORT] SM_Palayok replaced: tris [1584, 792, 396] -> [1584, 792, 396], collision (0, 1, 0, 0), size [30.4, 30.4, 19.0] cm
+[2026.12.06-20.02.56:082][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Palayok_Lid.fbx]
+[2026.12.06-20.02.56:146][  0]LogStaticMesh: Display: Building static mesh SM_Palayok_Lid (Required Memory Estimate: 1.617834 MB)...
+[2026.12.06-20.02.56:365][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Palayok_Lid.fbx]
+[2026.12.06-20.02.56:394][  0]LogPython: Warning: [CMREIMPORT] SM_Palayok_Lid replaced: tris [1056, 528, 264] -> [1054, 526, 264], collision (0, 1, 0, 0), size [28.0, 28.0, 5.4] cm
+[2026.12.06-20.02.56:419][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_Pandakot.fbx]
+[2026.12.06-20.02.56:472][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_Pandakot.fbx]
+[2026.12.06-20.02.56:497][  0]LogPython: Warning: [CMREIMPORT] SM_Pandakot replaced: tris [140] -> [140], collision (0, 2, 0, 0), size [25.2, 58.8, 23.9] cm
+[2026.12.06-20.02.56:584][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SalaSet/SM_SalaChair.fbx]
+[2026.12.06-20.02.56:733][  0]LogStaticMesh: Display: Building static mesh SM_SalaChair (Required Memory Estimate: 6.214214 MB)...
+[2026.12.06-20.02.57:421][  0]LogStaticMesh: Display: SM_SalaChair has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.02.57:422][  0]LogStaticMesh: Display: SM_SalaChair has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.57:423][  0]LogStaticMesh: Display: SM_SalaChair has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.57:425][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/SalaSet/SM_SalaChair.fbx]
+[2026.12.06-20.02.57:477][  0]LogPython: Warning: [CMREIMPORT] SM_SalaChair replaced: tris [4184, 2092, 1046] -> [4024, 2011, 1006], collision (0, 1, 0, 0), size [86.0, 76.0, 88.0] cm
+[2026.12.06-20.02.57:520][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SalaSet/SM_SalaSofa.fbx]
+[2026.12.06-20.02.57:784][  0]LogStaticMesh: Display: Building static mesh SM_SalaSofa (Required Memory Estimate: 11.720248 MB)...
+[2026.12.06-20.02.59:046][  0]LogStaticMesh: Display: SM_SalaSofa has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.02.59:046][  0]LogStaticMesh: Display: SM_SalaSofa has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.59:047][  0]LogStaticMesh: Display: SM_SalaSofa has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.02.59:050][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/SalaSet/SM_SalaSofa.fbx]
+[2026.12.06-20.02.59:069][  0]LogStaticMesh: Display: Waiting for static meshes to be ready 0/1 (/Game/ThirdPerson/Props/ClaudeMade/SalaSet/SM_SalaSofa) ...
+[2026.12.06-20.02.59:116][  0]LogStaticMesh: Display: Waiting for static meshes to be ready 0/1 (/Game/ThirdPerson/Props/ClaudeMade/SalaSet/SM_SalaSofa) ...
+[2026.12.06-20.02.59:182][  0]LogPython: Warning: [CMREIMPORT] SM_SalaSofa replaced: tris [7796, 3898, 1948] -> [7612, 3806, 1902], collision (0, 1, 0, 0), size [186.0, 76.0, 88.0] cm
+[2026.12.06-20.02.59:215][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SalaSet/SM_SalaTable.fbx]
+[2026.12.06-20.02.59:271][  0]LogStaticMesh: Display: Building static mesh SM_SalaTable (Required Memory Estimate: 1.817819 MB)...
+[2026.12.06-20.02.59:549][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...s/ClaudeMade/SalaSet/SM_SalaTable.fbx]
+[2026.12.06-20.02.59:576][  0]LogPython: Warning: [CMREIMPORT] SM_SalaTable replaced: tris [1296, 648, 324] -> [1168, 584, 292], collision (0, 1, 0, 0), size [100.0, 55.0, 42.0] cm
+[2026.12.06-20.02.59:612][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_SauceTub.fbx]
+[2026.12.06-20.02.59:658][  0]LogStaticMesh: Display: Building static mesh SM_SauceTub (Required Memory Estimate: 1.249428 MB)...
+[2026.12.06-20.02.59:680][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_SauceTub.fbx]
+[2026.12.06-20.02.59:714][  0]LogPython: Warning: [CMREIMPORT] SM_SauceTub replaced: tris [812] -> [808], collision (0, 1, 0, 0), size [16.5, 15.8, 15.8] cm
+[2026.12.06-20.02.59:741][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_SkewerCup.fbx]
+[2026.12.06-20.02.59:782][  0]LogStaticMesh: Display: Building static mesh SM_SkewerCup (Required Memory Estimate: 1.076593 MB)...
+[2026.12.06-20.02.59:813][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_SkewerCup.fbx]
+[2026.12.06-20.02.59:842][  0]LogPython: Warning: [CMREIMPORT] SM_SkewerCup replaced: tris [680] -> [678], collision (0, 1, 0, 0), size [11.7, 10.4, 26.2] cm
+[2026.12.06-20.02.59:874][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/Props/SM_SqueezeBottle.fbx]
+[2026.12.06-20.02.59:909][  0]LogStaticMesh: Display: Building static mesh SM_SqueezeBottle (Required Memory Estimate: 0.727694 MB)...
+[2026.12.06-20.02.59:926][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...els/ClaudeMade/Props/SM_SqueezeBottle.fbx]
+[2026.12.06-20.02.59:946][  0]LogPython: Warning: [CMREIMPORT] SM_SqueezeBottle replaced: tris [472] -> [468], collision (0, 1, 0, 0), size [6.2, 6.2, 20.5] cm
+[2026.12.06-20.03.00:018][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_GratingPanel_1x1.fbx]
+[2026.12.06-20.03.00:047][  0]LogStaticMesh: Display: Building static mesh SM_GratingPanel_1x1 (Required Memory Estimate: 0.241808 MB)...
+[2026.12.06-20.03.00:060][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_GratingPanel_1x1.fbx]
+[2026.12.06-20.03.00:083][  0]LogPython: Warning: [CMREIMPORT] SM_GratingPanel_1x1 replaced: tris [52] -> [148], collision (0, 1, 0, 0) (UCX), size [100.0, 100.0, 3.0] cm
+[2026.12.06-20.03.00:114][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelCatwalk_1m.fbx]
+[2026.12.06-20.03.00:151][  0]LogStaticMesh: Display: Building static mesh SM_SteelCatwalk_1m (Required Memory Estimate: 0.762447 MB)...
+[2026.12.06-20.03.00:187][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelCatwalk_1m.fbx]
+[2026.12.06-20.03.00:217][  0]LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_1m replaced: tris [224] -> [480], collision (0, 3, 0, 0) (UCX), size [110.2, 100.0, 115.0] cm
+[2026.12.06-20.03.00:244][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelCatwalk_1m_End.fbx]
+[2026.12.06-20.03.00:287][  0]LogStaticMesh: Display: Building static mesh SM_SteelCatwalk_1m_End (Required Memory Estimate: 1.10144 MB)...
+[2026.12.06-20.03.00:318][  0]LogStaticMesh: Display: SM_SteelCatwalk_1m_End has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.03.00:319][  0]LogStaticMesh: Display: SM_SteelCatwalk_1m_End has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.00:322][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelCatwalk_1m_End.fbx]
+[2026.12.06-20.03.00:349][  0]LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_1m_End replaced: tris [328] -> [696], collision (0, 4, 0, 0) (UCX), size [110.2, 105.1, 115.0] cm
+[2026.12.06-20.03.00:378][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelCatwalk_1m_OneRail.fbx]
+[2026.12.06-20.03.00:411][  0]LogStaticMesh: Display: Building static mesh SM_SteelCatwalk_1m_OneRail (Required Memory Estimate: 0.605715 MB)...
+[2026.12.06-20.03.00:426][  0]LogStaticMesh: Display: SM_SteelCatwalk_1m_OneRail has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.00:435][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelCatwalk_1m_OneRail.fbx]
+[2026.12.06-20.03.00:458][  0]LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_1m_OneRail replaced: tris [156] -> [380], collision (0, 2, 0, 0) (UCX), size [105.1, 100.0, 115.0] cm
+[2026.12.06-20.03.00:482][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelCatwalk_3m.fbx]
+[2026.12.06-20.03.00:523][  0]LogStaticMesh: Display: Building static mesh SM_SteelCatwalk_3m (Required Memory Estimate: 0.969648 MB)...
+[2026.12.06-20.03.00:566][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelCatwalk_3m.fbx]
+[2026.12.06-20.03.00:593][  0]LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_3m replaced: tris [260] -> [612], collision (0, 3, 0, 0) (UCX), size [110.2, 300.0, 115.0] cm
+[2026.12.06-20.03.00:620][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelCatwalk_3m_OneRail.fbx]
+[2026.12.06-20.03.00:657][  0]LogStaticMesh: Display: Building static mesh SM_SteelCatwalk_3m_OneRail (Required Memory Estimate: 0.743929 MB)...
+[2026.12.06-20.03.00:684][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelCatwalk_3m_OneRail.fbx]
+[2026.12.06-20.03.00:719][  0]LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_3m_OneRail replaced: tris [180] -> [468], collision (0, 2, 0, 0) (UCX), size [105.1, 300.0, 115.0] cm
+[2026.12.06-20.03.00:746][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelCatwalk_Corner.fbx]
+[2026.12.06-20.03.00:783][  0]LogStaticMesh: Display: Building static mesh SM_SteelCatwalk_Corner (Required Memory Estimate: 0.693434 MB)...
+[2026.12.06-20.03.00:805][  0]LogStaticMesh: Display: SM_SteelCatwalk_Corner has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.03.00:806][  0]LogStaticMesh: Display: SM_SteelCatwalk_Corner has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.00:810][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelCatwalk_Corner.fbx]
+[2026.12.06-20.03.00:837][  0]LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_Corner replaced: tris [212] -> [436], collision (0, 3, 0, 0) (UCX), size [105.1, 105.1, 115.0] cm
+[2026.12.06-20.03.00:860][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelCatwalk_Post.fbx]
+[2026.12.06-20.03.00:886][  0]LogStaticMesh: Display: Building static mesh SM_SteelCatwalk_Post (Required Memory Estimate: 0.202561 MB)...
+[2026.12.06-20.03.00:905][  0]LogStaticMesh: Display: SM_SteelCatwalk_Post has degenerate tangent bases which will result in incorrect shading.  MikkTSpace relies on tangent bases and may result in mesh corruption, consider disabling this option.
+[2026.12.06-20.03.00:905][  0]LogStaticMesh: Display: SM_SteelCatwalk_Post has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.00:911][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelCatwalk_Post.fbx]
+[2026.12.06-20.03.00:931][  0]LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_Post replaced: tris [36] -> [124], collision (0, 1, 0, 0) (UCX), size [25.0, 25.0, 285.0] cm
+[2026.12.06-20.03.00:959][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelLadder_0_5m.fbx]
+[2026.12.06-20.03.00:995][  0]LogStaticMesh: Display: Building static mesh SM_SteelLadder_0_5m (Required Memory Estimate: 0.436752 MB)...
+[2026.12.06-20.03.01:020][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelLadder_0_5m.fbx]
+[2026.12.06-20.03.01:042][  0]LogPython: Warning: [CMREIMPORT] SM_SteelLadder_0_5m replaced: tris [96] -> [272], collision (0, 1, 0, 0) (UCX), size [55.0, 22.9, 50.0] cm
+[2026.12.06-20.03.01:070][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelLadder_1m.fbx]
+[2026.12.06-20.03.01:105][  0]LogStaticMesh: Display: Building static mesh SM_SteelLadder_1m (Required Memory Estimate: 0.475912 MB)...
+[2026.12.06-20.03.01:130][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelLadder_1m.fbx]
+[2026.12.06-20.03.01:151][  0]LogPython: Warning: [CMREIMPORT] SM_SteelLadder_1m replaced: tris [120] -> [296], collision (0, 1, 0, 0) (UCX), size [55.0, 22.9, 100.0] cm
+[2026.12.06-20.03.01:174][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelLadder_Cage.fbx]
+[2026.12.06-20.03.01:204][  0]LogStaticMesh: Display: Building static mesh SM_SteelLadder_Cage (Required Memory Estimate: 0.453976 MB)...
+[2026.12.06-20.03.01:220][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelLadder_Cage.fbx]
+[2026.12.06-20.03.01:238][  0]LogPython: Warning: [CMREIMPORT] SM_SteelLadder_Cage replaced: tris [288] -> [288], collision (0, 0, 0, 0), size [73.8, 74.7, 100.0] cm
+[2026.12.06-20.03.01:265][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelLadder_Top.fbx]
+[2026.12.06-20.03.01:301][  0]LogStaticMesh: Display: Building static mesh SM_SteelLadder_Top (Required Memory Estimate: 0.77208 MB)...
+[2026.12.06-20.03.01:326][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelLadder_Top.fbx]
+[2026.12.06-20.03.01:345][  0]LogPython: Warning: [CMREIMPORT] SM_SteelLadder_Top replaced: tris [432] -> [496], collision (0, 0, 0, 0), size [54.0, 45.6, 107.6] cm
+[2026.12.06-20.03.01:372][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelStair_1m.fbx]
+[2026.12.06-20.03.01:424][  0]LogStaticMesh: Display: Building static mesh SM_SteelStair_1m (Required Memory Estimate: 1.556491 MB)...
+[2026.12.06-20.03.01:471][  0]LogStaticMesh: Display: SM_SteelStair_1m has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.01:472][  0]LogStaticMesh: Display: SM_SteelStair_1m has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.01:476][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelStair_1m.fbx]
+[2026.12.06-20.03.01:511][  0]LogPython: Warning: [CMREIMPORT] SM_SteelStair_1m replaced: tris [456] -> [988], collision (0, 3, 0, 0) (UCX), size [107.0, 133.3, 197.2] cm
+[2026.12.06-20.03.01:548][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelStair_2m.fbx]
+[2026.12.06-20.03.01:618][  0]LogStaticMesh: Display: Building static mesh SM_SteelStair_2m (Required Memory Estimate: 2.714541 MB)...
+[2026.12.06-20.03.02:048][  0]LogStaticMesh: Display: SM_SteelStair_2m has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.02:049][  0]LogStaticMesh: Display: SM_SteelStair_2m has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.02:053][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelStair_2m.fbx]
+[2026.12.06-20.03.02:100][  0]LogPython: Warning: [CMREIMPORT] SM_SteelStair_2m replaced: tris [712, 356, 178] -> [1724, 862, 430], collision (0, 3, 0, 0) (UCX), size [107.0, 258.3, 297.2] cm
+[2026.12.06-20.03.02:140][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelStair_3m.fbx]
+[2026.12.06-20.03.02:242][  0]LogStaticMesh: Display: Building static mesh SM_SteelStair_3m (Required Memory Estimate: 3.873099 MB)...
+[2026.12.06-20.03.02:818][  0]LogStaticMesh: Display: SM_SteelStair_3m has some nearly zero tangents which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.02:819][  0]LogStaticMesh: Display: SM_SteelStair_3m has some nearly zero bi-normals which can create some issues. (Tolerance of 1E-4)
+[2026.12.06-20.03.02:822][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelStair_3m.fbx]
+[2026.12.06-20.03.02:872][  0]LogPython: Warning: [CMREIMPORT] SM_SteelStair_3m replaced: tris [968, 484, 242] -> [2460, 1230, 614], collision (0, 3, 0, 0) (UCX), size [107.0, 383.3, 397.2] cm
+[2026.12.06-20.03.02:975][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/SteelKit/SM_SteelStair_Ship.fbx]
+[2026.12.06-20.03.03:049][  0]LogStaticMesh: Display: Building static mesh SM_SteelStair_Ship (Required Memory Estimate: 2.474796 MB)...
+[2026.12.06-20.03.03:416][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum.../ClaudeMade/SteelKit/SM_SteelStair_Ship.fbx]
+[2026.12.06-20.03.03:465][  0]LogPython: Warning: [CMREIMPORT] SM_SteelStair_Ship replaced: tris [664, 332, 166] -> [1568, 784, 392], collision (0, 11, 0, 0) (UCX), size [69.4, 160.9, 351.5] cm
+[2026.12.06-20.03.03:526][  0]LogInterchangeEngine: Display: Interchange start importing source [C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/ArtSource/3d Models/ClaudeMade/ToiletBowl/SM_ToiletBowl.fbx]
+[2026.12.06-20.03.03:632][  0]LogStaticMesh: Display: Building static mesh SM_ToiletBowl (Required Memory Estimate: 4.037943 MB)...
+[2026.12.06-20.03.04:007][  0]LogInterchangeEngine: Display: Interchange import completed [C:/Users/kevin/Docum...laudeMade/ToiletBowl/SM_ToiletBowl.fbx]
+[2026.12.06-20.03.04:044][  0]LogPython: Warning: [CMREIMPORT] SM_ToiletBowl replaced: tris [2132, 1066, 533] -> [2634, 1316, 659], collision (0, 1, 0, 0), size [36.3, 53.0, 38.6] cm
+[2026.12.06-20.03.04:045][  0]LogPython: Warning: [CMREIMPORT] DONE 58 meshes
+[2026.12.06-20.03.04:046][  0]LogPythonScriptCommandlet: Display: Python script executed successfully
+[2026.12.06-20.03.04:046][  0]LogInit: Display: 
+[2026.12.06-20.03.04:046][  0]LogInit: Display: Warning/Error Summary (Unique only)
+[2026.12.06-20.03.04:046][  0]LogInit: Display: -----------------------------------
+[2026.12.06-20.03.04:047][  0]LogInit: Display: LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/claudemade_reimport_ue.py:65: DeprecationWarning: EditorStaticMeshLibrary: Function 'get_lod_screen_sizes' on 'EditorStaticMeshLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Static Mesh Editor Subsystem
+  screens = list(sml.get_lod_screen_sizes(m)) if n_lod > 1 else []
+
+[2026.12.06-20.03.04:047][  0]LogInit: Display: LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/claudemade_reimport_ue.py:101: DeprecationWarning: EditorScriptingMeshReductionOptions: Struct 'EditorScriptingMeshReductionOptions' is deprecated: 'EditorScriptingMeshReductionOptions' was renamed to 'StaticMeshReductionOptions'.
+  opts = unreal.EditorScriptingMeshReductionOptions()
+
+[2026.12.06-20.03.04:047][  0]LogInit: Display: LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/claudemade_reimport_ue.py:105: DeprecationWarning: EditorScriptingMeshReductionSettings: Struct 'EditorScriptingMeshReductionSettings' is deprecated: 'EditorScriptingMeshReductionSettings' was renamed to 'StaticMeshReductionSettings'.
+  s = unreal.EditorScriptingMeshReductionSettings()
+
+[2026.12.06-20.03.04:047][  0]LogInit: Display: LogPython: Warning: C:/Users/kevin/Documents/Unreal Projects/ProjectBopis/Tools/AssetGen/claudemade_reimport_ue.py:111: DeprecationWarning: EditorStaticMeshLibrary: Function 'set_lods' on 'EditorStaticMeshLibrary' is deprecated: The Editor Scripting Utilities Plugin is deprecated - Use the function in Static Mesh Editor Subsystem
+  sml.set_lods(m, opts)
+
+[2026.12.06-20.03.04:048][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Banga replaced: tris [1728, 863, 432] -> [1724, 862, 430], collision (0, 1, 0, 0), size [54.0, 54.1, 56.6] cm
+[2026.12.06-20.03.04:048][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_BanigRolled replaced: tris [1276, 638, 319] -> [1276, 638, 318], collision (0, 1, 0, 0), size [100.0, 15.3, 15.3] cm
+[2026.12.06-20.03.04:048][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Batya replaced: tris [1556, 778, 388] -> [1556, 778, 388], collision (0, 1, 0, 0), size [71.4, 63.2, 26.3] cm
+[2026.12.06-20.03.04:049][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Bilao replaced: tris [2968, 1484, 742] -> [2840, 1420, 710], collision (0, 1, 0, 0), size [51.9, 52.4, 4.2] cm
+[2026.12.06-20.03.04:049][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_ClayKalan replaced: tris [1704, 852, 425] -> [1696, 848, 423], collision (0, 2, 0, 0), size [35.2, 34.7, 28.3] cm
+[2026.12.06-20.03.04:049][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubiclePanel_120 replaced: tris [280] -> [280], collision (0, 1, 0, 0) (UCX), size [120.0, 6.0, 150.0] cm
+[2026.12.06-20.03.04:049][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubiclePanel_150 replaced: tris [280] -> [280], collision (0, 1, 0, 0) (UCX), size [150.0, 6.0, 150.0] cm
+[2026.12.06-20.03.04:049][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubiclePanel_60 replaced: tris [280] -> [280], collision (0, 1, 0, 0) (UCX), size [60.0, 6.0, 150.0] cm
+[2026.12.06-20.03.04:050][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubiclePanel_90 replaced: tris [280] -> [280], collision (0, 1, 0, 0) (UCX), size [90.0, 6.0, 150.0] cm
+[2026.12.06-20.03.04:050][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubiclePedestal replaced: tris [872] -> [744], collision (0, 1, 0, 0) (UCX), size [40.0, 56.4, 62.0] cm
+[2026.12.06-20.03.04:050][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubiclePost replaced: tris [132] -> [132], collision (0, 1, 0, 0) (UCX), size [6.0, 6.0, 150.6] cm
+[2026.12.06-20.03.04:050][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubicleWorkstation replaced: tris [2708] -> [2580], collision (0, 10, 0, 0) (UCX), size [162.0, 162.0, 150.6] cm
+[2026.12.06-20.03.04:050][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubicleWorksurface_150 replaced: tris [268] -> [236], collision (0, 1, 0, 0) (UCX), size [150.0, 75.0, 32.5] cm
+[2026.12.06-20.03.04:051][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CubicleWorksurface_Corner replaced: tris [468] -> [404], collision (0, 2, 0, 0) (UCX), size [150.0, 150.0, 32.5] cm
+[2026.12.06-20.03.04:051][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_FishballWok replaced: tris [2600, 1300, 650] -> [2598, 1298, 649], collision (0, 1, 0, 0), size [50.8, 42.4, 10.2] cm
+[2026.12.06-20.03.04:051][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Gasera replaced: tris [936, 468, 233] -> [934, 467, 233], collision (0, 1, 0, 0), size [8.8, 8.2, 16.3] cm
+[2026.12.06-20.03.04:051][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_IhawGrill replaced: tris [712] -> [712], collision (0, 3, 0, 0), size [85.0, 57.2, 73.3] cm
+[2026.12.06-20.03.04:051][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Kaldero replaced: tris [1224, 612, 306] -> [1220, 610, 304], collision (0, 1, 0, 0), size [37.0, 29.2, 15.8] cm
+[2026.12.06-20.03.04:052][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Kaldero_Lid replaced: tris [784] -> [782], collision (0, 1, 0, 0), size [29.6, 29.6, 4.4] cm
+[2026.12.06-20.03.04:052][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Kawali replaced: tris [2552, 1276, 638] -> [2552, 1276, 638], collision (0, 1, 0, 0), size [44.8, 36.4, 8.7] cm
+[2026.12.06-20.03.04:052][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_Open replaced: tris [36] -> [30], collision (0, 1, 0, 0), size [100.0, 60.0, 47.0] cm
+[2026.12.06-20.03.04:052][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_Pier replaced: tris [48] -> [44], collision (0, 1, 0, 0), size [10.0, 60.0, 85.0] cm
+[2026.12.06-20.03.04:053][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_PierEndL replaced: tris [65] -> [63], collision (0, 1, 0, 0), size [10.0, 60.0, 85.0] cm
+[2026.12.06-20.03.04:053][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_PierEndR replaced: tris [65] -> [63], collision (0, 1, 0, 0), size [10.0, 60.0, 85.0] cm
+[2026.12.06-20.03.04:053][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_Plain replaced: tris [614, 307, 154] -> [602, 300, 151], collision (0, 1, 0, 0), size [100.0, 60.0, 82.5] cm
+[2026.12.06-20.03.04:053][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_KitchenCounter_Sink replaced: tris [1000, 500, 250] -> [1000, 499, 249], collision (0, 2, 0, 0), size [100.0, 61.0, 108.7] cm
+[2026.12.06-20.03.04:053][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_CRTMonitor replaced: tris [1134, 567, 284] -> [1774, 887, 443], collision (0, 3, 0, 0) (UCX), size [38.0, 63.3, 42.0] cm
+[2026.12.06-20.03.04:054][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_FaxMachine replaced: tris [2048, 1024, 512] -> [2704, 1351, 675], collision (0, 2, 0, 0) (UCX), size [32.8, 53.1, 16.6] cm
+[2026.12.06-20.03.04:054][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Keyboard replaced: tris [1228, 614, 306] -> [1324, 662, 330], collision (0, 1, 0, 0) (UCX), size [46.0, 37.1, 4.1] cm
+[2026.12.06-20.03.04:054][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Mouse replaced: tris [412] -> [410], collision (0, 1, 0, 0), size [7.2, 25.8, 3.7] cm
+[2026.12.06-20.03.04:054][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_PCTower replaced: tris [1440, 720, 360] -> [3776, 1888, 942], collision (0, 1, 0, 0) (UCX), size [21.6, 81.2, 43.6] cm
+[2026.12.06-20.03.04:054][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Typewriter replaced: tris [2838, 1419, 710] -> [5502, 2751, 1375], collision (0, 2, 0, 0) (UCX), size [50.4, 35.9, 34.4] cm
+[2026.12.06-20.03.04:055][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Palayok replaced: tris [1584, 792, 396] -> [1584, 792, 396], collision (0, 1, 0, 0), size [30.4, 30.4, 19.0] cm
+[2026.12.06-20.03.04:055][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Palayok_Lid replaced: tris [1056, 528, 264] -> [1054, 526, 264], collision (0, 1, 0, 0), size [28.0, 28.0, 5.4] cm
+[2026.12.06-20.03.04:055][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_Pandakot replaced: tris [140] -> [140], collision (0, 2, 0, 0), size [25.2, 58.8, 23.9] cm
+[2026.12.06-20.03.04:055][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SalaChair replaced: tris [4184, 2092, 1046] -> [4024, 2011, 1006], collision (0, 1, 0, 0), size [86.0, 76.0, 88.0] cm
+[2026.12.06-20.03.04:055][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SalaSofa replaced: tris [7796, 3898, 1948] -> [7612, 3806, 1902], collision (0, 1, 0, 0), size [186.0, 76.0, 88.0] cm
+[2026.12.06-20.03.04:056][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SalaTable replaced: tris [1296, 648, 324] -> [1168, 584, 292], collision (0, 1, 0, 0), size [100.0, 55.0, 42.0] cm
+[2026.12.06-20.03.04:056][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SauceTub replaced: tris [812] -> [808], collision (0, 1, 0, 0), size [16.5, 15.8, 15.8] cm
+[2026.12.06-20.03.04:056][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SkewerCup replaced: tris [680] -> [678], collision (0, 1, 0, 0), size [11.7, 10.4, 26.2] cm
+[2026.12.06-20.03.04:056][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SqueezeBottle replaced: tris [472] -> [468], collision (0, 1, 0, 0), size [6.2, 6.2, 20.5] cm
+[2026.12.06-20.03.04:057][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_GratingPanel_1x1 replaced: tris [52] -> [148], collision (0, 1, 0, 0) (UCX), size [100.0, 100.0, 3.0] cm
+[2026.12.06-20.03.04:057][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_1m replaced: tris [224] -> [480], collision (0, 3, 0, 0) (UCX), size [110.2, 100.0, 115.0] cm
+[2026.12.06-20.03.04:058][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_1m_End replaced: tris [328] -> [696], collision (0, 4, 0, 0) (UCX), size [110.2, 105.1, 115.0] cm
+[2026.12.06-20.03.04:058][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_1m_OneRail replaced: tris [156] -> [380], collision (0, 2, 0, 0) (UCX), size [105.1, 100.0, 115.0] cm
+[2026.12.06-20.03.04:058][  0]LogInit: Display: LogPython: Warning: [CMREIMPORT] SM_SteelCatwalk_3m replaced: tris [260] -> [612], collision (0, 3, 0, 0) (UCX), size [110.2, 300.0, 115.0] cm
+[2026.12.06-20.03.04:058][  0]LogInit: Display: NOTE: Only first 50 warnings displayed.
+[2026.12.06-20.03.04:059][  0]LogInit: Display: 
+[2026.12.06-20.03.04:059][  0]LogInit: Display: Success - 0 error(s), 63 warning(s)
+[2026.12.06-20.03.04:059][  0]LogInit: Display: 
+Execution of commandlet took:  26.02 seconds, PeakPhysMemoryMB=2361 MB, PeakVirtMemoryMB=2319 MB
+[2026.12.06-20.03.04:494][  0]LogToolsetRegistry: Display: Unregistering Toolset ToolsetRegistry.AgentSkillToolset
+[2026.12.06-20.03.05:123][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+[2026.12.06-20.03.05:123][  0]LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+[2026.12.06-20.03.05:684][  0]LogSourceControl: Display: Uncontrolled Changelist persistency file saved ../../../../../../Users/kevin/Documents/Unreal Projects/ProjectBopis/Saved/SourceControl/UncontrolledChangelists.json

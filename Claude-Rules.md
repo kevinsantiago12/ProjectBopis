@@ -306,6 +306,9 @@ list, not just chat.
 - **Paper layouts (2026-11-12):** "placements of enemies for the paper layout are rough guides and may not strictly be followed, same
   goes for pickups. The layout, I'm willing to follow no problem". Gunmen and pickups in a paper layout are suggestions; the
   geometry gets built, so keep it buildable.
+- **Interiors (2026-12-07):** "Im thinking more of populating the interior". Rooms get furniture, room by room as the user names each one's use
+  ("S4, first room in in an office so put a desk and couch in there"). The user's placeholder blocks in a room are replaced only when they say so
+  ("Replace them").
 - **Story levels (2026-11-08, `Lvl_01_Slum`):** the first one is `Lvl_01_Slum` ("LevelName is 01_Slum"; the `Lvl_` prefix was asked).
   - **Stair rails:** "The way you use the blocks for stair rails is absurd, remove immediately". No stacked blocks as stair balustrades.
   - **Interiors from the AsiaSlum demo:** "look at Demomap_AsiaSlum for interiors, it has a stair and rail setup". Stairs and rails
@@ -365,3 +368,14 @@ list, not just chat.
 - Read `Tools/LevelGen/LESSONS.md` before every level build. Run
   `Tools/LevelGen/analysis/check_overlaps.py` after every generator change
   (no coincident faces), and `analysis/check_dressing.py` after every dressing change.
+
+## 9. Modelling (ClaudeMade meshes)
+
+- **Bevelled edges (2026-12-06):** "you should start learning to bezel the edges for these models", "where it makes
+  sense, but even a little bevel would look more autherntice". Every model we build gets rounded edges wherever the
+  real thing has them, which is almost every exposed hard edge. Small parts get at least a slight bevel; nothing
+  manufactured has a razor edge. Edges that butt against another piece stay square so the joints close.
+  - Use the shared helper `ArtSource/3d Models/ClaudeMade/_common/cm_edges.py`: it welds T-junctions so the
+    bevel can follow every edge, rounds by material width, and hardens the normals. Its docstring holds the method
+    and the sizes.
+  - Check the edges in a close-up render before importing.

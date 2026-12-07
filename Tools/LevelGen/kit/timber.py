@@ -62,3 +62,17 @@ def roof_frame(label, axis, a0, a1, s_hi, s_lo, z_hi, z_lo, post_lines=(), merge
         pieces.append(("%s_Beam%d" % (label, j), BEAM, at((a0 + a1) / 2.0, s, beam_top(s) - PLATE[1] / 2.0),
                        (0.0, yaw_along, 0.0), (PLATE[0] / BEAM_W, (a1 - a0) / BEAM_LEN, PLATE[1] / BEAM_D)))
     return pieces, (lambda s: beam_top(s) - PLATE[1])
+
+
+CUBE = "/Game/LevelPrototyping/Meshes/SM_Cube"           # 100 cm, pivot at its min corner
+TIMBER_MI = "/Game/ThirdPerson/BackAlleys/Materials/MI_BackAlleys_Timber_World"
+
+
+def rest_blocks(label, spots, z0, z1):
+    """Timber blocks standing on a wall's top (z0) up to a beam's underside (z1), where a roof's beam sits higher than the wall
+    it rests on (the covered alley's front beam on the plywood rooms' studs). spots: (x0, y0, size_x, size_y) in cm, the block's
+    corner and size. Returns (label, mesh, (x, y, z), (sx, sy, sz), mats) for SM_Cube in the studs' timber."""
+    if z1 - z0 < 1.0:
+        return []
+    return [("%s_Block%d" % (label, i), CUBE, (x, y, z0), (sx / 100.0, sy / 100.0, (z1 - z0) / 100.0), [TIMBER_MI])
+            for i, (x, y, sx, sy) in enumerate(spots)]

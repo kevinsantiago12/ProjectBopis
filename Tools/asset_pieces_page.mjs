@@ -25,8 +25,9 @@ for (const line of md.split("\n")) {
   if ((m = line.match(/^### ([AB]\d+)\. (.+)$/))) { fam = { id: m[1], name: m[2].replace(/\s*\(.*\)$/, "") }; fams.push(fam); continue; }
   if (fam && (part === "A" || part === "B") && line.startsWith("| ") && !/^\| (Piece|Material) \|/.test(line) && !/^\|---/.test(line)) {
     const c = line.slice(2, -2).split(" | ");
-    const st = (c[2].match(/Have|Check|Need/) || ["?"])[0];
-    rows.push({ f: fam.id, piece: inl(c[0]), usedTxt: esc(c[1]), used: used(c[1]), st, notes: inl(c[3] || "") });
+    const st = (c[2].match(/Have|Check|Need|Done|Out/) || ["?"])[0];
+    if (st === "?") throw new Error("unknown status: " + line);
+    rows.push({ f: fam.id, piece: inl(c[0]), usedTxt: esc(c[1]), used: used(c[1]), st, notes: c.slice(3).filter(x => x.trim()).map(inl).join(" · ") });
   }
   if (part === "C" && (m = line.match(/^- \*\*(\d+) ([^:]+):\*\* (.+)$/))) levels[+m[1]] = { name: m[2], text: m[3] };
   else if (part === "C" && /^  \S/.test(line) && Object.keys(levels).length) { const k = Object.keys(levels).pop(); levels[k].text += " " + line.trim(); }
@@ -35,7 +36,7 @@ for (const line of md.split("\n")) {
 }
 for (const k in levels) levels[k].text = inl(levels[k].text);
 const data = { fams, rows, levels, start: start.map(inl), mis: MIS };
-const counts = { Have: 0, Check: 0, Need: 0 };
+const counts = { Have: 0, Check: 0, Need: 0, Done: 0, Out: 0 };
 rows.forEach(r => counts[r.st]++);
 const tpl = fs.readFileSync(path.join(ROOT, "Tools/asset_pieces_page.html"), "utf8");
 const out = tpl.replace("/*DATA*/null", JSON.stringify(data).replace(/</g, "\\u003c"))

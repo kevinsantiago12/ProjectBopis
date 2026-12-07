@@ -20,6 +20,8 @@
 #include "LevelSequence.h"
 #include "LevelSequenceActor.h"
 #include "LevelSequencePlayer.h"
+#include "Camera/PlayerCameraManager.h"
+#include "TimerManager.h"
 
 void FCutsceneAftermath::Apply() const
 {
@@ -77,6 +79,18 @@ void UCutscenePlayerComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	{
 		RecordDouble();
 		RecordCast();
+
+		// The last FadeOutTime seconds fade to black.
+		if (!bFadingOut && FadeOutTime > 0.0f && SequencePlayer->IsPlaying())
+		{
+			const float Left = (SequencePlayer->GetEndTime().AsSeconds() - SequencePlayer->GetCurrentTime().AsSeconds())
+				/ FMath::Max(SequencePlayer->GetPlayRate(), KINDA_SMALL_NUMBER);
+			if (Left <= FadeOutTime)
+			{
+				bFadingOut = true;
+				Fade(0.0f, 1.0f, Left);
+			}
+		}
 	}
 	else
 	{
@@ -154,6 +168,7 @@ bool UCutscenePlayerComponent::Play(ULevelSequence* Sequence, AProjectBopisChara
 	ReturnWithoutDouble = NoDoubleReturn;
 	bHasDoubleEnd = false;
 	bEnded = false;
+	bFadingOut = false;
 	if (APlayerController* Controller = Cast<APlayerController>(Player->GetController()))
 	{
 		Player->DisableInput(Controller);
@@ -178,15 +193,16 @@ bool UCutscenePlayerComponent::Play(ULevelSequence* Sequence, AProjectBopisChara
 	}
 	bDamageableBefore = Player->CanBeDamaged();
 	Player->SetCanBeDamaged(false);
-	SetPlayerHidden(Player, true);
 	if (UPlayerHUDWidget* HUD = Player->GetHUD())
 	{
 		HUD->SetHiddenFor(EHUDHideReason::Cutscene, true);
 	}
 
-	// The level's enemies hold while it plays.
+	// The level's enemies hold while it plays. Holding already, with no cutscene: the level
+	// start's black screen is still up.
 	if (ULevelStartSubsystem* Holds = GetWorld()->GetSubsystem<ULevelStartSubsystem>())
 	{
+		bBehindCurtain = Holds->IsHolding() && !Holds->IsCutsceneHolding();
 		Holds->SetCutsceneHolding(true);
 		bHoldingEnemies = true;
 	}
@@ -194,7 +210,6 @@ bool UCutscenePlayerComponent::Play(ULevelSequence* Sequence, AProjectBopisChara
 	// The double built ahead takes the place of the sequence's own, already drawn-ready.
 	if (Double)
 	{
-		SetDoubleActive(true);
 		TArray<AActor*> Ready;
 		Ready.Add(Double);
 		SequenceActor->SetBindingByTag(PlayerTag, Ready);
@@ -212,11 +227,65 @@ bool UCutscenePlayerComponent::Play(ULevelSequence* Sequence, AProjectBopisChara
 
 	SequencePlayer->OnFinished.AddDynamic(this, &UCutscenePlayerComponent::EndCutscene);
 	SequencePlayer->OnStop.AddDynamic(this, &UCutscenePlayerComponent::EndCutscene);
-	SequencePlayer->Play();
 
 	// Following the double, so the player comes back where it finishes.
 	SetComponentTickEnabled(true);
+
+	// Play fades to black, then the cutscene starts. Behind the level start's black screen: at once.
+	if (bBehindCurtain || FadeOutTime <= 0.0f)
+	{
+		StartSequence();
+	}
+	else
+	{
+		Fade(0.0f, 1.0f, FadeOutTime);
+		GetWorld()->GetTimerManager().SetTimer(FadeTimer, this, &UCutscenePlayerComponent::StartSequence, FadeOutTime, false);
+	}
 	return true;
+}
+
+void UCutscenePlayerComponent::StartSequence()
+{
+	AProjectBopisCharacter* Player = TakenPlayer.Get();
+	if (!SequencePlayer || bEnded || !Player)
+	{
+		return;
+	}
+	SetPlayerHidden(Player, true);
+	if (Double)
+	{
+		SetDoubleActive(true);
+	}
+	SequencePlayer->Play();
+
+	// The level start's black screen fades this first shot up itself.
+	if (!bBehindCurtain)
+	{
+		Fade(1.0f, 0.0f, FadeInTime);
+	}
+}
+
+void UCutscenePlayerComponent::Fade(float From, float To, float Time) const
+{
+	const AProjectBopisCharacter* Player = TakenPlayer.Get();
+	const APlayerController* Controller = Player ? Cast<APlayerController>(Player->GetController()) : nullptr;
+	APlayerCameraManager* Camera = Controller ? Controller->PlayerCameraManager.Get() : nullptr;
+	if (!Camera)
+	{
+		return;
+	}
+	if (Time > 0.0f)
+	{
+		Camera->StartCameraFade(From, To, Time, FLinearColor::Black, false, To > 0.0f);
+	}
+	else if (To > 0.0f)
+	{
+		Camera->SetManualCameraFade(To, FLinearColor::Black, false);
+	}
+	else
+	{
+		Camera->StopCameraFade();
+	}
 }
 
 void UCutscenePlayerComponent::WatchDouble(float DeltaSeconds)
@@ -277,6 +346,7 @@ void UCutscenePlayerComponent::EndCutscene()
 	}
 	bEnded = true;
 	SetComponentTickEnabled(false);
+	GetWorld()->GetTimerManager().ClearTimer(FadeTimer);
 
 	if (SequenceActor)
 	{
@@ -307,6 +377,9 @@ void UCutscenePlayerComponent::EndCutscene()
 		Player->SetActorLocationAndRotation(Where, FRotator(0.0f, Yaw, 0.0f), false, nullptr, ETeleportType::TeleportPhysics);
 
 		SetPlayerHidden(Player, false);
+
+		// Back into play from black: the cutscene's own fade-out, or a skip's cut.
+		Fade(1.0f, 0.0f, FadeInTime);
 		if (UPlayerHUDWidget* HUD = Player->GetHUD())
 		{
 			HUD->SetHiddenFor(EHUDHideReason::Cutscene, false);

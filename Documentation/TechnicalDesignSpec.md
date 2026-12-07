@@ -256,7 +256,11 @@ playtested.
 
 ### Accuracy — spread (increment 2)
 
-A shot goes out in a cone of `AWeaponBase::GetCurrentSpread()` degrees:
+> **Superseded 2026-12-06 by bloom (below, *Bloom up to Max Payne's numbers*):** the burst wander
+> (`SustainedSpread`, `SustainedSpreadTime`, `BurstTime`, `BurstBreakTime`) is gone and `Spread` is now the
+> cap. The moving multiplier and Focus stay. Kept below as history.
+
+A shot went out in a cone of `AWeaponBase::GetCurrentSpread()` degrees:
 
 `(Spread + SustainedSpread × burst) × moving × Focus`
 
@@ -337,6 +341,36 @@ The moving multipliers are unchanged: ×1.5, the AKS-74U ×1.8 and the SVD ×2. 
 **Focus stays tighter than Max Payne (user, 2026-12-02):** "you shoot straighter in focus". This departs from
 Max Payne on purpose: there, the spread holds in bullet time. `FocusSpreadMultiplier` stays at 0, so every gun
 fires dead on in Focus and in dives.
+
+### Bloom up to Max Payne's numbers (2026-12-06)
+
+User: "The spread model will not work, it has to be bloom, with the MP numbers as they are right now as
+maximums". Applied and rebuilt clean; not tested in play.
+
+`GetCurrentSpread()` = `Spread × min(bloom × moving, 1) × Focus`.
+
+| Setting (`Weapon|Accuracy`) | Default | Meaning |
+|---|---|---|
+| `Spread` | per gun (table above) | The cap: the widest the cone gets. |
+| `BloomPerShot` | 0.25 | Each shot opens the cone by this share of `Spread`, so it's wide open from the 5th quick shot. |
+| `BloomDecayDelay` | 0.15 s | Rest after a shot before it starts closing. |
+| `BloomDecayRate` | 1.5 /s | Then it closes at this many shares a second (wide open → shut in ≈ 0.67 s). |
+| `MovingSpreadMultiplier` | ×1.5 (AKS ×1.8, SVD ×2) | The bloom counts this much more at full speed. Never past the cap, and not in a dive. |
+
+- **A rested gun fires dead on.** The bloom is the share of the cap the cone is open (0–1). It is stored as
+  of the last shot (`BloomAtLastShot`, `LastShotWorldTime`), and `GetCurrentBloom()` works out how far it
+  has closed since. Nothing ticks. World time is used because a dry-fire click resets `TimeSinceLastShot`,
+  and because it slows in Focus.
+- **Order in `Fire`:** the shot goes out at the bloom so far, then adds `BloomPerShot`.
+- **Duals** share one bloom (one weapon actor).
+- **Removed:** the burst wander (`SustainedSpread`, `SustainedSpreadTime`, `BurstTime`, `BurstBreakTime`).
+  The bloom does its job, though the user had chosen to keep it on 2026-12-02. The values that
+  `BP_MachinePistol`, `BP_DualMachinePistol`, `BP_AssaultCarbine` and `BP_AssaultRifle` stored for it
+  are dropped on load.
+- **Unchanged:** the shotguns' pellet fan sits on top of the bloom. Enemies fire `bExact` and skip all of
+  it. Focus stays at ×0.
+- **Tuning:** the three bloom values are the C++ defaults on every gun so far. Tune them per Blueprint after
+  play.
 
 ### Enemy firing pattern — per weapon (increment 2b)
 
@@ -6244,6 +6278,28 @@ editor rebuild, clean 16:49 (DLL newer than every edited source). **Not yet test
   - A played cutscene isn't marked against a death, which waits on checkpoints.
   - The section tags (`S1`-`S7`) are actor tags too, so don't tag a binding with one.
 
+### Fades in and out (2026-12-05)
+
+User: "Add a fade in and fade out on the cutscenes". In `UCutscenePlayerComponent`, so trigger cutscenes
+and inspects both get it. It uses the player camera manager's fade (`StartCameraFade`), which carries on across
+the sequence's camera cuts and the hand-back.
+
+1. **Play fades to black** over `FadeOutTime`. The player is locked, can't be hurt and the enemies are held
+   from the moment it's set off. He's hidden and the double shown only once it's black (`StartSequence`).
+2. **The sequence starts and fades up** over `FadeInTime`.
+3. **Its last `FadeOutTime` seconds fade to black** (checked in `TickComponent` from the time left).
+4. **Back in play, it fades up** over `FadeInTime` (in `EndCutscene`).
+
+- **Settings:** `FadeInTime` and `FadeOutTime`, both 0.5 s, on the owner's CutscenePlayer component
+  (category *Cutscene|Fade*). 0 makes that fade a cut.
+- **Holding:** fades to black hold at the end; fades up don't.
+- **A skip** (Interact) cuts to black and fades up into play.
+- **Behind the level start's black screen** (an intro or a checkpoint replay): no fade before it, and no
+  fade up of its own, because the curtain already does that. It counts as behind the curtain when the level start is
+  holding with no cutscene hold on (`bBehindCurtain`). Its end fades as usual.
+- **Skip during the fade down:** ignored (the sequence isn't playing yet).
+- Built 2026-12-05 (applied by Claude, "apply and rebuild"). Not tested in play.
+
 
 ## Walk-around sections: no combat (2026-11-16)
 
@@ -11571,6 +11627,18 @@ SCENARIO — MISSION 6*; Act II, chapter 1). Not in UE5; name `Lvl_06_HQ` (set 2
 - **Generator needs:** the office building (plate, cores, lift lobby, glass front, atrium and gallery), office interiors and
   their furniture and finishes (almost none in the packs, per `Documentation/Mission_Asset_Coverage.md`), glass walls, the car
   park.
+- **Office pass (2026-12-06):** `Tools/LevelGen/office_hq_ue.py`, headless, re-runnable (tag `QAOffice`). It furnishes
+  each `cover` spot from `kit/qa_office.py` by label, inside the spot's rectangle.
+  - **Which way pieces face:** a desk's worker side faces the room when the desk is flush on a wall, and the wall otherwise;
+    open-plan rows take the roomier side. Rows along a wall face away from it. Sofas face the room's middle. Chair rows
+    face the lectern or stage in the same room. The lectern's raised front (+X) faces the chairs.
+  - **Workstations:** none for now. Our PC set was removed 2026-12-07 ("remove the pc set from the project, I will buy an actual asset for that"), so `CRT`, `TOWER`, `KEYB` and
+    `MOUSE` in `office_hq_ue.py` are `None` and desks get no computer. When the bought set's paths go in, check which way its
+    fronts face (ours faced +Y and were turned desk yaw - 90).
+  - **Ceiling fittings:** a 3 m grid of `SM_CeilingLampA` at the slab's underside, unlit. They get rect lights and §8
+    fill lights when the level is lit.
+  - **Kept clear:** doors (1.2 m each side), stairs and the holes above them, first aid, checkpoints, inspects, the start,
+    and the spots of labels with no piece yet. Columns are tested against the walls only.
 
 **Seventh one: Mission 7, the drug den (paper layout, 2026-11-29).** From the campaign breakdown (lore *LEVEL SCENARIO —
 MISSION 7*; Act II, chapter 2). Not in UE5; name `Lvl_07_DrugDen` (set 2026-11-29); time of day open.

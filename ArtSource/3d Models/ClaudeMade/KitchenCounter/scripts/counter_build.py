@@ -7,7 +7,8 @@ it stands against a wall):
   SM_KitchenCounter_Pier    10 cm: concrete pier, tiled top and front, tiled band at the slab on its sides, between two
                                    sections (sections have open ends; the pier closes them)
   SM_KitchenCounter_PierEndL / _PierEndR: the same at the left / right end of a run, its outer corners rounded too
-Exposed corners are rounded (BEVEL); edges that butt against another piece stay square so the joints close.
+Exposed corners are rounded (BEVEL, via ../../_common/cm_edges.py); edges that butt against another piece stay square
+so the joints close.
 Tiles are 10 cm, so the grid lines up across pieces placed on a 10 cm grid. Material slots: Tile, Concrete, Steel, Cloth,
 Plastic (textures from counter_textures.py; UV scales are in its docstring).
 Run: blender --background --factory-startup --python counter_build.py -- <out dir> [render]"""
@@ -20,7 +21,12 @@ RENDER = "render" in args
 H, DEP, SLAB = 0.85, 0.60, 0.06
 ZB = H - SLAB                     # slab underside
 CUR_Y = -0.565                    # curtain plane
-BEVEL = 0.006                     # corner rounding radius, m
+BEVEL = 0.006                     # corner rounding radius, m (tile and concrete)
+# the steel basin is a zero-thickness sheet with a reversed copy behind it (so it reads from below); rounding a sheet
+# tears it, and the flip check counts those 32 back-to-back edges by design. Steel, plastic and cloth stay as drawn.
+ROUND = {"Tile": BEVEL, "Concrete": BEVEL, "Steel": 0.0, "Plastic": 0.0, "Cloth": 0.0}
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_common"))
+import cm_edges                   # noqa: E402
 MATS = ["Tile", "Concrete", "Steel", "Cloth", "Plastic"]
 UVS = {"Tile": 0.8, "Concrete": 1.0, "Steel": 0.5, "Plastic": 0.5}
 
@@ -93,34 +99,22 @@ class Piece:
 
     def obj(self):
         me = bpy.data.meshes.new(self.name)
-        bm = self.bm
-        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-        # round the exposed corners of the tile and concrete a little: convex edges between two Tile/Concrete faces.
-        # Open ends, the wall side and the floor have only one face on the edge, so they stay sharp and butt cleanly.
-        bw = bm.edges.layers.float.get("bevel_weight_edge") or bm.edges.layers.float.new("bevel_weight_edge")
-        n = 0
-        for e in bm.edges:
-            fs = e.link_faces
-            if len(fs) == 2 and all(f.material_index in (0, 1) for f in fs) and e.is_convex                     and fs[0].normal.angle(fs[1].normal) > math.radians(60) and not self.keep_sharp(e):
-                e[bw] = 1.0; n += 1
-        for f in bm.faces:
-            f.smooth = True                          # auto smooth keeps the flat faces flat
-        bm.to_mesh(me); bm.free()
-        me.use_auto_smooth = True
-        me.auto_smooth_angle = math.radians(46)
         for m in MATS:
             me.materials.append(bpy.data.materials.get(m) or bpy.data.materials.new(m))
         o = bpy.data.objects.new(self.name, me)
         bpy.context.scene.collection.objects.link(o)
+        # rounded edges (Claude-Rules section 9, ../../_common/cm_edges.py): tile and concrete corners (ROUND). The weld
+        # frees edges that T-junctions kept sharp before. Open ends, the wall side and the floor stay square (one face on
+        # the edge, keep_sharp, or on the ground) so pieces butt cleanly.
+        o["splits"], o["rounded"], o["flipped"] = cm_edges.round_object(
+            o, self.bm, {MATS.index(k): r for k, r in ROUND.items()}, segments=3, keep=self.keep_sharp)
+        for x in bpy.context.scene.objects:
+            x.select_set(False)
         bpy.context.view_layer.objects.active = o
         o.select_set(True)
         bpy.ops.object.material_slot_remove_unused()
-        if n:
-            m = o.modifiers.new("Round", "BEVEL")
-            m.limit_method = "WEIGHT"; m.width = BEVEL; m.segments = 3; m.profile = 0.5
-            m.harden_normals = True; m.miter_outer = "MITER_ARC"
-            bpy.ops.object.modifier_apply(modifier="Round")
         o.select_set(False)
+        print(self.name, "rounded", o["rounded"], "FLIPPED", o["flipped"])
         return o
 
 

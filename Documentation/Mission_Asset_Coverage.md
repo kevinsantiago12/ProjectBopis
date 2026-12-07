@@ -38,7 +38,7 @@ packs.
     materials;
   - ~~period office furniture~~: covered since 2026-12-04/05 by `QAPoliceStation` (walls, partitions, doors, glazing,
     a stair core, steel desks, chairs, filing, lockers, phones, boards; read from its demo map 2026-12-05, see
-    `Tools/LevelGen/VISUAL_CATALOGUE.md`), the Tripo CRT set and the ClaudeMade fax and typewriter;
+    `Tools/LevelGen/VISUAL_CATALOGUE.md`) and the ClaudeMade fax and typewriter; the period PC set is to be bought (2026-12-07);
   - anything for a port: shipping containers, a quay edge, bollards, fenders, cranes, forklifts,
     racking, moored boats;
   - anything for a ship;
@@ -125,7 +125,7 @@ a mixer, portalets, a crane mast, formwork and a container.
   - ~~glass partitions and doors~~, ~~office furniture, conference tables, leather chairs, filing, phones, computers, a
     period PC set~~: covered 2026-12-05 by `QAPoliceStation` (glazed partitions, glass and steel doors, the 3 × 3.3 m
     `SM_Window_A/B` glazing for the front, the `SM_Stairs` core, desks, meeting tables, leather chairs as Lite copies,
-    filing, phones) and the Tripo CRT set. Its look is a plain government office: the executive floor still needs the
+    filing, phones); the period PC set is to be bought (2026-12-07). Its look is a plain government office: the executive floor still needs the
     affluent pieces (executive desk, reception desk, panelling, carpet, marble);
   - polished materials (marble, carpet, wood panel): we have no textures for them.
   - added by the layout (2026-11-28, `Design Document/Linear_HQ_Layout.html`): a function hall
@@ -133,6 +133,9 @@ a mixer, portalets, a crane mast, formwork and a container.
     monitors, turnstiles, an atrium's glass balustrade, propped fire doors, and a car park with
     three rows of cars, motorbikes, storage cages and a ticket booth. The cars and the structure
     are covered; the rest is part of the gap above.
+- **In the level (2026-12-06):** `Lvl_06_HQ` furnished from the QA kit by `Tools/LevelGen/office_hq_ue.py`, in the
+  layout's cover spots. Still empty for want of pieces: the cars, the planters, the aquarium, the model, the display case,
+  the printers, the partitions, the stage, the fridges, the cages, the turnstiles and the propped fire doors.
 
 ### 07 — Drug den / drug operation (75%; 70% before 2026-12-05)
 - **Covered:**
@@ -273,9 +276,9 @@ a mixer, portalets, a crane mast, formwork and a container.
 3. **Period office furniture:** desks, filing, typewriters, phones, computers. Used in 05, 06, 07, 09,
    12, 14 and 15, plus Mission 3's site office. **Mostly covered since 2026-12-04** (demo map read and generator kit
    `Tools/LevelGen/kit/qa_office.py` 2026-12-05) by `QAPoliceStation` (walls,
-   partitions, doors, steel desks, chairs, filing, phones, boards) plus the Tripo CRT set and the ClaudeMade fax.
-   Still open: a drop-ceiling tile grid, a timber desk, cubicle partitions, a reception desk, a calendar and an answering
-   machine (see `Asset_Pieces_List.md`).
+   partitions, doors, steel desks, chairs, filing, phones, boards) plus the ClaudeMade fax; the PC set is to be bought (2026-12-07).
+   Still open: a drop-ceiling tile grid, a timber desk, a reception desk, a calendar and an answering
+   machine (see `Asset_Pieces_List.md`). Cubicle partitions are done (ClaudeMade `Cubicle/`, 2026-12-06).
 4. **Ship kit:** 13. Exterior only since 2026-12-05; the hull should come from the Container Port pack.
 5. **Trees, landscaping and a mansion exterior:** 14, 15 and the epilogue.
 6. **Workshop machinery:** 12.

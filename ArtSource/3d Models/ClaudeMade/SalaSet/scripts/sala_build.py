@@ -11,6 +11,8 @@ from mathutils import Vector, Matrix
 args = sys.argv[sys.argv.index("--") + 1:]
 out = args[0]
 BEVEL = 0.004
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_common"))
+import cm_edges                   # noqa: E402
 rnd = random.Random(31)
 
 
@@ -94,19 +96,12 @@ class Builder:
     # ------------------------------------------------------------ finish
     def build(self):
         me_w = bpy.data.meshes.new(self.name + "_w")
-        bmesh.ops.remove_doubles(self.wood, verts=self.wood.verts, dist=1e-6)
-        for f in self.wood.faces: f.smooth = True
-        self.wood.to_mesh(me_w); self.wood.free()
-        me_w.use_auto_smooth = True; me_w.auto_smooth_angle = math.radians(35)
+        me_w.materials.append(MAT["Wood"])
         ow = bpy.data.objects.new(self.name, me_w); bpy.context.scene.collection.objects.link(ow)
-        ow.data.materials.append(MAT["Wood"])
-        bpy.context.view_layer.objects.active = ow
-        for o in bpy.context.scene.objects: o.select_set(False)
-        ow.select_set(True)
-        m = ow.modifiers.new("Round", "BEVEL")
-        m.limit_method = "ANGLE"; m.angle_limit = math.radians(40); m.width = BEVEL; m.segments = 2
-        m.harden_normals = True
-        bpy.ops.object.modifier_apply(modifier="Round")
+        # rounded wood edges through ../../_common/cm_edges.py (Claude-Rules section 9): convex edges only, the feet
+        # on the floor stay square
+        splits, rounded, bad = cm_edges.round_object(ow, self.wood, {0: BEVEL}, segments=2)
+        print(self.name, "wood rounded", rounded, "FLIPPED", bad)
         objs = [ow]
         for i, bm in enumerate(self.cush):
             me = bpy.data.meshes.new("%s_c%d" % (self.name, i)); bm.to_mesh(me); bm.free()

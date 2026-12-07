@@ -102,13 +102,19 @@ for sx in (-1, 1):
                 l[uvl].uv = (0.25 + (l.vert.co.x - c.x) * 0.5, 1 - (V[3] + 0.01 + (l.vert.co.y - c.y) * 0.5))
 
 me = bpy.data.meshes.new("SM_ToiletBowl")
-bm.to_mesh(me); bm.free()
-me.use_auto_smooth = True; me.auto_smooth_angle = math.radians(60)
 for m in ("Ceramic", "Water"):
     me.materials.append(bpy.data.materials.new(m))
 o = bpy.data.objects.new("SM_ToiletBowl", me)
 bpy.context.scene.collection.objects.link(o)
-print("SM_ToiletBowl tris", sum(len(p.vertices) - 2 for p in me.polygons), "dims", tuple(round(d, 3) for d in o.dimensions))
+# glazed ceramic has no sharp edge: the plinth step and any other hard ring round by 3 mm (Claude-Rules section 9,
+# ../../_common/cm_edges.py); the rim is already drawn round in RINGS, the foot on the floor stays square
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_common"))
+import cm_edges
+splits, rounded, bad = cm_edges.round_object(o, bm, {0: 0.003, 1: 0.0}, segments=2)
+if hasattr(me, "use_auto_smooth"):
+    me.use_auto_smooth = True; me.auto_smooth_angle = math.radians(60)
+print("SM_ToiletBowl tris", sum(len(p.vertices) - 2 for p in me.polygons), "dims", tuple(round(d, 3) for d in o.dimensions),
+      "rounded", rounded, "FLIPPED", bad)
 os.makedirs(out, exist_ok=True)
 json.dump(dict({r[0]: V[i] for i, r in enumerate(RINGS)}, _length_m=L), open(os.path.join(out, "rings.json"), "w"), indent=1)
 o.select_set(True); bpy.context.view_layer.objects.active = o

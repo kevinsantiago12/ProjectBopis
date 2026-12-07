@@ -32,9 +32,6 @@ static TAutoConsoleVariable<bool> CVarShowWeaponTrace(TEXT("Weapon.ShowTrace"),
 
 namespace
 {
-	/** A gap this much longer than the weapon's rate ends a burst (the trigger let go). */
-	constexpr float BurstBreakTime = 0.15f;
-
 	/** Shows one frame of an animation on a gun without playing it, so its notifies don't fire. */
 	void HoldFrame(USkeletalMeshComponent* Mesh, UAnimSequence* Animation, float Time)
 	{
@@ -456,13 +453,14 @@ EFireResult AWeaponBase::Fire(const FVector& TraceStart, const FVector& TraceDir
 	PlayMuzzleFlash(FiringMesh);
 	FlashMuzzleLight(FiringMesh);
 
-	// A burst runs while shots follow at the weapon's rate; a longer gap starts a new one.
-	BurstTime = TimeSinceLastShot <= TimeBetweenShots + BurstBreakTime ? BurstTime + TimeSinceLastShot : 0.0f;
-
 	const float SpreadAngle = GetCurrentSpread();
 	const FVector SpreadDirection = bExact
 		? TraceDirection
 		: FMath::VRandCone(TraceDirection, FMath::DegreesToRadians(SpreadAngle));
+
+	// This shot went out at the bloom so far; now it opens the cone for the next one.
+	BloomAtLastShot = FMath::Min(GetCurrentBloom() + BloomPerShot, 1.0f);
+	LastShotWorldTime = GetWorld()->GetTimeSeconds();
 
 	// The spread moves the pattern's centre; the pellets fan out around it. One pellet
 	// at zero pellet spread skips the second random draw entirely, so every existing
@@ -511,28 +509,36 @@ EFireResult AWeaponBase::Fire(const FVector& TraceStart, const FVector& TraceDir
 	return EFireResult::Fired;
 }
 
+float AWeaponBase::GetCurrentBloom() const
+{
+	const float Rested = GetWorld()->GetTimeSeconds() - LastShotWorldTime - BloomDecayDelay;
+	return FMath::Max(BloomAtLastShot - FMath::Max(Rested, 0.0f) * BloomDecayRate, 0.0f);
+}
+
 float AWeaponBase::GetCurrentSpread() const
 {
-	const float BurstAlpha = FMath::Clamp(BurstTime / SustainedSpreadTime, 0.0f, 1.0f);
-	float Angle = Spread + SustainedSpread * BurstAlpha;
+	float Bloom = GetCurrentBloom();
+	float FocusMultiplier = 1.0f;
 
 	if (const AActor* Holder = GetOwner())
 	{
-		// On the move, worse — but a shootdodge flies as true as standing still.
+		// On the move the bloom counts for more — but a shootdodge flies as true as standing still.
 		const UShootdodgeComponent* Dodge = Holder->FindComponentByClass<UShootdodgeComponent>();
 		if (!(Dodge && Dodge->IsDodging()))
 		{
 			const float MoveAlpha = FMath::Clamp(Holder->GetVelocity().Size2D() / MovingSpreadFullSpeed, 0.0f, 1.0f);
-			Angle *= FMath::Lerp(1.0f, MovingSpreadMultiplier, MoveAlpha);
+			Bloom *= FMath::Lerp(1.0f, MovingSpreadMultiplier, MoveAlpha);
 		}
 
 		// Focus steadies the hand.
 		if (const UFocusComponent* Focus = Holder->FindComponentByClass<UFocusComponent>())
 		{
-			Angle *= Focus->GetSpreadMultiplier();
+			FocusMultiplier = Focus->GetSpreadMultiplier();
 		}
 	}
-	return Angle;
+
+	// Never wider than Spread: Max Payne's number is the cap.
+	return Spread * FMath::Min(Bloom, 1.0f) * FocusMultiplier;
 }
 
 void AWeaponBase::FireHitscan(const FVector& TraceStart, const FVector& SpreadDirection)

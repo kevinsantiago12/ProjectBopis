@@ -10,6 +10,8 @@ Each piece is marked as one of these:
 - **Have**: a pack piece we already use or have checked (named).
 - **Check**: a pack piece that might do. Look at it before buying or modelling.
 - **Need**: nothing in the packs is honestly this piece. Buy it or model it.
+- **Done**: we've made it ourselves (ClaudeMade, Tripo), named.
+- **Out**: no longer needed (a scope cut, dated).
 
 **Used in** gives mission numbers. A piece used by more missions comes first in each table. The sizes are
 real-world sizes to model to. The triangle counts are a suggested guide for the Xbox 360 / Max Payne 3 look on a
@@ -37,12 +39,12 @@ from them. All of them should use the shells' grid (whole and half metres) so th
 | Plastered house wall, plain, door hole, window hole, wide window | 2, 3, 4, 7, 11, 14 | **Have** | AsiaSlum `SM_HouseWall*` / `SM_HouseWindow_A/B`, `SM_HouseWallDoorFrmae_A_001/002`; Favela `SM_Wall_*`, `SM_WallDoor_01/02` |
 | Hollow-block wall, plywood wall, tin wall | 2, 3, 4, 7, 9, 12 | **Have** | our `MI_BackAlleys_HollowBlocks(_World)`, `T_Plywood`, corrugated sheets |
 | Shop front: 3 m and 6 m openings with roll-up frame | 2, 5, 7, 9, 11, 12 | **Have** | AsiaSlum `SM_RollupDoorFrame_A_001/002` |
-| Concrete frame: square column 0.4 × 0.4 m, beam, slab edge | 3, 5, 6, 8, 9, 12 | **Check** | Favela `SM_Wall_Column_02/03/05` are 3 m posts. Needs a cleaner, exposed-concrete version for the construction site. Plastered office columns: QAPoliceStation `SM_ColumnA` (1.02 m square), `_B` (half, on a wall), `_C` (0.53 m round), 3 m |
+| Concrete frame: square column 0.4 × 0.4 m, beam, slab edge | 3, 5, 6, 8, 9, 12 | **Have** | settled 2026-12-05: offices use QAPoliceStation `SM_ColumnA/B/C`; the site's bare frame is boxes from the generator in exposed concrete (that texture is the A6 Need). Favela `SM_Wall_Column_*` are thin posts, not frame columns |
 | Corrugated steel cladding panel (vertical) + girts | 5, 9, 10, 12, 13 | **Need** | warehouse walls, 1 × 6 m panels; the roof sheets are horizontal |
 | Steel portal frame: column (I-section), rafter, knee brace | 5, 9, 10, 12, 13 | **Need** | 6 m bays, 6–9 m eaves, so warehouses read as steel sheds |
 | Office wall: plastered, skirting, with door hole and with glazed top | 3, 6, 8 | **Have** | QAPoliceStation `SM_Wall_3m/_6m`, `_door`, `_MainDoor`, `SM_WallWindowInnerA/B_3m/_6m` (glazed top), `SM_Plinth_*`, `SM_Skirting_*`, corners, `SM_ColumnA-C`. 3 and 6 m modules, not 1 m. Was: 3 m storey, 1 m modules |
-| Glass partition: framed (aluminium), 1 m modules, door module | 6, 8 | **Check** | QAPoliceStation `SM_WindowInnerA/B_3m/_6m` + `_Glass`, `SM_WindowColumn`: black frames, 3/6 m. No broken state. Was: meeting rooms, offices. Breakable: needs a broken state |
-| Curtain wall / storefront glazing, 1.5 m modules, 3–4.5 m tall | 6, 8 | **Check** | QAPoliceStation `SM_Window_A` (one light) / `_B` (two) + `SM_Window_Glass`, `SM_WindowColumn` between: 3 × 3.3 m floor-to-floor modules, black fixed frames, 24–32 tris (found in the demo map, 2026-12-05). 3 m modules, not 1.5; stack them for a taller front. Was: the HQ's glass front, the hotel lobby and arcade |
+| Glass partition: framed (aluminium), 1 m modules, door module | 6, 8 | **Have** | settled 2026-12-05: QAPoliceStation `SM_WindowInnerA/B_3m/_6m` + `_Glass`, `SM_WindowColumn`, black frames. Breaking is a glass effect (a shatter swap and decals), not a new mesh |
+| Curtain wall / storefront glazing, 1.5 m modules, 3–4.5 m tall | 6, 8 | **Have** | settled 2026-12-05: QAPoliceStation `SM_Window_A/_B` + `SM_Window_Glass`, `SM_WindowColumn` between, 3 × 3.3 m floor-to-floor modules stacked a storey at a time |
 | Wood panel wall (dado + panel), cornice | 6, 8, 15 | **Need** | boardroom, executive office, VIP salon, study, library |
 | Mansion wall: smooth render, plinth, cornice, pilaster | 14, 15 | **Need** | the estate's exterior. The AsiaSlum and Favela kits read as slum. |
 | Ship's steel bulkhead: plain, with door, with porthole; frame ribs | 13 | **Need** | painted steel plate with weld seams, 2.2 m to the deckhead |
@@ -57,7 +59,7 @@ from them. All of them should use the shells' grid (whole and half metres) so th
 | Steel back door with barred top | 2, 5, 7, 9, 11, 12 | **Have** | Favela `SM_Metal_Door_01` |
 | Roll-up shutter, 1.9 m and 5.5 m | 2, 5, 7, 9, 11, 12 | **Have** | AsiaSlum `SM_RollupDoor_A_001/002` |
 | Steel gate (yard / street), sliding or swing | 5, 7, 12, 14 | **Have** | GatesPack (10 ornate, estate), Mission 1's steel gate |
-| Steel fire door with push bar, 1 × 2.1 m, single and double | 6, 8 | **Check** | QAPoliceStation `SM_DoorSteel_*` (`BP_DoorSteel`): steel door, no push bar. Was: stair cores, service corridors. "Propped fire doors" in HQ. |
+| Steel fire door with push bar, 1 × 2.1 m, single and double | 6, 8 | **Have** | settled 2026-12-05: QAPoliceStation `SM_DoorSteel_*` (`BP_DoorSteel`). A push bar is a small add-on to model if wanted |
 | Office door: flush timber with vision panel, frame and closer | 3, 6, 8 | **Have** | QAPoliceStation `SM_Door_*` (`BP_Door`), dark flush door |
 | Glass door, frameless or aluminium, single and double | 6, 8 | **Have** | QAPoliceStation `SM_MainDoor_*` (`BP_MainDoor`, `_DoorA`), black-framed glass. Was: lobbies, meeting rooms |
 | Hotel room door with number plate and peephole | 8 | **Need** | connecting door variant |
@@ -67,18 +69,18 @@ from them. All of them should use the shells' grid (whole and half metres) so th
 | Watertight door (oval, dogs, wheel) and hatch | 13 | **Need** | |
 | Cashier cage door (bars and counter hatch) | 8 | **Need** | |
 | Container doors (pair, locking bars) | 3, 5, 13 | **Need** | one opens with people inside (Mission 5, C2) |
-| Plywood door, crude, on strap hinges | 3, 7 | **Check** | Mission 3's office door is broken through by the enemy, so it needs a broken state |
+| Plywood door, crude, on strap hinges | 3, 7 | **Need** | settled 2026-12-05: nothing crude enough in the packs. Mission 3's office door is broken through by the enemy, so it needs a broken state |
 
 ### A3. Windows
 
 | Piece | Used in | Status | Notes |
 |---|---|---|---|
 | Casement windows, jalousies, window grilles | 2, 4, 7, 11, 14 | **Have** | AsiaSlum `SM_Window_A/B_*`, jalousies (both faces), `SM_SecurityWinodw_A_001` |
-| Office window: aluminium sliding, 1.2–2.4 m, tinted | 3, 6, 9, 12 | **Check** | QAPoliceStation `SM_Window_A/_B` + `_Glass`: black fixed frames, not sliding. Was: very 2002. Also for the site and port offices |
-| Glass office front onto a floor (gallery, auction office) | 9, 12 | **Check** | QAPoliceStation `SM_WallWindowInnerB_3m/_6m` (glazed from a 1.0 m sill) with `SM_WindowInnerB_*` + `_Glass`, or the `SM_Window_A/B` modules. Was: auctioneers' office over the hall, foreman's office over the machine shop |
+| Office window: aluminium sliding, 1.2–2.4 m, tinted | 3, 6, 9, 12 | **Have** | settled 2026-12-05: QAPoliceStation `SM_WindowInnerB_3m/_6m` has a centre divider and reads as a two-pane slider; give it an aluminium material instance (our own copy). The fixed `SM_Window_A/B` stay for glass fronts |
+| Glass office front onto a floor (gallery, auction office) | 9, 12 | **Have** | settled 2026-12-05: QAPoliceStation `SM_WallWindowInnerB_3m/_6m` (glazed from a 1.0 m sill) with `SM_WindowInnerB_*` + `_Glass`. Auctioneers' office over the hall, foreman's office over the machine shop |
 | Mansion window: tall, timber, with capiz shell panes, sliding | 14, 15 | **Need** | capiz windows read as wealthy Filipino at once |
 | Porthole, deckhouse window | 13 | **Need** | |
-| Steel louvre vent, industrial | 5, 9, 12 | **Check** | the vent blocks (alley dressing) may scale up |
+| Steel louvre vent, industrial | 5, 9, 12 | **Have** | settled 2026-12-05: AsiaSlum `SM_DecoStreet_A_009`, a louvred steel panel in a frame (rendered), scaled to the opening |
 
 ### A4. Stairs, ladders, rails
 
@@ -91,7 +93,7 @@ The shells have no stairs. Every level needs these to reach its upper floors.
 | Steel ladder, wall-fixed, 0.45 m wide, any height, with cage option | 3, 4, 5, 9, 10, 13 | **Done** | ClaudeMade `SteelKit/`: `SM_SteelLadder_1m`, `_0_5m`, `_Top`, `_Cage`. Was in no pack. Climbed under fire in 4, up a stack in 5, on the scaffold in 3. Needs the climbing system too. |
 | Steel stair: stringers, open grating treads, rails | 2, 5, 7, 9, 12 | **Done** | ClaudeMade `SM_SteelStair_1m`, `_2m`, `_3m` (rise). Ramp collision. | outside stairs, mezzanines, catwalk access |
 | Steel catwalk: grating deck, toe board, 1 m rail | 5, 9, 12 | **Done** | ClaudeMade `SM_SteelCatwalk_3m`, `_3m_OneRail`, `_1m`, `_1m_OneRail`, `_1m_End`, `_Corner`, `_Post`. | 1 m wide, 3 m modules |
-| Steel fire escape (zig-zag), Manila style | 2, 4 | **Check** | MiddleEast `*_Satir_*` is far too heavy (0.2–0.3M tris). Probably Need |
+| Steel fire escape (zig-zag), Manila style | 2, 4 | **Need** | settled 2026-12-05: AsiaSlum `Prefab_Merge_*_Satir_*` is the right zig-zag shape but 0.2–0.3M tris. Model one from the SteelKit stair, landing and rail pieces |
 | Timber stair, steep, open risers | 3, 7 | **Have** | Favela `SM_Stair_01` (6.3k tris: heavy) |
 | Grand stair: marble, curved or split, carved balustrade | 8, 15 | **Need** | the hotel lobby, the great hall. Hero piece |
 | Ship's ladder-stair (steep, 60°), with handrails | 13 | **Done** | ClaudeMade `SM_SteelStair_Ship`, 2.5 m. Step collision, too steep for a ramp. | |
@@ -137,7 +139,7 @@ The fittings all go in as `BP_Light_*` Blueprints, per the standing rule. Each n
 | Piece | Used in | Status | Notes |
 |---|---|---|---|
 | Bulb, fluorescent tube, cobra street lamp | all | **Have** | `BP_Light_*` |
-| Recessed troffer, 0.6 × 1.2 m, 2–4 tubes | 3, 6, 8, 9, 12 | **Check** | QAPoliceStation `SM_CeilingLampA/_B` (`BP_CeilingLamp`): surface-mounted strip fittings. Was: goes with the drop ceiling |
+| Recessed troffer, 0.6 × 1.2 m, 2–4 tubes | 3, 6, 8, 9, 12 | **Have** | settled 2026-12-05: QAPoliceStation `SM_CeilingLampA/_B` (`BP_CeilingLamp`), surface strip fittings, right for flat ceilings. A true recessed troffer comes with the drop ceiling (A5, Need). Needs our fill point light |
 | High-bay industrial lamp (sodium/mercury) | 5, 9, 10, 12, 13 | **Need** | warehouses, the machine shop |
 | Floodlight on a pole / mast | 5, 9, 10, 13, 14 | **Need** | port yards and the estate at night |
 | Chandelier (crystal), wall sconce | 8, 15 | **Need** | ballroom, casino, great hall |
@@ -166,12 +168,12 @@ This family unlocks the most levels.
 | Forklift | 5, 7, 8, 9, 10 | **Need** | toppled variant in 10 |
 | Reach stacker | 5 | **Need** | big hero vehicle |
 | Prime mover (truck tractor) | 5 | **Need** | |
-| Reefer truck (refrigerated box) | 9, 10 | **Check** | our box truck with a reefer unit? |
+| Reefer truck (refrigerated box) | 9, 10 | **Need** | settled 2026-12-05: no vehicle pack has one. Our `SM_Truck_Box` with a modelled reefer unit on the box front would do |
 | Fuel tanker truck, fuel tanks, pumps | 10 | **Need** | the fuel depot |
 | Pallet racking (uprights, beams), with stock on it | 5, 7, 9 | **Need** | rows that block sight. 2.7 m bays |
 | Crane leg (ship-to-shore or gantry), crane mast | 3, 13 | **Need** | a leg is enough, the rest off-screen |
 | Site cabins (portacabin, steel) | 5, 13 | **Need** | |
-| Chain-link fence, gate, customs fence | 5, 13 | **Check** | Megapack chain-link and steel fences |
+| Chain-link fence, gate, customs fence | 5, 13 | **Have** | settled 2026-12-05: Favela `SM_Metal_Fence_01/02`, 2.1 m chain-link panels on posts; gates from GatesPack or Mission 1's steel gate. The customs fence is the same panels, taller. No barbed wire (military) |
 | Pallets, crates, sacks, drums | all port | **Have** | Markets, Favela, AsiaSlum |
 
 ### B2. Fish and ice (Missions 9, 10, 11)
@@ -179,13 +181,13 @@ This family unlocks the most levels.
 | Piece | Used in | Status | Notes |
 |---|---|---|---|
 | Polystyrene fish boxes, plastic crates, tubs, trays, hooks | 9, 10, 11 | **Have** | Philippines_Markets. Stacks need to break |
-| Large plastic fish tubs (bañera), blue | 9, 10 | **Check** | Markets tubs, at a bigger size |
+| Large plastic fish tubs (bañera), blue | 9, 10 | **Have** | settled 2026-12-05: Philippines_Markets `SM_PlasticBox_01` is a rectangular plastic tub (rendered): scale it up about 1.6× and tint it blue (the pack's materials take a tint) |
 | Ice blocks (whole, broken), crushed ice | 9, 10, 11 | **Need** | |
 | Ice crusher, chute, ice store bins | 9, 10 | **Need** | the ice plant |
 | Weigh station: platform scale, hanging scale | 9 | **Need** | |
 | Brine tanks | 9 | **Need** | |
 | Packing tables, strapping machine | 9 | **Need** | |
-| Fish on the floor, scattered | 9, 10 | **Check** | Markets fish props |
+| Fish on the floor, scattered | 9, 10 | **Need** | settled 2026-12-05: the Markets pack has no fish, only fishballs on skewers |
 | Damage states: burnt truck, fallen box stacks, crates knocked down | 10 | **Need** | mostly variants of B1 and B2 pieces |
 
 ### B3. Office, 2002 (Missions 3, 5, 6, 7, 9, 12, 14, 15)
@@ -196,15 +198,16 @@ Shared by nearly every level. Needed early.
 |---|---|---|---|
 | Steel desk and timber desk, office chair (swivel), visitor chair | 3, 5, 6, 7, 9, 12, 15 | **Have** | QAPoliceStation steel desks `SM_Desk`/`_B`, `SM_SteelTankerDesk`/`_C`/`_D` (`BP_SteelTankerDesk_A-C`, drawers open), swivel `SM_ChairOffice` / `_Green` (green vinyl, very government), visitor `SM_Chair`/`_A`. Timber desk still Need. Was: one basketball-court desk exists |
 | Filing cabinet (4-drawer steel), steel cupboard, lockers | 3, 5, 6, 7, 9, 12 | **Have** | QAPoliceStation `SM_FileCabinetA-E` (+ `_A_Yellow`; `BP_FileCabinet*` with drawers), `SM_Cabinet`, `SM_LockerRoom*` + `SM_LockerRoomBench`, `SM_Rack` (steel shelving), `SM_StorageBox` |
-| CRT monitor, beige PC tower, keyboard | 3, 6, 7, 8, 9, 12 | **Done** | Tripo (2026-12-05, "use tripo3d, remake the monitor pc and keyboard"): `/Game/ThirdPerson/Props/CRTMonitor/SM_CRTMonitor` (2.8k tris), `PCTower/SM_PCTower` (1.9k), `Keyboard/SM_Keyboard` (3.1k), aged beige, worn, use these. The first ClaudeMade versions (same names) are still in `/Game/ThirdPerson/Props/ClaudeMade/OfficeTech/`: `SM_CRTMonitor` (15-inch, 1.1k tris, `MI_CM_Screen` has a `Glow` for a screen that's on), `SM_PCTower` (1.4k), `SM_Keyboard` (104 keys, 1.2k), `SM_Mouse` (ball mouse, 0.4k). Aged beige, no brands. Before: QAPoliceStation has only flat LCDs (`SM_PC`, `SM_PC1`), a modern laptop and slim keyboard: wrong era. `SM_ComputerMouse`, `SM_Mousepad` usable. Was: the CRT TV exists (AsiaSlum); a monitor is different |
+| CRT monitor, beige PC tower, keyboard, ball mouse | 3, 6, 7, 8, 9, 12 | **Need** | to buy (2026-12-07, "remove the pc set from the project, I will buy an actual asset for that"): our Tripo and ClaudeMade versions were deleted, and `Lvl_06_HQ`'s desks were cleared of them. QAPoliceStation has only flat LCDs (`SM_PC`, `SM_PC1`), a modern laptop and a slim keyboard: wrong era. `SM_ComputerMouse`, `SM_Mousepad` usable. The CRT TV exists (AsiaSlum); a monitor is different |
 | Landline phone, fax machine, answering machine | 3, 6, 7 | **Have** | phones: QAPoliceStation `SM_Phone`, `_A-C`; use the `SM_Phone*_Lite` copies (2.6k tris, not 8.1k) in `/Game/ThirdPerson/Props/ClaudeMade/Reduced/QAPoliceStation/`. Fax: ClaudeMade `SM_FaxMachine` (2026-12-05, `ClaudeMade/OfficeTech/`, thermal-paper fax with handset, 2k tris). Answering machine still Need. Was: Mission 3's answering machine is a voicemail inspect (hero) |
 | Typewriter | 6, 12 | **Done** | ClaudeMade `SM_Typewriter` (2026-12-05, `ClaudeMade/OfficeTech/`): manual, olive painted steel (`MI_CM_Painted_Olive`, Metal surface), chrome key stems and carriage, A4 sheet in the platen, 2.8k tris |
 | Paper: stacks, binders, folders, blueprints on the wall, plan table | 3, 6, 9 | **Have** | QAPoliceStation `SM_StackPapers`/`_A`, `SM_Papers`, `SM_RingBinder*`, `SM_Folder*`, `SM_Document`, trays, pens (not `SM_CaseFile`: printed "U.S. Marshal"). Blueprints and plan table still Need |
 | Safe (floor safe, wall safe) | 2, 5, 7, 8 | **Need** | |
-| Radio table: base-station radio, CB set | 7 | **Check** | QAPoliceStation `SM_RadioSets` (handheld radios in a charger bank; `SM_RadioSets_Lite`, 2k tris), `SM_WalkieTalkie`. No base station |
+| Handheld radios in a charger bank | 7 | **Have** | settled 2026-12-05: QAPoliceStation `SM_RadioSets` (`_Lite`, 2k tris), `SM_WalkieTalkie` |
+| Radio table: base-station radio, CB set | 7 | **Need** | settled 2026-12-05: no base station in the packs |
 | Wall clock, calendar, whiteboard, cork board | 3, 6, 7, 9, 12 | **Have** | QAPoliceStation `SM_Clock`/`B` (`BP_Clock`, moving hands), `SM_InformationBoard_01-08` (cork, white, on stands; `_01_Lite` 2.5k and `_05_Lite` 2.2k tris). Calendar still Need |
 | Water dispenser (5-gallon bottle) | 3, 6, 9, 12 | **Have** | QAPoliceStation `SM_WaterCooler` (`BP_WaterCooler`) + `SM_Water`, `SM_Bottle*` 5-gallon bottles. Not `SM_WaterCoolerModern`. Was: very PH |
-| Window air conditioner | 3, 6, 7, 9, 12 | **Check** | MiddleEast `SM_Windows_04` (already in alley dressing) |
+| Window air conditioner | 3, 6, 7, 9, 12 | **Have** | settled 2026-12-05: MiddleEast `SM_Windows_04`, a window-type AC in a timber frame (rendered), already in the alley dressing |
 | Electric fan (stand, desk, wall) | most | **Have** | stand fan: QAPoliceStation `BP_Fan` (`SM_FanStand/Head/Blades`, chrome cage; `SM_FanHead_Lite` 2.8k tris). Desk and wall fans still Check. Was: AsiaSlum `SM_Fan_A_001/002` is a ceiling fan only |
 
 ### Pack check: QAPoliceStation (2026-12-04)
@@ -248,19 +251,23 @@ Checked from the assets' own thumbnails, not in the editor. The rows above now n
 | Piece | Used in | Status | Notes |
 |---|---|---|---|
 | Reception desk (curved, stone or veneer) | 6, 8 | **Need** | |
-| Executive desk, leather chair, credenza | 6, 15 | **Check** | QAPoliceStation `SM_Armchair`/`B` leather executive chairs; use `SM_Armchair_Lite`/`SM_ArmchairB_Lite` (4.5k, not 17k) |
-| Conference table (8–12 seat), conference chairs | 6 | **Check** | QAPoliceStation `SM_MeetingTable`, `SM_TableRound_module` / `_corner`, `SM_TableIsland` |
-| Sofa set (leather), coffee table | 6, 8, 15 | **Check** | QAPoliceStation `SM_Sofa`, black leather; use `SM_Sofa_Lite` (4k, not 12k). Was: AsiaSlum sofas read as home, not office |
-| Cubicle partitions (fabric, 1.5 m) | 6 | **Need** | the campaign floor |
-| Campaign material: poster boards, banners, stacks of leaflets, standees | 6 | **Check** | posters exist (Project_Bopis_Posters); the boards and stands don't |
+| Executive leather chair | 6, 15 | **Have** | settled 2026-12-05: QAPoliceStation `SM_Armchair_Lite` / `SM_ArmchairB_Lite` (4.5k, not 17k) |
+| Executive desk (timber), credenza | 6, 15 | **Need** | settled 2026-12-05: the pack's desks are steel tanker desks; no timber executive desk |
+| Conference table (8–12 seat), conference chairs | 6 | **Have** | settled 2026-12-05: QAPoliceStation `SM_MeetingTable`, `SM_TableRound_module` / `_corner`, `SM_TableIsland`, with `SM_Chair` / `SM_ChairOffice` |
+| Leather sofa | 6, 8, 15 | **Have** | settled 2026-12-05: QAPoliceStation `SM_Sofa_Lite` (4k, not 12k), black leather |
+| Coffee table | 6, 8, 15 | **Need** | settled 2026-12-05: none in the packs |
+| Cubicle partitions (fabric, 1.5 m) | 6 | **Done** | the campaign floor. ClaudeMade `Cubicle/` (2026-12-06): `SM_CubiclePanel_150` / `_120` / `_90` / `_60`, `_Post`, `_Worksurface_150` / `_Corner`, `_Pedestal`, and a whole L station `SM_CubicleWorkstation`. Fabric tints Blue, Grey, Teal. UCX collision. Not yet placed. |
+| Campaign material: poster boards, banners, stacks of leaflets, standees | 6 | **Need** | settled 2026-12-05: the posters exist (Project_Bopis_Posters); the boards, banners, standees and leaflet stacks don't |
 | Function hall: stage, lectern, round tables, banquet chairs, bar | 6, 8 | **Need** | shared with the hotel ballroom |
-| Press room: lectern with mics, rows of chairs, backdrop | 6 | **Check** | QAPoliceStation `SM_Pulpit` (lectern), `SM_Microphone` (gooseneck), `SM_Chair` for rows. Backdrop still Need |
-| Security office: CCTV monitor wall, desk, key cabinet | 6, 8 | **Check** | QAPoliceStation `SM_CCTV` (dome camera) only |
+| Press room: lectern with mics, rows of chairs | 6 | **Have** | settled 2026-12-05: QAPoliceStation `SM_Pulpit`, `SM_Microphone` (gooseneck), `SM_Chair` in rows |
+| Press room backdrop | 6 | **Need** | settled 2026-12-05: a printed step-and-repeat or banner wall; wording is the user's |
+| Security office: CCTV cameras, desk | 6, 8 | **Have** | settled 2026-12-05: QAPoliceStation `SM_CCTV` (dome camera), steel desks and chairs |
+| CCTV monitor wall, key cabinet | 6, 8 | **Need** | settled 2026-12-05: no CRT monitor bank or key cabinet; the bought CRT could be stacked into a wall |
 | Turnstiles, security desk, metal-detector arch | 6 | **Need** | |
 | Lift doors (steel, with call buttons) | 6, 8 | **Need** | |
 | Planters (large, potted indoor palms) | 6, 8, 14, 15 | **Need** | |
 | Car park: storage cages, ticket booth, barrier arm, wheel stops, column guards | 6, 8 | **Need** | the cars themselves are covered |
-| Pantry, canteen: counters, tables, chairs, fridges | 6, 8 | **Check** | Markets steel kitchen, AsiaSlum fridges |
+| Pantry, canteen: counters, tables, chairs, fridges | 6, 8 | **Have** | settled 2026-12-05: Markets steel kitchen counters, sinks and fryers, AsiaSlum fridges, QAPoliceStation tables, chairs and water cooler |
 | Print room: photocopier, guillotine | 2, 6 | **Need** | |
 
 ### B5. Hotel and casino (Mission 8)
@@ -298,15 +305,17 @@ Checked from the assets' own thumbnails, not in the editor. The rows above now n
 | Pool bar | 14 | **Need** | shares the bar pieces (B5) |
 | **Cockpit arena** (sabungan): tiered timber seats, pit with low wall | 14 | **Need** | very PH. Hero set |
 | Fighting-cock cages (teepee coops) | 14 | **Need** | |
-| Guards' barracks: bunks, lockers, table | 14 | **Check** | lockers: QAPoliceStation `BP_SM_LockerRoom*`, `BP_LockerRooms`, `SM_LockerRoomBench`; bunks? AsiaSlum beds |
-| Motor pool: tools, jacks, tyres, oil drums | 14 | **Check** | tyres and drums have; jacks and tool chests need |
+| Guards' barracks: bunks, lockers, table | 14 | **Have** | settled 2026-12-05: AsiaSlum `SM_Bed_A_003` and `SM_Bed_B_001` are steel double bunks (rendered), mattresses `SM_Bed_A_002/004/005`; QAPoliceStation lockers (`BP_SM_LockerRoom*`, `SM_LockerRoomBench`) and tables |
+| Motor pool: tyres, oil drums | 14 | **Have** | settled 2026-12-05: MiddleEast `SM_wheel_01`, the drums (Markets, Favela) |
+| Motor pool: jacks, tool chests | 14 | **Need** | settled 2026-12-05: none in the packs |
 | Great hall: rugs, chandelier, carved furniture, portraits | 15 | **Need** | |
 | Trophy room: mounted heads, display cases, gun cabinet | 15 | **Need** | guns we have |
 | Library and study: bookcases, desk, globe, leather chairs | 15 | **Need** | |
 | Dining room: long table, high-back chairs, sideboard | 15 | **Need** | |
 | Sala: sofa set, narra furniture, religious images, altar | 15 | **Need** | Filipino big-house look: narra wood, Santo Niño altar |
 | Master suite: four-poster bed, dresser, walk-in | 15 | **Need** | |
-| Garden shed, potted plants, garden tools | 15 | **Check** | plants exist |
+| Potted plants | 15 | **Have** | settled 2026-12-05: AsiaSlum `SM_Palnt_A_001..003`, Favela `SM_Plant_*` |
+| Garden shed, garden tools | 15 | **Need** | settled 2026-12-05: none in the packs |
 
 ### B7. Ship (Mission 13)
 
@@ -336,10 +345,11 @@ a ship". The hull, deckhouse and deck pieces above are expected from the planned
 | Workbench (steel), vise, tool wall (pegboard) | 3, 12 | **Need** | |
 | Metal stock: bar, tube, sheet racks; shavings decal | 12 | **Need** | |
 | Forge, anvil, quench tank, welding screens, welder | 12 | **Need** | the metal shop |
-| Gun racks (wall and free-standing), gun crates | 12, 15 | **Check** | QAPoliceStation `SM_StorageShelvingWeapon` / `_open` (`BP_StorageShelvingWeapon_*_section`): police weapon locker shelving. Was: guns themselves we have |
-| Test range: baffles, target stands, shooting bench | 12 | **Check** | QAPoliceStation `SM_Target` (paper target sheet) only. Was: the boss arena |
+| Gun racks (wall and free-standing), gun crates | 12, 15 | **Have** | settled 2026-12-05: QAPoliceStation `SM_StorageShelvingWeapon` / `_open` (police weapon cabinets, 4k tris), wooden crates (Markets, Favela) as gun crates; the guns are ours |
+| Paper targets | 12 | **Have** | settled 2026-12-05: QAPoliceStation `SM_Target` (rendered) |
+| Test range: baffles, target stands, shooting bench | 12 | **Need** | settled 2026-12-05: none in the packs |
 | Assembly tables with parts trays | 12 | **Need** | |
-| Scrap: car bodies, scrap piles, engine blocks | 12 | **Check** | vehicle packs may give wrecks |
+| Scrap: scrap piles, engine blocks | 12 | **Need** | settled 2026-12-05: none in the packs. No car bodies (user, 2026-12-05: "drop the cars from the list, scrap is scrap") |
 
 ### B9. Construction site (Mission 3)
 
@@ -347,10 +357,12 @@ a ship". The hull, deckhouse and deck pieces above are expected from the planned
 |---|---|---|---|
 | Coco-lumber shoring props (forest) | 3 | **Need** | many and cheap |
 | Scaffold (bamboo or steel tube) with plank lift, bracing, ladder | 3 | **Need** | bamboo scaffold is very PH 2002 |
-| Rebar: starter bars, bundles, stacks | 3 | **Check** | rebar is in the street dressing |
+| Rebar: starter bars, bundles, stacks | 3 | **Have** | settled 2026-12-05: generated, not a mesh: `passes/street.py` already makes starter bars (12-tri thin boxes, `DR_REBAR`); bundles and stacks are the same bars |
 | Formwork: column boxes, plywood | 3 | **Need** | |
-| Hoarding (plywood, painted), site gate | 3 | **Check** | plywood we have |
-| Cement bags, sand and gravel heaps, hollow-block stacks | 3 | **Check** | sacks may do for bags |
+| Hoarding (plywood, painted), site gate | 3 | **Have** | settled 2026-12-05: boxes in the user's plywood (`MI_BackAlleys_Plywood_World`), painted or bare; the site gate from GatesPack or Mission 1's steel gate |
+| Hollow-block stacks | 3 | **Have** | settled 2026-12-05: generated boxes in `MI_BackAlleys_HollowBlocks_World` |
+| Cement bags | 3 | **Have** | settled 2026-12-05: the Markets rice sacks (`SM_Rice_Bag_*`) retextured as cement (user: "the cement bags, just retexture to rice", "cement rather"): a cement-sack material on our own texture copy; the pack's images stay unedited |
+| Sand and gravel heaps | 3 | **Done** | Tripo 2026-12-05: `/Game/ThirdPerson/Props/SandHeap/SM_SandHeap` (2.2k tris, Sand surface) and `GravelHeap/SM_GravelHeap` (2.6k tris, Rock), each 2.5 m across and 1 m high, one hull, LODs 50 / 25 % |
 | Concrete mixer (drum), wheelbarrow | 3 | **Need** | |
 | Dump truck | 3 | **Need** | |
 | Portalets | 3 | **Need** | |
@@ -365,10 +377,10 @@ a ship". The hull, deckhouse and deck pieces above are expected from the planned
 | Hanging plastic sheeting with slits | 7 | **Need** | moves when a man passes, lets shots through |
 | Processing tables, scales, bags of product, packing boxes | 7 | **Need** | |
 | Generator (portable) | 7, 3 | **Need** | |
-| Bunks (steel, double), mattresses | 7, 2, 14 | **Check** | Favela mattresses; QAPoliceStation `SM_Mattress` (thin, 0.75 × 1.95 m) and `SM_PrisonBed` (steel shelf bed). Double bunks still Need |
+| Bunks (steel, double), mattresses | 7, 2, 14 | **Have** | settled 2026-12-05: AsiaSlum `SM_Bed_A_003` (rusty) and `SM_Bed_B_001` (white) are steel double bunks (rendered); mattresses AsiaSlum `SM_Bed_A_002/004/005`, Favela, QAPoliceStation `SM_Mattress` |
 | Counting room: money stacks, counting machine | 7 | **Need** | |
 | Water tank on a stand | 7 | **Have** | MiddleEast tank and stand |
-| Van | 7 | **Check** | vehicle packs |
+| Van | 7 | **Need** | settled 2026-12-05: the vehicle packs have a box truck, pickup, hatchback, sedan, SUVs and a sports car, no van |
 
 ### B11. Restaurant, print shop, document lab (Mission 2)
 
@@ -389,8 +401,8 @@ a ship". The hull, deckhouse and deck pieces above are expected from the planned
 | Roof dressing: tanks, laundry, aerials, chairs, drums, tyres, crates | 4 | **Have** | as listed in the coverage report |
 | Pigeon coop | 4 | **Need** | |
 | Cell site: cabinets and lattice mast | 4 | **Need** | |
-| Billboard frame | 4 | **Check** | Megapack `SM_Billboards_01/02` (Yakohama) |
-| Footbridge with a gate | 4 | **Check** | Megapack `SM_Bridge*` |
+| Billboard frame | 4 | **Need** | settled 2026-12-05: Yakohama `SM_Billboards_01/02` are flat boards with no frame (rendered); the rooftop steel frame needs modelling |
+| Footbridge with a gate | 4 | **Have** | settled 2026-12-05: MiddleEast `SM_bridge_01`, a 10 m plank bridge on a steel frame with rails (rendered, 2.4k tris), right for a rooftop crossing; the gate from Mission 1's steel gate. Yakohama `SM_Bridge_01` is a road deck, no |
 | City skyline backdrop (towers, lights) | 4, epilogue | **Need** | cards or low-poly blocks |
 
 ### B13. Small shared items
