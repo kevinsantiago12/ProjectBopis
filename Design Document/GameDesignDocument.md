@@ -613,9 +613,9 @@ rest. Isa calls: she has found the ship.
 ### The thirteenth case: the ship
 
 With Isa covering him from across the basin, he fights through the docks to
-the ship meant to carry the victims overseas, then alone down through its
-decks to the hold where they are kept. He frees them, and Isa takes them to
-safety.
+the ship meant to carry the victims overseas, then alone along its decks,
+round its deckhouse and up to the bow, where they are kept in a container. He
+frees them, and Isa takes them to safety.
 
 ### The fourteenth case: the estate
 

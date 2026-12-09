@@ -36,3 +36,14 @@ Thumbs.db
 /tsk_*
 # Tripo API key (2026-12-05): already covered by Saved/, listed explicitly so it stays ignored if that rule changes.
 /Saved/Tripo/api_key*
+
+# Generation side only, not game assets (2026-12-09, user: "only game assets should be pushed up").
+# Headless run logs (RunUnreal.ps1 writes <script>_log.txt / _log_stdout.txt; UE keeps _log-backup-* copies).
+/Tools/**/*_log.txt
+/Tools/**/*_log_stdout.txt
+/Tools/**/*_log-backup-*.txt
+/Tools/**/*.log
+# Build-script preview renders and Blender's backups. ClaudeMade .blend files are rebuilt by their scripts.
+/ArtSource/**/preview*.png
+/ArtSource/**/*.blend1
+/ArtSource/3d Models/ClaudeMade/**/*.blend

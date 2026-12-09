@@ -24,11 +24,15 @@ SHARED = DEST + "/Shared"
 PHYS = "/Game/ImpactsVFXVol1/Materials/Physical_Materials/"
 PROPS = ["Batya", "Banga", "Palayok", "Palayok_Lid", "Kaldero", "Kaldero_Lid", "Kawali", "FishballWok", "ClayKalan",
          "Gasera", "Pandakot", "SqueezeBottle", "SauceTub", "SkewerCup", "Bilao", "BanigRolled", "IhawGrill",
-         "PlasticDrawer", "PlasticDrawer_Body", "PlasticDrawer_DrawerBig", "PlasticDrawer_DrawerSmall"]
+         "PlasticDrawer", "PlasticDrawer_Body", "PlasticDrawer_DrawerBig", "PlasticDrawer_DrawerSmall", "Tabo", "Timba"]
 # props whose FBX carry UCX boxes (kept), and props that get auto LODs (screen size per LOD, triangle share per LOD)
-PROPS_UCX = {"PlasticDrawer", "PlasticDrawer_Body", "PlasticDrawer_DrawerBig", "PlasticDrawer_DrawerSmall"}
+PROPS_UCX = {"PlasticDrawer", "PlasticDrawer_Body", "PlasticDrawer_DrawerBig", "PlasticDrawer_DrawerSmall", "Tabo", "Timba"}
 PROPS_LOD = {"PlasticDrawer": [(1.0, 1.0), (0.35, 0.45), (0.15, 0.2)], "PlasticDrawer_Body": [(1.0, 1.0), (0.35, 0.5)],
-             "PlasticDrawer_DrawerBig": [(1.0, 1.0), (0.25, 0.5)], "PlasticDrawer_DrawerSmall": [(1.0, 1.0), (0.2, 0.5)]}
+             "PlasticDrawer_DrawerBig": [(1.0, 1.0), (0.25, 0.5)], "PlasticDrawer_DrawerSmall": [(1.0, 1.0), (0.2, 0.5)],
+             "Tabo": [(1.0, 1.0), (0.2, 0.5), (0.08, 0.25)], "Timba": [(1.0, 1.0), (0.3, 0.5), (0.12, 0.25)]}
+LOD_GROUP = {"Tabo": "SmallProp", "Timba": "SmallProp"}      # headless LOD group (default LargeProp)
+# CLAUDEMADE_ONLY=Tabo,Timba: only those props (and no SETS). A full run re-applies LOD groups to meshes that exist.
+ONLY = [s for s in os.environ.get("CLAUDEMADE_ONLY", "").split(",") if s]
 # other ClaudeMade sets, (ArtSource folder under ClaudeMade, Content folder under DEST, names). Their FBX carry UCX boxes
 # (a piece without them, the mouse, gets UE's auto box).
 SETS = [("OfficeTech", "OfficeTech", ["FaxMachine", "Typewriter"])]   # the PC set was removed 2026-12-07 (a bought asset replaces it)
@@ -254,12 +258,15 @@ def set_lods(path, lods):
     m = unreal.load_asset(path)
     sms = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
     if not sms:
+        if m.get_num_lods() > 1:
+            say("%s: LODs kept" % m.get_name()); return
+        group = LOD_GROUP.get(m.get_name()[3:], "LargeProp")
         try:
-            m.set_lod_group("LargeProp", True)
+            m.set_lod_group(group, True)
         except Exception as e:
             say("%s: no LOD group (%s), LODs left for the editor" % (m.get_name(), e)); return
         eal.save_loaded_asset(m)
-        say("%s: LargeProp LOD group, %d LODs, tris %s" % (m.get_name(), m.get_num_lods(),
+        say("%s: %s LOD group, %d LODs, tris %s" % (m.get_name(), group, m.get_num_lods(),
                                                          [m.get_num_triangles(i) for i in range(m.get_num_lods())]))
         return
     if sms.get_lod_count(m) > 1:
@@ -279,10 +286,12 @@ def set_lods(path, lods):
 
 
 for name in PROPS:
+    if ONLY and name not in ONLY:
+        continue
     import_mesh(SRC, DEST + "/" + name.split("_")[0], name, name in PROPS_UCX)
     if name in PROPS_LOD:
         set_lods(DEST + "/" + name.split("_")[0] + "/SM_" + name, PROPS_LOD[name])
-for art, content, names in SETS:
+for art, content, names in ([] if ONLY else SETS):
     for name in names:
         import_mesh(os.path.join(os.path.dirname(SRC), art), DEST + "/" + content, name, True)
 say("DONE")

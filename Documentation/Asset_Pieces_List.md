@@ -56,6 +56,7 @@ from them. All of them should use the shells' grid (whole and half metres) so th
 | Piece | Used in | Status | Notes |
 |---|---|---|---|
 | House door, 0.9 × 2.1 m: plain, glazed, louvred | 2, 3, 4, 7, 11, 14 | **Have** | AsiaSlum `SM_HouseDoor_A_*`, `B_001..003`; Favela `SM_Door_01/_Blue/_Green` |
+| Wooden house door: panel, flush with louvre vent, plank on Z brace | 1, 2, 3, 4, 7, 11, 14 | **Done** | ClaudeMade `SM_Door_Wood_Panel`, `_FlushVent`, `_Plank` (103.8 × 213.7 cm, the S4 jamb), swinging as `BP_SwingDoor_CM_Wood_*` |
 | Steel back door with barred top | 2, 5, 7, 9, 11, 12 | **Have** | Favela `SM_Metal_Door_01` |
 | Roll-up shutter, 1.9 m and 5.5 m | 2, 5, 7, 9, 11, 12 | **Have** | AsiaSlum `SM_RollupDoor_A_001/002` |
 | Steel gate (yard / street), sliding or swing | 5, 7, 12, 14 | **Have** | GatesPack (10 ornate, estate), Mission 1's steel gate |
@@ -90,6 +91,8 @@ The shells have no stairs. Every level needs these to reach its upper floors.
 |---|---|---|---|
 | Concrete flight, 1.2–1.8 m wide, with half landing | 2, 3, 4, 6, 7, 8, 11, 14, 15 | **Have** | AsiaSlum `SM_Stair_A_001/002`, Favela `SM_Old_Stair_01/02`; `TRAP_Stair3` steep-flight setup (Mission 1). Offices: QAPoliceStation `SM_Stairs` (a 6 × 2.8 m dog-leg core rising 3.3 m, 219 tris) + `_walls`, chrome `_rails_A-D` (2.5–2.8k tris each), `_balustrade` |
 | Pipe handrail and balcony rail | all | **Have** | AsiaSlum `SM_StairRail_A/B/C_*`, `SM_Rail_A_001`; Favela `SM_MetalRail_01/02` |
+| House banister: steel bars, wooden handrail, newels | 1 (S4), any house stair | **Done** | ClaudeMade `SM_Banister_Slope_6/_3/_2`, `_Level_1m/_0_5m`, `_Post`, sized to S4's stairs, 0.90 m on stair and landing, joined by mitre. On all three S4 stairs. Repaint by material |
+| Steel pipe rail (warehouse): 42 mm handrail, mid rail, toe board, posts | 1 (S5 bodega), warehouses | **Done** | ClaudeMade `SM_PipeRail_KitFlight`, `_KitFlightHead` (fitted to the bodega's kit flights), `_Level_2m/_1m/_0_5m`, `_Post`, grey steel, 0.90 m. On the bodega stair and mezzanine edge |
 | Steel ladder, wall-fixed, 0.45 m wide, any height, with cage option | 3, 4, 5, 9, 10, 13 | **Done** | ClaudeMade `SteelKit/`: `SM_SteelLadder_1m`, `_0_5m`, `_Top`, `_Cage`. Was in no pack. Climbed under fire in 4, up a stack in 5, on the scaffold in 3. Needs the climbing system too. |
 | Steel stair: stringers, open grating treads, rails | 2, 5, 7, 9, 12 | **Done** | ClaudeMade `SM_SteelStair_1m`, `_2m`, `_3m` (rise). Ramp collision. | outside stairs, mezzanines, catwalk access |
 | Steel catwalk: grating deck, toe board, 1 m rail | 5, 9, 12 | **Done** | ClaudeMade `SM_SteelCatwalk_3m`, `_3m_OneRail`, `_1m`, `_1m_OneRail`, `_1m_End`, `_Corner`, `_Post`. | 1 m wide, 3 m modules |
@@ -413,6 +416,8 @@ a ship". The hull, deckhouse and deck pieces above are expected from the planned
 | Police patrol car (2002 PNP) | 1, 4, 6 | **Need** | not in QAPoliceStation (no vehicles; checked 2026-12-05) |
 | Cleaning can (metal, rolled) | 5 | **Need** | the MiddleEast tin has Cyrillic |
 | Plastic sheeting / tarps | 2, 7 | **Have** | as covers only |
+| Filipino wooden shelves: estante, wall shelf | 1, 2, 3, 4, 7, 11, 14 | **Done** | ClaudeMade `SM_Shelf_Estante` (open, 1.82 m), `_WallShelf` (plain, square, two shelves), raw wood |
+| Covered plastic dish drainer (plate comb, cutlery caddy, cup grid, frosted hood) | 1, 2, 3, 4, 7, 11, 14 | **Done** | ClaudeMade `SM_DishRack` (rounded moulded tray) + `_Hood` (frosted, translucent, hinged, opens) + `_Dishes` (tumblers, cutlery), blue, generic (no brand). Replaces the paminggalan |
 | Fire extinguisher, fire hose cabinet, exit sign | 6, 8, 9, 12, 13 | **Have** | QAPoliceStation `SM_Extinguisher_*`, `SM_Case_*` / `BP_CaseFireSafety` (glazed cabinet), `SM_SignExit` / `_Green` / `SM_SignEmergencyExit`, `SM_FireAlarm_*`, `SM_FireSensor`, `SM_FireSprinkler_*`. Was: cheap, everywhere indoors |
 
 ---

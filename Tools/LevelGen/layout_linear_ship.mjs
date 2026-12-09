@@ -2,11 +2,13 @@
 // MISSION 13). Act III, chapter 3. Level: Lvl_13_Ship.
 //   node Tools/LevelGen/layout_linear_ship.mjs
 // writes Design Document/Linear_Ship_Layout.html and .json.
-// Forked from layout_linear_hotel.mjs (Mission 8). Metres from the NW corner, x east, y south. Three sheets by depth: 0 the dock
-// (0) and the ship's main deck (+3), 1 the lower deck (-1.5: crew quarters, the engine room), 2 the holds (-6).
+// Forked from layout_linear_hotel.mjs (Mission 8). Metres from the NW corner, x east, y south. One sheet: the dock (0), the ship's
+// main deck (+3) and the deckhouse's boat deck (+5.8), heights per area.
 // The scenario's shape: on land first, round dock houses, storage and the waterfront, the most professional enemies so far, Isa
-// covering him with a rifle from outside; aboard, her view ends: a solo assault through steel corridors, crew quarters, machinery
-// and the holds; the captives found and freed (nothing graphic); Isa takes them on; he goes back to the hideout.
+// covering him with a rifle from outside; then the ship alone; the captives found and freed (nothing graphic); Isa takes them on.
+// Exterior only (user, 2026-12-05: "for 13, I think we keep the level exterior only, since one of the planned packs have a ship"):
+// no ship interior. Redrawn 2026-12-09 (user: "the ship part of that needs to be exterior only, ending in finding the container at
+// the last section of the ship"): the deck, round the deckhouse and over its boat deck, ending at their container on the foredeck.
 // Isa is a working name (lore). The lead is "he" (Claude-Rules §7). Gunmen and pickups are rough guides (user, 2026-11-12).
 import fs from "node:fs";
 import path from "node:path";
@@ -17,11 +19,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const OUT_HTML = path.join(ROOT, "Design Document", "Linear_Ship_Layout.html");
 const OUT_JSON = path.join(ROOT, "Design Document", "Linear_Ship_Layout.json");
 
-const SHEETS = [0, 1, 2], FH = f => [0, -1.5, -6][f], DECK_H = 3;
-const fName = f => ["the dock and the main deck", "the lower deck, -1.5", "the holds, -6"][f];
+const SHEETS = [0], FH = () => 0, DECK_H = 3, BOAT_H = 5.8, STACK_H = DECK_H + 1.2 + 2 * 2.6, FCSLE_H = 5.4;
+const fName = () => "the dock and the ship";
 const hName = h => (h === 0 ? "the dock" : h < 0 ? `${h}` : `+${String(+h.toFixed(1)).replace(/\.0$/, "")}`);
-const TINT = [100, 101];
-const PROF = { h0: -7, scale: 4, lines: [-6, -1.5, 0, 3], vy: 58 };
+const TINT = [0, 10];
+const PROF = { h0: -2, scale: 5, lines: [0, DECK_H, BOAT_H], vy: 58 };
 const BLD = [0, 0, 0, 0];
 
 const SECTIONS = [
@@ -35,64 +37,65 @@ const SECTIONS = [
     what: "Racked pallets and crates; out its north door onto the apron.",
     label: { 0: [47, 62.4] } },
   { id: 4, name: "The quay, the gangway", ground: "the dock", kind: "fight + cutscene",
-    what: "Alongside the ship: a container stack, a crane leg, a forklift. Up the gangway, where her view ends (C2).",
-    label: { 0: [55, 40.6] } },
-  { id: 5, name: "The main deck", ground: "the main deck", kind: "fight",
-    what: "Hatch covers, deck containers, winches, the mast houses; into the deckhouse and down its companionway.",
-    label: { 0: [24, 4.4] } },
-  { id: 6, name: "The crew quarters", ground: "the lower deck", kind: "fight",
-    what: "Steel corridors, cabins, the mess and galley.",
-    label: { 1: [12, 6.8] } },
-  { id: 7, name: "The engine room", ground: "the lower deck", kind: "fight",
-    what: "Two engines, a pump, the generators; the stair down into the after hold.",
-    label: { 1: [31, 6.8] } },
-  { id: 8, name: "The after hold", ground: "the holds", kind: "wave encounter",
-    what: "The big compartment: containers stacked in it. Waves (F9).",
-    label: { 2: [40, 6.8] } },
-  { id: 9, name: "The forward hold", ground: "the holds", kind: "fight + cutscene",
-    what: "Through the bulkhead: more containers, and the one they're in (I1, C3). The ladder up to the bow.",
-    label: { 2: [70.6, 6.8] } },
-  { id: 10, name: "The deck, from the bow", ground: "the main deck", kind: "fight + the end",
-    what: "Up at the bow, back along the deck to the gangway, the other way from S5 (F11, C4).",
-    label: { 0: [62, 4.4] } },
+    what: "Alongside the ship: a container stack, a crane leg, a truck, a forklift. Up the gangway, where her help thins out (C2).",
+    label: { 0: [47, 40.6] } },
+  { id: 5, name: "The crossdeck", ground: "the main deck", kind: "fight",
+    what: "Amidships, between the two hatches: the ship's crane, a ventilator, a mast house. The gangway comes up here.",
+    label: { 0: [48, 1.8] } },
+  { id: 6, name: "The quay side, the aft deck", ground: "the main deck", kind: "fight",
+    what: "Aft along the walkway between the stacked containers and the rail, out onto the aft deck: winches, deck stores, bitts.",
+    label: { 0: [28, 4.4] } },
+  { id: 7, name: "The deckhouse, outside", ground: "the stern and the boat deck", kind: "fight",
+    what: "Past the deckhouse, round the stern, up its ladder onto the boat deck: round the wheelhouse, the lifeboat. Not entered.",
+    label: { 0: [-3, 4.4] } },
+  { id: 8, name: "The basin side, back to the crossdeck", ground: "the main deck", kind: "wave encounter",
+    what: "Down the boat deck's forward ladder, across the aft deck and forward along the basin side, into the crossdeck again. Waves (F9).",
+    label: { 0: [8, 1.8] } },
+  { id: 9, name: "The forward hatch", ground: "the main deck", kind: "fight",
+    what: "Two narrow walkways either side of the forward hatch's stacked containers; they meet at the foredeck.",
+    label: { 0: [72, 4.4] } },
+  { id: 10, name: "The foredeck, the container", ground: "the main deck", kind: "fight + the end",
+    what: "The last of the ship, under the forecastle: one container lashed apart from the cargo, its doors chained (F11, I1, C3).",
+    label: { 0: [70, 1.8] } },
 ];
 const A = (id, sec, f, kind, x0, y0, x1, y1, label = "", o = {}) => ({ id, sec, f, kind, x0, y0, x1, y1, h: FH(f), label, ...o });
 const OFF = (id, f, x0, y0, x1, y1, label = "sheds", h = FH(f) + 4) => A(id, 0, f, "off", x0, y0, x1, y1, label, { h });
-const STAIR_G = [40, 26, 43, 34];      // the gangway, up north from the quay to the deck (+3)
-const STAIR_A = [14, 20, 20, 25];      // the deckhouse's companionway, the lower deck up west to the deckhouse
-const STAIR_H = [40.25, 15, 44.25, 19]; // the engine room's stair, the after hold up west to the engine room
-const STAIR_F = [84, 9, 88, 14];       // the forward hold's ladder-stair, up north to the bow
+const STAIR_G = [62, 26, 65, 34];      // the gangway, up north from the quay to the crossdeck (+3)
+const STAIR_S = [9, 15, 12, 19];       // the stern ladder, up east from the stern deck to the boat deck (+5.8)
+const STAIR_D = [24, 10.5, 27, 13];    // the boat deck's forward ladder, down east to the aft deck
 const AREAS = [
   A("WATER", 0, 0, "void", -14, -10, 110, 30, "the basin"),
-  // the ship on the dock's sheet: its main deck (+3) and the deckhouse
-  A("DECK", 5, 0, "flat", 24, 8, 88, 26, "main deck", { h: DECK_H }), A("SUP", 5, 0, "room", 12, 8, 24, 26, "deckhouse", { h: DECK_H }),
-  OFF("BOW", 0, 88, 8, 94, 26, "the bow", DECK_H + 1), OFF("STERN", 0, 8, 8, 12, 26, "stern", DECK_H + 1),
+  // the ship (a coaster about 90 x 18 m): the main deck (+3) round two hatches stacked with containers, the deckhouse aft (its boat
+  // deck +5.8 walked on the outside, the wheelhouse not entered), the forecastle at the bow (not entered)
+  A("STERN", 7, 0, "flat", 8, 8, 12, 26, "stern", { h: DECK_H }),
+  A("DHq", 7, 0, "flat", 12, 24, 24, 26, "", { h: DECK_H }), A("DHb", 7, 0, "flat", 12, 8, 24, 10, "", { h: DECK_H }),
+  A("BOAT", 7, 0, "flat", 12, 10, 24, 24, "boat deck", { h: BOAT_H }), OFF("WHEEL", 0, 15, 12, 21, 22, "wheelhouse", BOAT_H + 2.8),
+  A("AFT", 6, 0, "flat", 24, 8, 44, 26, "aft deck", { h: DECK_H }),
+  A("H1q", 6, 0, "flat", 44, 23, 60, 26, "", { h: DECK_H }), A("H1b", 8, 0, "flat", 44, 8, 60, 11, "", { h: DECK_H }),
+  OFF("HATCH1", 0, 44, 11, 60, 23, "after hatch, containers two high", STACK_H),
+  A("MID", 5, 0, "flat", 60, 8, 68, 26, "crossdeck", { h: DECK_H }),
+  A("H2q", 9, 0, "flat", 68, 23, 82, 26, "", { h: DECK_H }), A("H2b", 9, 0, "flat", 68, 8, 82, 11, "", { h: DECK_H }),
+  OFF("HATCH2", 0, 68, 11, 82, 23, "forward hatch, containers two high", STACK_H),
+  A("FORE", 10, 0, "flat", 82, 8, 90, 26, "foredeck", { h: DECK_H }),
+  OFF("FCSLE", 0, 90, 8, 98, 26, "forecastle", FCSLE_H),
   // the dock
   A("QYw", 0, 0, "flat", 0, 30, 36, 38, "quay"), A("QY", 4, 0, "flat", 36, 30, 80, 38, "quay"), A("QYe", 0, 0, "flat", 80, 30, 96, 38),
   A("DY", 2, 0, "flat", 0, 38, 46, 60, "dock yard"), A("DH1", 2, 0, "room", 8, 44, 22, 54, "dock house"), A("DH2", 2, 0, "room", 26, 44, 38, 54, "dock house"),
   A("EY", 3, 0, "flat", 46, 38, 80, 42, "apron"), OFF("EY2", 0, 80, 38, 96, 60, "the gatehouse, sheds"), A("WH", 3, 0, "room", 46, 42, 80, 60, "warehouse"),
   A("ROADw", 1, 0, "flat", 0, 60, 34, 74, "waterfront road"), A("ROADe", 0, 0, "flat", 34, 60, 96, 74), OFF("TOWN", 0, 0, 74, 96, 80, "sheds, the town"),
-  // 1: the lower deck
-  A("QTR", 6, 1, "room", 12, 8, 30, 26, "crew quarters"), A("ENG", 7, 1, "room", 30, 8, 52, 26, "engine room"), OFF("STO1", 1, 52, 8, 88, 26, "stores, tanks"),
-  // 2: the holds
-  A("HOLD1", 8, 2, "room", 40, 8, 70, 26, "after hold"), A("HOLD2", 9, 2, "room", 70, 8, 88, 26, "forward hold"),
 ];
 const O = (f, ax, ay, bx, by, k = "door1") => ({ f, a: [ax, ay], b: [bx, by], k });
 const OPENINGS = [
   O(0, 14, 54, 15.2, 54), O(0, 18, 44, 19.2, 44), O(0, 26, 48, 26, 49.2), O(0, 38, 50, 38, 51.2), O(0, 46, 50, 46, 52.4, "double"), O(0, 70, 42, 72.4, 42, "double"),
-  O(0, 24, 16, 24, 17.2, "watertight door"),
-  O(1, 30, 16, 30, 17.2, "watertight door"),
-  O(2, 70, 16.6, 70, 17.8, "watertight door"),
 ];
 const BARRIERS = [
   { f: 0, a: [0, 38], b: [46, 38], k: "fence", label: "the quay's fence" }, { f: 0, a: [46, 38], b: [68, 38], k: "fence", label: "" }, { f: 0, a: [74, 38], b: [96, 38], k: "fence", label: "" },
   { f: 0, a: [36, 30], b: [36, 38], k: "gate", label: "the quay's gate, shut" }, { f: 0, a: [80, 30], b: [80, 38], k: "gate", label: "" }, { f: 0, a: [34, 60], b: [34, 74], k: "gate", label: "the road's gate" },
 ];
 const STAIRS = [
-  { f: 0, r: STAIR_G, up: "N", h: 0, rise: DECK_H, sec: 5, label: "the gangway, up to the main deck", dir: "up" },
-  { f: 1, r: STAIR_A, up: "W", h: FH(1), rise: DECK_H - FH(1), sec: 6, label: "the deckhouse's companionway, down to the lower deck", dir: "down" },
-  { f: 2, r: STAIR_H, up: "W", h: FH(2), rise: FH(1) - FH(2), sec: 8, label: "the engine room's stair, down into the after hold", dir: "down" },
-  { f: 2, r: STAIR_F, up: "N", h: FH(2), rise: DECK_H - FH(2), sec: 9, label: "the forward hold's ladder-stair, up to the bow (9 m)", dir: "up" },
+  { f: 0, r: STAIR_G, up: "N", h: 0, rise: DECK_H, sec: 5, label: "the gangway, up to the crossdeck", dir: "up" },
+  { f: 0, r: STAIR_S, up: "E", h: DECK_H, rise: BOAT_H - DECK_H, sec: 7, label: "the stern ladder, up to the boat deck", dir: "up" },
+  { f: 0, r: STAIR_D, up: "W", h: DECK_H, rise: BOAT_H - DECK_H, sec: 8, label: "the boat deck's forward ladder, down to the aft deck", dir: "down" },
 ];
 const LADDERS = [], DROPS = [];
 
@@ -108,25 +111,18 @@ const COVER = [
   C(0, 50, 44, 62, 46, true, "pallet racks"), C(0, 50, 54, 58, 56, true, "pallet racks"), C(0, 64, 50, 76, 52, true, "pallet racks"), C(0, 66, 56, 74, 58, true, "pallet racks"),
   C(0, 76, 44, 79, 48, true, "crates"), C(0, 77.6, 38.25, 79.75, 41.75, true, "container"),
   // the quay
-  C(0, 46, 30.25, 56, 34, true, "container stack"), C(0, 64, 30.25, 70, 33, true, "truck"), C(0, 74, 34.6, 78, 37.75, true, "forklift, pallets"), C(0, 56, 35.2, 62, 37.75, true, "pallets"),
-  C(0, 37, 30.25, 39, 32, true, "crane leg"), C(0, 44, 30.25, 45, 31, false, "bollard"), C(0, 68, 30.25, 69, 31, false, "bollard"),
-  // the main deck (+3)
-  C(0, 50, 12, 66, 22, true, "hatch covers"), C(0, 70, 13, 82, 20, true, "hatch covers"), C(0, 72, 8.25, 84, 11, true, "deck containers"), C(0, 68, 22.5, 80, 25.75, true, "deck containers"),
-  C(0, 44, 15.8, 46.4, 18.2, true, "crane pedestal"), C(0, 28, 8.25, 31, 10, true, "winch"), C(0, 28, 24, 31, 25.75, true, "winch"),
-  C(0, 46, 8.25, 49, 11, true, "mast house"), C(0, 46, 23, 49, 25.75, true, "mast house"), C(0, 36, 9, 37, 10, false, "bitts"), C(0, 84, 22, 87.75, 25.75, false, "liferaft"), C(0, 56, 23.6, 58, 25.75, true, "liferaft cradle"), C(0, 56, 8.25, 58, 10.4, true, "ventilator"),
-  // the deckhouse
-  C(0, 12.25, 8.25, 16, 12, true, "lockers"), C(0, 18, 10, 22, 12, false, "chart table"),
-  // the crew quarters
-  C(1, 12.25, 8.25, 17, 14, true, "cabins"), C(1, 18, 8.25, 23, 14, true, "cabins"), C(1, 22, 19.4, 29.75, 25.75, true, "cabins"), C(1, 26, 8.25, 29.75, 10, true, "galley"),
-  C(1, 24.5, 11, 28, 13, false, "mess tables"),
-  // the engine room
-  C(1, 33, 10.25, 48, 14.6, true, "engine"), C(1, 33, 19.4, 48, 23.5, true, "engine"), C(1, 40, 14.6, 42, 16.4, true, "pump"), C(1, 49, 8.25, 51.75, 11, true, "generators"),
-  C(1, 49, 22, 51.75, 25.75, false, "workbench"),
-  // the after hold
-  C(2, 42, 9, 50, 12.6, true, "containers"), C(2, 42, 21.4, 50, 25, true, "containers"), C(2, 52, 14, 58, 20, true, "containers"),
-  C(2, 60, 8.25, 69.75, 12, true, "containers"), C(2, 60, 21, 69.75, 25.75, true, "containers"),
-  // the forward hold
-  C(2, 78, 17, 84, 21, true, "their container"), C(2, 72, 9, 76, 13, true, "containers"), C(2, 72, 22, 77, 25.75, true, "containers"), C(2, 79, 9, 82, 11.4, false, "crates"),
+  C(0, 46, 30.25, 56, 34, true, "container stack"), C(0, 70, 30.25, 76, 33, true, "truck"), C(0, 74, 34.6, 78, 37.75, true, "forklift, pallets"), C(0, 56, 35.2, 61, 37.75, true, "pallets"),
+  C(0, 37, 30.25, 39, 32, true, "crane leg"), C(0, 44, 30.25, 45, 31, false, "bollard"), C(0, 67, 30.25, 68, 31, false, "bollard"),
+  // the crossdeck
+  C(0, 62.8, 15.8, 65.2, 18.2, true, "ship's crane"), C(0, 65.5, 8.25, 67.75, 10.25, true, "ventilator"), C(0, 66, 23.5, 67.75, 25.75, true, "mast house"), C(0, 60.25, 12.5, 61.75, 14, false, "lashing gear"),
+  // the walkways beside the hatches (3 m between the stacked containers and the rail)
+  C(0, 50, 24.6, 52, 25.75, false, "lashing bars"), C(0, 52, 8.25, 54, 9.4, false, "lashing bars"), C(0, 74, 8.25, 76, 9.4, false, "liferaft cradle"), C(0, 76, 24.6, 78, 25.75, false, "hose box"),
+  // the aft deck
+  C(0, 28, 8.25, 31, 10, true, "winch"), C(0, 28, 24, 31, 25.75, true, "winch"), C(0, 34, 14, 38, 20, true, "deck stores"), C(0, 40, 9, 42, 10.5, false, "bitts"), C(0, 36, 23, 39, 25, false, "drums"),
+  // the stern and the boat deck
+  C(0, 8.25, 21, 9.75, 23, false, "bitts"), C(0, 16, 10.1, 20, 11.9, true, "lifeboat"), C(0, 22, 22.25, 23.75, 23.75, false, "liferaft"),
+  // the foredeck
+  C(0, 84, 13, 86.5, 19, true, "their container"), C(0, 88, 9, 89.75, 11, true, "stores"), C(0, 83, 23.5, 85, 25.5, false, "drums"), C(0, 88, 22, 89.75, 24, false, "mooring rope"),
 ];
 const ROOFS = [];
 
@@ -144,46 +140,43 @@ const FIGHTS = [
     foes: [[56, 48], [62, 53], [70, 48], [78, 55], [54, 58], [72, 54, "c"]], waveDoors: [[71.2, 42.6]], lab: [63, 62.4],
     note: "Pallet racks in rows: indoors, so she can't help. Two in off the apron." },
   { id: "F5", sec: 4, room: "The quay", start: 6, wave: 2, max: 6, trigger: "through the quay's gate", f: 0,
-    foes: [[52, 36], [62, 33.4], [48, 36.6, "c"], [40, 34], [74, 33], [70, 37]], waveDoors: [[41.5, 28]], lab: [64, 41],
-    note: "Her last help: the quay is open to her. Two down the gangway. Then C2." },
-  { id: "F6", sec: 5, room: "The main deck", start: 6, wave: 2, max: 6, trigger: "top of the gangway", f: 0,
-    foes: [[36, 12], [44, 22, "c"], [48, 14], [32, 22], [40, 10], [26, 20]], waveDoors: [[24.6, 16.6]], lab: [38, 4.4],
-    note: "The aft end of the deck: winches, the crane pedestal, the mast houses. Two out of the deckhouse." },
-  { id: "F7", sec: 6, room: "The crew quarters", start: 5, wave: 2, max: 5, trigger: "foot of the companionway", f: 1,
-    foes: [[16, 17], [26, 14.4, "c"], [13, 16.2], [28, 18], [21, 14.8]], waveDoors: [[29.4, 16.6]], lab: [21, 28.4],
-    note: "Steel corridor between cabins; the mess. Two in from the engine room." },
-  { id: "F8", sec: 7, room: "The engine room", start: 6, wave: 2, max: 6, trigger: "the watertight door", f: 1,
-    foes: [[38, 17], [47, 16], [50, 18], [34, 24.5], [50, 13], [44, 9]], waveDoors: [[44.6, 17.4]], lab: [41, 28.4],
-    note: "Between the engines: a lane five metres wide. Two up from the hold." },
-  { id: "F9", sec: 8, room: "The after hold", kind: "waves", start: 6, wave: 10, max: 6, killTo: 16, trigger: "foot of the stair", f: 2,
-    waves: [{ n: 6, from: "among the containers" }, { n: 5, from: "through the bulkhead from the forward hold" }, { n: 5, from: "down the stair behind him" }],
-    opens: "the bulkhead door",
-    foes: [[46, 14], [56, 22, "c"], [64, 14, "c"], [50, 18], [68, 19], [58, 10]], waveDoors: [[69.4, 17.2], [45, 17]], lab: [55, 28.4],
-    note: "The big steel compartment: containers stacked in it. Kill 16, at most 6 up." },
-  { id: "F10", sec: 9, room: "The forward hold", start: 6, wave: 2, max: 6, trigger: "through the bulkhead", f: 2,
-    foes: [[76, 16], [82, 13.6], [86, 20, "c"], [72, 19], [84, 24], [78, 24]], waveDoors: [[86, 14.6]], lab: [79, 28.4],
-    note: "Their guards. Two down the ladder from the bow. Then the container (I1)." },
-  { id: "F11", sec: 10, room: "The deck, from the bow", start: 6, wave: 3, max: 6, trigger: "C3 ends", f: 0,
-    foes: [[60, 24], [50, 10], [44, 13], [36, 20], [30, 14], [68, 10]], waveDoors: [[24.6, 16.6]], lab: [56, 28.6],
-    note: "Up at the bow and back along the deck to the gangway, the other way: past the hatches and the containers from their far side. Three out of the deckhouse." },
+    foes: [[52, 36], [60, 33], [48, 36.6, "c"], [40, 34], [78, 32], [70, 37]], waveDoors: [[63.5, 28]], lab: [56, 41],
+    note: "The quay is open to her. Two down the gangway. Then C2." },
+  { id: "F6", sec: 5, room: "The crossdeck", start: 6, wave: 2, max: 6, trigger: "top of the gangway", f: 0,
+    foes: [[61.5, 10], [66.5, 13], [64, 21, "c"], [67, 19], [58, 24.5], [70, 9.5]], waveDoors: [[70, 24.5]], lab: [56, 28.4],
+    note: "Up the gangway into the middle of them: the crane and the ventilator, the stacked containers walling it fore and aft. Two from the forward walkway." },
+  { id: "F7", sec: 6, room: "The quay side, the aft deck", start: 6, wave: 2, max: 6, trigger: "the quay-side walkway", f: 0,
+    foes: [[50, 24.5], [38, 12], [32, 22, "c"], [30, 15], [42, 24.5], [26, 20]], waveDoors: [[18, 25]], lab: [36, 28.4],
+    note: "A 3 m walkway between the containers and the rail, then the aft deck opens out: winches, deck stores. Two out from round the deckhouse." },
+  { id: "F8", sec: 7, room: "The deckhouse, outside", start: 6, wave: 2, max: 6, trigger: "round the stern", f: 0,
+    foes: [[10, 12], [13, 22], [22.5, 20, "c"], [17, 23], [22.5, 14], [10, 24]], waveDoors: [[18, 9]], lab: [14, 28.4],
+    note: "Round the stern under two of them on the boat deck, up its ladder, round the wheelhouse. Two along the basin side below." },
+  { id: "F9", sec: 8, room: "The crossdeck, from the basin side", kind: "waves", start: 6, wave: 10, max: 6, killTo: 16, trigger: "the basin-side walkway's end", f: 0,
+    waves: [{ n: 6, from: "on the crossdeck" }, { n: 5, from: "up the gangway from the quay" }, { n: 5, from: "aft along the forward walkways" }],
+    opens: "the way forward: the last of them fall back to the bow",
+    foes: [[62, 11.5], [66, 21, "c"], [61, 20], [67, 15], [56, 9.5], [72, 24.5]], waveDoors: [[63.5, 27], [70, 9.5], [70, 24.5]], lab: [68, 28.4],
+    note: "The loop: the crossdeck again, in from the basin side, the other way from F6. Kill 16, at most 6 up." },
+  { id: "F10", sec: 9, room: "The forward hatch", start: 6, wave: 2, max: 6, trigger: "past the crossdeck", f: 0,
+    foes: [[74, 9.5], [80, 24.5], [78, 9.5, "c"], [72, 24.5], [84, 10], [85, 22]], waveDoors: [[87, 21]], lab: [76, 28.4],
+    note: "Two narrow walkways either side of the stacked containers, gunmen on both; they meet at the foredeck. Two from the foredeck." },
+  { id: "F11", sec: 10, room: "The foredeck", start: 5, wave: 2, max: 5, trigger: "onto the foredeck", f: 0,
+    foes: [[88, 15], [83, 20], [87, 12, "c"], [89, 21], [83, 11]], waveDoors: [[89.5, 17]], lab: [87, 28.4],
+    note: "Their last guards, round the container. Two down off the forecastle. Then I1." },
 ];
 const INSPECTS = [
-  { id: "I1", f: 2, x: 81, y: 22.4, sec: 9, name: "Their container", req: true,
+  { id: "I1", f: 0, x: 87.3, y: 16, sec: 10, name: "Their container", req: true,
     src: "scenario", what: "The captives found and freed: the people who disappeared in Act I and the further captives. No graphic exploitation.", sug: "The container's doors, chained; he cuts them.", does: "C3" },
 ];
 const CUTS = [
   { id: "C1", f: 0, x: 4, y: 70, sec: 1, at: "the level's start", src: "scenario",
     shows: "Night. Isa on the crane across the basin with a rifle, on his radio. The ship alongside, guarded by The Criminal's best men. F1 starts as it ends.",
     path: [[0, 72], [6, 72]] },
-  { id: "C2", f: 0, x: 41.5, y: 30, sec: 4, at: "the gangway", src: "scenario",
-    shows: "Up the gangway: once he's inside, she can't see him. \"You're on your own from here.\"",
-    path: [[41.5, 33], [41.5, 27]] },
-  { id: "C3", f: 2, x: 81, y: 15.4, sec: 9, at: "the container open", src: "scenario",
-    shows: "The captives: the people from Act I and the others; found, alive, frightened. Nothing graphic. He calls Isa: she'll take them on. F11 starts as it ends.",
+  { id: "C2", f: 0, x: 63.5, y: 30, sec: 4, at: "the gangway", src: "scenario",
+    shows: "Up the gangway: on the deck, the stacked containers and the deckhouse block most of her line. \"You're mostly on your own from here.\"",
+    path: [[63.5, 33], [63.5, 27]] },
+  { id: "C3", f: 0, x: 87.3, y: 18.6, sec: 10, at: "the container open", src: "scenario",
+    shows: "The captives: the people from Act I and the others; found, alive, frightened. Nothing graphic. He calls Isa: her people get them off the ship, and she stays with them, to hand them over to people who'll protect them. He goes back to the hideout for his things. The level ends.",
     path: [] },
-  { id: "C4", f: 0, x: 41.5, y: 23.6, sec: 10, at: "the gangway, going down", src: "scenario",
-    shows: "Isa's people get them off the ship; she stays with them, to hand them over to people who'll protect them. He goes back to the hideout for his things. The level ends.",
-    path: [[41.5, 27], [41.5, 34]] },
 ];
 const CUT_S = [5, 12];
 const CHECKPOINTS = [
@@ -192,34 +185,34 @@ const CHECKPOINTS = [
   { id: "CP3", f: 0, x: 24.6, y: 47, sec: 2, at: "the second house's door, F2 done" },
   { id: "CP4", f: 0, x: 44, y: 51, sec: 3, at: "the warehouse door, F3 done" },
   { id: "CP5", f: 0, x: 71.2, y: 40, sec: 4, at: "the apron, F4 done" },
-  { id: "CP6", f: 0, x: 41.5, y: 25, sec: 5, at: "top of the gangway, F5 done" },
-  { id: "CP7", f: 1, x: 20.6, y: 21, sec: 6, at: "foot of the companionway, F6 done" },
-  { id: "CP8", f: 1, x: 31.4, y: 16.6, sec: 7, at: "the engine room door, F7 done" },
-  { id: "CP9", f: 2, x: 45.4, y: 18.4, sec: 8, at: "foot of the stair, F8 done (Checkpoint Before F9)" },
-  { id: "CP10", f: 2, x: 71.6, y: 17.2, sec: 9, at: "the forward hold, F9 done" },
-  { id: "CP11", f: 0, x: 86, y: 13, sec: 10, at: "the bow, after C3" },
+  { id: "CP6", f: 0, x: 63.5, y: 25, sec: 5, at: "top of the gangway, F5 done" },
+  { id: "CP7", f: 0, x: 58, y: 24.5, sec: 6, at: "the quay-side walkway, F6 done" },
+  { id: "CP8", f: 0, x: 10, y: 24.5, sec: 7, at: "round the stern, F7 done" },
+  { id: "CP9", f: 0, x: 44.5, y: 9.5, sec: 8, at: "the basin-side walkway, F8 done (Checkpoint Before F9)" },
+  { id: "CP10", f: 0, x: 69, y: 9.5, sec: 9, at: "the forward walkway, F9 done" },
+  { id: "CP11", f: 0, x: 83, y: 17, sec: 10, at: "the foredeck, F10 done" },
 ];
 const PICKUPS = [
   { f: 0, x: 1, y: 66, label: "first aid" }, { f: 0, x: 9, y: 52.6, label: "first aid" }, { f: 0, x: 37, y: 53, label: "first aid" },
-  { f: 0, x: 79, y: 59, label: "first aid" }, { f: 0, x: 38, y: 36.6, label: "first aid" }, { f: 0, x: 25, y: 25, label: "first aid" },
-  { f: 1, x: 13, y: 18.6, label: "first aid" }, { f: 1, x: 51, y: 19, label: "first aid" }, { f: 2, x: 41, y: 25, label: "first aid" },
-  { f: 2, x: 87, y: 25, label: "first aid" }, { f: 0, x: 87, y: 17, label: "first aid" },
+  { f: 0, x: 79, y: 59, label: "first aid" }, { f: 0, x: 38, y: 36.6, label: "first aid" }, { f: 0, x: 61, y: 25, label: "first aid" },
+  { f: 0, x: 25, y: 25, label: "first aid" }, { f: 0, x: 9, y: 20, label: "first aid" }, { f: 0, x: 14, y: 11, label: "first aid" },
+  { f: 0, x: 81, y: 9.5, label: "first aid" }, { f: 0, x: 89, y: 25, label: "first aid" },
 ];
-const ARMS = "not set yet: The Criminal's most professional men (rifles, armour likely); Isa's rifle from outside until the gangway";
+const ARMS = "not set yet: The Criminal's most professional men (rifles, armour likely); Isa's rifle from outside, mostly until the gangway";
 const CIVILIANS = [];
 const CONNECTORS = [
   { from: 1, to: 2, f: 0, a: [14, 54], b: [15.2, 54], note: "the dock house door" },
   { from: 2, to: 3, f: 0, a: [46, 50], b: [46, 52.4], note: "the warehouse door" },
   { from: 3, to: 4, f: 0, a: [70, 42], b: [72.4, 42], note: "out onto the apron and the quay" },
-  { from: 4, to: 5, f: 0, a: [40, 26], b: [43, 26], note: "up the gangway" },
-  { from: 5, to: 6, f: 0, a: [14, 20], b: [14, 25], note: "down the deckhouse's companionway" },
-  { from: 6, to: 7, f: 1, a: [30, 16], b: [30, 17.2], note: "the watertight door" },
-  { from: 7, to: 8, f: 1, a: [40.25, 15], b: [40.25, 19], note: "down into the after hold" },
-  { from: 8, to: 9, f: 2, a: [70, 16.6], b: [70, 17.8], note: "the bulkhead door" },
-  { from: 9, to: 10, f: 2, a: [84, 9], b: [88, 9], note: "up the ladder-stair to the bow" },
+  { from: 4, to: 5, f: 0, a: [62, 26], b: [65, 26], note: "up the gangway" },
+  { from: 5, to: 6, f: 0, a: [60, 23], b: [60, 26], note: "aft along the quay-side walkway" },
+  { from: 6, to: 7, f: 0, a: [24, 24], b: [24, 26], note: "past the deckhouse, round the stern" },
+  { from: 7, to: 8, f: 0, a: [24, 10.5], b: [24, 13], note: "down the boat deck's forward ladder" },
+  { from: 8, to: 9, f: 0, a: [68, 8], b: [68, 11], note: "forward along the basin-side walkway" },
+  { from: 9, to: 10, f: 0, a: [82, 8], b: [82, 11], note: "onto the foredeck" },
 ];
-const STREAM_NOTE = "Land, then ship: the road, the dock houses, the warehouse and the quay (1 to 4), then the ship from the top down and back up: the deck (5), the lower deck (6, 7), the holds (8, 9) and the deck again from the bow (10). "
-  + "The ship is loaded whole once he's at the gangway; the dock is loaded again for C4.";
+const STREAM_NOTE = "Land, then ship: the road, the dock houses, the warehouse and the quay (1 to 4), then the ship's deck, outside only: the crossdeck (5), aft (6), round and over the deckhouse (7), back to the crossdeck (8), forward to the foredeck (9, 10). "
+  + "The ship is loaded whole once he's at the gangway.";
 const START = { f: 0, x: 4, y: 72 };
 const TRAIL_ON = false, PROF_START = "the road";
 
@@ -227,65 +220,63 @@ const ROUTE = [
   { sec: 1, f: 0, pts: [[4, 72], [10, 66], [12, 60], [14.6, 57], [14.6, 54]] },
   { sec: 2, f: 0, pts: [[14.6, 54], [14.6, 49], [18.6, 46], [18.6, 44], [18.6, 41.4], [24, 42.4], [24, 48.6], [26, 48.6], [32, 48.6], [37, 50.6], [38, 50.6], [41, 50.6], [46, 51.2]] },
   { sec: 3, f: 0, pts: [[46, 51.2], [52, 51.2], [60, 48], [70, 48.4], [71.2, 46], [71.2, 42]] },
-  { sec: 4, f: 0, pts: [[71.2, 42], [71.2, 38], [71, 36], [64, 34.6], [56, 34.6], [45, 34.6], [41.5, 34], [41.5, 26]] },
-  { sec: 5, f: 0, pts: [[41.5, 26], [41.5, 21], [34, 18], [24.4, 16.6], [24, 16.6], [20, 16.6], [15, 21], [14, 22.5]] },
-  { sec: 6, f: 1, pts: [[14, 22.5], [20, 22.5], [21, 17], [26, 14.6], [29, 15.6], [29, 16.6], [30, 16.6]] },
-  { sec: 7, f: 1, pts: [[30, 16.6], [36, 17.4], [40.25, 17]] },
-  { sec: 8, f: 2, pts: [[40.25, 17], [44.25, 17], [50, 20.6], [59, 20.4], [66, 18], [70, 17.2]] },
-  { sec: 9, f: 2, pts: [[70, 17.2], [76, 16], [81, 15.6], [84.6, 16], [86, 15], [86, 14], [86, 9]] },
-  { sec: 10, f: 0, pts: [[86, 9], [86, 12], [84.5, 21.5], [67, 22.25], [48, 22.25], [43, 22.5], [41.5, 25.6]] },
+  { sec: 4, f: 0, pts: [[71.2, 42], [71.2, 38], [68, 35.5], [63.5, 34.5], [63.5, 26]] },
+  { sec: 5, f: 0, pts: [[63.5, 26], [63.5, 22], [60.5, 22], [60, 24.5]] },
+  { sec: 6, f: 0, pts: [[60, 24.5], [44, 24.5], [40, 22], [30, 21.5], [25, 25], [24, 25]] },
+  { sec: 7, f: 0, pts: [[24, 25], [12, 25], [10, 24], [10, 17], [9, 17], [12, 17], [13.5, 17], [13.5, 23], [22.5, 23], [22.5, 11.75], [24, 11.75]] },
+  { sec: 8, f: 0, pts: [[24, 11.75], [27, 11.75], [33, 11.5], [42, 11], [44, 9.5], [60, 9.5], [63, 12.5], [66.5, 12.5], [68.5, 10.5]] },
+  { sec: 9, f: 0, pts: [[68.5, 10.5], [82, 9.5], [83, 11]] },
+  { sec: 10, f: 0, pts: [[83, 11], [87.3, 12], [87.3, 16]] },
 ];
 
 const META = {
   mission: 13, subject: "the dockside / trafficking ship", act: "act III, chapter 3", level: "Lvl_13_Ship",
   script: "layout_linear_ship.mjs", out: "Linear_Ship_Layout", h1: "Trafficking Ship Linear Layout",
-  lede: "Mission 13 from your campaign breakdown: the ship meant to take the victims overseas, alongside in a guarded dock. <b>On land first</b>, with <b>Isa covering him with a rifle</b> from across the basin: <b>the road, the dock houses, the warehouse and the quay</b> (C1, F1 to F5). Up the gangway <b>her view ends</b> (C2), and it's <b>a solo assault through the ship</b>: <b>the main deck</b> (F6), <b>the crew quarters</b> and <b>the engine room</b> below it (F7, F8), <b>the after hold</b> (F9, waves), and <b>the forward hold</b>, where <b>the captives</b> are (F10, I1, C3). Up the bow's ladder and <b>back along the deck</b> to the gangway (F11, C4).",
-  floorsStat: "levels: the dock and deck, the lower deck, the holds",
-  sheetTitle: "The dock and the ship", sheetMeta: "the dock at 0, the main deck +3, the lower deck -1.5, the holds -6 · a coaster about 80 × 18 m alongside",
-  vb: { 0: [-4, 2, 104, 79], 1: [10, 5.4, 44, 24], 2: [38, 5.4, 52, 24] }, t: { 0: 0.9, 1: 0.55, 2: 0.55 },
+  lede: "Mission 13 from your campaign breakdown: the ship meant to take the victims overseas, alongside in a guarded dock. <b>On land first</b>, with <b>Isa covering him with a rifle</b> from across the basin: <b>the road, the dock houses, the warehouse and the quay</b> (C1, F1 to F5). Up the gangway (C2), and the rest is <b>the ship's outside only</b>: <b>the crossdeck</b> (F6), aft along <b>the quay side</b> to <b>the aft deck</b> (F7), round <b>the stern and over the deckhouse's boat deck</b> (F8), forward along <b>the basin side back into the crossdeck</b> (F9, waves), <b>the forward hatch</b> (F10) and <b>the foredeck</b>, the last of the ship, where <b>the captives' container</b> is (F11, I1, C3).",
+  floorsStat: "level: the dock, the deck +3, the boat deck +5.8",
+  sheetTitle: "The dock and the ship", sheetMeta: "the dock at 0, the main deck +3, the boat deck +5.8 · a coaster about 90 × 18 m alongside, outside only",
+  vb: { 0: [-4, 0, 114, 81] }, t: { 0: 0.9 },
   floors: [
-    [0, "The dock and the main deck", "S1 the road (C1, F1) · S2 the dock houses (F2, F3) · S3 the warehouse (F4) · S4 the quay (F5, C2) · S5 the main deck (F6) · S10 the deck from the bow (F11, C4)"],
-    [1, "The lower deck · -1.5", "S6 the crew quarters (F7) · S7 the engine room (F8)"],
-    [2, "The holds · -6", "S8 the after hold (F9) · S9 the forward hold, the captives (F10, I1, C3)"],
+    [0, "The dock and the ship", "S1 the road (C1, F1) · S2 the dock houses (F2, F3) · S3 the warehouse (F4) · S4 the quay (F5, C2) · S5 the crossdeck (F6) · S6 the quay side, the aft deck (F7) · S7 the deckhouse, outside (F8) · S8 back to the crossdeck (F9) · S9 the forward hatch (F10) · S10 the foredeck, the captives (F11, I1, C3)"],
   ],
-  legendOpen: "Open ground (the dock, the deck)", legendOff: "Not entered (sheds, stores, the bow, tanks)", legendVoid: "Water (the basin)",
+  legendOpen: "Open ground (the dock, the deck)", legendOff: "Not entered (sheds, the wheelhouse, the forecastle, the hatches stacked with containers)", legendVoid: "Water (the basin)",
   legendExtra: `<span><svg viewBox="0 0 2 1.4"><path d="M0 .7H2" class="fence"/></svg>Fence (seen through)</span>`,
-  sheetNote: "The ship lies along the quay, its deck three metres over it: from the dock you can't see onto the deck, and the deck looks down on the dock. Below the deck, the lower deck (crew quarters aft, the engine room) and the two holds, six metres down, joined by a watertight bulkhead door. The containers on deck and in the holds, the hatch covers and the engines are full height.",
-  profTitle: "Down through the ship",
+  sheetNote: "The ship lies along the quay, its deck three metres over it: from the dock you can't see onto the deck, and the deck looks down on the dock. Nothing inside the ship is built. Down its middle the two hatches are stacked two containers high, so the deck is two 3 m walkways, the quay side and the basin side, joined amidships by the crossdeck and at each end by the aft deck and the foredeck. The deckhouse is walked round and over (its boat deck, +5.8, by outside ladders); the wheelhouse and the forecastle are not entered.",
+  profTitle: "Onto the ship and along it",
   order: [
     [1, "C1, the road (Isa covering)", ["F1"]], [2, "the dock houses, the yard", ["F2", "F3"]], [3, "the warehouse", ["F4"]], [4, "the quay, C2, up the gangway", ["F5"]],
-    [5, "the main deck, the deckhouse", ["F6"]], [6, "the crew quarters", ["F7"]], [7, "the engine room", ["F8"]], [8, "the after hold (waves)", ["F9"]],
-    [9, "the forward hold, the captives (I1), C3", ["F10"]], [10, "the deck from the bow, C4", ["F11"]],
+    [5, "the crossdeck", ["F6"]], [6, "the quay side, the aft deck", ["F7"]], [7, "round the stern, over the boat deck", ["F8"]], [8, "the basin side, back into the crossdeck (waves)", ["F9"]],
+    [9, "the forward hatch", ["F10"]], [10, "the foredeck, their container (I1), C3", ["F11"]],
   ],
   notes: [
-    "<b>Land, with Isa; ship, alone (the scenario).</b> F1, F2, F3 and F5 are on open ground she can see; the warehouse (F4) is indoors, a taste of what's coming. From the gangway on (C2) she can't see him.",
-    "<b>Enclosed against big (the scenario's rhythm).</b> Corridors and cabins (F7), the engine room's lane (F8), then the after hold, the biggest room aboard (F9, waves), then the forward hold.",
-    "<b>The deck twice (your loop rule).</b> Boarded amidships from the gangway and crossed aft to the deckhouse (F6); come back onto at the bow from the forward hold and crossed the whole way aft (F11), from the other side of the hatches.",
-    "<b>The captives, not an escort.</b> They're found in their container (I1) and freed in C3; Isa's people take them off in C4. Nobody follows him, and nothing graphic is shown.",
+    "<b>Exterior only (yours, 2026-12-05 and 2026-12-09).</b> No corridors, cabins, engine room or holds: the whole ship half is on deck, and it ends at the captives' container in the last section of the ship, the foredeck.",
+    "<b>Land, with Isa; the ship, mostly alone.</b> F1, F2, F3 and F5 are on open ground she can see; the warehouse (F4) is indoors. On the deck the stacked containers and the deckhouse cut most of her lines (how much she still helps is yours).",
+    "<b>Tight against open (the scenario's rhythm, on deck).</b> The 3 m walkways between the containers and the rail (F7, F10) against the crossdeck, the aft deck and the boat deck's high ground.",
+    "<b>The crossdeck twice (your loop rule).</b> Boarded there from the gangway (F6); come back into from the basin side after the round of the deckhouse, for the waves (F9), with men up the gangway behind him.",
+    "<b>The captives, not an escort.</b> They're found in their container (I1) and freed in C3, where Isa's people take them off. Nobody follows him, and nothing graphic is shown.",
   ],
-  endNote: "the end (C4)",
-  minNote: "S10 ends on C4.",
-  builtNote: "The dock and the ship are what gets built.",
-  cutNote: "CP9 is just before the after hold's waves. C3 is the rescue; C4 ends the level (and opens Mission 14's hideout scene).",
+  endNote: "the end (C3)",
+  minNote: "S10 ends on C3.",
+  builtNote: "The dock and the ship's outside are what get built; nothing inside the ship.",
+  cutNote: "CP9 is just before the crossdeck's waves. C3 is the rescue and ends the level (and opens Mission 14's hideout scene).",
   generator: [
     "<b>A dock:</b> a waterfront road, dock houses in a yard, a warehouse, a quay with a crane leg and container stacks, a fence along it.",
-    "<b>A ship alongside:</b> a coaster about 80 × 18 m: the main deck (hatch covers, deck containers, winches, mast houses, a deckhouse), a lower deck (cabins, a mess, the engine room), two holds with a watertight bulkhead.",
-    "<b>Steel interiors:</b> corridors, watertight doors, ladder-stairs.",
+    "<b>A ship alongside, outside only:</b> a coaster about 90 × 18 m: the main deck round two hatches stacked with containers, the ship's crane, winches, a deckhouse aft with its boat deck, outside ladders and a wheelhouse (shut), a forecastle (shut).",
   ],
   gameplay: [
     "<b>Sniper support:</b> Isa's rifle on the open ground of S1 to S4 (scripted kills, marked targets, or both: yours).",
-    "<b>Levels on a ship:</b> the deck over the dock, decks below.",
+    "<b>Heights on a ship:</b> the deck over the dock, the boat deck over the deck.",
     "<b>A rescue in a cutscene</b> (C3), with no escort.",
   ],
   calls: [
+    "Exterior only, ending at the captives' container on the foredeck (yours).",
     "Isa on a crane across the basin.",
-    "Down through the ship from the top, back up at the bow.",
-    "The captives in a container in the forward hold (the Act I callback).",
-    "The deck as the loop: aft from amidships, then the whole length from the bow.",
+    "Round the deckhouse and over its boat deck, then back along the other side.",
+    "The crossdeck as the loop: from the gangway first, from the basin side for the waves.",
   ],
   open: [
-    "How Isa's support plays (scripted kills, marked targets, the player's call).",
-    "The ship's type and size (a coaster here; a ferry or a cargo ship are bigger).",
+    "How Isa's support plays (scripted kills, marked targets, the player's call), and how much she still sees on the deck.",
+    "The ship's type and size (a coaster here; a ferry or a cargo ship are bigger; the planned pack's ship may decide it).",
     "How many captives and how their release is shown (a cutscene here).",
     "Time of day (night here).",
   ],
@@ -445,7 +436,7 @@ function stairSvg(s, t) {
 }
 const tint = h => r2(Math.max(0, Math.min(1, (h - TINT[0]) / (TINT[1] - TINT[0]))));   // darker = higher
 // Overheard conversations (user, 2026-12-05): gunmen talking before a fight, heard unseen; interruptible, so not in the minutes.
-const OVERHEARD = resolveOverheard(["F3","F6","F9"].map(fight => ({ fight })), FIGHTS,
+const OVERHEARD = resolveOverheard(["F3","F8","F10"].map(fight => ({ fight })), FIGHTS,
   F => { const on = L => (L.f ?? F.f) === F.f, a = ROUTE.filter(L => on(L) && (L.sec === F.sec || L.sec === F.sec - 1)); return (a.length ? a : ROUTE.filter(L => on(L) && L.sec <= F.sec)).flatMap(L => L.pts); });
 
 function plan(f, vb, opt = {}) {

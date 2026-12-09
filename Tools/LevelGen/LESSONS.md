@@ -2162,3 +2162,33 @@ User: "Im thinking more of populating the interior", "S4, first room in in an of
   3.6 m clear under).
 - **Kit:** Favela walls or AsiaSlum walls. Options are in the 2026-11-03
   ProgressLog entry.
+
+## Banisters on S4's stairs (2026-12-07, `Lvl_01_Slum`)
+User: "generate a banister for stairs, use the stairs in S4 as reference and scale", "make sure the stair banister and floor banister
+connect on the same height", "Yes, fit them".
+- **The pieces:** ClaudeMade `SM_Banister_Slope_6/_3/_2`, `_Level_1m/_0_5m`, `_Newel` (`ArtSource/3d Models/ClaudeMade/Banister/scripts/
+  banister.py`). One handrail height, 0.90 m, on stair and landing; every rail end is cut on one mitre plane, so a flight runs straight
+  into a level run as one handrail. In UE a piece climbs toward its local -Y.
+- **The fitted stairs aren't regular:** the overlapping kit flights (5/6 of a flight apart) leave treads 21-27 cm deep and some risers of
+  10-14 cm; the step edges sit up to 9 cm off a straight line. So the banister's line is the kit slope fitted to the traced edges (worst
+  edge ±5 cm), and the slope bars reach 30 cm under it (`SINK`), into the concrete whatever the tread. The concrete runs 45 cm or more
+  under the line on all three (traced up from below), the half landing is 39 cm thick.
+- **Placed** (`analysis/s4_banister_plan.mjs` → `Saved/LinearSlums/banister_s4.json`, placed and removed by the bridge, saved; backup
+  `Saved/Backups/Lvl_01_Slum_before_banister_*.umap`): ROW_Stair1 (the row house, 18 risers) 3 x Slope_6 with posts at foot and head;
+  ROW_Stair2 (H4 lower flight, 9 risers) Slope_6 + Slope_3, then 2.47 m of level run along the half landing's open edge to the party wall
+  (3.7 cm into it); ROW_Stair3 (H4 upper flight) Slope_3 + Slope_6, posts at foot (on the landing) and head. Posts are `SM_Banister_Post`, 11 cm square, wider than the
+  6.5 cm handrail so the rail ends inside them (user: "make the pillars wider ... so that it goes in to the pillar"). 7 cm in from each open edge,
+  folder `Slums/Interiors/Banister`, tag S4. Removed: the kit posts and pipes (`ROW_Stair*_Post*`, `_Rail*`) and `ROW_Landing2_Rail_0`.
+- **Checked** by tracing down onto the handrails: 86-95 cm over the real step edges, 90 cm along the landing, continuous across the bend.
+- **Upstairs, the stairwell edges** (`analysis/s4_upper_rails_plan.mjs` → `Saved/LinearSlums/banister_s4_upper.json`): level pieces only,
+  Y-scaled to fill each run exactly (0.91-1.12), posts where a run turns or ends free. H4's run starts at the upper flight's head pivot so
+  the handrail goes straight on from the slope. Every rail top traced at 90 cm over the floor (458 on a 368 floor).
+
+## The bodega's pipe rail (2026-12-07)
+- **Trace a kit stair before fitting a rail to it.** The bodega's `SM_Stair_A_002` flights (scaled 0.5278 x 0.8703) have a 25 cm first
+  riser, five of 12-17 cm and a 50 cm top tread, and every flight repeats that. A rail on one straight line drifts 25 cm off at the head.
+  A piece per flight (`SM_PipeRail_KitFlight`, pivot on the flight's foot corner) keeps it within 4 cm of every nosing.
+- **The top flight bends level** where its line reaches the floor above (`_KitFlightHead`), so it meets the landing rail at the
+  same 0.90 m. It runs on 7 cm past the flight, to a corner post on the landing rail's line.
+- **Placed:** flights at the kit actors' bounds-min X and base Z, rail line y 1648 (7 cm in from the open side), yaw 90; the mezzanine
+  run x 2032, yaw 180, from the corner post to a post 7 cm short of the north wall.

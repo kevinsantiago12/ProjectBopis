@@ -276,6 +276,11 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Movement")
 	float AimingSpeed = 250.0f;
 
+	/** Max walk speed in a walk-around section (combat blocked): a walk, not a run. Lyra's walk
+	    clip covers about 310 cm/s at its own pace, so the AnimBP plays it slower to match. */
+	UPROPERTY(EditAnywhere, Category = "Movement", meta = (ClampMin = "0.0"))
+	float WalkAroundSpeed = 200.0f;
+
 	/** How quickly the character turns to face travel in FreeRun. Yaw only. */
 	UPROPERTY(EditAnywhere, Category = "Movement")
 	float FreeRunRotationRate = 360.0f;

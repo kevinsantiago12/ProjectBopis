@@ -1,0 +1,37 @@
+{
+ "cards": 432,
+ "by_kind": {
+  "spike": 81,
+  "mid": 45,
+  "back": 138,
+  "base": 168
+ },
+ "lods": {
+  "0": {
+   "verts": 3870,
+   "tris": 3006,
+   "cards": 432
+  },
+  "1": {
+   "verts": 2416,
+   "tris": 1898,
+   "cards": 259
+  },
+  "2": {
+   "verts": 774,
+   "tris": 516,
+   "cards": 129
+  },
+  "3": {
+   "verts": 240,
+   "tris": 120,
+   "cards": 60
+  }
+ },
+ "fbx": {
+  "SK_FilipinoCut": "C:\\Users\\kevin\\Documents\\Unreal Projects\\ProjectBopis\\ArtSource\\3d Models\\ClaudeMade\\Hair\\FilipinoCut\\SK_FilipinoCut.fbx",
+  "SK_FilipinoCut_LOD1": "C:\\Users\\kevin\\Documents\\Unreal Projects\\ProjectBopis\\ArtSource\\3d Models\\ClaudeMade\\Hair\\FilipinoCut\\SK_FilipinoCut_LOD1.fbx",
+  "SK_FilipinoCut_LOD2": "C:\\Users\\kevin\\Documents\\Unreal Projects\\ProjectBopis\\ArtSource\\3d Models\\ClaudeMade\\Hair\\FilipinoCut\\SK_FilipinoCut_LOD2.fbx",
+  "SK_FilipinoCut_LOD3": "C:\\Users\\kevin\\Documents\\Unreal Projects\\ProjectBopis\\ArtSource\\3d Models\\ClaudeMade\\Hair\\FilipinoCut\\SK_FilipinoCut_LOD3.fbx"
+ }
+}

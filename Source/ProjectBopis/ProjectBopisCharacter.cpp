@@ -788,9 +788,11 @@ void AProjectBopisCharacter::UpdateMovementStance()
 
 	// Speed follows the aim button, not the stance — hip-fire strafes at full
 	// free-run speed. Per frame, since aiming can start while already strafing.
+	// In a walk-around he walks.
 	if (UCharacterMovementComponent* Movement = GetCharacterMovement())
 	{
-		Movement->MaxWalkSpeed = bIsAiming ? AimingSpeed : FreeRunSpeed;
+		Movement->MaxWalkSpeed = IsCombatBlocked() ? WalkAroundSpeed
+			: bIsAiming ? AimingSpeed : FreeRunSpeed;
 	}
 }
 

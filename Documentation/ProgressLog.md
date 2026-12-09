@@ -14,6 +14,176 @@
 
 ---
 
+## 2026-12-09 — Filipino cut (new CC hairstyle)
+- **User:** "Try to create a new hair card, the filipino cut, fade with spiky hair up front, has to be usable with CC,
+  use the other hair assets as base".
+- **Made:** `/Game/Characters/CC/Hair/FilipinoCut/SK_FilipinoCut` (cards on `CCMH_Skeleton`, `MI_Hair_Long`, LOD0-3,
+  `compress` morph) and `T_FilipinoCut_AO` (the fade, as CC's Baked Groom Map, made from the Buzzcut's). Built from the
+  Side Part's rig and the CC male head, all by script, headless; no bridge used. Spec: *New hair: the Filipino cut*.
+- **Checked:** rendered on the CC head in UE (`Saved/AssetGen/preview/hair/ue_sheet_fcut_lod0.png`, light tint so the
+  spikes show against black). LOD1-3 not looked at; not seen on a live CC character.
+- **Not done:** the row in `DT_Hair_Hairstyles` (CC's table, loaded in the open editor), so CC can't pick it yet.
+
+## 2026-12-09 — Tabo and timba (ClaudeMade props)
+- **User:** "can you generate me a game ready "Tabo"", then "Make a "Timba" after".
+- **Made** in `ArtSource/3d Models/ClaudeMade/Props/scripts/cm_props.py` (`tabo()`, `timba()`), imported to `/Game/ThirdPerson/Props/ClaudeMade/Tabo/SM_Tabo` and `/Timba/SM_Timba` with `claude_props_import_ue.py` (`CLAUDEMADE_ONLY=Tabo,Timba`, so the run touches nothing else).
+  - **Tabo:** a moulded dipper of about 1.2 L. Tapered cup 14.9 cm across the rim, rolled rim, recessed base. One flat handle, 15.5 cm long, rising 20 degrees from just under the rim, half-round at the tip. 1,072 triangles, `MI_CM_Plastic_Blue`. Collision: 2 convex hulls (cup, handle).
+  - **Timba:** a pail of about 17 L, 30 cm across and 30 cm tall, with a moulded band, a rolled rim and two lugs. A galvanised wire handle with a black plastic grip lies tipped towards UE +Y. 2,292 triangles, `MI_CM_Plastic_Red` + `MI_CM_Alu` + `MI_CM_Plastic_Black`. Collision: 1 convex hull round the body.
+  - Either takes any `MI_CM_Plastic_<Colour>` (Blue, Red, Green, White, Teal, Black, Beige, Putty).
+  - Edges rounded per Claude-Rules §9 and checked in close-up renders: the cups are lathed with round profiles, and `cm_edges` rounds the handle and lugs.
+  - Lightmap UVs on channel 1; Nanite off.
+- **Decided along the way:**
+  - The tabo's hanging hole was dropped: 4.5 mm fought the 3 mm rounding, and it isn't seen in play.
+  - The vertex grime is a base gradient only: noise showed as hard triangles on the long lathe faces.
+- **Tool changes:**
+  - `ucx_hull` (convex hulls from points), and the export now takes all of a mesh's `UCX_<mesh>_##`.
+  - The import got `CLAUDEMADE_ONLY` and a per-prop `LOD_GROUP`, and skips meshes that already have LODs.
+- **LODs** (UE 5.8's Python has no `set_lod_group`, so headless can't make them): generated through the bridge with the user's OK ("Yes, via bridge"). `generate_lods` at 50/25 % on both, auto switch distances, saved. Tabo 1,072 / ~536 / ~268 triangles; timba 2,292 / ~1,146 / 572. Not checked up close.
+- Not placed in any level. Not committed.
+
+---
+
+## 2026-12-09 — Mission 13's ship redrawn exterior only; Mission 5's warehouse isn't clean
+- **Mission 5:** "bottomline is, the warehouse is not the "clean" warehouse type". Noted in the spec's Mission 5 entry and the
+  HardBoiledWarehouse README: cluttered, dirty, lived-in, never a tidy logistics hall.
+- **Mission 13:** "I dont think we re-did the layout for the level with the ship, the ship part of that needs to be exterior only,
+  ending in finding the container at the last section of the ship". The 2026-12-05 scope change had only been flagged; the paper
+  layout still had the crew quarters, engine room and holds.
+  - `Tools/LevelGen/layout_linear_ship.mjs` rewritten from the quay on (the land half is unchanged except the gangway, moved
+    to amidships). One sheet now: the dock 0, the deck +3, the boat deck +5.8.
+  - The ship: two hatches stacked two containers high, so the deck is two 3 m walkways joined by the crossdeck, the aft deck and
+    the foredeck. The route: the crossdeck (F6), the quay side aft (F7), round the stern and over the boat deck (F8), the basin
+    side back into the crossdeck (F9 waves, the loop), the forward hatch (F10), the foredeck and their container (F11, I1, C3 ends
+    the level). The old C4 is folded into C3.
+  - 10 sections, 11 fights, 92 gunmen, 3 cutscenes, 11 checkpoints, 295 m, about 20-34 min, longest 35.5 m. The script's checks
+    are clean.
+  - The lore's [UNDECIDED] on where the captives are found is now decided; GDD (+ html), spec and plan updated.
+  - Still open (the layout's list): how much Isa helps once he's aboard (C2 is drawn as "mostly on your own"), the ship's type.
+
+## 2026-12-08 — Hard Boiled warehouse references for Mission 5
+- **User:** "take inspiration from hardboiled's warehouse shootout for this" (Mission 5, the pier warehouses), then "Yes, save them".
+- Seven stills in `ArtSource/Reference Images/HardBoiledWarehouse/`: six from FILMGRAB's gallery of the film (the gun wall, the container
+  yard, the warehouse floor, the standoff, the rope drop, the haze) and the shotgun dive from Pinterest. Google showed a CAPTCHA (not used);
+  most Pinterest "warehouse" hits were CG game sets and were left out. The README lists what to take; the spec's Mission 5 entry points to it.
+
+## 2026-12-08 — Covered-market references for the palengke's grit
+- **User:** shared 12 screenshots of a covered flea market (another game), "put them in a reference image folder", then "use it for feel,
+  especially the dirt and grit".
+- Saved in `ArtSource/Reference Images/CoveredMarket/` (one duplicate dropped), with a README listing the grit to take (ground stains and wet
+  patches, wall-foot grime and litter, rust streaks, chipped tiles, dirty roof sheets, faded signs). Pointed to from the spec's Mission 11
+  entry. Feel only: the layout stays `Linear_Palengke_Layout`, and the market's American dressing stays out.
+
+## 2026-12-07 — Wood grain cut in, not raised
+- **User:** "you normals may be backwards, the wood details is popping out", then "flip the wood normals so the grain goes inward".
+  The normals were right for their recipe: the wood height fields raise the latewood. So the flip is in the boost.
+- `Tools/AssetGen/boost_normals_bl.py` now has an `INVERT` list (`T_CM_Wood_N`, `T_SalaWood_N`, `T_BackAlleys_Plywood_N`): their slopes
+  are negated while boosting (checked against the kept originals: slope correlation -0.99, other maps unchanged at +0.99). It also
+  retries a refused write (Windows "Invalid argument" glitch). The user's `T_Plywood` and the pack exports are untouched.
+- **Not yet in UE:** the three textures need `boost_normals_reimport_ue.py`, headless with the editor closed.
+
+## 2026-12-07 — Cutscene clip keyed from a film reference (gunman standoff)
+- **User:** asked about Kimodo (NVIDIA text-to-motion) for UE; set aside for "just using Claude": keying a clip by eye from a
+  YouTube reference (a warehouse standoff, 16:43-16:52, "only for the 1 character in black"). "go frame by frame";
+  "cutscene, we use the sequencer to slow it down, play it at full speed"; legs not shown, so assumed.
+- **Reference read** frame by frame (~24 fps, contact sheets drawn in the page, viewing only). The man in the black tactical vest:
+  walk-in through smoke, pistol up and punched out one-handed to his left, two shots, back to the chest, turn right, scan, swing onto
+  a man drawing on him, standoff, a gun under his chin (chin up), then a revolver pressed to a man's temple, hammer cocked.
+- **Clip:** `MM_Cutscene_GunmanStandoff` (`/Game/ThirdPerson/Animations/Cutscene/`, SK_Mannequin, 8.0 s, 240 frames at 30). Real
+  speed: the film's slow motion compressed (shots at 1.38 and 1.70 s, cock at 6.85 s). In place: the Lyra pistol walk (at 0.85) for
+  the first ~1.2 s, crossfading to the pistol idle's stance by 1.55 s; move the actor in Sequencer. Aim targets: far left, a head
+  ~1.1 m front-left, a temple at arm's length front-left. Scripts: `Tools/AnimAuthoring/Standoff/` (bl_author.py keys it; renders
+  with `-- render [front|side|close]`).
+- **Dropped:** "good try, I think its too complex and the cuts is stopping it from capturing what I want", "remove it then". Scripts
+  deleted. Lesson: keying from film needs one continuous take of the whole body; a cut-up scene leaves too much to guess.
+
+## 2026-12-07 — Covered dish drainer instead of the paminggalan; plain wall shelf
+- **User,** with a product photo of a covered plastic dish drainer: "Instead of the paminggalan, we will use a plastic plate holder like
+  this one", and "as for the wall shelf, keep it simple, just plain square shelves".
+- **Dish drainer** (`/Game/ThirdPerson/Props/ClaudeMade/DishRack/`, generic, no brand): `SM_DishRack` (blue tray, plate comb,
+  cutlery caddy, cup grid, hinge bosses, 2.0k tris), `SM_DishRack_Hood` (frosted clear, pivot on its hinge: place it at the rack +
+  (0, 2.2, 7.5) cm closed, roll it about X to open, 0.9k), `SM_DishRack_Dishes` (nine melamine plates, four tumblers, cutlery, 1.9k;
+  leave out for an empty rack). New translucent material `M_CM_PlasticClear` / `MI_CM_Plastic_Clear` (Shared). Files:
+  `ArtSource/3d Models/ClaudeMade/DishRack/scripts/dish_rack.py`, `Tools/AssetGen/claude_dishrack_import_ue.py`.
+- **Paminggalan dropped:** `SM_Shelf_Paminggalan` deleted in UE (bridge) and from the builder. **Wall shelf** rebuilt plain: two
+  straight sides, bottom, middle shelf, top, a back rail, 0.80 x 0.22 x 0.60 m, 550 tris (old asset deleted, new imported).
+- **Revised (user: "remove the plates, the blue bottom needs to be more rounder, and its semi transparent on the top", "rounder on
+  the edges"):** the tray is now one moulded shell lofted through a rounded section: 6 cm corners in plan, a rounded bottom edge, a
+  rolled lip, fillets inside (2.8k tris); the caddy and cup grid moved in clear of the corners, the spout dropped. The plates are
+  gone from `SM_DishRack_Dishes` (tumblers and cutlery stay, 0.8k). The hood was already translucent in UE (`BLEND_Translucent`,
+  opacity 0.35); the Blender previews now show it so too (`cm_render.py`: `Plastic_Clear`). Both meshes deleted and reimported.
+- **Hood fitted to the tray (user: "bottom is good, make the top fit the bottom when closed, the shapes are off"):** rebuilt as a
+  lofted shell on the tray's rounded plan (corners 6 cm + its reach), its skirt 14 mm outside the tray outline so it closes down over
+  the 11 mm lip, foot just under the lip's top; a 5 cm round over the back and sides, a 20 cm sweep down the front (1.3k tris).
+  Deleted and reimported.
+- Not placed, not seen in the editor yet. Nothing committed.
+
+## 2026-12-07 — Filipino wooden shelves
+- **User:** "filipino style wooden shelves". Three, in `/Game/ThirdPerson/Props/ClaudeMade/WoodShelf/`, all `MI_CM_Wood`:
+  `SM_Shelf_Estante` (open shelf, 0.90 x 0.32 x 1.82 m, five shelves, gapped back boards, 2.0k tris), `SM_Shelf_Paminggalan` (the
+  slatted kitchen cupboard on legs, slatted doors fixed shut with a turn button, an open pot shelf below, 2.8k tris: its 35 slats
+  take one-segment chamfers), `SM_Shelf_WallShelf` (two tiers between scrolled side boards, a plate rail, hung on a wall, 1.1k tris).
+  Floor pieces stand back on the wall (y = 0), front toward UE +Y. Not placed anywhere.
+- Files: `ArtSource/3d Models/ClaudeMade/WoodShelf/scripts/wood_shelves.py`, `Tools/AssetGen/claude_woodshelf_import_ue.py`. Not
+  seen in the editor yet. Nothing committed.
+
+## 2026-12-07 — Steel pipe rail for the bodega, three wooden doors
+- **User:** "now make an actual metal rail banister for the bodega", then "then make a wooden door after that", "3 variations".
+- **The bodega's stair (S5) isn't even:** three kit flights (`SM_Stair_A_002` at 0.5278 x 0.6097 x 0.8703, `BOD_Stair2_0-2`) end to end,
+  each 1.583 m long and 1.00 m high, but within a flight the first riser is 25 cm, the rest 12-17 cm, and the top tread 50 cm deep.
+  Every flight repeats it exactly (traced), so the rail is cut per flight: `SM_PipeRail_KitFlight`, and `_KitFlightHead` for the top
+  one, which bends level over the long top tread so it meets the mezzanine rail at the same height.
+- **The rail:** grey steel pipe (`MI_CM_Steel_Grey`): 42 mm handrail at 0.90 m, 33 mm mid rail, 42 mm posts on flanges, a toe board on
+  level runs, 70 mm end posts. `_Level_2m/_1m/_0_5m`, `_Post`. Mitred like the house banister. Files:
+  `ArtSource/3d Models/ClaudeMade/Banister/scripts/pipe_rail.py`, `Tools/AssetGen/claude_piperail_import_ue.py`.
+- **Placed** (bridge, saved; backup `Saved/Backups/Lvl_01_Slum_before_bodega_piperail_*.umap`): the three flights, a foot post, a corner
+  post at the stair head and 8 level pieces (scale 0.984) along the mezzanine's west edge to a post by the north wall. Out: the kit
+  posts and pipes (`BOD_Stair2_PostE0-7`, `_RailE0/1`) and the mezzanine's bar rail (`BOD_Mezz_Rail_0-5`). Folder
+  `Slums/Interiors/Banister`, tag S5. Traced: 90 cm over the nosings, 408 (90 over the 318 floor) from the stair head along the edge.
+- **Wooden doors:** `SM_Door_Wood_Panel` (four raised panels, brass knob), `_FlushVent` (flush lauan with a louvred vent, a CR door),
+  `_Plank` (boards on a Z brace, iron pull and bolt), 103.8 x 213.7 cm (S4's jambs), handle on +X. Each swings as
+  `BP_SwingDoor_CM_Wood_<Kind>` in `Blueprints/SwingDoors/`. Not placed anywhere yet. Files:
+  `ArtSource/3d Models/ClaudeMade/WoodDoor/scripts/wood_doors.py`, `Tools/AssetGen/claude_wooddoor_import_ue.py`.
+- Neither is seen in the editor yet. Nothing committed.
+
+## 2026-12-07 — Stair banister (ClaudeMade), sized to S4's stairs
+- **User:** "generate a banister for stairs, use the stairs in S4 as reference and scale" ("SF is level 1": Section 4 of `Lvl_01_Slum`).
+- **Scale:** S4's fitted stairs (`TRAP_Stair3`, the row house): the kit flight `SM_Stair_A_002` at 0.538 x 1.015, 26.9 cm going,
+  19.4 cm rise (35.8°), six steps a flight, three flights a 3.5 m storey.
+- **The piece:** a Filipino house banister: 12 mm square steel bars two to a tread (set 2 cm into it), a steel top rail under a
+  rounded wooden handrail (0.90 m plumb over the nosing line), a flat bottom rail, square steel newels with a wooden cap.
+- **Same height, joined (user: "not good enough, make sure the stair banister and floor banister connect on the same height", "lower one
+  or raise the other"):** the landing rail came down from 1.05 m to the stair's 0.90 m, and every rail end is cut on one mitre plane
+  (half way between slope and level), so a flight runs straight into a landing run, at its head or foot, as one handrail with a bend.
+  Rebuilt and reimported (the five assets deleted on disk and imported again; they weren't placed anywhere).
+  Bevelled through `cm_edges` (Claude-Rules §9). `/Game/ThirdPerson/Props/ClaudeMade/Banister/`: `SM_Banister_Slope_6` (one
+  flight, 612 tris), `_Slope_3` / `_Slope_2` (three / two treads), `_Level_1m` / `_Level_0_5m` (landings and stairwell edges, 0.90 m), `_Post`
+  (1.10 m). One UCX hull each, no LODs yet. Materials `MI_CM_Steel_Green` + `MI_CM_Wood`; repaint with `_Oxide` / `_Grey` / `_Blue`.
+- **Placing:** slope pieces pivot at a nosing on the nosing line and butt end to end (the stair climbs toward -Y in UE); stand them
+  5 cm or more in from the stair's open edge so the bars land on the treads. A level run's pivot on the top nosing continues the
+  rail; newels only at free ends and corners.
+  Full rules in the builder's docstring.
+- **Files:** `ArtSource/3d Models/ClaudeMade/Banister/scripts/banister.py` (build, renders with `render tex=<dir holding the Wood and
+  Steel textures>`), `Tools/AssetGen/claude_banister_import_ue.py`. Previews `preview_closeup_*.png` in that folder.
+- **Fitted to S4 (user: "Yes, fit them"):** all three ROW stairs in `Lvl_01_Slum` (the row house's, and H4's two flights with the
+  half landing's run to the party wall), replacing the kit posts, pipes and the landing's bar rail (23 pieces out, 15 in, saved; backup
+  `Saved/Backups/Lvl_01_Slum_before_banister_*.umap`). The fitted kit flights have uneven treads, so the bars now reach 30 cm under the
+  nosing line (`SINK`) and a three-tread `SM_Banister_Slope_3` joined the kit (H4's flights are nine risers). Traced: handrails 86-95 cm
+  over the real step edges, 90 cm on the landing. Details in `Tools/LevelGen/LESSONS.md` (*Banisters on S4's stairs*).
+- **Wider posts (user: "make the pillars wider, wider than the banister handles so that it goes in to the pillar"):** 11 cm square
+  tube (was 6 cm), 14 cm wooden cap, 17 cm base plate; the 6.5 cm handrail now ends inside it. New asset `SM_Banister_Post`, swapped
+  onto the five placed posts (relabelled `ROW_Stair*_BanPost*`) through the bridge, map saved; `SM_Banister_Newel` deleted.
+- **Second-floor rails (user: "also replace the rails on the second floor to an equivalent one"):** the stairwell edges upstairs
+  in the row house and H4 now take the same banister: level runs at 0.90 m (`_Level_1m` / `_Level_0_5m`, Y-scaled 0.91-1.12 to fit
+  each run) joined by posts at the corners, H4's continuing straight on from the upper flight's head. Out: the kit bar rails
+  (`ROW_Well1_*`, `ROW_Well2_*`), the user's two `SM_StairRail_C` pieces and the flight's old head post. Plan
+  `analysis/s4_upper_rails_plan.mjs`; backup `Saved/Backups/Lvl_01_Slum_before_upper_rails_*.umap`. Traced: every rail top 90 cm
+  over the floor.
+- **Deeper normal maps (user: "I think your normal maps are not deep enough, since we are not using lumen or any ray tracing stuff,
+  we may need to exagerrate the normal map details", "this goes for most of the generated stuff actually"):**
+  `Tools/AssetGen/boost_normals_bl.py` boosted 35 of our generated maps x2.5 at source (originals in `Saved/NormalBoost/orig/`;
+  rule and exclusions in the spec, *Normal map depth*). Reimported into UE headless by `boost_normals_reimport_ue.py` (34 textures, settings kept); not looked at in the editor yet.
+- Not seen in the editor yet (a capture from off the user's camera came back empty). Nothing committed.
+
 ## 2026-12-07 — PC set and Tripo drawers removed
 - **User:** "remove the pc set from the project, I will buy an actual asset for that", then "remove the orocan generated by tripo3d", and of `Lvl_06_HQ`'s desks, clear them.
 - **Lvl_06_HQ:** `Tools/LevelGen/hq_drop_pcset_ue.py` (headless, so the editor kept `Lvl_01_Slum` open) removed 136 pieces
@@ -430,6 +600,8 @@
 - C++ applied by Claude on "apply and rebuild" twice (`BopisCharacterBase.cpp`, `FaceClipConverter.cpp`). Nothing committed.
 
 ### ▶ RESUME HERE
+- **Filipino cut (2026-12-09):** add its row to `DT_Hair_Hairstyles` (values in the spec, *New hair: the Filipino cut*), then look at it on a CC character in PIE, dark hair, LOD1-3 included; tune `fc_build_bl.py` and reimport (`FCUT_REPLACE=1`) if needed.
+0. **Normal maps in UE (2026-12-07):** wood flipped to cut-in grain at source; its three textures still need the headless reimport (editor closed). Before that, 34 reimported headless (the 35th, GasStove's pre-retopo map, has no asset). Look at a ClaudeMade prop and the plywood in the editor; tune `BOOST` in `boost_normals_bl.py` (rerun both scripts) if too strong.
 1. **Lip sync confidence fix:** applied, compiled clean 08:45; the user remade all 36; `lip_timing_ue.py` re-run: 30 of 36
    lead their voice by 0–80 ms (match 0.45–0.82). PIE: "Looks right" (2026-12-02), normal speed and in Focus; the face montage follows its voice's playback
    (`FFaceSync` in `PlayVoice`, compiled 11:51). **Done.** Weak bakes (Spotted_04/06, LostSight_03/04, Reloading_01) only

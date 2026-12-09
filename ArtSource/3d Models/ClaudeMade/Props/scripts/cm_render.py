@@ -22,6 +22,10 @@ def setup_material(m, tex_dir):
         col, r = LIQ.get(inst, ((0.2, 0.2, 0.2), 0.5))
         b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = r
         return
+    if m.name == "Plastic_Clear":                                             # frosted clear plastic, as MI_CM_Plastic_Clear
+        b.inputs["Base Color"].default_value = (0.8, 0.84, 0.86, 1); b.inputs["Roughness"].default_value = 0.35
+        b.inputs["Alpha"].default_value = 0.35; m.blend_method = "BLEND"; m.show_transparent_back = True
+        return
     if fam == "Screen":                                                       # CRT glass, switched off
         b.inputs["Base Color"].default_value = (0.018, 0.024, 0.022, 1); b.inputs["Roughness"].default_value = 0.08
         return

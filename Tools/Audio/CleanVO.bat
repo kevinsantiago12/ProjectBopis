@@ -16,11 +16,11 @@ rem           -report         list every click fixed, with its time
 rem
 rem Chain (kept gentle on purpose: heavy processing hurts ElevenLabs cloning
 rem and voice-changer results more than a little leftover noise does):
-rem   1. highpass 80 Hz      rumble, desk thumps, most of a plosive's "pop"
-rem   2. plosive tamer       compresses only the 0-200 Hz band, so the burst
-rem                          of a P/B gets squashed and the voice body doesn't
-rem   3. declick.py          mouth clicks, saliva ticks, lip smacks (leaves
-rem                          S sounds and T/K/P releases alone)
+rem   1. adeclip             rebuilds peaks flattened by a too-hot mic level
+rem   2. highpass 60 Hz      rumble and desk thumps, clear of a low voice
+rem   3. declick.py          P/B pops (only the band under 100 Hz, only when it
+rem                          jumps), then mouth clicks, saliva ticks and lip
+rem                          smacks (leaves S sounds and T/K/P releases alone)
 rem   4. afftdn (light)      room hiss, -10 dB at most
 rem   5. loudnorm            -18 LUFS, peaks under -3 dBTP (ElevenLabs' advice)
 rem
@@ -68,9 +68,9 @@ py -3.11 -c "import numpy, scipy, soundfile" >nul 2>nul || (
 if not exist "%OUT%" mkdir "%OUT%"
 
 rem --- the filter chains -----------------------------------------------------
-set "HP=highpass=f=80:poles=2"
-set "PLOSIVE=asplit=2[lo][hi];[lo]lowpass=f=200,acompressor=threshold=0.1:ratio=6:attack=1:release=60:makeup=1[loc];[hi]highpass=f=200[hic];[loc][hic]amix=inputs=2:normalize=0"
-set "PRE=%HP%,%PLOSIVE%"
+rem (an ffmpeg 0-200 Hz plosive compressor was here; it notched a male voice's
+rem pitch out, so plosives moved into declick.py, which splits bands exactly)
+set "PRE=volume=0.7,adeclip,highpass=f=60:poles=2"
 set "DENOISE=afftdn=nr=10:nf=-50:tn=1"
 set "LOUD=loudnorm=I=-18:TP=-3:LRA=11"
 set "POST=%DENOISE%,%LOUD%"

@@ -1,8 +1,15 @@
-"""declick.py - removes mouth clicks, saliva ticks and lip smacks from voice takes.
+"""declick.py - removes plosive pops, mouth clicks, saliva ticks and lip smacks
+from voice takes.
 
 Usage:  py -3.11 declick.py IN.wav OUT.wav [--strength 1.0] [--report]
 
-How it works
+Plosives (P/B pops)
+  The band under 100 Hz is split off (zero-phase, adds back exactly). Its level
+  is tracked in 10 ms slices; wherever it rises more than 8 dB above the take's
+  usual low-end level, only that band is turned down to the ceiling. A male
+  voice's own pitch (85-150 Hz) sits mostly above the split and is never touched.
+
+Clicks
   1. Split the take at ~1.5 kHz into a low band and a high band (zero-phase, the
      two add back to the exact original, so untouched parts are bit-identical).
   2. Track the high band's level in short (0.5 ms) slices, and its level just
@@ -35,6 +42,10 @@ ONSET_DB = 6.0        # after-side this much louder than before-side = a consona
                       # starting (T/K/P release + breath), never a click
 FLOOR_DB = -65.0      # ignore events quieter than this (room noise)
 RATIO_DB = 12.0       # how far above both sides a burst must be (strength 1.0)
+
+PLOSIVE_HZ = 100.0    # plosive band: everything under this
+PLOSIVE_MS = 10.0     # level slice for the plosive band
+PLOSIVE_DB = 8.0      # ceiling above the take's usual low-end level
 
 
 def moving_mean(x, n):
@@ -108,6 +119,25 @@ def declick(x, sr, strength=1.0):
     return lf + hf * gain, fixed
 
 
+def deplosive(x, sr):
+    sos = butter(4, PLOSIVE_HZ, btype="lowpass", fs=sr, output="sos")
+    lo = sosfiltfilt(sos, x)
+    rest = x - lo                       # exact complement
+    env = np.sqrt(moving_mean(lo * lo, PLOSIVE_MS * sr / 1000)) + 1e-12
+    active = env > 10 ** (-50 / 20)
+    if active.sum() < sr * 0.05:
+        return x, 0
+    ceiling = np.median(env[active]) * 10 ** (PLOSIVE_DB / 20)
+    gain = np.minimum(1.0, ceiling / env)
+    # widen each dip a little, then smooth it so the low band never "clicks"
+    n = int(0.008 * sr)
+    from scipy.ndimage import minimum_filter1d
+    gain = minimum_filter1d(gain, n)
+    gain = moving_mean(gain, n)
+    pops = np.diff(np.concatenate(([0], (gain < 0.7).astype(np.int8)))) == 1
+    return rest + lo * gain, int(pops.sum())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src")
@@ -118,10 +148,11 @@ def main():
 
     x, sr = sf.read(a.src, dtype="float64", always_2d=True)
     x = x.mean(axis=1)
+    x, pops = deplosive(x, sr)
     y, fixed = declick(x, sr, a.strength)
     sf.write(a.dst, y, sr, subtype="FLOAT")
 
-    print(f"  {len(fixed)} clicks fixed")
+    print(f"  {pops} plosive pops tamed, {len(fixed)} clicks fixed")
     if a.report:
         for t, over, cut in fixed:
             print(f"    {t:8.3f}s  {over:5.1f} dB over its sides, cut {cut:4.1f} dB")

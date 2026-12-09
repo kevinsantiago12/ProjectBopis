@@ -578,6 +578,18 @@ def ucx_box(name, lo, hi):
     return o
 
 
+def ucx_hull(name, pts):
+    """UCX_<name>: the convex hull of the points, exported with the mesh. A mesh with several hulls names them
+    <mesh>_00, <mesh>_01 ... (UE's UCX_<Mesh>_## convention); the export picks up all of them."""
+    me = bpy.data.meshes.new("UCX_" + name); bm = bmesh.new()
+    vs = [bm.verts.new(p) for p in pts]
+    bmesh.ops.convex_hull(bm, input=vs)
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new("UCX_" + name, me); bpy.context.scene.collection.objects.link(o)
+    o.hide_render = True
+    return o
+
+
 def rounded_slab(m, x0, x1, y0, y1, z0, z1, r, rc, slot, seg=4, cseg=4):
     """A slab with its top edges rounded over (radius r) and its corners rounded in plan (radius rc); flat bottom.
     The rounding is smooth shaded, the flat top and bottom are not. UVs world scale, projected along each face's
@@ -751,10 +763,110 @@ def plastic_drawer():
     return out
 
 
+def tabo():
+    """The tabo: the plastic dipper by every Filipino bathroom's water pail (2026-12-09, user: "can you generate me a game
+    ready "Tabo""). After the common moulded kind: a tapered cup about 1.2 L, rolled rim, recessed base, and one flat
+    handle leaving the wall just under the rim, rising about 20 degrees, half-round at the tip.
+    Cup 14.9 cm across the rim, 11.5 cm at the foot, 11.4 cm tall; handle 15.5 cm out from the wall, 34 -> 24 mm wide,
+    7 mm thick.
+    The cup is lathed with its roundness in the profile (rolled rim, soft foot); the handle is a strap cm_edges rounds.
+    Its start is sunk 1.2 mm into the cup wall (the wall is 2 mm) and stays square there. Plastic_Blue; any
+    MI_CM_Plastic_<Colour> swaps in. Collision: two convex hulls (cup, handle), so it can be a light physics prop."""
+    m = Mesh("SM_Tabo")
+    S = "Plastic_Blue"
+    # (r, z): underside (recessed), foot, outer wall, rolled rim, inner wall, inner bottom
+    prof = [(0, 0.003), (0.047, 0.003), (0.051, 0.0), (0.0555, 0.0007), (0.0575, 0.004), (0.0700, 0.101),
+            (0.0725, 0.1065), (0.0742, 0.1105), (0.0733, 0.1135), (0.0712, 0.1132), (0.0690, 0.1085),
+            (0.0555, 0.0078), (0.0525, 0.005), (0, 0.005)]
+    m.lathe(prof, S, seg=36)
+    r_out = lambda z: 0.0575 + (z - 0.004) / (0.101 - 0.004) * (0.0700 - 0.0575)   # outer wall radius at height z
+
+    # handle: a strap in its own (u along it, v across, w through it) frame, built at w = +t/2, extruded down by t
+    a, t, L = math.radians(20), 0.007, 0.155
+    HU, HV, HW = Vector((math.cos(a), 0, math.sin(a))), Vector((0, 1, 0)), Vector((-math.sin(a), 0, math.cos(a)))
+    z0 = 0.096
+    S0 = Vector((r_out(z0), 0, z0))
+    P = lambda u, v, w=t / 2: S0 + HU * u + HV * v + HW * w
+    # No hanging hole: a 4.5 mm hole fights the 3 mm rounding (the first build's tip went lumpy) and no one sees it in play.
+    R, uc = 0.012, L - 0.012                                        # tip half-round radius and centre
+    bm = m.bm
+    starts = [bm.verts.new(P(-0.002, v)) for v in (-0.017, -0.0085, 0.0, 0.0085, 0.017)]   # snapped onto the wall below
+    side_r, side_l = bm.verts.new(P(0.025, -0.0135)), bm.verts.new(P(0.025, 0.0135))
+    tip = [bm.verts.new(P(uc + R * math.cos(p), R * math.sin(p)))
+           for p in [math.radians(-90 + 15 * k) for k in range(13)]]    # half-round, 12 sides
+    # counter-clockwise seen from +W: start edge's right end, right side, round the tip, left side, back along the start
+    outline = [starts[0], side_r] + tip + [side_l, starts[4], starts[3], starts[2], starts[1]]
+    top = [bm.faces.new(outline)]
+    ext = bmesh.ops.extrude_face_region(bm, geom=top, use_keep_orig=True)
+    new_v = [g for g in ext["geom"] if isinstance(g, bmesh.types.BMVert)]
+    bmesh.ops.translate(bm, verts=new_v, vec=-HW * t)
+    handle_f = list({f for v in outline + new_v for f in v.link_faces})
+    bmesh.ops.recalc_face_normals(bm, faces=handle_f)
+    handle_v = {v for f in handle_f for v in f.verts}
+    for v in handle_v:                                              # the start edge: 1.2 mm into the wall, at its own height
+        if (v.co - S0).dot(HU) < 0.001:
+            d = Vector((v.co.x, v.co.y, 0))
+            v.co.xy = (d.normalized() * (r_out(v.co.z) - 0.0012)).xy
+    for f in handle_f:                                              # material, flat shading, world-scale planar UVs
+        f.material_index = m.slot(S); f.smooth = False
+        f.normal_update(); n = f.normal
+        ax = max(range(3), key=lambda i: abs(n[i])); rest = [i for i in range(3) if i != ax]
+        for l in f.loops: l[m.uv].uv = (l.vert.co[rest[0]] / U, l.vert.co[rest[1]] / U)
+    m._close("free")
+    inside = lambda v: math.hypot(v.co.x, v.co.y) < r_out(min(max(v.co.z, 0.004), 0.101)) + 0.0002
+    m.soot = lambda co: 0.25 * smoothstep(0.03, 0.0, co.z)   # wet-floor grime low down (noise went blotchy on the lathe faces)
+    o = m.finish(keep=lambda e: inside(e.verts[0]) and inside(e.verts[1]))
+    ucx_hull(o.name + "_00", [(r * math.cos(2 * math.pi * k / 8), r * math.sin(2 * math.pi * k / 8), z)
+                              for r, z in ((0.0575, 0.0), (0.0745, 0.1135)) for k in range(8)])
+    ucx_hull(o.name + "_01", [tuple(P(u, v, w)) for u in (0.0, L) for v in (-0.017, 0.017) for w in (-t / 2, t / 2)])
+    return [o]
+
+
+def timba():
+    """The timba: the plastic water pail of a Filipino bathroom, the tabo's partner (2026-12-09, user: "Make a "Timba"
+    after"). About 17 L: 30 cm across the rim, 24.6 cm at the foot, 29.7 cm tall; a moulded band under a rolled rim,
+    two lugs at +-X, and a galvanised wire bail with a black plastic grip, lying tipped 65 degrees towards -Y (UE +Y, the
+    front) as a pail's handle rests. Body Plastic_Red (any MI_CM_Plastic_<Colour> swaps in), wire Alu, grip Plastic_Black.
+    The body is lathed with its roundness in the profile; the lugs are boxes cm_edges rounds, sunk into the wall and
+    square there. Collision: one convex hull round the body (the wire is too thin to bother)."""
+    m = Mesh("SM_Timba")
+    S = "Plastic_Red"
+    outer = [(0.123, 0.006), (0.1430, 0.250), (0.1465, 0.254), (0.1465, 0.264), (0.1445, 0.267), (0.1460, 0.282)]
+    prof = [(0, 0.004), (0.112, 0.004), (0.116, 0.0), (0.121, 0.001)] + outer + \
+           [(0.1495, 0.286), (0.1510, 0.291), (0.1500, 0.296), (0.1478, 0.2965), (0.1458, 0.293), (0.1435, 0.288),
+            (0.1205, 0.0085), (0.117, 0.0065), (0, 0.0065)]
+    m.lathe(prof, S, seg=48)
+
+    def r_out(z):                                                   # outer wall radius at height z
+        for (r0, z0), (r1, z1) in zip(outer, outer[1:]):
+            if z0 <= z <= z1:
+                return r0 + (r1 - r0) * (z - z0) / max(z1 - z0, 1e-9)
+        return outer[0][0] if z < outer[0][1] else outer[-1][0]
+
+    LUG_Z, PIV_Z = (0.254, 0.280), 0.267
+    for sx in (-1, 1):                                              # the lugs, 1.4 cm proud of the wall
+        m.box((0.1438, -0.012, LUG_Z[0]), (0.1580, 0.012, LUG_Z[1]), S,
+              rot=Matrix.Rotation(0 if sx > 0 else math.pi, 3, 'Z'))
+    # the bail: an arc from lug to lug, swung about the X axis (the pivots) by TILT towards -Y
+    TILT, RX, RH = math.radians(65), 0.1545, 0.17
+    def bail(p):
+        h = RH * math.sin(p)
+        return (RX * math.cos(p), -h * math.sin(TILT), PIV_Z + h * math.cos(TILT))
+    m.tube([bail(math.pi * i / 24) for i in range(25)], 0.0028, "Alu", 8, caps=True)
+    m.tube([bail(math.pi / 2 + d) for d in (-0.34, -0.17, 0.0, 0.17, 0.34)], 0.010, "Plastic_Black", 12)
+    inside = lambda v: math.hypot(v.co.x, v.co.y) < r_out(v.co.z) + 0.0002
+    m.soot = lambda co: 0.3 * smoothstep(0.05, 0.0, co.z)   # base grime only: noise shows as hard triangles on the long lathe faces
+    o = m.finish(keep=lambda e: inside(e.verts[0]) and inside(e.verts[1]))
+    ucx_hull(o.name, [(r * math.cos(2 * math.pi * k / 12), r * math.sin(2 * math.pi * k / 12), z)
+                      for r, z in ((0.123, 0.0), (0.151, 0.2965)) for k in range(12)])
+    return [o]
+
+
 PROPS = {"Batya": batya, "Banga": banga, "Palayok": palayok, "Kaldero": kaldero, "Kawali": kawali,
          "FishballWok": fishball_wok, "ClayKalan": clay_kalan, "Gasera": gasera, "Pandakot": pandakot,
          "SqueezeBottle": squeeze_bottle, "SauceTub": sauce_tub, "SkewerCup": skewer_cup, "Bilao": bilao,
-         "BanigRolled": banig_rolled, "IhawGrill": ihaw_grill, "PlasticDrawer": plastic_drawer}
+         "BanigRolled": banig_rolled, "IhawGrill": ihaw_grill, "PlasticDrawer": plastic_drawer, "Tabo": tabo,
+         "Timba": timba}
 
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -780,8 +892,10 @@ if __name__ == "__main__":
         for o in objs:
             for x in bpy.context.scene.objects: x.select_set(False)
             o.select_set(True); bpy.context.view_layer.objects.active = o
-            ucx = bpy.data.objects.get("UCX_" + o.name)                  # its collision hull, if it has one
-            if ucx: ucx.hide_set(False); ucx.select_set(True)
+            base = "UCX_" + o.name                                       # its collision hulls, if it has any:
+            for ucx in [x for x in bpy.data.objects if x.name == base     # UCX_<mesh>, or UCX_<mesh>_## (not another
+                        or (x.name.startswith(base + "_") and x.name[len(base) + 1:].isdigit())]:   # mesh's _Body)
+                ucx.hide_set(False); ucx.select_set(True)
             bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, o.name + ".fbx"), use_selection=True,
                                      apply_scale_options='FBX_SCALE_UNITS', mesh_smooth_type='FACE', path_mode='STRIP',
                                      add_leaf_bones=False, use_tspace=True, colors_type='LINEAR')

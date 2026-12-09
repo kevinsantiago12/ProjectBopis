@@ -17,10 +17,10 @@
    5,
    12
   ],
-  "route_m": 325,
+  "route_m": 295,
   "minutes": [
-   21,
-   35
+   20,
+   34
   ]
  },
  "route": [
@@ -151,27 +151,15 @@
      38
     ],
     [
-     71,
-     36
+     68,
+     35.5
     ],
     [
-     64,
-     34.6
+     63.5,
+     34.5
     ],
     [
-     56,
-     34.6
-    ],
-    [
-     45,
-     34.6
-    ],
-    [
-     41.5,
-     34
-    ],
-    [
-     41.5,
+     63.5,
      26
     ]
    ]
@@ -181,152 +169,160 @@
    "f": 0,
    "pts": [
     [
-     41.5,
+     63.5,
      26
     ],
     [
-     41.5,
-     21
+     63.5,
+     22
     ],
     [
-     34,
-     18
+     60.5,
+     22
     ],
     [
-     24.4,
-     16.6
-    ],
-    [
-     24,
-     16.6
-    ],
-    [
-     20,
-     16.6
-    ],
-    [
-     15,
-     21
-    ],
-    [
-     14,
-     22.5
+     60,
+     24.5
     ]
    ]
   },
   {
    "sec": 6,
-   "f": 1,
+   "f": 0,
    "pts": [
     [
-     14,
-     22.5
+     60,
+     24.5
     ],
     [
-     20,
-     22.5
+     44,
+     24.5
     ],
     [
-     21,
-     17
-    ],
-    [
-     26,
-     14.6
-    ],
-    [
-     29,
-     15.6
-    ],
-    [
-     29,
-     16.6
+     40,
+     22
     ],
     [
      30,
-     16.6
+     21.5
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     24,
+     25
     ]
    ]
   },
   {
    "sec": 7,
-   "f": 1,
+   "f": 0,
    "pts": [
     [
-     30,
-     16.6
+     24,
+     25
     ],
     [
-     36,
-     17.4
+     12,
+     25
     ],
     [
-     40.25,
+     10,
+     24
+    ],
+    [
+     10,
      17
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     13.5,
+     17
+    ],
+    [
+     13.5,
+     23
+    ],
+    [
+     22.5,
+     23
+    ],
+    [
+     22.5,
+     11.75
+    ],
+    [
+     24,
+     11.75
     ]
    ]
   },
   {
    "sec": 8,
-   "f": 2,
+   "f": 0,
    "pts": [
     [
-     40.25,
-     17
+     24,
+     11.75
     ],
     [
-     44.25,
-     17
+     27,
+     11.75
     ],
     [
-     50,
-     20.6
+     33,
+     11.5
     ],
     [
-     59,
-     20.4
+     42,
+     11
     ],
     [
-     66,
-     18
+     44,
+     9.5
     ],
     [
-     70,
-     17.2
+     60,
+     9.5
+    ],
+    [
+     63,
+     12.5
+    ],
+    [
+     66.5,
+     12.5
+    ],
+    [
+     68.5,
+     10.5
     ]
    ]
   },
   {
    "sec": 9,
-   "f": 2,
+   "f": 0,
    "pts": [
     [
-     70,
-     17.2
+     68.5,
+     10.5
     ],
     [
-     76,
-     16
+     82,
+     9.5
     ],
     [
-     81,
-     15.6
-    ],
-    [
-     84.6,
-     16
-    ],
-    [
-     86,
-     15
-    ],
-    [
-     86,
-     14
-    ],
-    [
-     86,
-     9
+     83,
+     11
     ]
    ]
   },
@@ -335,32 +331,16 @@
    "f": 0,
    "pts": [
     [
-     86,
-     9
+     83,
+     11
     ],
     [
-     86,
+     87.3,
      12
     ],
     [
-     84.5,
-     21.5
-    ],
-    [
-     67,
-     22.25
-    ],
-    [
-     48,
-     22.25
-    ],
-    [
-     43,
-     22.5
-    ],
-    [
-     41.5,
-     25.6
+     87.3,
+     16
     ]
    ]
   }
@@ -370,18 +350,16 @@
   "2 (the dock houses, the yard)",
   "3 (the warehouse)",
   "4 (the quay, C2, up the gangway)",
-  "5 (the main deck, the deckhouse)",
-  "6 (the crew quarters)",
-  "7 (the engine room)",
-  "8 (the after hold (waves))",
-  "9 (the forward hold, the captives (I1), C3)",
-  "10 (the deck from the bow, C4)"
+  "5 (the crossdeck)",
+  "6 (the quay side, the aft deck)",
+  "7 (round the stern, over the boat deck)",
+  "8 (the basin side, back into the crossdeck (waves))",
+  "9 (the forward hatch)",
+  "10 (the foredeck, their container (I1), C3)"
  ],
  "units": "m, x east, y south, from the NW corner; h = the height of the floor walked",
  "sheets": {
-  "0": "the dock and the main deck",
-  "1": "the lower deck, -1.5",
-  "2": "the holds, -6"
+  "0": "the dock and the ship"
  },
  "sections": [
   {
@@ -425,8 +403,8 @@
    "name": "The quay, the gangway",
    "ground": "the dock",
    "kind": "fight + cutscene",
-   "what": "Alongside the ship: a container stack, a crane leg, a forklift. Up the gangway, where her view ends (C2).",
-   "route_m": 44,
+   "what": "Alongside the ship: a container stack, a crane leg, a truck, a forklift. Up the gangway, where her help thins out (C2).",
+   "route_m": 21,
    "mins": [
     1.5,
     3.5
@@ -434,34 +412,10 @@
   },
   {
    "id": 5,
-   "name": "The main deck",
+   "name": "The crossdeck",
    "ground": "the main deck",
    "kind": "fight",
-   "what": "Hatch covers, deck containers, winches, the mast houses; into the deckhouse and down its companionway.",
-   "route_m": 36,
-   "mins": [
-    1.5,
-    3
-   ]
-  },
-  {
-   "id": 6,
-   "name": "The crew quarters",
-   "ground": "the lower deck",
-   "kind": "fight",
-   "what": "Steel corridors, cabins, the mess and galley.",
-   "route_m": 22,
-   "mins": [
-    1.5,
-    2.5
-   ]
-  },
-  {
-   "id": 7,
-   "name": "The engine room",
-   "ground": "the lower deck",
-   "kind": "fight",
-   "what": "Two engines, a pump, the generators; the stair down into the after hold.",
+   "what": "Amidships, between the two hatches: the ship's crane, a ventilator, a mast house. The gangway comes up here.",
    "route_m": 10,
    "mins": [
     1.5,
@@ -469,39 +423,63 @@
    ]
   },
   {
-   "id": 8,
-   "name": "The after hold",
-   "ground": "the holds",
-   "kind": "wave encounter",
-   "what": "The big compartment: containers stacked in it. Waves (F9).",
-   "route_m": 31,
+   "id": 6,
+   "name": "The quay side, the aft deck",
+   "ground": "the main deck",
+   "kind": "fight",
+   "what": "Aft along the walkway between the stacked containers and the rail, out onto the aft deck: winches, deck stores, bitts.",
+   "route_m": 38,
    "mins": [
-    3,
+    1.5,
+    3
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The deckhouse, outside",
+   "ground": "the stern and the boat deck",
+   "kind": "fight",
+   "what": "Past the deckhouse, round the stern, up its ladder onto the boat deck: round the wheelhouse, the lifeboat. Not entered.",
+   "route_m": 54,
+   "mins": [
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The basin side, back to the crossdeck",
+   "ground": "the main deck",
+   "kind": "wave encounter",
+   "what": "Down the boat deck's forward ladder, across the aft deck and forward along the basin side, into the crossdeck again. Waves (F9).",
+   "route_m": 47,
+   "mins": [
+    3.5,
     6
    ]
   },
   {
    "id": 9,
-   "name": "The forward hold",
-   "ground": "the holds",
-   "kind": "fight + cutscene",
-   "what": "Through the bulkhead: more containers, and the one they're in (I1, C3). The ladder up to the bow.",
-   "route_m": 22,
+   "name": "The forward hatch",
+   "ground": "the main deck",
+   "kind": "fight",
+   "what": "Two narrow walkways either side of the forward hatch's stacked containers; they meet at the foredeck.",
+   "route_m": 15,
    "mins": [
-    2,
-    4
+    1.5,
+    3
    ]
   },
   {
    "id": 10,
-   "name": "The deck, from the bow",
+   "name": "The foredeck, the container",
    "ground": "the main deck",
    "kind": "fight + the end",
-   "what": "Up at the bow, back along the deck to the gangway, the other way from S5 (F11, C4).",
-   "route_m": 58,
+   "what": "The last of the ship, under the forecastle: one container lashed apart from the cargo, its doors chained (F11, I1, C3).",
+   "route_m": 8,
    "mins": [
-    2,
-    4
+    1.5,
+    3.5
    ]
   }
  ],
@@ -553,11 +531,11 @@
    "to": 5,
    "f": 0,
    "a": [
-    40,
+    62,
     26
    ],
    "b": [
-    43,
+    65,
     26
    ],
    "note": "up the gangway"
@@ -567,73 +545,73 @@
    "to": 6,
    "f": 0,
    "a": [
-    14,
-    20
+    60,
+    23
    ],
    "b": [
-    14,
-    25
+    60,
+    26
    ],
-   "note": "down the deckhouse's companionway"
+   "note": "aft along the quay-side walkway"
   },
   {
    "from": 6,
    "to": 7,
-   "f": 1,
+   "f": 0,
    "a": [
-    30,
-    16
+    24,
+    24
    ],
    "b": [
-    30,
-    17.2
+    24,
+    26
    ],
-   "note": "the watertight door"
+   "note": "past the deckhouse, round the stern"
   },
   {
    "from": 7,
    "to": 8,
-   "f": 1,
+   "f": 0,
    "a": [
-    40.25,
-    15
+    24,
+    10.5
    ],
    "b": [
-    40.25,
-    19
+    24,
+    13
    ],
-   "note": "down into the after hold"
+   "note": "down the boat deck's forward ladder"
   },
   {
    "from": 8,
    "to": 9,
-   "f": 2,
+   "f": 0,
    "a": [
-    70,
-    16.6
+    68,
+    8
    ],
    "b": [
-    70,
-    17.8
+    68,
+    11
    ],
-   "note": "the bulkhead door"
+   "note": "forward along the basin-side walkway"
   },
   {
    "from": 9,
    "to": 10,
-   "f": 2,
+   "f": 0,
    "a": [
-    84,
-    9
+    82,
+    8
    ],
    "b": [
-    88,
-    9
+    82,
+    11
    ],
-   "note": "up the ladder-stair to the bow"
+   "note": "onto the foredeck"
   }
  ],
- "streaming": "Land, then ship: the road, the dock houses, the warehouse and the quay (1 to 4), then the ship from the top down and back up: the deck (5), the lower deck (6, 7), the holds (8, 9) and the deck again from the bow (10). The ship is loaded whole once he's at the gangway; the dock is loaded again for C4.",
+ "streaming": "Land, then ship: the road, the dock houses, the warehouse and the quay (1 to 4), then the ship's deck, outside only: the crossdeck (5), aft (6), round and over the deckhouse (7), back to the crossdeck (8), forward to the foredeck (9, 10). The ship is loaded whole once he's at the gangway.",
  "areas": [
   {
    "id": "WATER",
@@ -648,52 +626,184 @@
    "label": "the basin"
   },
   {
-   "id": "DECK",
-   "sec": 5,
+   "id": "STERN",
+   "sec": 7,
    "f": 0,
    "kind": "flat",
-   "x0": 24,
-   "y0": 8,
-   "x1": 88,
-   "y1": 26,
-   "h": 3,
-   "label": "main deck"
-  },
-  {
-   "id": "SUP",
-   "sec": 5,
-   "f": 0,
-   "kind": "room",
-   "x0": 12,
-   "y0": 8,
-   "x1": 24,
-   "y1": 26,
-   "h": 3,
-   "label": "deckhouse"
-  },
-  {
-   "id": "BOW",
-   "sec": 0,
-   "f": 0,
-   "kind": "off",
-   "x0": 88,
-   "y0": 8,
-   "x1": 94,
-   "y1": 26,
-   "h": 4,
-   "label": "the bow"
-  },
-  {
-   "id": "STERN",
-   "sec": 0,
-   "f": 0,
-   "kind": "off",
    "x0": 8,
    "y0": 8,
    "x1": 12,
    "y1": 26,
-   "h": 4,
+   "h": 3,
    "label": "stern"
+  },
+  {
+   "id": "DHq",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 12,
+   "y0": 24,
+   "x1": 24,
+   "y1": 26,
+   "h": 3,
+   "label": ""
+  },
+  {
+   "id": "DHb",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 12,
+   "y0": 8,
+   "x1": 24,
+   "y1": 10,
+   "h": 3,
+   "label": ""
+  },
+  {
+   "id": "BOAT",
+   "sec": 7,
+   "f": 0,
+   "kind": "flat",
+   "x0": 12,
+   "y0": 10,
+   "x1": 24,
+   "y1": 24,
+   "h": 5.8,
+   "label": "boat deck"
+  },
+  {
+   "id": "WHEEL",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 15,
+   "y0": 12,
+   "x1": 21,
+   "y1": 22,
+   "h": 8.6,
+   "label": "wheelhouse"
+  },
+  {
+   "id": "AFT",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 24,
+   "y0": 8,
+   "x1": 44,
+   "y1": 26,
+   "h": 3,
+   "label": "aft deck"
+  },
+  {
+   "id": "H1q",
+   "sec": 6,
+   "f": 0,
+   "kind": "flat",
+   "x0": 44,
+   "y0": 23,
+   "x1": 60,
+   "y1": 26,
+   "h": 3,
+   "label": ""
+  },
+  {
+   "id": "H1b",
+   "sec": 8,
+   "f": 0,
+   "kind": "flat",
+   "x0": 44,
+   "y0": 8,
+   "x1": 60,
+   "y1": 11,
+   "h": 3,
+   "label": ""
+  },
+  {
+   "id": "HATCH1",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 44,
+   "y0": 11,
+   "x1": 60,
+   "y1": 23,
+   "h": 9.4,
+   "label": "after hatch, containers two high"
+  },
+  {
+   "id": "MID",
+   "sec": 5,
+   "f": 0,
+   "kind": "flat",
+   "x0": 60,
+   "y0": 8,
+   "x1": 68,
+   "y1": 26,
+   "h": 3,
+   "label": "crossdeck"
+  },
+  {
+   "id": "H2q",
+   "sec": 9,
+   "f": 0,
+   "kind": "flat",
+   "x0": 68,
+   "y0": 23,
+   "x1": 82,
+   "y1": 26,
+   "h": 3,
+   "label": ""
+  },
+  {
+   "id": "H2b",
+   "sec": 9,
+   "f": 0,
+   "kind": "flat",
+   "x0": 68,
+   "y0": 8,
+   "x1": 82,
+   "y1": 11,
+   "h": 3,
+   "label": ""
+  },
+  {
+   "id": "HATCH2",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 68,
+   "y0": 11,
+   "x1": 82,
+   "y1": 23,
+   "h": 9.4,
+   "label": "forward hatch, containers two high"
+  },
+  {
+   "id": "FORE",
+   "sec": 10,
+   "f": 0,
+   "kind": "flat",
+   "x0": 82,
+   "y0": 8,
+   "x1": 90,
+   "y1": 26,
+   "h": 3,
+   "label": "foredeck"
+  },
+  {
+   "id": "FCSLE",
+   "sec": 0,
+   "f": 0,
+   "kind": "off",
+   "x0": 90,
+   "y0": 8,
+   "x1": 98,
+   "y1": 26,
+   "h": 5.4,
+   "label": "forecastle"
   },
   {
    "id": "QYw",
@@ -838,66 +948,6 @@
    "y1": 80,
    "h": 4,
    "label": "sheds, the town"
-  },
-  {
-   "id": "QTR",
-   "sec": 6,
-   "f": 1,
-   "kind": "room",
-   "x0": 12,
-   "y0": 8,
-   "x1": 30,
-   "y1": 26,
-   "h": -1.5,
-   "label": "crew quarters"
-  },
-  {
-   "id": "ENG",
-   "sec": 7,
-   "f": 1,
-   "kind": "room",
-   "x0": 30,
-   "y0": 8,
-   "x1": 52,
-   "y1": 26,
-   "h": -1.5,
-   "label": "engine room"
-  },
-  {
-   "id": "STO1",
-   "sec": 0,
-   "f": 1,
-   "kind": "off",
-   "x0": 52,
-   "y0": 8,
-   "x1": 88,
-   "y1": 26,
-   "h": 2.5,
-   "label": "stores, tanks"
-  },
-  {
-   "id": "HOLD1",
-   "sec": 8,
-   "f": 2,
-   "kind": "room",
-   "x0": 40,
-   "y0": 8,
-   "x1": 70,
-   "y1": 26,
-   "h": -6,
-   "label": "after hold"
-  },
-  {
-   "id": "HOLD2",
-   "sec": 9,
-   "f": 2,
-   "kind": "room",
-   "x0": 70,
-   "y0": 8,
-   "x1": 88,
-   "y1": 26,
-   "h": -6,
-   "label": "forward hold"
   }
  ],
  "openings": [
@@ -972,42 +1022,6 @@
     42
    ],
    "k": "double"
-  },
-  {
-   "f": 0,
-   "a": [
-    24,
-    16
-   ],
-   "b": [
-    24,
-    17.2
-   ],
-   "k": "watertight door"
-  },
-  {
-   "f": 1,
-   "a": [
-    30,
-    16
-   ],
-   "b": [
-    30,
-    17.2
-   ],
-   "k": "watertight door"
-  },
-  {
-   "f": 2,
-   "a": [
-    70,
-    16.6
-   ],
-   "b": [
-    70,
-    17.8
-   ],
-   "k": "watertight door"
   }
  ],
  "barriers": [
@@ -1094,62 +1108,47 @@
   {
    "f": 0,
    "r": [
-    40,
+    62,
     26,
-    43,
+    65,
     34
    ],
    "up": "N",
    "h": 0,
    "rise": 3,
    "sec": 5,
-   "label": "the gangway, up to the main deck",
+   "label": "the gangway, up to the crossdeck",
    "dir": "up"
   },
   {
-   "f": 1,
+   "f": 0,
    "r": [
-    14,
-    20,
-    20,
-    25
-   ],
-   "up": "W",
-   "h": -1.5,
-   "rise": 4.5,
-   "sec": 6,
-   "label": "the deckhouse's companionway, down to the lower deck",
-   "dir": "down"
-  },
-  {
-   "f": 2,
-   "r": [
-    40.25,
+    9,
     15,
-    44.25,
+    12,
     19
    ],
-   "up": "W",
-   "h": -6,
-   "rise": 4.5,
-   "sec": 8,
-   "label": "the engine room's stair, down into the after hold",
-   "dir": "down"
+   "up": "E",
+   "h": 3,
+   "rise": 2.8,
+   "sec": 7,
+   "label": "the stern ladder, up to the boat deck",
+   "dir": "up"
   },
   {
-   "f": 2,
+   "f": 0,
    "r": [
-    84,
-    9,
-    88,
-    14
+    24,
+    10.5,
+    27,
+    13
    ],
-   "up": "N",
-   "h": -6,
-   "rise": 9,
-   "sec": 9,
-   "label": "the forward hold's ladder-stair, up to the bow (9 m)",
-   "dir": "up"
+   "up": "W",
+   "h": 3,
+   "rise": 2.8,
+   "sec": 8,
+   "label": "the boat deck's forward ladder, down to the aft deck",
+   "dir": "down"
   }
  ],
  "cover": [
@@ -1420,9 +1419,9 @@
   {
    "f": 0,
    "r": [
-    64,
-    30.25,
     70,
+    30.25,
+    76,
     33
    ],
    "tall": true,
@@ -1444,7 +1443,7 @@
    "r": [
     56,
     35.2,
-    62,
+    61,
     37.75
    ],
    "tall": true,
@@ -1475,9 +1474,9 @@
   {
    "f": 0,
    "r": [
-    68,
+    67,
     30.25,
-    69,
+    68,
     31
    ],
    "tall": false,
@@ -1486,57 +1485,90 @@
   {
    "f": 0,
    "r": [
-    50,
-    12,
-    66,
-    22
-   ],
-   "tall": true,
-   "label": "hatch covers"
-  },
-  {
-   "f": 0,
-   "r": [
-    70,
-    13,
-    82,
-    20
-   ],
-   "tall": true,
-   "label": "hatch covers"
-  },
-  {
-   "f": 0,
-   "r": [
-    72,
-    8.25,
-    84,
-    11
-   ],
-   "tall": true,
-   "label": "deck containers"
-  },
-  {
-   "f": 0,
-   "r": [
-    68,
-    22.5,
-    80,
-    25.75
-   ],
-   "tall": true,
-   "label": "deck containers"
-  },
-  {
-   "f": 0,
-   "r": [
-    44,
+    62.8,
     15.8,
-    46.4,
+    65.2,
     18.2
    ],
    "tall": true,
-   "label": "crane pedestal"
+   "label": "ship's crane"
+  },
+  {
+   "f": 0,
+   "r": [
+    65.5,
+    8.25,
+    67.75,
+    10.25
+   ],
+   "tall": true,
+   "label": "ventilator"
+  },
+  {
+   "f": 0,
+   "r": [
+    66,
+    23.5,
+    67.75,
+    25.75
+   ],
+   "tall": true,
+   "label": "mast house"
+  },
+  {
+   "f": 0,
+   "r": [
+    60.25,
+    12.5,
+    61.75,
+    14
+   ],
+   "tall": false,
+   "label": "lashing gear"
+  },
+  {
+   "f": 0,
+   "r": [
+    50,
+    24.6,
+    52,
+    25.75
+   ],
+   "tall": false,
+   "label": "lashing bars"
+  },
+  {
+   "f": 0,
+   "r": [
+    52,
+    8.25,
+    54,
+    9.4
+   ],
+   "tall": false,
+   "label": "lashing bars"
+  },
+  {
+   "f": 0,
+   "r": [
+    74,
+    8.25,
+    76,
+    9.4
+   ],
+   "tall": false,
+   "label": "liferaft cradle"
+  },
+  {
+   "f": 0,
+   "r": [
+    76,
+    24.6,
+    78,
+    25.75
+   ],
+   "tall": false,
+   "label": "hose box"
   },
   {
    "f": 0,
@@ -1563,32 +1595,21 @@
   {
    "f": 0,
    "r": [
-    46,
-    8.25,
-    49,
-    11
+    34,
+    14,
+    38,
+    20
    ],
    "tall": true,
-   "label": "mast house"
+   "label": "deck stores"
   },
   {
    "f": 0,
    "r": [
-    46,
-    23,
-    49,
-    25.75
-   ],
-   "tall": true,
-   "label": "mast house"
-  },
-  {
-   "f": 0,
-   "r": [
-    36,
+    40,
     9,
-    37,
-    10
+    42,
+    10.5
    ],
    "tall": false,
    "label": "bitts"
@@ -1596,10 +1617,43 @@
   {
    "f": 0,
    "r": [
-    84,
+    36,
+    23,
+    39,
+    25
+   ],
+   "tall": false,
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    8.25,
+    21,
+    9.75,
+    23
+   ],
+   "tall": false,
+   "label": "bitts"
+  },
+  {
+   "f": 0,
+   "r": [
+    16,
+    10.1,
+    20,
+    11.9
+   ],
+   "tall": true,
+   "label": "lifeboat"
+  },
+  {
+   "f": 0,
+   "r": [
     22,
-    87.75,
-    25.75
+    22.25,
+    23.75,
+    23.75
    ],
    "tall": false,
    "label": "liferaft"
@@ -1607,258 +1661,49 @@
   {
    "f": 0,
    "r": [
-    56,
-    23.6,
-    58,
-    25.75
-   ],
-   "tall": true,
-   "label": "liferaft cradle"
-  },
-  {
-   "f": 0,
-   "r": [
-    56,
-    8.25,
-    58,
-    10.4
-   ],
-   "tall": true,
-   "label": "ventilator"
-  },
-  {
-   "f": 0,
-   "r": [
-    12.25,
-    8.25,
-    16,
-    12
-   ],
-   "tall": true,
-   "label": "lockers"
-  },
-  {
-   "f": 0,
-   "r": [
-    18,
-    10,
-    22,
-    12
-   ],
-   "tall": false,
-   "label": "chart table"
-  },
-  {
-   "f": 1,
-   "r": [
-    12.25,
-    8.25,
-    17,
-    14
-   ],
-   "tall": true,
-   "label": "cabins"
-  },
-  {
-   "f": 1,
-   "r": [
-    18,
-    8.25,
-    23,
-    14
-   ],
-   "tall": true,
-   "label": "cabins"
-  },
-  {
-   "f": 1,
-   "r": [
-    22,
-    19.4,
-    29.75,
-    25.75
-   ],
-   "tall": true,
-   "label": "cabins"
-  },
-  {
-   "f": 1,
-   "r": [
-    26,
-    8.25,
-    29.75,
-    10
-   ],
-   "tall": true,
-   "label": "galley"
-  },
-  {
-   "f": 1,
-   "r": [
-    24.5,
-    11,
-    28,
-    13
-   ],
-   "tall": false,
-   "label": "mess tables"
-  },
-  {
-   "f": 1,
-   "r": [
-    33,
-    10.25,
-    48,
-    14.6
-   ],
-   "tall": true,
-   "label": "engine"
-  },
-  {
-   "f": 1,
-   "r": [
-    33,
-    19.4,
-    48,
-    23.5
-   ],
-   "tall": true,
-   "label": "engine"
-  },
-  {
-   "f": 1,
-   "r": [
-    40,
-    14.6,
-    42,
-    16.4
-   ],
-   "tall": true,
-   "label": "pump"
-  },
-  {
-   "f": 1,
-   "r": [
-    49,
-    8.25,
-    51.75,
-    11
-   ],
-   "tall": true,
-   "label": "generators"
-  },
-  {
-   "f": 1,
-   "r": [
-    49,
-    22,
-    51.75,
-    25.75
-   ],
-   "tall": false,
-   "label": "workbench"
-  },
-  {
-   "f": 2,
-   "r": [
-    42,
-    9,
-    50,
-    12.6
-   ],
-   "tall": true,
-   "label": "containers"
-  },
-  {
-   "f": 2,
-   "r": [
-    42,
-    21.4,
-    50,
-    25
-   ],
-   "tall": true,
-   "label": "containers"
-  },
-  {
-   "f": 2,
-   "r": [
-    52,
-    14,
-    58,
-    20
-   ],
-   "tall": true,
-   "label": "containers"
-  },
-  {
-   "f": 2,
-   "r": [
-    60,
-    8.25,
-    69.75,
-    12
-   ],
-   "tall": true,
-   "label": "containers"
-  },
-  {
-   "f": 2,
-   "r": [
-    60,
-    21,
-    69.75,
-    25.75
-   ],
-   "tall": true,
-   "label": "containers"
-  },
-  {
-   "f": 2,
-   "r": [
-    78,
-    17,
     84,
-    21
+    13,
+    86.5,
+    19
    ],
    "tall": true,
    "label": "their container"
   },
   {
-   "f": 2,
+   "f": 0,
    "r": [
-    72,
+    88,
     9,
-    76,
-    13
+    89.75,
+    11
    ],
    "tall": true,
-   "label": "containers"
+   "label": "stores"
   },
   {
-   "f": 2,
+   "f": 0,
    "r": [
-    72,
-    22,
-    77,
-    25.75
-   ],
-   "tall": true,
-   "label": "containers"
-  },
-  {
-   "f": 2,
-   "r": [
-    79,
-    9,
-    82,
-    11.4
+    83,
+    23.5,
+    85,
+    25.5
    ],
    "tall": false,
-   "label": "crates"
+   "label": "drums"
+  },
+  {
+   "f": 0,
+   "r": [
+    88,
+    22,
+    89.75,
+    24
+   ],
+   "tall": false,
+   "label": "mooring rope"
   }
  ],
- "arms": "not set yet: The Criminal's most professional men (rifles, armour likely); Isa's rifle from outside until the gangway",
+ "arms": "not set yet: The Criminal's most professional men (rifles, armour likely); Isa's rifle from outside, mostly until the gangway",
  "fights": [
   {
    "id": "F1",
@@ -2055,8 +1900,8 @@
      36
     ],
     [
-     62,
-     33.4
+     60,
+     33
     ],
     [
      48,
@@ -2068,8 +1913,8 @@
      34
     ],
     [
-     74,
-     33
+     78,
+     32
     ],
     [
      70,
@@ -2078,20 +1923,20 @@
    ],
    "waveDoors": [
     [
-     41.5,
+     63.5,
      28
     ]
    ],
    "lab": [
-    64,
+    56,
     41
    ],
-   "note": "Her last help: the quay is open to her. Two down the gangway. Then C2."
+   "note": "The quay is open to her. Two down the gangway. Then C2."
   },
   {
    "id": "F6",
    "sec": 5,
-   "room": "The main deck",
+   "room": "The crossdeck",
    "start": 6,
    "wave": 2,
    "max": 6,
@@ -2099,25 +1944,73 @@
    "f": 0,
    "foes": [
     [
-     36,
+     61.5,
+     10
+    ],
+    [
+     66.5,
+     13
+    ],
+    [
+     64,
+     21,
+     "c"
+    ],
+    [
+     67,
+     19
+    ],
+    [
+     58,
+     24.5
+    ],
+    [
+     70,
+     9.5
+    ]
+   ],
+   "waveDoors": [
+    [
+     70,
+     24.5
+    ]
+   ],
+   "lab": [
+    56,
+    28.4
+   ],
+   "note": "Up the gangway into the middle of them: the crane and the ventilator, the stacked containers walling it fore and aft. Two from the forward walkway."
+  },
+  {
+   "id": "F7",
+   "sec": 6,
+   "room": "The quay side, the aft deck",
+   "start": 6,
+   "wave": 2,
+   "max": 6,
+   "trigger": "the quay-side walkway",
+   "f": 0,
+   "foes": [
+    [
+     50,
+     24.5
+    ],
+    [
+     38,
      12
     ],
     [
-     44,
+     32,
      22,
      "c"
     ],
     [
-     48,
-     14
+     30,
+     15
     ],
     [
-     32,
-     22
-    ],
-    [
-     40,
-     10
+     42,
+     24.5
     ],
     [
      26,
@@ -2126,280 +2019,237 @@
    ],
    "waveDoors": [
     [
-     24.6,
-     16.6
+     18,
+     25
     ]
    ],
    "lab": [
-    38,
-    4.4
-   ],
-   "note": "The aft end of the deck: winches, the crane pedestal, the mast houses. Two out of the deckhouse."
-  },
-  {
-   "id": "F7",
-   "sec": 6,
-   "room": "The crew quarters",
-   "start": 5,
-   "wave": 2,
-   "max": 5,
-   "trigger": "foot of the companionway",
-   "f": 1,
-   "foes": [
-    [
-     16,
-     17
-    ],
-    [
-     26,
-     14.4,
-     "c"
-    ],
-    [
-     13,
-     16.2
-    ],
-    [
-     28,
-     18
-    ],
-    [
-     21,
-     14.8
-    ]
-   ],
-   "waveDoors": [
-    [
-     29.4,
-     16.6
-    ]
-   ],
-   "lab": [
-    21,
+    36,
     28.4
    ],
-   "note": "Steel corridor between cabins; the mess. Two in from the engine room."
+   "note": "A 3 m walkway between the containers and the rail, then the aft deck opens out: winches, deck stores. Two out from round the deckhouse."
   },
   {
    "id": "F8",
    "sec": 7,
-   "room": "The engine room",
+   "room": "The deckhouse, outside",
    "start": 6,
    "wave": 2,
    "max": 6,
-   "trigger": "the watertight door",
-   "f": 1,
+   "trigger": "round the stern",
+   "f": 0,
    "foes": [
     [
-     38,
-     17
+     10,
+     12
     ],
     [
-     47,
-     16
+     13,
+     22
     ],
     [
-     50,
-     18
+     22.5,
+     20,
+     "c"
     ],
     [
-     34,
-     24.5
+     17,
+     23
     ],
     [
-     50,
-     13
+     22.5,
+     14
     ],
     [
-     44,
-     9
+     10,
+     24
     ]
    ],
    "waveDoors": [
     [
-     44.6,
-     17.4
+     18,
+     9
     ]
    ],
    "lab": [
-    41,
+    14,
     28.4
    ],
-   "note": "Between the engines: a lane five metres wide. Two up from the hold."
+   "note": "Round the stern under two of them on the boat deck, up its ladder, round the wheelhouse. Two along the basin side below."
   },
   {
    "id": "F9",
    "sec": 8,
-   "room": "The after hold",
+   "room": "The crossdeck, from the basin side",
    "kind": "waves",
    "start": 6,
    "wave": 10,
    "max": 6,
    "killTo": 16,
-   "trigger": "foot of the stair",
-   "f": 2,
+   "trigger": "the basin-side walkway's end",
+   "f": 0,
    "waves": [
     {
      "n": 6,
-     "from": "among the containers"
+     "from": "on the crossdeck"
     },
     {
      "n": 5,
-     "from": "through the bulkhead from the forward hold"
+     "from": "up the gangway from the quay"
     },
     {
      "n": 5,
-     "from": "down the stair behind him"
+     "from": "aft along the forward walkways"
     }
    ],
-   "opens": "the bulkhead door",
+   "opens": "the way forward: the last of them fall back to the bow",
    "foes": [
     [
-     46,
-     14
+     62,
+     11.5
+    ],
+    [
+     66,
+     21,
+     "c"
+    ],
+    [
+     61,
+     20
+    ],
+    [
+     67,
+     15
     ],
     [
      56,
-     22,
-     "c"
+     9.5
     ],
     [
-     64,
-     14,
-     "c"
-    ],
-    [
-     50,
-     18
-    ],
-    [
-     68,
-     19
-    ],
-    [
-     58,
-     10
+     72,
+     24.5
     ]
    ],
    "waveDoors": [
     [
-     69.4,
-     17.2
+     63.5,
+     27
     ],
     [
-     45,
-     17
+     70,
+     9.5
+    ],
+    [
+     70,
+     24.5
     ]
    ],
    "lab": [
-    55,
+    68,
     28.4
    ],
-   "note": "The big steel compartment: containers stacked in it. Kill 16, at most 6 up."
+   "note": "The loop: the crossdeck again, in from the basin side, the other way from F6. Kill 16, at most 6 up."
   },
   {
    "id": "F10",
    "sec": 9,
-   "room": "The forward hold",
+   "room": "The forward hatch",
    "start": 6,
    "wave": 2,
    "max": 6,
-   "trigger": "through the bulkhead",
-   "f": 2,
+   "trigger": "past the crossdeck",
+   "f": 0,
    "foes": [
     [
-     76,
-     16
+     74,
+     9.5
     ],
     [
-     82,
-     13.6
+     80,
+     24.5
     ],
     [
-     86,
-     20,
+     78,
+     9.5,
      "c"
     ],
     [
      72,
-     19
+     24.5
     ],
     [
      84,
-     24
+     10
     ],
     [
-     78,
-     24
+     85,
+     22
     ]
    ],
    "waveDoors": [
     [
-     86,
-     14.6
+     87,
+     21
     ]
    ],
    "lab": [
-    79,
+    76,
     28.4
    ],
-   "note": "Their guards. Two down the ladder from the bow. Then the container (I1)."
+   "note": "Two narrow walkways either side of the stacked containers, gunmen on both; they meet at the foredeck. Two from the foredeck."
   },
   {
    "id": "F11",
    "sec": 10,
-   "room": "The deck, from the bow",
-   "start": 6,
-   "wave": 3,
-   "max": 6,
-   "trigger": "C3 ends",
+   "room": "The foredeck",
+   "start": 5,
+   "wave": 2,
+   "max": 5,
+   "trigger": "onto the foredeck",
    "f": 0,
    "foes": [
     [
-     60,
-     24
+     88,
+     15
     ],
     [
-     50,
-     10
-    ],
-    [
-     44,
-     13
-    ],
-    [
-     36,
+     83,
      20
     ],
     [
-     30,
-     14
+     87,
+     12,
+     "c"
     ],
     [
-     68,
-     10
+     89,
+     21
+    ],
+    [
+     83,
+     11
     ]
    ],
    "waveDoors": [
     [
-     24.6,
-     16.6
+     89.5,
+     17
     ]
    ],
    "lab": [
-    56,
-    28.6
+    87,
+    28.4
    ],
-   "note": "Up at the bow and back along the deck to the gangway, the other way: past the hatches and the containers from their far side. Three out of the deckhouse."
+   "note": "Their last guards, round the container. Two down off the forecastle. Then I1."
   }
  ],
  "inspects": [
   {
    "id": "I1",
-   "f": 2,
-   "x": 81,
-   "y": 22.4,
-   "sec": 9,
+   "f": 0,
+   "x": 87.3,
+   "y": 16,
+   "sec": 10,
    "name": "Their container",
    "req": true,
    "src": "scenario",
@@ -2438,57 +2288,57 @@
   },
   {
    "id": "O2",
-   "fight": "F6",
-   "sec": 5,
+   "fight": "F8",
+   "sec": 7,
    "f": 0,
-   "room": "The main deck",
+   "room": "The deckhouse, outside",
    "who": [
     [
-     37.28,
-     11.36
+     12.17,
+     22.56
     ],
     [
-     38.72,
-     10.64
+     10.83,
+     23.44
     ]
    ],
    "at": [
-    38,
-    11
+    11.5,
+    23
    ],
    "listen": [
-    37.18,
-    19.27
+    21,
+    25
    ],
-   "heard_m": 8.31,
-   "note": "Unseen, short of top of the gangway."
+   "heard_m": 9.71,
+   "note": "Unseen, short of round the stern."
   },
   {
    "id": "O3",
-   "fight": "F9",
-   "sec": 8,
-   "f": 2,
-   "room": "The after hold",
+   "fight": "F10",
+   "sec": 9,
+   "f": 0,
+   "room": "The forward hatch",
    "who": [
     [
-     47.43,
-     15.43
+     75.2,
+     9.5
     ],
     [
-     48.57,
-     16.57
+     76.8,
+     9.5
     ]
    ],
    "at": [
-    48,
-    16
+    76,
+    9.5
    ],
    "listen": [
-    40.25,
-    17
+    66.83,
+    12.17
    ],
-   "heard_m": 7.81,
-   "note": "Unseen, short of foot of the stair."
+   "heard_m": 9.55,
+   "note": "Unseen, short of past the crossdeck."
   }
  ],
  "cutscenes": [
@@ -2515,53 +2365,33 @@
   {
    "id": "C2",
    "f": 0,
-   "x": 41.5,
+   "x": 63.5,
    "y": 30,
    "sec": 4,
    "at": "the gangway",
    "src": "scenario",
-   "shows": "Up the gangway: once he's inside, she can't see him. \"You're on your own from here.\"",
+   "shows": "Up the gangway: on the deck, the stacked containers and the deckhouse block most of her line. \"You're mostly on your own from here.\"",
    "path": [
     [
-     41.5,
+     63.5,
      33
     ],
     [
-     41.5,
+     63.5,
      27
     ]
    ]
   },
   {
    "id": "C3",
-   "f": 2,
-   "x": 81,
-   "y": 15.4,
-   "sec": 9,
+   "f": 0,
+   "x": 87.3,
+   "y": 18.6,
+   "sec": 10,
    "at": "the container open",
    "src": "scenario",
-   "shows": "The captives: the people from Act I and the others; found, alive, frightened. Nothing graphic. He calls Isa: she'll take them on. F11 starts as it ends.",
+   "shows": "The captives: the people from Act I and the others; found, alive, frightened. Nothing graphic. He calls Isa: her people get them off the ship, and she stays with them, to hand them over to people who'll protect them. He goes back to the hideout for his things. The level ends.",
    "path": []
-  },
-  {
-   "id": "C4",
-   "f": 0,
-   "x": 41.5,
-   "y": 23.6,
-   "sec": 10,
-   "at": "the gangway, going down",
-   "src": "scenario",
-   "shows": "Isa's people get them off the ship; she stays with them, to hand them over to people who'll protect them. He goes back to the hideout for his things. The level ends.",
-   "path": [
-    [
-     41.5,
-     27
-    ],
-    [
-     41.5,
-     34
-    ]
-   ]
   }
  ],
  "checkpoints": [
@@ -2608,50 +2438,50 @@
   {
    "id": "CP6",
    "f": 0,
-   "x": 41.5,
+   "x": 63.5,
    "y": 25,
    "sec": 5,
    "at": "top of the gangway, F5 done"
   },
   {
    "id": "CP7",
-   "f": 1,
-   "x": 20.6,
-   "y": 21,
+   "f": 0,
+   "x": 58,
+   "y": 24.5,
    "sec": 6,
-   "at": "foot of the companionway, F6 done"
+   "at": "the quay-side walkway, F6 done"
   },
   {
    "id": "CP8",
-   "f": 1,
-   "x": 31.4,
-   "y": 16.6,
+   "f": 0,
+   "x": 10,
+   "y": 24.5,
    "sec": 7,
-   "at": "the engine room door, F7 done"
+   "at": "round the stern, F7 done"
   },
   {
    "id": "CP9",
-   "f": 2,
-   "x": 45.4,
-   "y": 18.4,
+   "f": 0,
+   "x": 44.5,
+   "y": 9.5,
    "sec": 8,
-   "at": "foot of the stair, F8 done (Checkpoint Before F9)"
+   "at": "the basin-side walkway, F8 done (Checkpoint Before F9)"
   },
   {
    "id": "CP10",
-   "f": 2,
-   "x": 71.6,
-   "y": 17.2,
+   "f": 0,
+   "x": 69,
+   "y": 9.5,
    "sec": 9,
-   "at": "the forward hold, F9 done"
+   "at": "the forward walkway, F9 done"
   },
   {
    "id": "CP11",
    "f": 0,
-   "x": 86,
-   "y": 13,
+   "x": 83,
+   "y": 17,
    "sec": 10,
-   "at": "the bow, after C3"
+   "at": "the foredeck, F10 done"
   }
  ],
  "pickups": [
@@ -2687,38 +2517,38 @@
   },
   {
    "f": 0,
-   "x": 25,
-   "y": 25,
-   "label": "first aid"
-  },
-  {
-   "f": 1,
-   "x": 13,
-   "y": 18.6,
-   "label": "first aid"
-  },
-  {
-   "f": 1,
-   "x": 51,
-   "y": 19,
-   "label": "first aid"
-  },
-  {
-   "f": 2,
-   "x": 41,
-   "y": 25,
-   "label": "first aid"
-  },
-  {
-   "f": 2,
-   "x": 87,
+   "x": 61,
    "y": 25,
    "label": "first aid"
   },
   {
    "f": 0,
-   "x": 87,
-   "y": 17,
+   "x": 25,
+   "y": 25,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 9,
+   "y": 20,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 14,
+   "y": 11,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 81,
+   "y": 9.5,
+   "label": "first aid"
+  },
+  {
+   "f": 0,
+   "x": 89,
+   "y": 25,
    "label": "first aid"
   }
  ],
@@ -2773,85 +2603,99 @@
   },
   "4": {
    "same": {
-    "len": 36.25,
+    "len": 31.5,
     "sheet": 0,
     "a": [
-     72.5,
-     33.5
+     38.5,
+     36.5
     ],
     "b": [
-     36.34,
-     36.03
+     69.83,
+     33.21
     ]
    }
   },
   "5": {
    "same": {
-    "len": 34.75,
+    "len": 17.5,
     "sheet": 0,
     "a": [
-     55.5,
+     60.5,
      8.5
     ],
     "b": [
-     24.27,
-     23.73
+     62.94,
+     25.83
     ]
    }
   },
   "6": {
    "same": {
-    "len": 21.25,
-    "sheet": 1,
+    "len": 35.5,
+    "sheet": 0,
     "a": [
-     28.5,
-     10.5
+     24.5,
+     22.5
     ],
     "b": [
-     13.21,
-     25.26
+     59.91,
+     24.98
     ]
    }
   },
   "7": {
    "same": {
-    "len": 21.5,
-    "sheet": 1,
+    "len": 17.75,
+    "sheet": 0,
     "a": [
-     51.5,
-     19.5
+     8.5,
+     8.5
     ],
     "b": [
-     30.33,
-     15.77
+     11.58,
+     25.98
     ]
    }
   },
   "8": {
    "same": {
-    "len": 25.75,
-    "sheet": 2,
+    "len": 35.5,
+    "sheet": 0,
     "a": [
-     40.5,
-     13.5
+     59.5,
+     8.5
     ],
     "b": [
-     66.23,
-     12.6
+     24.19,
+     12.21
     ]
    }
   },
   "9": {
    "same": {
-    "len": 20,
-    "sheet": 2,
+    "len": 13.5,
+    "sheet": 0,
     "a": [
-     86.5,
-     9.5
+     68.5,
+     8.5
     ],
     "b": [
-     70.74,
-     21.81
+     81.99,
+     8.97
+    ]
+   }
+  },
+  "10": {
+   "same": {
+    "len": 17.5,
+    "sheet": 0,
+    "a": [
+     82.5,
+     8.5
+    ],
+    "b": [
+     83.72,
+     25.96
     ]
    }
   }

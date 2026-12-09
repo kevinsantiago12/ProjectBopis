@@ -7653,6 +7653,37 @@ Full analysis and as-built notes: [FacialAnimation_Analysis.md](FacialAnimation_
 - **Packaging, open:** the plugin's runtime module is `Type: Runtime`, so a build ships its 40 MB DLL; nothing at runtime
   needs it once the clips are baked. Make it editor-only before packaging.
 
+### New hair: the Filipino cut (2026-12-09)
+User: "create a new hair card, the filipino cut, fade with spiky hair up front, has to be usable with CC, use the
+other hair assets as base". Built, imported, rendered in UE; **not yet in CC's hairstyle table** (below).
+- **How a CC hairstyle is made** (read from `DT_Hair_Hairstyles`, struct `Hair_Data`): a row is a skeletal **Mesh**
+  on `CCMH_Skeleton` (cards, slot material `MI_Hair_Long`, a `compress` morph that flattens it under hats) plus a
+  **Baked Groom Map**, a texture in the head's UVs that the head skin's `HairShadow_0` takes (the Buzzcut row is
+  that map alone, no mesh). The Side Parts add a cap mesh with its own flow map; this cut doesn't need one.
+- **The cut:**
+  - **Fade:** `T_FilipinoCut_AO`, made from `T_Buzzcut_AO`: bare skin below 1.652 m at the sides, the buzz's full
+    density from 1.738 m (both 1.5 / 1.2 cm lower at the back), darker under the top. Brows are left alone.
+  - **Top:** 432 cards rooted on the scalp above the parietal ridge (normal z > 0.42) and the front between the
+    temples. Four kinds: front **spikes** (4.2-5.4 cm, 60-76 degrees up, leaning forward, tips gathered into
+    gelled points), **mid** (3-4 cm, half-up), **back** (2.2-2.8 cm, brushed back and down) and a flat **base**
+    layer under them (standing up with the spikes at the front). Strand strip `mid` of `T_Hair_Long`, roots at v 1.
+  - **Mesh:** `SK_FilipinoCut`, all weight on `head`, LOD0-3 = 3,870 / 2,416 / 774 / 240 verts (Side_Part_01:
+    3,388 / 2,139 / 321 / 225). Normals bent toward the scalp's so it shades like a head of hair.
+- **Files:** source and scripts in `ArtSource/3d Models/ClaudeMade/Hair/FilipinoCut/` (`scripts/fc_build_bl.py`
+  makes the FBX and the map, `fc_head.py` the head's UV-to-3D map, `fc_render.py` Blender previews); assets in
+  `/Game/Characters/CC/Hair/FilipinoCut/`. Pipeline: `Tools/AssetGen/hair_export_ue.py` (CC hair out) →
+  `fc_build_bl.py` → `hair_fcut_import_ue.py` (`FCUT_REPLACE=1` to redo) → `hair_fcut_preview_ue.py`.
+- **To use it in CC:** a row in `DT_Hair_Hairstyles`: Name `FilipinoCut`, Mesh `SK_FilipinoCut`, Groom none,
+  Baked Groom Map `T_FilipinoCut_AO`, Follicle Mask `T_Default_3or4Channel_Linear_BC7_VT_Black` (as every row),
+  Type Hair, Gender Neutral. Then it can go in the presets' and role lists' `Hairstyles`.
+- **Learned:**
+  - UE 5.8 imports FBX through Interchange: a reimport over an asset needs `replace_existing`, or it's skipped.
+  - Export cards with smoothing (`mesh_smooth_type="FACE"`, faces smooth), or UE splits every quad's corners
+    (LOD0 came in at 6,012 verts instead of 3,870).
+  - Headless preview: dark hair can't be seen against the empty black, and a backdrop mesh didn't render, so
+    `FCUT_TINT` lightens the hair for shape checks. Forcing the hair's LOD didn't take either: LOD1-3 are
+    imported but not looked at.
+
 ## Enemies
 
 Rewritten 2026-09-30 for the Aswang direction. *(The Aswang were dropped 2026-10-09: the five Aswang-specific
@@ -11557,6 +11588,11 @@ from the sheet, not confirmed.
 
 **Fifth one: Mission 5, the pier warehouses (paper layout, 2026-11-28).** From the campaign breakdown (lore *LEVEL SCENARIO —
 MISSION 5*; the end of Act I). Not in UE5; name `Lvl_05_Pier` (set 2026-11-29); time of day open.
+**Inspiration (2026-12-08):** "take inspiration from hardboiled's warehouse shootout for this". Hard Boiled's warehouse fight is the
+reference for the level's action and look; a reference to learn from, not a scene to recreate. Stills and what to take from them:
+`ArtSource/Reference Images/HardBoiledWarehouse/` (README). **Not a clean warehouse (2026-12-09):** "bottomline is, the warehouse is
+not the "clean" warehouse type". No tidy logistics hall with neat racking and swept floors: crowded, cluttered and lived-in, worn
+and dirty, stuff everywhere.
 - **Files:** `Design Document/Linear_Pier_Layout.html` and `.json`, both from `Tools/LevelGen/layout_linear_pier.mjs` (Mission
   4's script forked). Edit the script, never the outputs. Changes from the fork:
   - **Sheets:** f0 is the ground and the container stack tops (`h` per area: 0, 2.6 one high, 5.2 two high); f1 is the upper
@@ -11760,10 +11796,14 @@ the scratch build joins data + generic + page and runs it. Edit the scripts, nev
   `Tools/LevelGen/layout_linear_fishportescape.mjs`. 9 sections, 11 fights (F8 waves), 89 gunmen, 2 inspects, 2 cutscenes, 11 checkpoints, 274 m, about 20-34 min. Mission 9's port east to west: the net shed (C1), the fuel depot (I1, re-arming), the dock and the cold storage from the south, the quay going west, the west quay, the auction hall from the north (waves, I2), the ice plant east to north, the landing ramps, the breakwater (C2: The Criminal; shot, into the harbour). Longest 37.5 m. Notes: damage states on Mission 9's pieces (a burning boat, a burnt-out truck, fallen stacks); each shared room met from a new side. Not in UE5.
 - **Eleventh: Mission 11, the palengke / public market** (`Lvl_11_Palengke`): `Design Document/Linear_Palengke_Layout.html` + `.json` from
   `Tools/LevelGen/layout_linear_palengke.mjs`. 9 sections, 9 fights (F8 waves), 80 gunmen, 1 inspect, 4 cutscenes, 10 checkpoints, 487 m, about 19-32 min. The street and in (C1), the carinderias upstairs (C2 the reveal, C3, F1: Isa beside him from here), the dry goods upstairs, the vegetables, the storage, the service lane (I1), the covered passage, the wet section from the west (waves), the street and her car (C4). Longest 38.0 m. Notes: two sheets (ground, upper floor +4.5); stall rows staggered so no aisle runs straight. Not in UE5.
+  **Look (2026-12-08):** the user's covered-market screenshots in `ArtSource/Reference Images/CoveredMarket/` set the feel, "especially the dirt and
+  grit": stained wet concrete, grime bands and drifted litter at wall feet, rust streaks from every fixing, chipped tiles, dirty roof sheets. The
+  folder's README lists what to take. "do not change the layout of the level, but take inspiration for the look and feel when it makes sense":
+  the paper layout stands as drawn. Feel only: not the layout, and none of its American set dressing. The fish hall shots serve Missions 9-10 too.
 - **Twelfth: Mission 12, the illegal gun workshops** (`Lvl_12_GunWorkshop`): `Design Document/Linear_GunWorkshop_Layout.html` + `.json` from
   `Tools/LevelGen/layout_linear_gunworkshop.mjs`. 10 sections, 10 fights (F3 waves, F8 boss), 83 gunmen, 3 inspects (1 needed), 4 cutscenes, 10 checkpoints, 453 m, about 21-37 min. The yard (C1), the storage, the machine shop (waves) and the offices over it (I1), the metal shop, his office and the bunkroom (I2), the assembly room, the test range (the right-hand man, boss; C2), the armoury (the gear-up; I3: the stock wrecked; C3: Isa's call), out across the yards (C4). Longest 38.0 m. Notes: a boss fight kind (`kind: "boss"`, its minutes as `extraS`); nothing shows how a gun is made. Not in UE5.
 - **Thirteenth: Mission 13, the dockside / trafficking ship** (`Lvl_13_Ship`): `Design Document/Linear_Ship_Layout.html` + `.json` from
-  `Tools/LevelGen/layout_linear_ship.mjs`. 10 sections, 11 fights (F9 waves), 93 gunmen, 1 inspect (needed), 4 cutscenes, 11 checkpoints, 325 m, about 21-35 min. The road, the dock houses, the warehouse and the quay with Isa's rifle (C1, C2), then the ship alone: the main deck, the crew quarters, the engine room, the after hold (waves), the forward hold (I1, C3: the captives), the deck from the bow (C4). Longest 36.3 m. Notes: three sheets by depth (the dock 0 and the deck +3, the lower deck -1.5, the holds -6), heights per area. Not in UE5.
+  `Tools/LevelGen/layout_linear_ship.mjs`. **Redrawn exterior only (2026-12-09):** "the ship part of that needs to be exterior only, ending in finding the container at the last section of the ship". 10 sections, 11 fights (F9 waves), 92 gunmen, 1 inspect (needed), 3 cutscenes, 11 checkpoints, 295 m, about 20-34 min. The road, the dock houses, the warehouse and the quay with Isa's rifle (C1, C2), then the deck only: the crossdeck at the gangway (F6), aft along the quay-side walkway to the aft deck (F7), round the stern and over the deckhouse's boat deck by its outside ladders (F8), forward along the basin side back into the crossdeck (F9 waves, the loop), the forward hatch's walkways (F10), the foredeck with their container (F11, I1, C3 ends the level). Longest 35.5 m. Notes: one sheet, heights per area (the dock 0, the deck +3, the boat deck +5.8); the two hatches are stacked two containers high (`STACK_H`), so the deck is two 3 m walkways joined by the crossdeck, the aft deck and the foredeck; the wheelhouse and the forecastle are shut. How much Isa still helps aboard (C2 says the containers and the deckhouse cut most of her lines) is the user's call. Not in UE5.
 - **Fourteenth: Mission 14, The Criminal's estate, part I** (`Lvl_14_Estate`): `Design Document/Linear_Estate_Layout.html` + `.json` from
   `Tools/LevelGen/layout_linear_estate.mjs`. 10 sections, 11 fights (F5 waves), 93 gunmen, 1 inspect, 3 cutscenes, 11 checkpoints, 416 m, about 21-36 min. Deal with the Devil (C1), the service gate (C2), the service yard, the motor pool (I1), the staff quarters and the kitchen garden, the barracks (waves), his cockpit, the parterre, the fountain court, the pool terrace, the pool house, the front terrace to the residence's doors (C3). Longest 38.5 m. Notes: the estate's geometry is shared with Mission 15; garden walls cut the grounds into courts. Not in UE5.
 - **Fifteenth: Mission 15, The Criminal's estate, part II** (`Lvl_15_EstateFinale`): `Design Document/Linear_EstateFinale_Layout.html` + `.json` from
@@ -12895,6 +12935,32 @@ level besides building blockouts as a rule."
 - **Actor count:** about 2.5× the AsiaSlum build, so per-block merging is
   required before a Deck measurement.
 - Not walked by the user in PIE yet.
+
+### Normal map depth (2026-12-07)
+
+No Lumen and no ray tracing, so surface detail has to come from the normal
+maps, and ours read too flat (user: "we may need to exagerrate the normal map
+details", "this goes for most of the generated stuff").
+- **Rule:** every normal map we generate is boosted x2.5 (surface slopes
+  times 2.5, renormalised) by `Tools/AssetGen/boost_normals_bl.py`, run after
+  any texture generator. It keeps the first original in
+  `Saved/NormalBoost/orig/` and a hash per file in `manifest.json`, so
+  reruns never compound, and a map a generator rewrote is taken as the new
+  original. Change `BOOST` there to tune all of them at once.
+- **Covered:** ClaudeMade sets, the Tripo props (FishballCart, GasStove,
+  GravelHeap, SandHeap, SantoNino, TahoBuckets), and the level's own maps in
+  `Saved/LevelGen/import` (jalousies, plywood, vent blocks, sign).
+- **Not covered:** pack textures and their exports, the user's hollow-block
+  texture, the Favela door copy, and the jeepney (baked from its own high
+  poly, so its depth is already real).
+- **Wood is cut in, not raised** (user: "flip the wood normals so the grain
+  goes inward"). The wood recipes raise the latewood, so the grain stood
+  proud. The maps named in `INVERT` (`T_CM_Wood_N`, `T_SalaWood_N`,
+  `T_BackAlleys_Plywood_N`) get their slopes negated while boosting. A new
+  wood map goes on that list.
+- **Into UE:** `boost_normals_reimport_ue.py`, headless with the editor
+  closed (the bridge can't reimport). It finds each texture by its import
+  source and keeps its settings.
 
 ### Asset manifest (`Tools/AssetGen/`, 2026-11-03)
 

@@ -1132,11 +1132,12 @@ packs have a ship". The level is the dockside and **the ship's exterior** (quay,
 outside); no ship interior is built. Beats 4–6 above (the solo assault through the ship's corridors,
 quarters and machinery, and where the captives are held) were written for an interior. They need
 re-reading against this:
-- [UNDECIDED] Where on an exterior-only ship the captives are held and found (beat 6).
+- **Decided (2026-12-09, user):** "the ship part of that needs to be exterior only, ending in finding the container at
+  the last section of the ship". The captives are held in a container on deck, found in the ship's last section (the
+  foredeck), and the level ends there.
 - [UNDECIDED] How "her view and help are limited" (beat 4) plays when the fight stays on deck.
 
-Paper layout: `Design Document/Linear_Ship_Layout.html` (drawn with the interior; not yet
-revised for this).
+Paper layout: `Design Document/Linear_Ship_Layout.html` (redrawn exterior only, 2026-12-09).
 
 ---
 
