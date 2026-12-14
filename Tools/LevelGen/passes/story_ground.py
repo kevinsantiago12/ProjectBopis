@@ -10,8 +10,11 @@ GR = "BackAlleys/Ground"
 GR_BODY = "BackAlleys/GroundBody"
 GM = BM + "MI_BackAlleys_Ground_"
 GROUND_RNG2 = random.Random(401)
-G_MAT = {1: "AsphaltPatch", 2: "ConcreteOld", 3: "ConcreteB", 4: "ConcreteA", 5: "ConcreteOld", 6: "ConcreteA", 7: "ConcreteB"}
-G_AREA = {"LANE": "AsphaltPatch", "WASH": "ConcreteA", "CYARD": "ConcreteOld"}
+# Level settings since 2026-12-14 (Mission 2 runs this pass too); the defaults are Level 1's, so its plan doesn't move.
+G_MAT = getattr(LEVEL, "G_MAT", {1: "AsphaltPatch", 2: "ConcreteOld", 3: "ConcreteB", 4: "ConcreteA", 5: "ConcreteOld", 6: "ConcreteA", 7: "ConcreteB"})
+G_AREA = getattr(LEVEL, "G_AREA", {"LANE": "AsphaltPatch", "WASH": "ConcreteA", "CYARD": "ConcreteOld"})
+COMPOUND_FROM = getattr(LEVEL, "COMPOUND_FROM", 3)      # the first section inside the compound (its open ground is walled)
+STORY_GATES = getattr(LEVEL, "STORY_GATES", True)       # the layout's barriers as Level 1's lane gates
 G_SKIN = 0.6        # cm the poured plane sits over the body's top (check_dressing: a pour at most 0.85 over its road)
 STEP_H, STEP_G = 18.0, 30.0
 PARAPET_DROP = 100.0
@@ -61,7 +64,7 @@ PANEL_L, JOINT_W = (3.6, 4.6), 0.04
 # Panel ends on a 2 cm grid: each piece's centre then falls on a whole centimetre and the plan's 1 mm rounding leaves them edge to
 # edge. Off the grid they lap by a fraction of a millimetre and shimmer (check_overlaps, ground planes).
 _snap2 = lambda v: round(v * 50.0) / 50.0
-GUTTER = {"E2": "south", "E3": "south", "E4": "east"}
+GUTTER = getattr(LEVEL, "GUTTER", {"E2": "south", "E3": "south", "E4": "east"})
 GUTTER_W = 0.3
 _street_rects = []
 # --- Area slabs ----------------------------------------------------------------------------------------------------------
@@ -383,7 +386,7 @@ def _walled_behind(lx, ly):
 
 _cw_n = 0
 for a in AREAS:
-    if a["sec"] < 3 or a["kind"] not in ("open", "cov") or a["id"] in COMPOUND_SKIP:
+    if a["sec"] < COMPOUND_FROM or a["kind"] not in ("open", "cov") or a["id"] in COMPOUND_SKIP:
         continue
     x0, y0, x1, y1 = a["r"]
     H, z = COMPOUND_WALL_HI.get(a["id"], COMPOUND_WALL_H), a["z"]
@@ -423,7 +426,7 @@ _g_n["compound walls"] = _cw_n
 
 # --- The lane's gates (the layout's barriers): two steel leaves on posts, the plain sheet toward the street ----------------
 GATE_LEAF = 165.8          # SM_Metal_Gate_01: X -1.7..164.1 along, Y -7.6..4.2, Z 0..241; sheet on local -Y
-for k, g in enumerate(_RAW["barriers"]):
+for k, g in enumerate(_RAW["barriers"] if STORY_GATES else ()):
     (ax, ay), (bx, by) = g["a"], g["b"]
     z = ground_z(ax - 0.3, (ay + by) / 2) if abs(ax - bx) < 0.01 else ground_z((ax + bx) / 2, ay - 0.3)
     side = "west" if abs(ax - bx) < 0.01 else "north"          # the street is west of both

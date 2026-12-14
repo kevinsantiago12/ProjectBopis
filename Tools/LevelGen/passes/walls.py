@@ -67,7 +67,11 @@ STEEL_DOORS = {"SM_HouseDoor_B_003": ((-112.6, -8.9, 0.0), (2.3, 3.6, 228.0), Fa
                "SM_HouseDoor_A_004": ((-114.2, -10.2, 5.2), (1.8, 4.9, 240.5), True),
                "SM_HouseDoor_A_005": ((-160.0, -10.2, 0.0), (2.5, 4.9, 329.6), True)}
 GRILLES = ["SM_HouseDoor_A_002", "SM_HouseDoor_A_004", "SM_HouseDoor_A_005"]
-P_GRILLE = 0.5                                           # share of plane doors behind a grille
+P_GRILLE = 0.5                                           # share of picture doors behind a grille
+P_USER_PLANE = 0.2                                       # share of door slots that keep one of the user's five
+from doors import door_pool as _door_pool                          # the picture doors (create_picture_doors_ue.py makes them)
+PDOORS_BARE = [e["name"] for e in _door_pool.BARE]
+PDOORS_GRILLED = [e["name"] for e in _door_pool.GRILLED]
 PLANE_HINGE_RIGHT = True                                 # the textures paint the hinges on the left: mirror them
 TILE_W, HALF_W = 225.0, 112.5
 TILE_LAP = 0.4                                              # cm; more than the plan's rounding, under 1 cm (check_overlaps)
@@ -214,18 +218,21 @@ def favela_tile(label, kind, mat, px, py, z, side, sx, width, top, folder, t0=0.
         # stretch), centred 111 cm along - the textures are 1:2 with their own frame, so the plane fills it exactly,
         # 2 cm in like the jalousie windows, set the same way (engine plane, roll +90). One of the five per door.
         rnd.choice(DOORS)                                   # keeps the random sequence (and the layout) as before
-        door = DOOR_RNG.choice(PLANE_DOORS + [None])
-        # User 2026-11-03: plane doors, some behind an AsiaSlum steel grille (A_002/004/005, the user's screenshot);
-        # "you can still use the original door by itself" - None is the louvred SM_HouseDoor_B_003 alone.
-        if door is None:
-            steel_door(label + "_Door", "SM_HouseDoor_B_003", px, py, z, side, sx, 3.0, folder)
+        # User 2026-12-10: "replace the doors that are not interactable to be textures of a door or door behind a grille, use
+        # color maps to make color variations of the grille and door". One plane per door slot, no mesh grille and no mesh
+        # door: a picture door from doors/door_pool.py (door and grille tinted apart, the grille drawn in the picture), or
+        # now and then one of the user's five plane doors, whose colours are their own.
+        # User 2026-12-10: "first floor dors always have grilles", "Second floor door on balconies needs no grille". So a
+        # ground-floor door is always a picture door behind a grille; upstairs it's a bare picture door, or one of the
+        # user's five. Both draws are always made, so the sequence doesn't depend on the storey.
+        user_plane, _ = DOOR_RNG.random() < P_USER_PLANE, DOOR_RNG.random()
+        if z < 300:
+            door = DOOR_RNG.choice(PDOORS_GRILLED)
         else:
-            depth = 2.0
-            if DOOR_RNG.random() < P_GRILLE:
-                depth = steel_door(label + "_Grille", DOOR_RNG.choice(GRILLES), px, py, z, side, sx, 2.0, folder) + 1
-            x, y = at(px, py, side, 111 * sx, -depth)
-            put(label + "_Door", "/Engine/BasicShapes/Plane", x, y, z + 109, yaw,
-                ((-1.10 if PLANE_HINGE_RIGHT else 1.10) * sx, 2.18, 1), folder=folder, roll=90.0, mats=[BM + door])
+            door = DOOR_RNG.choice(PLANE_DOORS if user_plane else PDOORS_BARE)
+        x, y = at(px, py, side, 111 * sx, -2.0)
+        put(label + "_Door", "/Engine/BasicShapes/Plane", x, y, z + 109, yaw,
+            ((-1.10 if PLANE_HINGE_RIGHT else 1.10) * sx, 2.18, 1), folder=folder, roll=90.0, mats=[BM + door])
     elif kind == "window":
         # User 2026-11-03: "Heres a Jalouse window texture, can you put it on a plane and use this instead of the mesh
         # window?" - the engine plane (1 x 1 m, facing +Z) with M_BackAlleys_Jalousie, in place of SM_windows_02: the

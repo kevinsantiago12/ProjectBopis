@@ -1,0 +1,23 @@
+{
+  "prompt": "A welded flat steel sheet door in a steel angle frame, with a welded pull handle, a bolt and visible weld seams. Straight-on orthographic front view for a game texture, perfectly flat and square to the camera, no perspective, even overcast light, no cast shadows. The door fills the full height of the picture, centred, with a plain solid black background on both sides. All paint is plain off-white so it can be tinted later; keep chips, scratches, grime at the bottom and rust at the hardware. No text, no people. Manila, Philippines, 2002, a poor neighbourhood house door.",
+  "revised_prompt": null,
+  "model": "gpt-image-2.5-flare",
+  "size": "1024x1536",
+  "quality": "medium",
+  "background": null,
+  "refs": [],
+  "usage": {
+    "input_tokens": 132,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 132
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 475
+  },
+  "created": "2026-12-10T21:31:31"
+}

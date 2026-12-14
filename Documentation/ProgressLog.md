@@ -14,6 +14,43 @@
 
 ---
 
+## 2026-12-14 — `Lvl_02_Restaurant` dressed with Level 1's process; unseen pieces deleted
+- **User:** "Do the same process from Level 1 to do the dressing on the level"; while it was going in, "remove any objects inside the
+  external houses (the background backdrop buildings) and make sure those that are not visible at all are deleted".
+- **Generator:** new `levels/linear_restaurant.py` (Level 1's passes on Mission 2's layout, every house dressed, no entered buildings:
+  those are the shell's) and `passes/restaurant_extras.py` (two lean-to roofs, the workshop roof's parapet, wires and hanging dressing
+  out of the shell's buildings and walked roofs). `story_ground` takes five level settings, defaults Level 1's. Arena plan identical
+  (52 files) and Level 1's up to `story_ground` (53 files). `check_overlaps` and `check_dressing` clean on the new plan (8,925 pieces,
+  101 houses). One pair of fronts stays in line (two houses 3 m deep, nowhere to step back).
+- **Map** (headless, the map not open in the editor): `dress_shell_ue.py` took out the shell's 41 backdrop blocks and 20 outdoor ground
+  slabs and placed the plan, turned into the shell's frame: 0 failed, 62 loose props simulate, 16 welded. Tag `GenDress`, folders `Block/*`.
+- **Nothing unseen:** `analysis/cull_unseen_shell_ue.py` + `dress_cull_ue.py`: 1,521 generated pieces no camera can see are deleted
+  (809 wall pieces, 442 roof pieces, 121 lids and cores...), 7,404 left. The first run found only 45: the prototyping cube stops no trace
+  in a windowless editor, and window and door tiles let traces through; the analysis now stands in for both. Level 1's cull had the same
+  blind spot (it kept too much, never removed too much).
+- **Seen:** 16 headless captures, `Saved/LinearRestaurant/captures/`. A slit of sky under the houses beside the workshop's walked roof,
+  closed by the parapet. Not opened in the editor. The bridge wasn't used. Nothing committed.
+- **Docs:** LESSONS (*Dressing a shell level*), README, Claude-Rules §8, spec (Mission 2, *In UE5*), plan 52.
+
+## 2026-12-10 — Revamp cancelled; picture doors, gated patios and a tindahan in `Lvl_01_Slum`
+- **Blender-built Level 1 revamp cancelled (user):** "im dropping this method actually, I'm rolling back all the changes. Using blender
+  removes flexibility so Im cancelling the revamp". The user rolled the folder back. Local `feature/BackAlley_revamp` and its tracking ref
+  are deleted; the user runs the origin delete and the prune themself.
+- **Image generator recreated:** `Tools/ImageGen/gen_image.py` (OpenAI Images API, key from the user's environment, never printed).
+  Tested. Its `--ref` option is untested.
+- **Picture doors:** a door that doesn't open is one plane with `M_BackAlleys_PictureDoor` (4 doors x tints, 3 grilles x tints: 36
+  `MI_BackAlleys_PDoor_*`, from 7 generated pictures the user approved). Ground floor always grilled, upper floors always bare. In the
+  map: 36 doors swapped, 19 mesh grilles removed. `walls.py` places them; the arena plan is regenerated and checks clean, the arena **map**
+  is not re-placed.
+- **Gated patios (reference photos, `ManilaHouses/`):** four in `Lvl_01_Slum`, through `patio_job.py` and the bridge: `M28h3` and `M22h3`
+  open, `M40h5` and `M22h5` caged. Gates are the new ClaudeMade `SM_PatioGate_Scroll_Full` / `_Low`; cages are
+  `SM_WindowGrille_Scroll_Window`; one steel paint per patio. No awnings or posters inside, no downpipe in front of a gate.
+- **Tindahan:** one store front on `M40h4`'s teal wall near the start (first built on `M33`, then moved: "closer to the beginning",
+  "by the green patches"). Window is a generated picture the user approved (`MI_BackAlleys_Tindahan_Window`), with a ledge, awning,
+  the Sari-Sari board and a `BP_Light_WallTube`. The three green patches there are gone; `M33` has its roller door back without a board.
+- Rules added to `Claude-Rules.md` section 8; patterns and method in `Tools/LevelGen/LESSONS.md`; spec *Picture doors, patios and the tindahan*.
+- Nothing committed.
+
 ## 2026-12-09 — Filipino cut (new CC hairstyle)
 - **User:** "Try to create a new hair card, the filipino cut, fade with spiky hair up front, has to be usable with CC,
   use the other hair assets as base".
@@ -600,6 +637,15 @@
 - C++ applied by Claude on "apply and rebuild" twice (`BopisCharacterBase.cpp`, `FaceClipConverter.cpp`). Nothing committed.
 
 ### ▶ RESUME HERE
+- **`Lvl_02_Restaurant` dressed (2026-12-14): waiting on the user's walk.** Not opened in the editor yet. Open for them: the shell
+  buildings' outsides are still bare boxes (the restaurant's front), no patios or tindahan, no lighting pass, no gates, stairs, plank or
+  cover. `dress_shell_ue.py` replaces every `GenDress` piece: once they work in the map by hand, only on their say. Uncommitted.
+- **Slum fronts (2026-12-10):** in `Lvl_01_Slum`, look over the patios I didn't capture (`M22h3`, `M40h5`, `M28h3` from the street) and the
+  patio doors on their set-back walls. Build lighting: the tindahan's tube is static. Open calls for the user: the gate's scroll band sits
+  lower than the cage's; a plastic chair stands in front of `M22h5`'s gate; whether the green patches should come back beside the
+  tindahan; `M33`'s roller door has no board or graffiti now; a bench and an advertising tarp for the tindahan (the tarp needs wording);
+  whether to swap the doors in the `Lvl_BackAlleys_Arena` map. Reference photos `house_02` and `grille_01` are not on disk. Neither
+  generator builds a patio or a tindahan yet, and `gen_level.py linear_slums` still fails (`KeyError: 'open'`, `story_interiors.py`).
 - **Filipino cut (2026-12-09):** add its row to `DT_Hair_Hairstyles` (values in the spec, *New hair: the Filipino cut*), then look at it on a CC character in PIE, dark hair, LOD1-3 included; tune `fc_build_bl.py` and reimport (`FCUT_REPLACE=1`) if needed.
 0. **Normal maps in UE (2026-12-07):** wood flipped to cut-in grain at source; its three textures still need the headless reimport (editor closed). Before that, 34 reimported headless (the 35th, GasStove's pre-retopo map, has no asset). Look at a ClaudeMade prop and the plywood in the editor; tune `BOOST` in `boost_normals_bl.py` (rerun both scripts) if too strong.
 1. **Lip sync confidence fix:** applied, compiled clean 08:45; the user remade all 36; `lip_timing_ue.py` re-run: 30 of 36

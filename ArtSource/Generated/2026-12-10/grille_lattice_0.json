@@ -1,0 +1,23 @@
+{
+  "prompt": "A welded steel security grille door for a house doorway, door sized (1.1 m wide, 2.2 m tall): a diagonal lattice of thin bars in a flat bar frame, with a hasp. Straight-on orthographic front view for a game texture, perfectly flat and square to the camera, no perspective, even overcast light, no cast shadows. The gate fills the full height of the picture, centred, and nothing else is in the picture: transparent background, also between the bars. All paint is plain off-white so it can be tinted later, with chips and rust at the welds. Thin real steel bars, about 12 mm. No text. Manila, Philippines, 2002.",
+  "revised_prompt": null,
+  "model": "gpt-image-2.5-flare",
+  "size": "1024x1536",
+  "quality": "medium",
+  "background": "transparent",
+  "refs": [],
+  "usage": {
+    "input_tokens": 152,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 152
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 495
+  },
+  "created": "2026-12-10T21:32:18"
+}

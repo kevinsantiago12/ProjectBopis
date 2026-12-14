@@ -11477,6 +11477,24 @@ unlit fittings, no light actors (`STREET_LIGHTS_ON` off), as the arena.
   paper, light table, laminator: likely not in any pack), shut shop fronts.
 - **Arms:** not set; Mission 1's assumed (.45s, revolvers, shotguns, nothing placed, first aid the
   only pickup).
+- **In UE5: `Lvl_02_Restaurant`, shell (2026-11-29) + dressing (2026-12-14).** One map, every piece tagged `S1`-`S9`.
+  - **Shell** (`shell_plans.mjs`, `build_shells_ue.py`): the entered buildings as boxes in the frame X = lx × 100, Y = ly × 100;
+    folders `Shell/*`. No stairs, gates, cover or plank.
+  - **Dressing** (user, 2026-12-14: "Do the same process from Level 1 to do the dressing on the level"):
+    `gen_level.py linear_restaurant` (`levels/linear_restaurant.py`) is Level 1's process on every house, since this level has no
+    compound: 101 street houses from the layout's mass, unaligned fronts, the street (panels, sidewalks, curb stones), the arena's
+    dressing, ground and props passes; `passes/restaurant_extras.py` adds the two lean-to roofs and the workshop roof's parapet and
+    keeps wires and hanging dressing out of the shell's buildings and the walked roofs. Day: fittings unlit, no light actors.
+    `dress_shell_ue.py` (headless) takes out the shell's 41 backdrop blocks and 20 outdoor ground slabs and places the plan, turned
+    a quarter turn into the shell's frame, folders `Block/*`, tag `GenDress`.
+  - **Nothing unseen** (user, same day: "remove any objects inside the external houses ... make sure those that are not visible
+    at all are deleted"): `analysis/cull_unseen_shell_ue.py` (line of sight from the layout's floors, both sheets) and
+    `dress_cull_ue.py`: 1,521 of 8,925 generated pieces deleted, 7,404 in the map. `culled.json` keeps them out on a re-run.
+  - **Re-running:** `dress_shell_ue.py` replaces every `GenDress` piece, so once the user works in the map by hand it runs only
+    on their say. Backups: `Saved/Backups/Lvl_02_Restaurant_shell_before_dressing_20261214.umap`,
+    `..._dressed_before_cull_20261214.umap`.
+  - **Not built:** the shell buildings' outsides (bare boxes), stairs, the plank, gates, cover, patios, a tindahan, lighting, nav.
+    Details: `Tools/LevelGen/LESSONS.md`, *Dressing a shell level*.
 
 **Third one: Mission 3, the construction site (paper layout, 2026-11-25).** Built from the user's
 scenario (lore *LEVEL SCENARIO — MISSION 3*). Not in UE5; name `Lvl_03_Construction` (set 2026-11-29). Set at **night** (user, 2026-11-26): the site is lit by its own work lights, floods and bulbs, so lights are on
@@ -13066,6 +13084,41 @@ and doesn't edit it.
   placed: `SM_MetalPlate_C_001`, `SM_Sign_A_001`, `SM_Cable_A_005`,
   `SM_AirConditioner_A_001`, `SM_HouseDoor_A_002` slot 1, and the engine
   Plane and Cube.
+
+## Picture doors, patios and the tindahan (2026-12-10)
+
+House-front pieces added to the slum kit. Rules: `Claude-Rules.md` section 8. Method and history: `Tools/LevelGen/LESSONS.md`.
+
+**Picture doors.** A door that doesn't open is one engine plane (1.10 x 2.18 m, 2 cm inside the wall face) with an instance of
+`M_BackAlleys_PictureDoor`. One material draws the door picture, tints it through a mask, then lays a grille picture over it with its
+own tint and an offset shadow.
+- Parameters: `Door`, `DoorMask`, `DoorCrop`, `DoorTint`, `Grille`, `GrilleMask`, `GrilleCrop`, `GrilleTint`, `GrilleShadow`,
+  `GrilleOn`, `ShadowDepth`, `Roughness`. No normal map.
+- Pictures: 4 doors (Flush, Panel, Steel, Louvre) and 3 grilles (Diamond, Bars, Lattice), `T_BackAlleys_PDoor_<X>_BC` and `_M`.
+  The masks are `TC_Default` with sRGB off: imported as `TC_MASKS` the material fails to compile and shows the grey checker.
+- Instances: 12 bare and 24 grilled, `MI_BackAlleys_PDoor_<Door>_<Tint>[_<Grille>_<GrilleTint>]`, listed in
+  `Tools/LevelGen/doors/door_pool.py`. Built headless by `create_picture_doors_ue.py`.
+- Placement: ground floor always grilled, upper floors always bare (`passes/walls.py`).
+- If an instance shows the checker after a texture fix, recompile the parent (`MaterialTools.recompile` through the bridge).
+
+**Gated patios.** The ground-floor front of a house is set back 1.8 m behind a low wall at the lot line (`Tools/LevelGen/patio_job.py`
+writes the job, `patio_apply_ue.py` applies it through the bridge, in place).
+- Pieces: return walls (`SM_Wall_Tile_03`), a soffit plane, the low wall (`SM_Wall_14`) with a stone cap (`SM_MainBorder_04`), a
+  1.0 m gate opening in front of the door.
+- Gate: `SM_PatioGate_Scroll_Low` (1.00 x 1.20 m) on an open patio, `SM_PatioGate_Scroll_Full` (1.00 x 2.98 m: door-height leaf with
+  a sheet lower half, grille transom above) on a caged one. Cage: `SM_WindowGrille_Scroll_Window` side by side from the cap to the
+  slab. All in `/Game/ThirdPerson/Props/ClaudeMade/WindowGrille/`, pivot bottom-centre, standing toward local +Y.
+- Paint: cage and gate share one `MI_CM_Steel_*` per house (`STEELS` in `patio_job.py`).
+- Not in a patio: awnings, posters, graffiti. No downpipe in front of a gate.
+- Built so far in `Lvl_01_Slum`: `M28h3`, `M22h3` (open), `M40h5`, `M22h5` (caged). Neither generator builds them yet.
+
+**Tindahan.** One per level. The service window is a picture on one plane (2.0 x 1.33 m, foot 0.95 m up) with
+`MI_BackAlleys_Tindahan_Window`, an instance of the poster paper material with tear and fade off (`create_tindahan_ue.py`). Round it:
+a stone ledge (`SM_MainBorder_04`), the kit's tin awning, a sari-sari sign board, and a `BP_Light_WallTube` under the awning. Collision
+profile `PosterPaper`, so shots hit the wall behind. In `Lvl_01_Slum` it is on `M40h4`'s north face.
+
+**Image generator.** `Tools/ImageGen/gen_image.py` calls OpenAI's Images API with the key from the user's environment and writes to
+`ArtSource/Generated/<date>/`. A generated picture goes into a level only after the user approves it, unedited.
 
 ## Arena mode: 3 maps × 5 levels (planned 2026-11-08)
 - **Design (user, 2026-11-08):** 3 arena maps, 5 levels each, all on the same map. Level 1 is 15 low-level

@@ -2111,7 +2111,123 @@ User: "Im thinking more of populating the interior", "S4, first room in in an of
 - **Facing, from the renders** (`Saved/LevelGen/visual/renders`, `_a` from -X-Y, `_b` from +X+Y, `_t` top with +X up): AsiaSlum `SM_Sofa_A_*` face
   their +Y, QAPoliceStation `SM_ChairOffice*` their -X, `SM_SteelTankerDesk*` have the drawers (the user's side) on +X. The plain desk meshes have
   empty drawer holes: use `BP_SteelTankerDesk_A-C`.
-- **Runner gotcha:** `analysisoom_…` hit the `` path bug too (now `dump_room_ue.py`).
+- **Runner gotcha:** `analysis
+oom_…` hit the `
+` path bug too (now `dump_room_ue.py`).
+
+### House patterns from the user's photos (2026-12-10)
+
+User: "add this to reference image, I need the map generator to learn this pattern. Balcony up top but theres an gate
+with interior". Photos are in `ArtSource/Reference Images/ManilaHouses/` (`INDEX.md`).
+
+**Pattern 1: gated ground floor, balcony above** (`house_01_gated_ground_balcony_above.webp`)
+
+What it is: a two-storey house on a narrow lot whose ground floor has no front wall at the street. The lot line is closed
+by a gate and grilles from kerb to slab, and the house's own front (door, windows, a parked car's space) is set back
+behind them. The upper floor is set back too, behind a balcony as wide as the house.
+
+- **Lot:** about 6 to 7 m wide, fronts on the lot line, a rough concrete column at each front corner, floor to slab.
+- **Ground floor, at the lot line (left to right in the photo):**
+  - A double-leaf gate over roughly 40% of the width: solid steel sheet leaves about 1.7 m high, unpainted grey.
+  - Above the gate, up to the slab, a grille panel in a diamond pattern (vertical bars with one row of diamonds).
+  - The rest of the width: a low wall about 1.1 m high in washed-pebble finish, with the same diamond grille above
+    it to the slab.
+  - Nothing is glazed. You see through the grille into shade: the real ground-floor wall is 2 to 3 m back, with
+    its own windows and door. That depth is the point; a flat wall with a gate texture misses it.
+- **Between the floors:** the balcony slab's edge shows as a deep moulded band (about 0.4 m, stepped profile), painted
+  the house's trim colour (green here), running the full width and a little proud of the columns.
+- **Upper floor:** a balcony the full width, about 1 to 1.5 m deep. Rail about 1 m high: thin steel bars in a zigzag
+  and diamond pattern under a rounded top rail that rises in a shallow wave at the middle. Pots along the rail. The wall
+  behind has tall windows in painted grid frames (same trim colour) and a door onto the balcony.
+- **Roof:** a deep eave reaching out over the balcony, boxed, with a metal alulod along its fascia; the roof sits above
+  a roof space, not on the wall top.
+- **Colour:** one trim colour (band, window frames, grille frames); walls in unpainted washed-pebble and render.
+- **In front:** wire bundles cross at balcony height; plants in pots and sacks against the low wall.
+
+How a generator should build it (house type `gated`; **not in any generator yet**):
+- Ground storey: the front wall goes 2.5 m back from the lot line (2 to 3 m), with a door and a window on it. The strip
+  in front is an open floor at street level plus one step.
+- Lot line: corner columns; a gate opening 2.4 to 2.8 m wide at one end, the low wall along the rest; grilles above
+  both, up to the slab. Gate leaves and grilles are pack pieces or the user's own dressing, the columns, low wall and
+  slab are shell.
+- Slab: across the full width at the storey line, out to the lot line, its edge a 0.4 m band in the trim colour.
+- Upper storey: front wall 1.2 m back (1 to 1.5), door plus one or two windows, a rail along the slab edge.
+- Roof: eave to at least the lot line, boxed soffit at ceiling height, gutter on the fascia.
+- Use it on streets wide enough for a car (the main road), never in an eskinita; about one house in five, never two
+  side by side with the gate on the same end.
+
+**Pattern 2: the gated patio, open** (user 2026-12-10: "here is a perfect examplt of the "gated patio" except no cage around
+it"; `house_02_gated_patio_open`). The same house as pattern 1 with the grilles left off, and the user's best example of it.
+
+- **Lot line:** a wall about 1.1 m high, 15 to 20 cm thick, with a flat cap wide enough for a row of pots. Faced like the
+  house (here small stone-look tiles over everything). At one end a gate about 0.9 m wide and 1.2 m high, ornamental
+  steel with a sheet backing, on a pier.
+- **Patio:** 1.5 to 2 m deep, open above the wall up to the floor over it.
+- **The house's own front, set back:** a door (white moulded frame) beside a wide window (white frame, vertical-bar grille
+  with scrollwork), and a small barred window at the gate end.
+- **Above:** the upper floor comes out to the lot line over the patio, its underside a flat painted soffit, carried at each
+  end on a pier with a curved corbel. So the patio is roofed by the house, not by an awning.
+- **For a generator:** pattern 1's build with `cage = False`: low wall + gate + piers, no grille above. The upper storey
+  may be a balcony (pattern 1) or a closed room over the patio (this one). The set-back wall is the place for the
+  scroll window grille and a picture door.
+
+### Picture doors and the scroll grille (2026-12-10)
+
+User: "replace the doors that are not interactable to be textures of a door or door behind a grille, use color maps to make
+color variations of the grille and door"; of the pictures, "Yes, use them".
+
+- **Pictures:** four doors (flush, panel, steel, louvre) and three grilles (diamond, bars, lattice) from `Tools/ImageGen`,
+  painted off-white, unedited, in `ArtSource/Generated/2026-12-10/`. `doors/make_door_masks.py` writes a mask per picture
+  (R = where the paint is) and the crop that holds the piece.
+- **Material:** `M_BackAlleys_PictureDoor` on one plane: door tinted through its mask, grille (its own alpha) tinted through
+  its mask and laid over, its shadow thrown on the door. No normal map. `create_picture_doors_ue.py` (headless) makes it and
+  the 36 instances `MI_BackAlleys_PDoor_*` listed in `doors/door_pool.py` (12 bare, 24 behind a grille).
+- **Generator:** a wall door slot in `passes/walls.py` is one plane: a picture door (half of them behind a grille), or one
+  time in five one of the user's five plane doors. No mesh grille and no mesh louvred door in the slots any more.
+  **Not swapped:** `SM_HouseDoor_B_003` in the AsiaSlum frames (`door_for`), and the overhanging rooms' doors.
+- **Not placed:** the plan changed, the maps did not. `Lvl_01_Slum` is hand-edited: swap its door actors in place, on the
+  user's say.
+- `gen_level.py linear_slums` fails in `story_interiors.py` (`KeyError: 'open'`), and did before this change.
+
+User, with a photo of a green window grille: "can you generate a grille with this pattern?", "3d model grill, not image".
+`SM_WindowGrille_Scroll_Wide` (2.40 x 0.75 m, 6,356 triangles) and `_Window` (1.20 x 1.40 m, for the 1.10 x 1.33 window,
+3,364) in `/Game/ThirdPerson/Props/ClaudeMade/WindowGrille/`: pivot bottom centre on the wall plane, standing 4.5 cm off
+toward local +Y, `MI_CM_Steel_Green` (repaint with the other `MI_CM_Steel_*`). No LODs yet. Not in any generator.
+
+### Doors swapped and the first patio in `Lvl_01_Slum` (2026-12-10, through the bridge, on the user's say)
+
+- **Doors:** 32 door planes took a picture-door instance, the 19 mesh grilles in front of them went, and the four louvred
+  mesh doors became planes in place (same actor, so label, folder and tags stay). The mask textures must stay `TC_Default`
+  with sRGB off: as `TC_Masks` the material's Linear Color samplers fail to compile and the door shows the grey checker.
+- **Patio (`patio_job.py` + `patio_apply_ue.py`):** `M28h3`'s south face, 1.8 m deep. The job is built from a headless dump
+  of the map, never from the generator. Moved back: the two wall tiles, window, grille, sill, vents, one poster. Added
+  (`Patio_M28h3_*`, tag `S1`): two side walls, a soffit plane, a low wall (`SM_Wall_14`, 1.06 m) with a border-stone cap,
+  open 1 m at the gate end; a picture door on the set-back wall. The house's core box was pulled back 0.5 m. Bands, trims,
+  corner columns and the downpipe stay at the lot line.
+- **Not done:** no gate leaf, no light in the patio, no pots (the user dresses). Other candidates on the main road:
+  `M40h5` (north side), `M22h3`.
+
+**Later the same day:** "have all of it have gates and half have grilles", "Second floor door on balconies needs no grille".
+- Patios now on `M28h3` (open), `M40h5` (caged), `M22h3` (open), `M22h5` (caged). Gate: `SM_HouseDoor_A_004` scaled to the 1 m
+  opening, 1.25 m high on an open patio and to the slab on a caged one. Cage: `SM_WindowGrille_Scroll_Window` side by side on
+  the cap, up to the slab (`patio_job.py <house> <side> <a> cage`; `add` adds only gate and cage to a patio already built).
+- 21 upper-floor doors went back to bare picture doors; `walls.py` draws a grille only below 3 m.
+- **A picture-door instance that shows the grey checker** hasn't recompiled: `MaterialTools.recompile` on
+  `M_BackAlleys_PictureDoor` through the bridge fixes all of them. Setting a property on the parent did not.
+- Captures through the bridge from inside a vehicle or a wall are useless; pick a pose in open air above head height.
+
+**Patio gates, third go (2026-12-10).** A pack door squashed or stretched into the gate opening was refused twice, and so was a
+door-height gate with concrete slabs over and under it. What stands now: `SM_PatioGate_Scroll_Full` (1.00 x 2.98 m, leaf with sheet
+lower half and scroll band, grille transom) and `SM_PatioGate_Scroll_Low` (1.00 x 1.20 m), built by
+`ClaudeMade/WindowGrille/scripts/patio_gate.py`, placed coplanar with the cage (same 12 cm offset, same yaw). Cage and gate take one
+`MI_CM_Steel_*` per house (`STEELS` in `patio_job.py`, five paints). No downpipe in front of a gate, no posters or awnings inside.
+
+**Pattern 3: the tindahan front (2026-12-10, `store_01_tindahan_front.webp`).** "also tindahan store front. One on this level",
+"use a texture for the storefront itself". A plain ground-floor wall with one wide service window: wire mesh, goods packed behind
+it, a hatch at the bottom. The window is a picture on one plane (like the picture doors), about 2.0 x 1.33 m with its foot about
+0.95 m up; round it go a counter ledge, a small tin awning and the sari-sari sign board above. One per level. In `Lvl_01_Slum` it
+is on `M40h4`'s north face near the start, where the three green plywood patches were, with the Sari-Sari board moved over from
+`M33` (whose roller door is back, without its board or graffiti) and a `BP_Light_WallTube` under the awning.
 
 ### Not decided (the user's call)
 - **Wall material: hollow blocks only on faces with no door or window
@@ -2192,3 +2308,62 @@ connect on the same height", "Yes, fit them".
   same 0.90 m. It runs on 7 cm past the flight, to a corner post on the landing rail's line.
 - **Placed:** flights at the kit actors' bounds-min X and base Z, rail line y 1648 (7 cm in from the open side), yaw 90; the mezzanine
   run x 2032, yaw 180, from the corner post to a post 7 cm short of the north wall.
+
+## Dressing a shell level: Mission 2, `Lvl_02_Restaurant` (2026-12-14)
+
+User: "Do the same process from Level 1 to do the dressing on the level"; then, while it was being placed, "remove any objects
+inside the external houses (the background backdrop buildings) and make sure those that are not visible at all are deleted".
+
+- **What "Level 1's process" is on a shell.** `levels/linear_restaurant.py` runs Level 1's passes on Mission 2's layout: the
+  built-up mass as street houses, unaligned fronts, the street (panels, sidewalk, curb stones), the arena's dressing passes, ground
+  dirt, litter and props. It builds no entered buildings: those are the shell's boxes, given to the house passes as `EXTRA_SOLID`.
+  No compound here (the alleys are the arena's kind), so every house is dressed. 101 houses, 8,925 pieces.
+- **Level 1's helpers as a library.** The level file loads `linear_slums.py` under another name and hands its `stagger`,
+  `_grid_rects`, `_absorb_thin`, `outside`, `ground_z` this level's areas (it shares the module's lists, and replaces its
+  `dress_point`). Level 1's file isn't touched. `story_ground` got five level settings (`G_MAT`, `G_AREA`, `GUTTER`,
+  `COMPOUND_FROM`, `STORY_GATES`) whose defaults are Level 1's.
+  - **Proving nothing moved:** the arena from before and after copies, 52 files identical and the printouts too. Level 1's full run
+    already stops in `story_interiors` (`KeyError: 'open'`), so it was compared up to `story_ground` with a cut-down pass list:
+    53 files identical. A scratch copy of the generator now also needs `Tools/LevelGen/doors/` and
+    `ArtSource/Generated/2026-12-10/derived/doors.json` (the picture doors), or `walls.py` stops.
+- **A quarter turn between the frames.** The generator's frame is X = -ly, Y = lx; the shell's is X = lx, Y = ly. No origin fixes
+  that, so the plan stays in the generator's frame (the offline checks read it there) and `dress_shell_ue.py` turns each piece as
+  it places it: X' = Y, Y' = -X, yaw - 90. A turn about the world's Z adds to yaw whatever the pitch and roll, and the
+  world-mapped wall and ground materials don't care.
+- **What a shell needs that Level 1's passes don't know** (`passes/restaurant_extras.py`):
+  - wires and hanging dressing tested against the shell's buildings and the ground walked above the street (a roof, a plank, a
+    balcony, a stair landing): the wire passes only know houses, and two bundles lay across the restaurant's roof;
+  - the layout's lean-to roofs, on posts that keep clear of doors, and the awnings under them out. The clearance follows the
+    sheets' slope: a flat box took out an overhanging room whose struts end above the low edge;
+  - **a parapet on a walked roof.** A house beside a one-storey shell building builds no ground-storey face toward it, and its
+    storey is 3.4 to 4.2 m against the shell's 3.5: from the roof a slit of up to 88 cm showed under its upper wall, into the
+    house. A 1.1 m hollow-block parapet (which the layout asks for anyway) covers it.
+  - Three roof tyres stacked 0.3 to 2.3 cm over `check_dressing`'s limit come out rather than loosening the check.
+- **Unaligned fronts: one pair can't move.** Two houses 3 m deep (the houses pass's least depth) have no setback to take, whatever
+  the seed. The generator prints them; they differ by two storeys.
+- **Placing headless into a shell:** the shell's backdrop blocks and outdoor ground slabs come out, everything else stays.
+  `ue_place` doesn't set a loose prop's physics, welds or colour seed (Level 1's went in through the bridge): the placer does,
+  with `set_mobility` first, the body instance's `simulate_physics` / `mass_in_kg_override` as properties, and reads back how
+  many simulate (62 of 62).
+- **Nothing unseen, on a shell** (`analysis/cull_unseen_shell_ue.py`, then `dress_cull_ue.py`). A shell has no nav mesh or
+  stairs, so where the player can be is the layout's floors, both sheets, on a 2 m grid.
+  - **The prototyping cube stops no trace in a windowless editor.** `/Game/LevelPrototyping/Meshes/SM_Cube` (every shell box,
+    and the houses' cores, lids, floors and columns) is BlockAll, and a line trace, simple or complex, goes through it
+    (`analysis/probe_trace_ue.py`: a line down onto a roof slab hit nothing). The first run saw through every wall and found 45
+    pieces unseen. In the analysis each one takes `/Engine/BasicShapes/Cube` for that run (centred pivot: move the actor half its
+    size). **Level 1's cull ran with the same blind spot**, so it kept more than it had to; it never removed anything it shouldn't.
+  - **Windows and doors are opaque to the eye, not to a trace.** A line at head height went through a window tile's hole and its
+    glass insert and stopped on the core behind, so every core counted as seen. Each window and door tile gets a 2 cm blocker
+    inside its own body for the run; a ray that stops on it has seen the tile.
+  - With both: 1,710 of 8,835 unseen, 189 kept as pawn blockers at the walkable edge, 1,521 removed (809 wall pieces, 442 roof
+    pieces, 121 lids and cores, 17 floors, 18 house grounds, 25 tank pieces...). About 31 minutes.
+  - **The test misses slits.** A face is tested at its corners and a 150 cm grid; the 8 to 88 cm slit above was between rows, so
+    the cores behind it went and sky showed. Look from every walked height after a cull.
+  - `culled.json` (label and place) keeps the removed pieces out when `dress_shell_ue.py` runs again; a changed plan needs the
+    analysis again.
+- **Gotchas:** a script named `trace_...` can't be run by path (`\t` reads as a tab, as `\r` did for `replace_`). Headless
+  captures have no sky light, so shade is black: two temporary shadowless suns in `dress_shots_ue.py`. A full editor started for an
+  analysis shows as `UnrealEditor.exe` like the user's: check start times before stopping one.
+- **Not done:** the shell's own buildings are still bare boxes (the restaurant's front among them); gates, cover, stairs and the
+  plank aren't built; no patios or tindahan (`patio_job.py` works from a dump of the placed map); no lighting pass (day, the
+  shell's movable sun); the user hasn't seen it in the editor.

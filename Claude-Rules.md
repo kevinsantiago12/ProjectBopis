@@ -365,6 +365,36 @@ list, not just chat.
     be visible, just remove it completely". None of the slum houses (`M…`) are entered ("None of them are to be entered"), so their
     insides (cores, lids, floors) go, and so do roofs, roof plates, walls and ground nobody sees from where the player can be. Decide it
     by line of sight from the walkable area, not by name; whatever can be seen stays.
+- **Dressing a shell level (2026-12-14, `Lvl_02_Restaurant`):** "Do the same process from Level 1 to do the dressing on the level".
+  A story level's shell is dressed with Level 1's process: street houses in place of the blank backdrop blocks, the street, the arena's
+  dressing, ground and props passes (`levels/<level>.py`, then `dress_shell_ue.py`). The shell's own buildings stay as they are.
+  - **Nothing unseen, there too:** "remove any objects inside the external houses (the background backdrop buildings) and make sure
+    those that are not visible at all are deleted". After the dressing goes in, the visibility cull runs on it
+    (`analysis/cull_unseen_shell_ue.py`, `dress_cull_ue.py`): the backdrop houses' insides and whatever can't be seen from where the
+    player can be are deleted, not hidden.
+- **Picture doors (2026-12-10):** "replace the doors that are not interactable to be textures of a door or door behind a grille, use
+  color maps to make color variations of the grille and door". A door that doesn't open is one plane with a picture-door material
+  (`MI_BackAlleys_PDoor_*`), never a mesh door or a mesh grille. "Second floor door on balconies needs no grille": upper-floor doors
+  are always bare. "first floor dors always have grilles": every ground-floor door is behind a grille.
+- **Gated patios (2026-12-10):** "the pattern with the bottom floor with a "patio gate", try to apply it yo LVL 1", "push the front
+  wall in deeper and make the "patio"", "have all of it have gates and half have grilles". Some main-road houses have the ground-floor
+  front set back behind a low wall at the lot line; every patio has a gate, and half have grilles from the low wall up to the floor
+  above. Pattern and photos: `LESSONS.md` (*House patterns from the user's photos*). In `Lvl_01_Slum` they go in through
+  `patio_job.py` and the bridge, in place.
+  "if the window is in the patio, dont put an awning": nothing in a patio gets an awning, the floor above is its roof.
+  "no posters inside the patio": no posters or graffiti on a patio's walls either.
+  "down pipe blocking the patio gate, switch that to the other side": a downpipe never stands in front of a patio gate; it goes to the
+  far end of the face.
+  "the gate it too stretched vertically, need to be same size as the normal doors roughly": never stretch a gate to fill an opening.
+  Slabs above and below it were tried and refused ("that does not work for me"); "do option 1": a patio gate is the Claude-made scroll
+  gate (`SM_PatioGate_Scroll_Full` on a caged patio, a door-height leaf with a grille transom; `_Low` on an open one), never a pack door.
+  "also have variable color for the new grille": a patio's cage and gate share one steel paint, and it varies from house to house.
+- **Tindahan (2026-12-10):** "also tindahan store front. One on this level", "use a texture for the storefront itself". A level gets
+  one sari-sari store front: its service window is a picture on one plane (`MI_BackAlleys_Tindahan_Window`, a generated image the user
+  approved: "Yes, use it"), with a counter ledge, a tin awning and the sari-sari sign board. In `Lvl_01_Slum` it's on `M40h4`'s teal wall near the start, with a wall tube under the awning ("put a light there", "closer to the beginning of the level", "by the green patches").
+- **Reference photos (2026-12-10):** "add this to reference image, I need the map generator to learn this pattern". Photos the user
+  gives as patterns go in `ArtSource/Reference Images/ManilaHouses/` with a line in its `INDEX.md`, and the pattern is written into
+  `LESSONS.md`.
 - Read `Tools/LevelGen/LESSONS.md` before every level build. Run
   `Tools/LevelGen/analysis/check_overlaps.py` after every generator change
   (no coincident faces), and `analysis/check_dressing.py` after every dressing change.

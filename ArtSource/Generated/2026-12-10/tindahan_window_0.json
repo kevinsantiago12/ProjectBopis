@@ -1,0 +1,23 @@
+{
+  "prompt": "Flat, straight-on, orthographic photo texture of the service window of a small Filipino sari-sari store (tindahan) in Manila, year 2002. The window fills the whole frame edge to edge: a worn painted wooden window frame at the very edges, and across the whole opening a welded steel wire mesh screen with a small square pass-through hatch at the bottom centre. Behind the mesh, a dim cramped shop interior: strips of small sachets hanging in rows from the top, shelves stacked with canned goods, instant noodle packs, snack bags, glass jars of candy, soap bars, cigarette packs, soft drink bottles. All packaging is generic and unbranded: plain colour blocks and stripes only, no logos, no readable text, no letters. No people. Even overcast daylight on the mesh, no strong shadows, no perspective, no wall around the window, no sky. Gritty, slightly faded colours, realistic photo.",
+  "revised_prompt": null,
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "background": null,
+  "refs": [],
+  "usage": {
+    "input_tokens": 198,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 198
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 541
+  },
+  "created": "2026-12-10T22:16:43"
+}
